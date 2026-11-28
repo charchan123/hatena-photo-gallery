@@ -25,3 +25,6 @@
 6. 原稿と写真の適用範囲を別々に確認した結果を、独立した検証・承認手順へ渡します。現行v1の採用条件はそのまま使用します。
 
 [停止時の再開記録](https://github.com/charchan123/hatena-photo-gallery/pull/186#issuecomment-7229322706)・[#186 第2段階設計](https://github.com/charchan123/hatena-photo-gallery/blob/189f2a7dc5fb90854bdb22a379590307ceea993d/docs/guide-review-stage2.md)
+
+
+11月29日の原稿では [改訂比較表](revision-comparison.csv) で旧ハッシュと新ハッシュを追跡できます。原稿用の食毒欄は未確認を維持します。[食毒根拠台帳](food-evidence.csv)は根拠を人間が個別審査するための別資料です。追加6候補には正式マスター候補IDを予約していません。利用時は最新カタログに照合し、個別審査に回してください。

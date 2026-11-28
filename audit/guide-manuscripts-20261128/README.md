@@ -1,5 +1,7 @@
 # 新規図鑑原稿の先行準備
 
+[11月29日の更新報告](followup-20261129.md)に最新の97項目・出典・確認待ちを掲載しています。以下は11月28日時点の記録です。
+
 2026年11月28日。基準 main `69b73ec7f2b0df0a151464351dba92e441511e49`、gh-pages `250bc700bc74710a8d40dbc325f6d9229077325b`。[#185 精査表](https://github.com/charchan123/hatena-photo-gallery/pull/185) と [#186 カタログ](https://github.com/charchan123/hatena-photo-gallery/blob/189f2a7dc5fb90854bdb22a379590307ceea993d/admin/guide-review/catalog.json) の優先65項目を完全一致で再現しました。撮影者の名称確認と既存原稿の審査は別です。最新の全65項目は解説未接続。センニンタケの旧写真接続候補承認は指定3枚で、再照合が必要です。
 
 | 対象 | 準備状況 |

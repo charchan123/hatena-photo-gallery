@@ -36,7 +36,7 @@ assert [portal["summary"][key] for key in (
     "knowledge_record_count", "source_count")] == [935, 313, 105, 161, 453]
 assert len(json.loads(git("show", f"{SUMMARY['main']}:data/best-shots.json"))["entries"]) == 17
 assert len(json.loads(git("show", f"{SUMMARY['pages']}:research-comment-cases.json"))["active_ids"]) == 66
-assert len(json.loads(git("show", f"{SUMMARY['main']}:data/taxonomy-display-ja.json"))["sources"]) == 76
+assert len(json.loads(git("show", f"{SUMMARY['main']}:data/taxonomy-display-ja.json"))["sources"]) == 102
 current = {r["gallery_name"]: r for r in portal["subjects"]}
 published_photos = {r["observation_id"]: r for r in portal["observations"]}
 catalog = json.loads(git("show", f"{SUMMARY['pr186']}:admin/guide-review/catalog.json"))
@@ -59,7 +59,20 @@ with (HERE / "source-index.csv").open(encoding="utf-8", newline="") as handle:
     sources = {s["出典ID"]: s for s in csv.DictReader(handle)}
 with (HERE / "field-matrix-91.csv").open(encoding="utf-8", newline="") as handle:
     matrix = {r["掲載名"]: r for r in csv.DictReader(handle)}
-assert len(sources) == SUMMARY["source_ids"] and len(matrix) == 91
+with (HERE / "revision-comparison.csv").open(encoding="utf-8", newline="") as handle:
+    revisions = {r["掲載名"]: r for r in csv.DictReader(handle)}
+with (HERE / "remaining-34-review.csv").open(encoding="utf-8", newline="") as handle:
+    checked = list(csv.DictReader(handle))
+new_names = {r["掲載名"] for r in checked if r["今回の状況"] == "種別資料から候補作成"}
+assert len(checked) == 34 and len(new_names) == 6
+assert len(sources) == SUMMARY["source_ids"] and len(matrix) == 91 and len(revisions) == 97
+old_head = "029a7e268f7c612b33d296caa75ecdedd8857088"
+previous = {}
+for group in COUNTS:
+    for line in git("show", f"{old_head}:audit/guide-manuscripts-20261128/{group}.jsonl").splitlines():
+        row = json.loads(line)
+        previous[row["gallery_name"]] = row
+COUNTS["new-from-34"] = len(new_names)
 for row in sources.values():
     address = urlsplit(row["URL"])
     assert address.scheme in {"http", "https"} and address.hostname
@@ -75,10 +88,16 @@ for group, size in COUNTS.items():
     assert not seen.intersection(group_name)
     seen.update(group_name)
     assert group_name == {"priority65": expected, "other24": other,
-                          "partial2": {"キノボリイグチ", "ウツロベニハナイグチ"}}[group]
+                          "partial2": {"キノボリイグチ", "ウツロベニハナイグチ"}, "new-from-34": new_names}[group]
     for r in data:
         name = r["gallery_name"]
         assert r["scope"] == group
+        old = previous.get(name)
+        if old:
+            for key in ("candidate_id", "proposed_master_id", "catalog_item_sha256", "approval_requirements"):
+                assert r[key] == old[key]
+            assert set(old["source_ids"]) <= set(r["source_ids"])
+        assert revisions[name]["改訂前SHA"] == (old["revision_sha256"] if old else "")
         assert not current[name]["mushroom_master_id"] and not current[name]["knowledge_available"]
         assert r["catalog_key_sha256"] == hashlib.sha256(name.encode()).hexdigest()
         assert r["catalog_item_sha256"] == sha(by_name[name])
@@ -103,14 +122,24 @@ for group, size in COUNTS.items():
                 assert data.get("source_location")
         assert set(r["source_ids"]) <= sources.keys()
         revision = r.pop("revision_sha256")
-        assert revision == matrix[name]["改訂SHA-256"] == sha(r)
-assert set(seen) == matrix.keys()
+        assert revision == revisions[name]["改訂後SHA"] == sha(r)
+        if name in matrix:
+            assert matrix[name]["改訂SHA-256"] == revision
+assert seen - new_names == matrix.keys()
+with (HERE / "food-evidence.csv").open(encoding="utf-8", newline="") as handle:
+    food = list(csv.DictReader(handle))
+assert {r["掲載名"] for r in food} == seen
+assert all(r["承認状態"] == "未承認" for r in food)
+assert all(r["URL"] == sources[r["出典ID"]]["URL"] for r in food if r["出典ID"])
+assert len({r["URL"] for r in food if r["URL"]}) == SUMMARY["food_review"]["sources_with_claim"]
 with (HERE / "remaining-34.csv").open(encoding="utf-8", newline="") as handle:
     backlog = list(csv.DictReader(handle))
 backlog_names = {r["掲載名"] for r in backlog}
-assert len(backlog_names) == len(backlog) == SUMMARY["remaining_without_package"] == 34
-assert backlog_names == {r["掲載名"] for r in review} - seen
+assert len(backlog_names) == len(backlog) == 34
+assert backlog_names == {r["掲載名"] for r in checked}
+assert backlog_names - new_names == {r["掲載名"] for r in review} - seen
+assert len(backlog_names - new_names) == SUMMARY["remaining_without_package"] == 28
 assert len(by_name["センニンタケ"]["legacy_scope"]) == 3
 assert all(f.startswith("audit/guide-manuscripts-20261128/") for f in
            git("diff", "--name-only", SUMMARY["main"]).decode().splitlines())
-print("PASS: 65 exact priority matches, other 24, 2 partial records, 91 revisions, 34 backlog items and five pending decisions")
+print("PASS: 65 exact priority matches, other 24, 2 partial records, 97 revisions, 28 outstanding items and five pending decisions")
