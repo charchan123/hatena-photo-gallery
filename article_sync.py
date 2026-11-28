@@ -20,12 +20,13 @@ if __name__ == "__main__":
     sys.modules["article_sync"] = sys.modules[__name__]
 
 from bs4 import BeautifulSoup
+from research_candidates import STATUS as CANDIDATE_STATUS, REASON as CANDIDATE_REASON, candidate_base
 
-SAFE_NEW = {"confirmed_named_mushroom", "confirmed_mushroom_identity_uncertain"}
+SAFE_NEW = {"confirmed_named_mushroom", "confirmed_mushroom_identity_uncertain", CANDIDATE_STATUS}
 HASH = re.compile(r"^[0-9a-f]{64}$")
-STATES = {"non_mushroom", "unidentified_mushroom", "named_mushroom", "conflict", "unclassified", "ambiguous"}
+STATES = {"candidate_named_mushroom", "non_mushroom", "unidentified_mushroom", "named_mushroom", "conflict", "unclassified", "ambiguous"}
 REVIEW_STATES = {"unidentified_mushroom", "conflict", "unclassified", "ambiguous"}
-REASONS = {"no_detected_label", "taxonomy_unavailable", "taxonomy_unmatched", "taxonomy_mushroom",
+REASONS = {CANDIDATE_REASON, "no_detected_label", "taxonomy_unavailable", "taxonomy_unmatched", "taxonomy_mushroom",
            "taxonomy_non_mushroom", "taxonomy_review", "shadow_metadata_missing", "unspecified"}
 
 
@@ -104,6 +105,12 @@ def reconcile_ids(current, previous):
                         or classification.get("subject_state_status") != "accepted_subject"
                         or classification.get("classification_confidence") != "high"):
                     raise SyncError("NEW_PHOTO_CLASSIFICATION_REQUIRES_REVIEW")
+                if classification["status"] == CANDIDATE_STATUS and (
+                        classification.get("classification_reason") != CANDIDATE_REASON
+                        or not candidate_base(row["gallery_name"])
+                        or row["gallery_name"] != classification.get("detected_label")
+                        or row.get("mushroom_master_id") is not None):
+                    raise SyncError("NEW_PHOTO_CLASSIFICATION_REQUIRES_REVIEW")
                 row["observation_id"] = "obs-" + digest(
                     "hatena-photo-v2\0" + key[0] + "\0" + key[1] + "\0" + str(ordinal))
     observation_groups(result)
@@ -143,6 +150,8 @@ def inventory(article_files, metadata, shadows):
                 state = "conflict"
             elif subject == "non_mushroom":
                 state = "non_mushroom"
+            elif shadow.get("classification_reason") == CANDIDATE_REASON:
+                state = "candidate_named_mushroom"
             elif subject == "mushroom" and shadow.get("gallery_name") == "不明":
                 state = "unidentified_mushroom"
             elif subject == "mushroom" and shadow.get("gallery_name"):
@@ -378,8 +387,39 @@ class SyncRun:
             raise SyncError("EMPTY_HARVEST")
         self.article_files, self.metadata = article_files, metadata
 
+    def project_research_candidates(self, entries, shadows, taxonomy):
+        import main
+        from research_candidates import project
+        from sync_adoptions import fetch_public_image
+
+        if self.article_files is None or not self.status["fetch_audit"].get("pagination_complete"):
+            raise SyncError("HARVEST_NOT_COMPLETED")
+
+        def fetch_image(src):
+            try:
+                return main.extract_exif_from_bytes(fetch_public_image(src)) or {}
+            except SyncError:
+                return None
+
+        self.raw_research_shadows = shadows
+        projected, view, exif, audit = project(
+            entries, shadows, self.metadata, inventory(self.article_files, self.metadata, shadows),
+            self.previous, self.previous_snapshot or {}, taxonomy,
+            excluded_drafts=self.excluded_draft_hashes, retirement_manifest=self.retirement.manifest,
+            adoptions=self.adoptions.manifests,
+            comment_registry=read_json(Path(__file__).parent / "comments/cases.json"),
+            verify_name=main.is_subject_label_candidate, fetch_image=fetch_image,
+        )
+        self.candidate_audit = audit
+        self.status["research_candidate_counts"] = dict(Counter(row["decision"] for row in audit))
+        return projected, view, exif, {
+            "pre_candidate_projection_image_count": len(entries),
+            "research_candidate_projection_delta": len(projected) - len(entries),
+        }
+
     def project_names(self, portal, entries, shadows):
-        raw_articles = inventory(self.article_files, self.metadata, shadows)
+        raw_shadows = getattr(self, "raw_research_shadows", shadows)
+        raw_articles = inventory(self.article_files, self.metadata, raw_shadows)
         return self.name_migrations.project(portal, entries, raw_articles)
 
     def project_adoptions(self, portal, entries, shadows):
@@ -388,9 +428,10 @@ class SyncRun:
         phase = read_json(main.PHASE3C_PRODUCTION_STATUS_FILE)
         if phase.get("cutover_active") is not True or phase.get("validation", {}).get("valid") is not True:
             raise SyncError("ADOPTION_RAW_PHASE3C_INVALID")
-        raw_articles = inventory(self.article_files, self.metadata, shadows)
+        raw_shadows = getattr(self, "raw_research_shadows", shadows)
+        raw_articles = inventory(self.article_files, self.metadata, raw_shadows)
         from sync_adoptions import source_occurrences
-        sources = source_occurrences(self.article_files, self.metadata, shadows, raw_articles)
+        sources = source_occurrences(self.article_files, self.metadata, raw_shadows, raw_articles)
         projected, view_shadows = self.adoptions.project(portal, entries, shadows, sources)
         if phase["production_image_count"] != len(entries):
             raise SyncError("ADOPTION_RAW_PHASE3C_INVALID")
