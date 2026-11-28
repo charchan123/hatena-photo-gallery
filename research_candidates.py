@@ -4,9 +4,10 @@ from collections import Counter, defaultdict
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
-from research_ui import _stable_id, is_research_observation
+from research_ui import _stable_id, build_research_cases
 
 
 STATUS = "confirmed_mushroom_candidate_name"
@@ -25,6 +26,12 @@ def candidate_base(label):
     return None
 
 
+def tentative_label(row):
+    return next((value for value in (row.get("candidate_label"), row.get("detected_label"),
+                                     row.get("legacy_alt"))
+                 if value and value.endswith(("?", "？"))), None)
+
+
 def dom_candidates(body, block_tags, classify_block, normalize_text):
     """Find image-only siblings in a single standalone label's section."""
     found = {}
@@ -37,6 +44,7 @@ def dom_candidates(body, block_tags, classify_block, normalize_text):
         # One isolated label, without a second line or competing inline structure.
         clear = heading.find(("a", "br")) is None
         seen_photo = False
+        scope = []
         for block in heading.next_siblings:
             if block.name is None:
                 if not str(block).strip():
@@ -50,10 +58,8 @@ def dom_candidates(body, block_tags, classify_block, normalize_text):
                 pure_image_block = not content and all(
                     child.name in IMAGE_INLINE_TAGS for child in block.find_all(True)
                 )
-                for image in images:
-                    # A later label always owns its own siblings.
-                    found[id(image)] = (label, index, clear and pure_image_block)
-                clear = clear and pure_image_block
+                scope.extend(images)
+                clear = clear and pure_image_block and all(image.get("src") for image in images)
                 seen_photo = True
             elif content:
                 kind = classify_block(content)["status"]
@@ -62,28 +68,36 @@ def dom_candidates(body, block_tags, classify_block, normalize_text):
                 # Prose between photos is allowed. A paragraph before the first
                 # photo makes the association unclear.
                 clear = clear and seen_photo
+        for image in scope:
+            found[id(image)] = (label, index, clear)
     return found
 
 
 def _valid_article_url(value):
     if not isinstance(value, str):
         return False
-    url = urlsplit(value)
+    try:
+        url = urlsplit(value)
+    except ValueError:
+        return False
     return (url.scheme == "https" and url.netloc == "exsudoporus-ruber.hatenablog.jp"
-            and re.fullmatch(r"/entry/\d{4}/\d{2}/\d{2}/\d{6}", url.path)
+            and re.fullmatch(r"/entry/[A-Za-z0-9_%./~-]+", url.path)
+            and not any(part in {"", ".", ".."} for part in url.path.split("/")[2:])
             and not url.query and not url.fragment)
 
 
 def _reason(row, label, metadata, names, taxonomy, verify_name):
     from sync_adoptions import public_image_url
 
-    if not row.get("candidate_scope_clear") or not verify_name(label):
+    if not row.get("candidate_scope_clear"):
         return "candidate_scope_unclear"
     base = candidate_base(label)
     if not base or base in {"キノコ", "きのこ", "不明", "菌類"}:
         return "candidate_not_a_name"
     if any(mark in base for mark in ("不明", "の仲間", "仮称", "広義")):
         return "candidate_name_ambiguous"
+    if not verify_name(label):
+        return "candidate_not_a_name"
     entry = taxonomy["exact_canonical"].get(base) or taxonomy["exact_alias"].get(base)
     if entry and entry["subject_type"] == "non_mushroom":
         return "candidate_non_mushroom"
@@ -98,15 +112,16 @@ def _reason(row, label, metadata, names, taxonomy, verify_name):
         return "candidate_alt_conflict"
     if row.get("has_explicit_non_mushroom_signal"):
         return "candidate_article_conflict"
-    if (not metadata.get("article_id") or not _valid_article_url(metadata.get("url"))
-            or not public_image_url(row["src"])):
+    if (metadata.get("article_id") != row.get("article_id") or not row.get("article_id")
+            or not _valid_article_url(metadata.get("url")) or not public_image_url(row["src"])
+            or urlsplit(row["src"]).query):
         return "candidate_source_unsupported"
     return None
 
 
 def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy, *,
             excluded_drafts, retirement_manifest, adoptions, comment_registry,
-            verify_name, fetch_image):
+            verify_name, page_filename, fetch_image):
     """Evaluate whole photo groups and return validated additions plus a private audit."""
     from article_sync import digest
     from research_comments import validate_bindings
@@ -115,10 +130,10 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
     prior = defaultdict(list)
     for row in previous["observations"]:
         prior[row["src"]].append(row)
-    existing_cases = {
-        (row["article"]["article_id"], candidate_base(row["gallery_name"]))
-        for row in previous["observations"] if is_research_observation(row)
-    }
+    cases = build_research_cases(previous)
+    existing_cases = {(case["article"]["article_id"], candidate_base(case["gallery_name"]))
+                      for case in cases}
+    existing_case_ids = {case["case_id"] for case in cases}
     comment_ids = {alias for row in validate_bindings(comment_registry)["cases"]
                    for alias in row["render_ids"]}
     retired_sources = {row["image_url_sha256"] for row in retirement_manifest["observations"]}
@@ -131,18 +146,18 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
 
     groups = defaultdict(list)
     for row in shadows:
-        label = row.get("candidate_label")
-        if not label:
-            # Detect legacy inheritance outside the permitted DOM range, or ALT-only
-            # tentative labels, so a new occurrence cannot enter through fallback.
-            for possible in (row.get("detected_label"), row.get("legacy_alt")):
-                if possible and possible.endswith(("?", "？")):
-                    label = possible
-                    break
+        # ALT-only or legacy-inherited names are logged and held as unscoped.
+        label = tentative_label(row)
         if label:
             groups[(row.get("article_id"), row.get("candidate_block"), label)].append(row)
 
-    counts = Counter((aid, candidate_base(label)) for aid, _, label in groups)
+    counts = Counter((aid, candidate_base(label)) for aid, block, label in groups if block is not None)
+    filenames = defaultdict(set)
+    names_to_render = {row["gallery_name"] for row in previous["observations"]}
+    names_to_render.update(entry["alt"] for entry in entries)
+    names_to_render.update(label for _, block, label in groups if block is not None)
+    for name in names_to_render:
+        filenames[unicodedata.normalize("NFC", page_filename(name)).casefold()].add(name)
     held, selected, audit, exif = set(), {}, [], {}
     for (aid, block, label), rows in groups.items():
         case_key = (aid, candidate_base(label))
@@ -167,8 +182,10 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
             new.append(row)
         reason = None
         if new:
-            if existing or case_key in existing_cases or case_id in comment_ids:
+            if existing or case_key in existing_cases or case_id in existing_case_ids or case_id in comment_ids:
                 reason = "candidate_existing_case_or_photo"
+            elif len(filenames[unicodedata.normalize("NFC", page_filename(label)).casefold()]) > 1:
+                reason = "candidate_page_name_collision"
             elif counts[case_key] != 1 or block is None:
                 reason = "candidate_scope_unclear"
             elif digest(aid or "") in blocked_articles or any(
@@ -201,6 +218,10 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
                if entry["src"] not in held and entry["src"] not in selected]
     updated.extend({"src": src, "alt": label} for src, (_, label) in selected.items())
     view = []
+    # Preserve the raw source for separately approved manual adoptions and
+    # the published representation for photos that predate this rule.
+    decisions = {(row["article_id"], row["src"]): row["decision"] for row in audit
+                 if row["decision"] not in {"existing", "add", "candidate_manual_adoption_reserved"}}
     for row in shadows:
         match = selected.get(row["src"])
         if match and match[0] is row:
@@ -208,5 +229,6 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
                          "classification_reason": REASON, "classification_confidence": "high",
                          "taxonomy_canonical_name": None, "taxonomy_match_type": "none"})
         else:
-            view.append(row)
+            reason = decisions.get((row.get("article_id"), row["src"]))
+            view.append({**row, "candidate_review_reason": reason} if reason else row)
     return updated, view, exif, audit

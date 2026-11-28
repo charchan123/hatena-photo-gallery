@@ -112,4 +112,6 @@ def test_generator_logic_outside_asset_delivery_is_identical():
             'be519f9cc62dcb23ea3766270f40acfcf5960a2a',
             # Guide-only portal projection after reconciliation, based on 5befbfa8.
             'ee7ccc74d8d70290d92b16488cc862d0bea1eb28',
+            # Guarded candidate-name projection in the daily sync.
+            '90ed74fba89771c0512fa21f85279ba0e40da324',
         })

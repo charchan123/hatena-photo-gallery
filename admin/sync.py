@@ -15,10 +15,12 @@ import tempfile
 import threading
 import time
 from urllib.parse import urlsplit
+from types import SimpleNamespace
 
-from article_sync import (SAFE_NEW, REVIEW_STATES, SyncError, compare_inventory,
+from article_sync import (SAFE_NEW, REVIEW_STATES, SyncError, SyncRun, compare_inventory,
     digest, inventory, payload_hash, read_json, validate_snapshot)
 from sync_review import identity, occurrence_rows, photo_fingerprint
+from research_candidates import STATUS as CANDIDATE_STATUS
 from .core import ROOT
 from .git_workflow import run
 
@@ -140,9 +142,24 @@ class Captured(Exception): pass
 
 
 class Capture:
-    def __init__(self):
-        self.status = {'fetch_audit': {}}; self.excluded_draft_hashes = set()
-    def capture(self, files, metadata): self.files, self.metadata = files, metadata
+    project_research_candidates = SyncRun.project_research_candidates
+
+    def __init__(self, publication):
+        from sync_adoptions import load_manifests
+        from sync_retirement import load_manifest
+
+        self.previous = publication['portal-data.json']
+        self.previous_snapshot = validate_snapshot(
+            publication['article-sync-snapshot.json'], self.previous)
+        self.retirement = SimpleNamespace(manifest=load_manifest())
+        self.adoptions = SimpleNamespace(manifests=load_manifests())
+        self.status = {'fetch_audit': {}}
+        self.excluded_draft_hashes = set()
+
+    def capture(self, files, metadata):
+        self.files = self.article_files = files
+        self.metadata = metadata
+
     def reconcile(self, portal, shadows):
         self.portal = portal; self.shadows = shadows
         self.articles = inventory(self.files, self.metadata, shadows)
@@ -153,7 +170,7 @@ def live_capture():
     if not authenticated(): raise ReviewError('LOCAL_HATENA_CREDENTIALS_UNAVAILABLE')
     try:
         with isolated_generator() as (main, _):
-            captured = Capture()
+            captured = Capture(public_publication())
             original_exif_builder = main.build_exif_cache
             # Classification/Phase3C are real. A review listing does not need to
             # download hundreds of photographs merely to fill absent EXIF dates.
@@ -192,7 +209,10 @@ def live_capture():
                     'excluded_draft_hashes': sorted(captured.excluded_draft_hashes),
                     'fetch_audit': captured.status['fetch_audit'],
                     'source_occurrences': __import__('sync_adoptions').source_occurrences(
-                        captured.files,captured.metadata,captured.shadows,captured.articles)}
+                        captured.files, captured.metadata,
+                        getattr(captured, 'raw_research_shadows', captured.shadows),
+                        inventory(captured.files, captured.metadata,
+                                  getattr(captured, 'raw_research_shadows', captured.shadows)))}
     except (ReviewError, SyncError): raise
     except Exception: raise ReviewError('LIVE_FETCH_OR_GENERATION_FAILED') from None
 
@@ -259,7 +279,8 @@ def candidates(publication, live=None):
         unlisted = bool(image is not None and row is None and old is None)
         if not (new or changed or removed or old_change or uncertain or receipt or old or unlisted): continue
         classification = row.get('classification', {}) if row else {}
-        auto_eligible = bool(ah != retired_article and live and new and row and not old and not old_row_counts[key[:2]] and
+        new_gallery_candidate = new or classification.get('status') == CANDIDATE_STATUS
+        auto_eligible = bool(ah != retired_article and live and new_gallery_candidate and row and not old and not old_row_counts[key[:2]] and
             classification.get('status') in SAFE_NEW and classification.get('subject_state_status') == 'accepted_subject'
             and classification.get('classification_confidence') == 'high')
         if ah == retired_article: group = 'migration'; kind = 'retired_article_requires_individual_review'
@@ -268,7 +289,7 @@ def candidates(publication, live=None):
         elif manual_adoption: group = 'manual_added'; kind = 'human_photo_adoption_applied'
         elif unlisted: group = 'unlisted'; kind = 'unlisted_public_image'
         elif removed or old_change: group = 'migration'; kind = 'removed_or_changed_existing_photo'
-        elif new: group = 'new' if auto_eligible or row is None else 'blocker'; kind = 'new_gallery_photo' if row else 'new_non_gallery_image'
+        elif new or auto_eligible: group = 'new' if auto_eligible or row is None else 'blocker'; kind = 'new_gallery_photo' if row else 'new_non_gallery_image'
         elif changed: group = 'blocker' if old_change else 'legacy'; kind = 'classification_change'
         elif receipt and classification.get('status') in SAFE_NEW: group = 'auto_added'; kind = 'automatically_added_photo'
         elif human_migration: group = 'reviewed'; kind = 'human_name_migration_applied'

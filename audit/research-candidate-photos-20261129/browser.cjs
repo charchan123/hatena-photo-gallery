@@ -1,0 +1,72 @@
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
+
+const base = 'http://127.0.0.1:8765/';
+const label = 'オオジョウゴタケ？';
+
+(async () => {
+  const evidence = process.argv[2];
+  const browser = await chromium.launch(process.env.CANDIDATE_CHROMIUM
+    ? { executablePath: process.env.CANDIDATE_CHROMIUM } : {});
+  try {
+    for (const [name, viewport, mobile] of [
+      ['desktop', { width: 1440, height: 920 }, false],
+      ['mobile', { width: 390, height: 844 }, true],
+    ]) {
+      const context = await browser.newContext({ viewport, isMobile: mobile, hasTouch: mobile });
+      await context.route('**/*', route => {
+        const url = new URL(route.request().url());
+        const local = url.origin === new URL(base).origin;
+        const image = url.hostname === 'cdn-ak.f.st-hatena.com' && route.request().resourceType() === 'image';
+        return local || image ? route.continue() : route.abort();
+      });
+      const page = await context.newPage();
+      await page.goto(base + 'research.html', { waitUntil: 'domcontentloaded' });
+      const card = page.locator('.research-case').filter({
+        has: page.getByRole('heading', { name: label, exact: true }),
+      });
+      assert.equal(await card.count(), 1);
+      assert.match(await card.innerText(), /候補名あり/);
+      assert.match(await card.innerText(), /2026年10月3日/);
+      assert.match(await card.innerText(), /3枚/);
+      assert.equal(await card.locator('[data-research-thread]').count(), 0);
+      assert.match(await card.innerText(), /コメントの紐付けは管理人の確認待ち/);
+      assert.equal(await card.locator('.research-article a').getAttribute('href'),
+        'https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155');
+      const links = card.locator('.research-photo');
+      assert.equal(await links.count(), 3);
+      await card.scrollIntoViewIfNeeded();
+      for (const image of await links.locator('img').all()) {
+        await image.evaluate(el => { el.loading = 'eager'; });
+        await image.evaluate(el => el.decode());
+      }
+      await card.screenshot({ path: path.join(evidence, name + '-case.png') });
+
+      if (mobile) await links.first().tap();
+      else await links.first().click();
+      const dialog = page.getByRole('dialog', { name: '写真拡大' });
+      await dialog.waitFor();
+      await dialog.locator('img').evaluate(el => el.decode());
+      assert.equal(await dialog.locator('img').getAttribute('src'), await links.first().getAttribute('href'));
+      await page.screenshot({ path: path.join(evidence, name + '-expanded.png') });
+      if (mobile) await dialog.getByRole('button', { name: '次の写真' }).tap();
+      else await page.keyboard.press('ArrowRight');
+      await dialog.locator('img').evaluate(el => el.decode());
+      assert.equal(await dialog.locator('img').getAttribute('src'), await links.nth(1).getAttribute('href'));
+      await dialog.getByRole('button', { name: '写真を閉じる' }).click();
+      await dialog.waitFor({ state: 'hidden' });
+
+      await page.goto(base + encodeURIComponent(label) + '.html', { waitUntil: 'domcontentloaded' });
+      assert.equal(await page.getByRole('heading', { name: '候補名あり' }).count(), 1);
+      assert.equal(await page.locator('.knowledge-panel,[data-food-safety]').count(), 0);
+      await context.close();
+    }
+    console.log('PASS: desktop and touch viewport, real photos, article link, and isolated enlargement.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

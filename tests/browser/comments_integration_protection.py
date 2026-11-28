@@ -167,6 +167,19 @@ GUIDE_DISPLAY_BASE = '1cf063ae2f969c0eb58820c61a1c51c5eea06528'
 GUIDE_DISPLAY_BLOB = '2148844d8a3366760dbe2f398608d0d696b9aa35'
 GUIDE_DISPLAY_DATA = 'data/taxonomy-display-ja.json'
 GUIDE_DISPLAY_DATA_BLOB = 'b1e84cbc158924218cfe968f3b3b9af9217230ef'
+CANDIDATE_BASE = '0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237'
+CANDIDATE_NEW = {'research_candidates.py', 'data/research-candidate-names.json'}
+CANDIDATE_BLOBS = {
+    'admin/static/admin.js': 'cdaf5fac57a8d4a0f4a3f0b869c000dad5cb63da',
+    'admin/sync.py': '97e676385d34a989ac04367cf9f0243b80803fd1',
+    'article_sync.py': 'e71175c1bce494a8f884b3b129c955bd39b4c326',
+    'data/research-candidate-names.json': '1c097a5e53de31760a362fd7bd47dcd81e1a24dc',
+    'detail_ui.py': '41017b316fdcbd910cc6c9beeb48e10a58458c8d',
+    'main.py': '90ed74fba89771c0512fa21f85279ba0e40da324',
+    'portal_data.py': '53a5ef37d5be065e15272e4495e1e8b3ee393d34',
+    'research_candidates.py': '5006e21c24632c78dfdd884dac8fd94d80bcc467',
+    'sync_adoptions.py': '78d8e2bb51ccfcb63f39364e199f8f14134977fa',
+}
 PUBLIC_CONFIG = 'comments/public-config.json'
 PRODUCTION_ORIGIN = 'https://kinoko-research-comments.sasama-bb.workers.dev'
 RELEASE_ID = 'research-comments-production-20261120'
@@ -192,6 +205,10 @@ def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
+        return
+    if path in CANDIDATE_BLOBS and git('rev-parse', base).decode().strip() == CANDIDATE_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == CANDIDATE_BLOBS[path], path
         return
     if path in GUIDE_EXPANSION_BLOBS and git('rev-parse', base).decode().strip() == GUIDE_EXPANSION_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
@@ -352,6 +369,13 @@ def collect(base='origin/main'):
         content = (ROOT / path).read_bytes()
         assert_reviewed_source(base, path, content)
         hashes[path] = hashlib.sha256(content).hexdigest()
+    for path in CANDIDATE_NEW - set(protected):
+        if (ROOT / path).is_file():
+            assert git('rev-parse', base).decode().strip() == CANDIDATE_BASE
+            content = (ROOT / path).read_bytes()
+            blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
+            assert hashlib.sha1(blob).hexdigest() == CANDIDATE_BLOBS[path], path
+            hashes[path] = hashlib.sha256(content).hexdigest()
     if GUIDE_EXPANSION_DATA not in protected and (ROOT / GUIDE_EXPANSION_DATA).is_file():
         assert git('rev-parse', base).decode().strip() == GUIDE_EXPANSION_BASE
         content = (ROOT / GUIDE_EXPANSION_DATA).read_bytes()
@@ -394,7 +418,18 @@ def collect(base='origin/main'):
     from research_ui import build_research_cases
     cases = build_research_cases(portal)
     state = prepare(cases, registry)
-    assert not state['pending'], state['pending']
+    # Every preexisting permanent thread must still be bound. A newly
+    # published candidate with an exact automatic receipt can await approval.
+    assert len(state['bindings']) == len(registry['cases'])
+    published_receipts = json.loads(git('show', 'origin/gh-pages:article-sync-snapshot.json'))
+    candidate_ids = {r['observation_id'] for r in published_receipts['payload'].get('automatic_additions', [])
+                     if r['classification_status'] == 'confirmed_mushroom_candidate_name'
+                     and r['reason'] == 'author_candidate_name'}
+    cases_by_id = {c['case_id']: c for c in cases}
+    for cid in state['pending']:
+        case = cases_by_id[cid]
+        assert case['status'] == '候補名あり'
+        assert all(p['observation_id'] in candidate_ids for p in case['photos'])
     manifest = read('comments/staging/manifest.json')
     published = json.loads(git('show', 'origin/gh-pages:research-comment-cases.json'))
     assert manifest == published
