@@ -161,6 +161,8 @@ GUIDE_ENRICHMENT_BLOBS = {
     'detail_ui.py': '8d522a7c9c299ceacdb22d41bf0d2edd8d23cd18',
     'data/taxonomy-display-ja.json': 'd0422a535fff0ddea8b8bca1ac432d4c744c94d4',
 }
+GUIDE_105_FOLLOWUP_BASE = '0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237'
+GUIDE_105_FOLLOWUP_BLOB = 'f4da134c59b14d6336a2246f41d9b1bc24c6a253'
 GUIDE_105_ENRICHMENT_BASE = '69b73ec7f2b0df0a151464351dba92e441511e49'
 GUIDE_105_ENRICHMENT_BLOB = 'ebb8a3125e3bcf8ce25b60737525508772498918'
 GUIDE_DISPLAY_BASE = '1cf063ae2f969c0eb58820c61a1c51c5eea06528'
@@ -196,6 +198,10 @@ def assert_reviewed_source(base, path, current):
     if path in GUIDE_EXPANSION_BLOBS and git('rev-parse', base).decode().strip() == GUIDE_EXPANSION_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
         assert hashlib.sha1(blob).hexdigest() == GUIDE_EXPANSION_BLOBS[path], path
+        return
+    if path == GUIDE_DISPLAY_DATA and git('rev-parse', base).decode().strip() == GUIDE_105_FOLLOWUP_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == GUIDE_105_FOLLOWUP_BLOB, path
         return
     if path == GUIDE_DISPLAY_DATA and git('rev-parse', base).decode().strip() == GUIDE_105_ENRICHMENT_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
