@@ -9,9 +9,9 @@
       "records": 65,
       "filled_fields": {
         "scientific": 65,
-        "family": 62,
-        "genus": 61,
-        "ecology": 22,
+        "family": 65,
+        "genus": 65,
+        "ecology": 26,
         "features": 65,
         "habitat": 65,
         "season": 65
@@ -19,9 +19,9 @@
       "with_scientific": 65,
       "with_source": 65,
       "no_features": 0,
-      "explicit_scope_holds": 17,
-      "source_checked_rows": 45,
-      "source_checked_fields": 61,
+      "explicit_scope_holds": 19,
+      "source_checked_rows": 52,
+      "source_checked_fields": 72,
       "status_food_pending": 65,
       "human_review_pending": 65
     },
@@ -86,13 +86,13 @@
       "human_review_pending": 6
     }
   },
-  "source_ids": 243,
-  "distinct_urls": 209,
+  "source_ids": 249,
+  "distinct_urls": 214,
   "sources_with_old_snapshots": 72,
   "distinct_urls_reused_from_older_snapshots": 72,
   "prior_retrieved_urls": 151,
-  "new_source_ids": 42,
-  "new_distinct_urls": 36,
+  "new_source_ids": 48,
+  "new_distinct_urls": 41,
   "all_style_edits": 24,
   "all_style_taxa": 24,
   "food_review": {
