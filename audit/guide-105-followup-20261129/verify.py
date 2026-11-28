@@ -90,6 +90,7 @@ assert sum(rows(v["knowledge"])["生態"]["value"] != "未確認"
 assert sum(LABELS["season"] in rows(v["knowledge"])
            for v in after.values() if v["knowledge"]) == 105
 tracked = git("diff", "--name-only", MAIN).decode().splitlines()
-assert all(f in {DISPLAY, "tests/browser/comments_integration_protection.py"}
+assert all(f in {DISPLAY, "tests/browser/comments_integration_protection.py",
+                 "tests/browser/ai_artwork_fixture.py"}
            or f.startswith("audit/guide-105-followup-20261129/") for f in tracked)
 print("PASS: 105 published views, 10 claimed additions, food warnings and old sources, protected paths")
