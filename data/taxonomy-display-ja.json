@@ -565,6 +565,11 @@
       "organization": "Environmental Microbiology",
       "title": "Halbwachs ほか（2018）安定同位体による栄養様式の研究",
       "url": "https://eprints.gla.ac.uk/164296/7/164296.pdf"
+    },
+    "shirakawa2022-ome": {
+      "organization": "日本森林学会",
+      "title": "白川ほか（2022）青梅の外生菌根菌の種多様性調査 表2",
+      "url": "https://doi.org/10.4005/jjfs.104.351"
     }
   },
   "entries": {
@@ -2232,6 +2237,13 @@
           "sources": [
             "kyoto"
           ]
+        },
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "青梅市の調査では、Amanita pantherina として子実体とコナラの菌根から記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
+          ]
         }
       }
     },
@@ -2987,6 +2999,40 @@
           "note": "韓国の国立公園で、同じ学名の菌が外生菌根菌として記録されています。",
           "sources": [
             "kim-jang2016"
+          ]
+        }
+      }
+    },
+    "budounigaiguchi": {
+      "expected": {
+        "name": "ブドウニガイグチ",
+        "scientific": "Tylopilus vinosobrunneus",
+        "family": "イグチ科",
+        "genus": "ニガイグチ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "青梅市の調査で、同じ学名の菌が子実体と土壌試料から取り出した根端から記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
+          ]
+        }
+      }
+    },
+    "kurifuusentake": {
+      "expected": {
+        "name": "クリフウセンタケ",
+        "scientific": "Cortinarius tenuipes",
+        "family": "フウセンタケ科",
+        "genus": "フウセンタケ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌として報告",
+          "note": "青梅市の調査で、同じ学名の子実体が外生菌根菌の一覧に記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
           ]
         }
       }

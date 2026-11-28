@@ -51,7 +51,7 @@ assert [len(portal["reference_data"][group][key]) for group, key in (
 before_spec = read(MAIN, DISPLAY)
 after_spec = json.loads((ROOT / DISPLAY).read_text(encoding="utf-8"))
 assert all(after_spec["sources"][k] == v for k, v in before_spec["sources"].items())
-assert len(before_spec["sources"]) == 102 and len(after_spec["sources"]) == 113
+assert len(before_spec["sources"]) == 102 and len(after_spec["sources"]) == 114
 for ident, record in before_spec["entries"].items():
     new_record = after_spec["entries"][ident]
     assert record["expected"] == new_record["expected"]
@@ -60,7 +60,7 @@ for ident, record in before_spec["entries"].items():
 with (HERE / "evidence.csv").open(encoding="utf-8", newline="") as handle:
     audit = list(csv.DictReader(handle))
 approved = {(r["掲載名"], LABELS[r["欄"]]): r for r in audit}
-assert len(approved) == len(audit) == 10
+assert len(approved) == len(audit) == 13
 with tempfile.TemporaryDirectory() as folder:
     old_path = Path(folder) / "before.json"
     old_path.write_bytes(git("show", f"{MAIN}:{DISPLAY}"))
@@ -86,11 +86,11 @@ for name, old in before.items():
         assert render_detail_sections(old) == render_detail_sections(new)
 assert actual == {k: r["表示案"] for k, r in approved.items()}
 assert sum(rows(v["knowledge"])["生態"]["value"] != "未確認"
-           for v in after.values() if v["knowledge"]) == 56
+           for v in after.values() if v["knowledge"]) == 59
 assert sum(LABELS["season"] in rows(v["knowledge"])
            for v in after.values() if v["knowledge"]) == 105
 tracked = git("diff", "--name-only", MAIN).decode().splitlines()
 assert all(f in {DISPLAY, "tests/browser/comments_integration_protection.py",
                  "tests/browser/ai_artwork_fixture.py"}
            or f.startswith("audit/guide-105-followup-20261129/") for f in tracked)
-print("PASS: 105 published views, 10 claimed additions, food warnings and old sources, protected paths")
+print("PASS: 105 published views, 13 claimed additions, food warnings and old sources, protected paths")
