@@ -124,9 +124,15 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
             verify_name, page_filename, fetch_image):
     """Evaluate whole photo groups and return validated additions plus a private audit."""
     from article_sync import digest
+    from portal_data import _match_shadows
     from research_comments import validate_bindings
 
     names = json.loads(NAME_REFERENCES.read_text(encoding="utf-8"))
+    if not isinstance(names, dict) or any(
+            not isinstance(urls, list) or not urls
+            or any(not isinstance(url, str) or not url.startswith("https://") for url in urls)
+            for urls in names.values()):
+        raise ValueError("invalid candidate name references")
     prior = defaultdict(list)
     for row in previous["observations"]:
         prior[row["src"]].append(row)
@@ -167,7 +173,7 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
         new = []
         for row in rows:
             src = row["src"]
-            old = prior[src]
+            old = [photo for photo in prior[src] if photo["article"]["article_id"] == aid]
             if old:
                 existing.append(row)
                 if (len(old) == 1 and old[0]["article"]["article_id"] == aid
@@ -193,7 +199,7 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
                 reason = "candidate_retired_or_deleted"
             elif any(digest(row["src"]) in reserved_sources for row in new):
                 reason = "candidate_manual_adoption_reserved"
-            elif any(url_counts[digest(row["src"])] != 1 for row in new):
+            elif any(prior[row["src"]] or url_counts[digest(row["src"])] != 1 for row in new):
                 reason = "candidate_duplicate_url"
             else:
                 reason = next((problem for row in new if (problem := _reason(
@@ -206,7 +212,8 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
                     exif.update(fetched)
                     selected.update((row["src"], (row, label)) for row in new)
             if reason:
-                held.update(row["src"] for row in new if digest(row["src"]) not in reserved_sources)
+                held.update((aid, row["src"]) for row in new
+                            if digest(row["src"]) not in reserved_sources)
         for row in rows:
             audit.append({"article_id": aid, "article_url": info.get("url"), "label": label,
                           "src": row["src"], "image_position": row.get("candidate_image_position"),
@@ -214,8 +221,10 @@ def project(entries, shadows, metadata, inventory, previous, snapshot, taxonomy,
 
     # Reuse the raw result for every unaffected photo. The ordinary reconciliation
     # still checks all IDs, retirement/deletion, and manual adoption receipts.
-    updated = [entry for entry in entries
-               if entry["src"] not in held and entry["src"] not in selected]
+    updated = []
+    for entry, (matched, _) in zip(entries, _match_shadows(entries, shadows)):
+        if ((matched or {}).get("article_id"), entry["src"]) not in held and entry["src"] not in selected:
+            updated.append(entry)
     updated.extend({"src": src, "alt": label} for src, (_, label) in selected.items())
     view = []
     # Preserve the raw source for separately approved manual adoptions and

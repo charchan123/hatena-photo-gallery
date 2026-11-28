@@ -35,7 +35,7 @@ def _match_shadows(production_entries, shadow_metadata):
     """Match ordered occurrences without collapsing duplicate source URLs."""
     by_src = defaultdict(list)
     for row in shadow_metadata:
-        if isinstance(row, dict) and row.get("src"):
+        if isinstance(row, dict) and row.get("src") and not row.get("candidate_review_reason"):
             by_src[row["src"]].append(row)
     consumed = set()
     matches = []
@@ -129,7 +129,7 @@ def _article(shadow, article_metadata):
 
 
 def _knowledge_link(gallery_name, taxonomy_by_name, master_ids):
-    if any(mark in gallery_name for mark in ("?", "？")):
+    if isinstance(gallery_name, str) and any(mark in gallery_name for mark in ("?", "？")):
         return None, None
     taxonomy = taxonomy_by_name.get(gallery_name)
     if not taxonomy or taxonomy.get("subject_type") != "mushroom":

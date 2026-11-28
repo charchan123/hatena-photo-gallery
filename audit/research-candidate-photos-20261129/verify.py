@@ -85,6 +85,7 @@ def verify(previous, evidence):
             assert row["classification"]["taxonomy_canonical_name"] is None
         view = build_detail_views(first_portal)[LABEL]
         assert view["knowledge"] is None and view["food_safety_status"] is None
+        assert first_portal["reference_data"] == first.previous["reference_data"]
         prior_bindings = prepare(list(old_cases.values()), registry)
         bindings = prepare(list(first_cases.values()), registry)
         assert prior_bindings["bindings"] == bindings["bindings"]
@@ -108,7 +109,9 @@ def verify(previous, evidence):
             cid: case_key(c) for cid, c in case_index(second_portal).items()}
         second_snapshot = read_json(stage / "article-sync-snapshot.json")
         for field in ("automatic_additions", "name_migrations", "manual_adoptions", "retirement", "deletions"):
-            assert first_snapshot["payload"][field] == second_snapshot["payload"][field]
+            assert first_snapshot["payload"].get(field) == second_snapshot["payload"].get(field)
+            if field != "automatic_additions":
+                assert first.previous_snapshot.get(field) == first_snapshot["payload"].get(field)
         assert read_json(stage / "research-comment-cases.json") == read_json(
             previous / "research-comment-cases.json")
 

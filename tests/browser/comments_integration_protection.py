@@ -171,13 +171,14 @@ CANDIDATE_BASE = '0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237'
 CANDIDATE_NEW = {'research_candidates.py', 'data/research-candidate-names.json'}
 CANDIDATE_BLOBS = {
     'admin/static/admin.js': 'cdaf5fac57a8d4a0f4a3f0b869c000dad5cb63da',
-    'admin/sync.py': '97e676385d34a989ac04367cf9f0243b80803fd1',
+    'admin/sync.py': '6b2eb02bd5dc094c27e262f62b1f6ed2cc25ac75',
     'article_sync.py': 'e71175c1bce494a8f884b3b129c955bd39b4c326',
-    'data/research-candidate-names.json': '1c097a5e53de31760a362fd7bd47dcd81e1a24dc',
+    'data/research-candidate-names.json': '6f2de50af5700c89bebfac4efc080b4a4708ee36',
+    'deletion_review.py': '69ff495aa3c0fc717143185cfce49b57589e3dec',
     'detail_ui.py': '41017b316fdcbd910cc6c9beeb48e10a58458c8d',
     'main.py': '90ed74fba89771c0512fa21f85279ba0e40da324',
-    'portal_data.py': '53a5ef37d5be065e15272e4495e1e8b3ee393d34',
-    'research_candidates.py': '5006e21c24632c78dfdd884dac8fd94d80bcc467',
+    'portal_data.py': 'e910cbde8caf0d17aace88fba2c3ea98b410df52',
+    'research_candidates.py': '1480561c072aa6ba146443a3d0e56f71f25a15cd',
     'sync_adoptions.py': '78d8e2bb51ccfcb63f39364e199f8f14134977fa',
 }
 PUBLIC_CONFIG = 'comments/public-config.json'

@@ -166,11 +166,11 @@ class Capture:
         raise Captured()
 
 
-def live_capture():
+def live_capture(publication=None):
     if not authenticated(): raise ReviewError('LOCAL_HATENA_CREDENTIALS_UNAVAILABLE')
     try:
         with isolated_generator() as (main, _):
-            captured = Capture(public_publication())
+            captured = Capture(public_publication() if publication is None else publication)
             original_exif_builder = main.build_exif_cache
             # Classification/Phase3C are real. A review listing does not need to
             # download hundreds of photographs merely to fill absent EXIF dates.
@@ -205,14 +205,13 @@ def live_capture():
                         'article_url': safe_url(meta.get('url')), 'published': meta.get('published'),
                         'updated': meta.get('updated'), 'detected_name': shadow.get('detected_label'),
                         'capture_date': __import__('portal_data')._capture(exif.get(src))['date']}
+            raw_shadows = getattr(captured, 'raw_research_shadows', captured.shadows)
             return {'articles': captured.articles, 'portal': captured.portal, 'photos': photos,
                     'excluded_draft_hashes': sorted(captured.excluded_draft_hashes),
                     'fetch_audit': captured.status['fetch_audit'],
                     'source_occurrences': __import__('sync_adoptions').source_occurrences(
                         captured.files, captured.metadata,
-                        getattr(captured, 'raw_research_shadows', captured.shadows),
-                        inventory(captured.files, captured.metadata,
-                                  getattr(captured, 'raw_research_shadows', captured.shadows)))}
+                        raw_shadows, inventory(captured.files, captured.metadata, raw_shadows))}
     except (ReviewError, SyncError): raise
     except Exception: raise ReviewError('LIVE_FETCH_OR_GENERATION_FAILED') from None
 

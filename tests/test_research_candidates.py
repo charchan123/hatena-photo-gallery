@@ -1,6 +1,5 @@
 """Candidate-name policy and the unchanged guarded publication entry point."""
 
-from copy import deepcopy
 from html import escape
 import re
 
@@ -119,6 +118,20 @@ def test_duplicate_url_and_repeated_heading_are_held(tmp_path):
         "a": heading(LABEL) + image() + heading("風景") + heading(LABEL) + image(2)})
     assert entries == []
     assert {row["decision"] for row in audit} == {"candidate_scope_unclear"}
+
+
+
+def test_url_already_published_in_another_article_is_held_without_removing_old_photo(tmp_path):
+    result, view, _, audit, *_ = evaluate(tmp_path, {
+        "a": heading("シイタケ") + image(1, "シイタケ"),
+        "b": heading("シイタケ？") + image(1, "シイタケ？"),
+    }, previous={"version": 1, "observations": [{
+        "observation_id": "existing", "article": {"article_id": "a"},
+        "gallery_name": "シイタケ", "src": "https://cdn-ak.f.st-hatena.com/images/fixture-1.jpg",
+    }]})
+    assert [entry["alt"] for entry in result] == ["シイタケ"]
+    assert [row["decision"] for row in audit] == ["candidate_duplicate_url"]
+    assert next(row for row in view if row["article_id"] == "b")["candidate_review_reason"] == "candidate_duplicate_url"
 
 
 def test_prior_case_comment_alias_and_deleted_source_cannot_gain_a_photo(tmp_path):
