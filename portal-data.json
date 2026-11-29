@@ -3,27 +3,28 @@
   "production": {
     "mode": "phase3c_hybrid",
     "cutover_active": true,
-    "image_count": 935
+    "image_count": 938
   },
   "summary": {
-    "production_image_count": 935,
-    "observation_count": 935,
-    "subject_count": 313,
+    "production_image_count": 938,
+    "observation_count": 938,
+    "subject_count": 314,
     "article_count": 91,
-    "shadow_matched_observation_count": 935,
+    "shadow_matched_observation_count": 938,
     "shadow_src_only_fallback_count": 0,
     "shadow_missing_observation_count": 0,
-    "exif_dated_observation_count": 905,
+    "exif_dated_observation_count": 908,
     "exif_undated_observation_count": 30,
     "confirmed_named_mushroom_count": 491,
     "confirmed_mushroom_identity_uncertain_count": 12,
+    "confirmed_mushroom_candidate_name_count": 3,
     "manual_review_name_conflict_count": 6,
     "legacy_review_count": 395,
     "legacy_undetected_count": 31,
     "legacy_shadow_missing_count": 0,
     "human_reviewed_mushroom_count": 0,
     "master_linked_subject_count": 105,
-    "master_unlinked_subject_count": 208,
+    "master_unlinked_subject_count": 209,
     "knowledge_record_count": 161,
     "source_count": 453
   },
@@ -1381,6 +1382,27 @@
       },
       "mushroom_master_id": "ooshirokarakasatake",
       "knowledge_available": true
+    },
+    {
+      "gallery_name": "オオジョウゴタケ？",
+      "photo_count": 3,
+      "cover_src": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261015/20261015063946.jpg",
+      "article_count": 1,
+      "capture_date_count": 3,
+      "capture_months": [
+        10
+      ],
+      "capture_month_counts": {
+        "10": 3
+      },
+      "first_capture_date": "2026-10-03",
+      "last_capture_date": "2026-10-03",
+      "classification_counts": {
+        "confirmed_mushroom_candidate_name": 3
+      },
+      "taxonomy": null,
+      "mushroom_master_id": null,
+      "knowledge_available": false
     },
     {
       "gallery_name": "オオダイアシベニイグチ",
@@ -60095,6 +60117,153 @@
         "excerpt": "静岡木の子の会の探索会が山梨県で開催されたので参加してきた。 ヤマイグチ いつも探索している場所が通行止めになっているらしく、別案として初めて訪れる場所にて探索を開始。スタート地点はかなり雑キノコが多く発生していてこの後も期待出来そう。と言う雰囲気が漂っていた…"
       },
       "mushroom_master_id": "syougenji"
+    },
+    {
+      "observation_id": "obs-41a174c75ad50e7286f292d429e5c06bd81f62d5748167423957f6f0953b23f6",
+      "production_index": 935,
+      "gallery_name": "オオジョウゴタケ？",
+      "src": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261015/20261015063946.jpg",
+      "shadow_match_status": "exact_gallery_name",
+      "classification": {
+        "status": "confirmed_mushroom_candidate_name",
+        "subject_type": "mushroom",
+        "detected_label": "オオジョウゴタケ？",
+        "shadow_gallery_name": "オオジョウゴタケ？",
+        "classification_reason": "author_candidate_name",
+        "classification_confidence": "high",
+        "subject_state_status": "accepted_subject",
+        "taxonomy_canonical_name": null,
+        "taxonomy_match_type": "none"
+      },
+      "capture": {
+        "date": "2026-10-03",
+        "month": 10,
+        "date_source": "exif",
+        "camera": {
+          "model": "DC-G9M2",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "iso": "800",
+          "f": "f/5.0",
+          "exposure": "10/1000",
+          "focal": "28mm"
+        }
+      },
+      "article": {
+        "article_path": "articles/article_3.html",
+        "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032090025324",
+        "title": "2026年10月3日富士山(山梨県)",
+        "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155",
+        "published": "2026-10-15T06:41:55+09:00",
+        "updated": "2026-10-15T06:41:55+09:00",
+        "categories": [
+          "キノコ探索日記",
+          "クリフウセンタケ",
+          "ベニテングタケ",
+          "クロカワ",
+          "オオジョウゴタケ",
+          "ベニハナイグチ"
+        ],
+        "excerpt": "富士山の山梨県側でキノコ探索を行ってきた。 クリフウセンタケ 林道の脇の辺りからも発生していた。大体はただただ引っこ抜いて捨てていく人が多いが、中にはしっかり食用と同定して採取していく人もしっかりいるようだ。 ベニテングタケ 良い感じの双子。イボもしっかり残っ…"
+      },
+      "mushroom_master_id": null
+    },
+    {
+      "observation_id": "obs-61facdf386ef5b2ffa40fd0962920c8385e4d71453d5f76f6bd6221e783285ea",
+      "production_index": 936,
+      "gallery_name": "オオジョウゴタケ？",
+      "src": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261015/20261015064015.jpg",
+      "shadow_match_status": "exact_gallery_name",
+      "classification": {
+        "status": "confirmed_mushroom_candidate_name",
+        "subject_type": "mushroom",
+        "detected_label": "オオジョウゴタケ？",
+        "shadow_gallery_name": "オオジョウゴタケ？",
+        "classification_reason": "author_candidate_name",
+        "classification_confidence": "high",
+        "subject_state_status": "accepted_subject",
+        "taxonomy_canonical_name": null,
+        "taxonomy_match_type": "none"
+      },
+      "capture": {
+        "date": "2026-10-03",
+        "month": 10,
+        "date_source": "exif",
+        "camera": {
+          "model": "DC-G9M2",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "iso": "800",
+          "f": "f/4.5",
+          "exposure": "10/2000",
+          "focal": "31mm"
+        }
+      },
+      "article": {
+        "article_path": "articles/article_3.html",
+        "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032090025324",
+        "title": "2026年10月3日富士山(山梨県)",
+        "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155",
+        "published": "2026-10-15T06:41:55+09:00",
+        "updated": "2026-10-15T06:41:55+09:00",
+        "categories": [
+          "キノコ探索日記",
+          "クリフウセンタケ",
+          "ベニテングタケ",
+          "クロカワ",
+          "オオジョウゴタケ",
+          "ベニハナイグチ"
+        ],
+        "excerpt": "富士山の山梨県側でキノコ探索を行ってきた。 クリフウセンタケ 林道の脇の辺りからも発生していた。大体はただただ引っこ抜いて捨てていく人が多いが、中にはしっかり食用と同定して採取していく人もしっかりいるようだ。 ベニテングタケ 良い感じの双子。イボもしっかり残っ…"
+      },
+      "mushroom_master_id": null
+    },
+    {
+      "observation_id": "obs-0cf9ddbe0e071feeb89c2dae28087327dcddd8e680268864a0b17a5bec4843b1",
+      "production_index": 937,
+      "gallery_name": "オオジョウゴタケ？",
+      "src": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261015/20261015064116.jpg",
+      "shadow_match_status": "exact_gallery_name",
+      "classification": {
+        "status": "confirmed_mushroom_candidate_name",
+        "subject_type": "mushroom",
+        "detected_label": "オオジョウゴタケ？",
+        "shadow_gallery_name": "オオジョウゴタケ？",
+        "classification_reason": "author_candidate_name",
+        "classification_confidence": "high",
+        "subject_state_status": "accepted_subject",
+        "taxonomy_canonical_name": null,
+        "taxonomy_match_type": "none"
+      },
+      "capture": {
+        "date": "2026-10-03",
+        "month": 10,
+        "date_source": "exif",
+        "camera": {
+          "model": "DC-G9M2",
+          "lens": "OLYMPUS M.12-40mm F2.8",
+          "iso": "800",
+          "f": "f/3.2",
+          "exposure": "10/3200",
+          "focal": "40mm"
+        }
+      },
+      "article": {
+        "article_path": "articles/article_3.html",
+        "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032090025324",
+        "title": "2026年10月3日富士山(山梨県)",
+        "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155",
+        "published": "2026-10-15T06:41:55+09:00",
+        "updated": "2026-10-15T06:41:55+09:00",
+        "categories": [
+          "キノコ探索日記",
+          "クリフウセンタケ",
+          "ベニテングタケ",
+          "クロカワ",
+          "オオジョウゴタケ",
+          "ベニハナイグチ"
+        ],
+        "excerpt": "富士山の山梨県側でキノコ探索を行ってきた。 クリフウセンタケ 林道の脇の辺りからも発生していた。大体はただただ引っこ抜いて捨てていく人が多いが、中にはしっかり食用と同定して採取していく人もしっかりいるようだ。 ベニテングタケ 良い感じの双子。イボもしっかり残っ…"
+      },
+      "mushroom_master_id": null
     }
   ],
   "reference_data": {

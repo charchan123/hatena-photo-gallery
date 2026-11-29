@@ -1,7 +1,7 @@
 {
   "payload": {
     "version": 1,
-    "last_success_at": "2026-11-28T19:58:51.731273+00:00",
+    "last_success_at": "2026-11-29T02:17:37.296774+00:00",
     "articles": {
       "a232fbe92c9c730206908cf61359bbc9c3719d7f935e6f742661b2e3b41e40bb": {
         "updated_hash": "9e5c992d54ac9ef0e5e89c323b7a7deca5ede357b1d08415b5bb2ce4110120ed",
@@ -119,25 +119,25 @@
           {
             "url_hash": "84753e3f445fdc87dc93ff4126050dc5ff31ee46fe48cb37f85310fef12e22f6",
             "ordinal": 0,
-            "state": "ambiguous",
-            "reason": "taxonomy_unmatched",
-            "name_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "state": "candidate_named_mushroom",
+            "reason": "author_candidate_name",
+            "name_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e",
             "label_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e"
           },
           {
             "url_hash": "b35c11e099ab0adb0fd2be21fec6067ddedaea3ac461306e0f1c3d9c5b19f304",
             "ordinal": 0,
-            "state": "ambiguous",
-            "reason": "taxonomy_unmatched",
-            "name_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "state": "candidate_named_mushroom",
+            "reason": "author_candidate_name",
+            "name_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e",
             "label_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e"
           },
           {
             "url_hash": "7afe724619625a785969068e2e5059587f22e8ea987617f68a0e55aedaec49c9",
             "ordinal": 0,
-            "state": "ambiguous",
-            "reason": "taxonomy_unmatched",
-            "name_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "state": "candidate_named_mushroom",
+            "reason": "author_candidate_name",
+            "name_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e",
             "label_hash": "604fecde65590eff2224d87c7338b47ecffbb48db0d49f5dbe2a68111c28c84e"
           },
           {
@@ -8565,7 +8565,7 @@
         "article_url_hash": "f1471e35ea6be58d844ff49ac663903337393c8fb60cbae5f4dd890e3e880bf6"
       }
     },
-    "portal_sha256": "48b6383fa9dfe2fd568c540ca8c4fea27c80a2e2f674a9d30133c3977d99b9a4",
+    "portal_sha256": "ee6b3fb821ac2fc1372a42ba2b1f83bc8f84f11125663b4cc6a2bfac3a08ca83",
     "retirement": {
       "migration_id": "hatena-draft-photo-retirement-2026-10-12",
       "manifest_sha256": "4e081702d97bb62b0a05de33f02244e3af8376082e31a77fd03feda3b1d0a36c",
@@ -8981,6 +8981,33 @@
         "classification_status": "confirmed_named_mushroom",
         "reason": "taxonomy_mushroom",
         "added_at": "2026-11-22T16:29:46.763814+00:00"
+      },
+      {
+        "observation_id": "obs-41a174c75ad50e7286f292d429e5c06bd81f62d5748167423957f6f0953b23f6",
+        "article_hash": "e8a8627d2ad8f9a29f0f1b63f94080f54b3b2e345fc4831d97eb6f4aa7cd2ea7",
+        "url_hash": "84753e3f445fdc87dc93ff4126050dc5ff31ee46fe48cb37f85310fef12e22f6",
+        "ordinal": 0,
+        "classification_status": "confirmed_mushroom_candidate_name",
+        "reason": "author_candidate_name",
+        "added_at": "2026-11-29T02:17:37.296774+00:00"
+      },
+      {
+        "observation_id": "obs-61facdf386ef5b2ffa40fd0962920c8385e4d71453d5f76f6bd6221e783285ea",
+        "article_hash": "e8a8627d2ad8f9a29f0f1b63f94080f54b3b2e345fc4831d97eb6f4aa7cd2ea7",
+        "url_hash": "b35c11e099ab0adb0fd2be21fec6067ddedaea3ac461306e0f1c3d9c5b19f304",
+        "ordinal": 0,
+        "classification_status": "confirmed_mushroom_candidate_name",
+        "reason": "author_candidate_name",
+        "added_at": "2026-11-29T02:17:37.296774+00:00"
+      },
+      {
+        "observation_id": "obs-0cf9ddbe0e071feeb89c2dae28087327dcddd8e680268864a0b17a5bec4843b1",
+        "article_hash": "e8a8627d2ad8f9a29f0f1b63f94080f54b3b2e345fc4831d97eb6f4aa7cd2ea7",
+        "url_hash": "7afe724619625a785969068e2e5059587f22e8ea987617f68a0e55aedaec49c9",
+        "ordinal": 0,
+        "classification_status": "confirmed_mushroom_candidate_name",
+        "reason": "author_candidate_name",
+        "added_at": "2026-11-29T02:17:37.296774+00:00"
       }
     ],
     "deletions": [
@@ -9289,7 +9316,7 @@
         "sha256": "1767879599368ac0d6795cc38c38b3c4c19c591c5c66a4094afb367ba2474ce3"
       }
     ],
-    "deletion_history_head": "c2977f3b80b08167e66864fe7aaf9943e9f5b179daa707740fc1d14580a9ab0a"
+    "deletion_history_head": "e9fb08fed2c9af94051358da80ba1d435f317b6908319e085a31f3868c0a4d8d"
   },
-  "sha256": "880abae0891d24daad528cfc8838d4908aebe6b2c9eeda4f9a06cca6d0ee398f"
+  "sha256": "3ffb6be58e19fec025ee51e12a622b5d431390fcf02826f683039a5438e02f0e"
 }

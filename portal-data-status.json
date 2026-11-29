@@ -3,9 +3,9 @@
   "build_ok": true,
   "error": null,
   "production_mode": "phase3c_hybrid",
-  "production_image_count": 935,
-  "portal_observation_count": 935,
-  "portal_subject_count": 313,
+  "production_image_count": 938,
+  "portal_observation_count": 938,
+  "portal_subject_count": 314,
   "shadow_missing_observation_count": 0,
   "master_linked_subject_count": 105
 }

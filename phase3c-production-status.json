@@ -4,9 +4,9 @@
   "cutover_active": true,
   "fallback_reason": null,
   "legacy_image_count": 870,
-  "production_image_count": 935,
+  "production_image_count": 938,
   "hybrid_candidate_image_count": 935,
-  "net_image_delta_vs_legacy": 65,
+  "net_image_delta_vs_legacy": 68,
   "validation": {
     "valid": true,
     "checks": {
@@ -19,5 +19,7 @@
       "new_image_safety": true
     }
   },
+  "pre_candidate_projection_image_count": 935,
+  "research_candidate_projection_delta": 3,
   "hybrid_report_version": 2
 }

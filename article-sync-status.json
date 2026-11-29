@@ -7,11 +7,11 @@
   "new_images": 0,
   "deleted_images": 0,
   "updated_articles": 0,
-  "classification_changes": 0,
+  "classification_changes": 3,
   "possible_url_changes": 0,
   "url_changes": 0,
-  "last_success_at": "2026-11-28T19:58:51.731273+00:00",
-  "classification_review_count": 489,
+  "last_success_at": "2026-11-29T02:17:37.296774+00:00",
+  "classification_review_count": 486,
   "fetch_error": null,
   "id_compatibility_error": null,
   "fetch_audit": {
@@ -29,10 +29,14 @@
     },
     "html_image_representation_difference_articles": 0
   },
+  "research_candidate_counts": {
+    "add": 3,
+    "existing": 83
+  },
   "published_article_count": 112,
   "detected_image_count": 988,
   "previous_photo_count": 935,
-  "candidate_gallery_photo_count": 935,
+  "candidate_gallery_photo_count": 938,
   "missing_published_photo_keys": 0,
   "missing_published_article_ids": 0,
   "missing_photos_in_excluded_drafts": 0,
@@ -40,7 +44,8 @@
   "missing_articles_from_api_harvest": 0,
   "classification_state_counts": {
     "named_mushroom": 497,
-    "ambiguous": 420,
+    "ambiguous": 417,
+    "candidate_named_mushroom": 3,
     "non_mushroom": 8,
     "unidentified_mushroom": 12,
     "conflict": 31,
@@ -56,7 +61,7 @@
     "pending": 0,
     "states": {},
     "history_persisted": true,
-    "history_head": "c2977f3b80b08167e66864fe7aaf9943e9f5b179daa707740fc1d14580a9ab0a"
+    "history_head": "e9fb08fed2c9af94051358da80ba1d435f317b6908319e085a31f3868c0a4d8d"
   },
   "retirement": {
     "migration_id": "hatena-draft-photo-retirement-2026-10-12",
@@ -68,19 +73,19 @@
   "best_shot_references_preserved": 17,
   "research_cases_preserved": 66,
   "preserved_photo_ids": 935,
-  "gallery_photo_count": 935,
+  "gallery_photo_count": 938,
   "retired_output_inspection": {
     "result": "PASS",
-    "text_files_checked": 363,
+    "text_files_checked": 364,
     "retired_ids_absent": 7,
     "shared_image_urls_preserved": 0
   },
-  "automatic_added_photo_count": 0,
-  "automatic_added_at": null,
+  "automatic_added_photo_count": 3,
+  "automatic_added_at": "2026-11-29T02:17:37.296774+00:00",
   "name_migration_count": 0,
   "name_migrations_applied_this_run": 0,
   "manual_adoption_count": 0,
   "manual_adoptions_applied_this_run": 0,
-  "generated_html_pages": 333,
+  "generated_html_pages": 334,
   "bootstrap": false
 }
