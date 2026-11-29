@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE_PATH || 'playwright');
 
 const base = 'http://127.0.0.1:8765/';
@@ -19,8 +20,14 @@ const label = 'オオジョウゴタケ？';
         const url = new URL(route.request().url());
         const local = url.origin === new URL(base).origin;
         const image = url.hostname === 'cdn-ak.f.st-hatena.com' && route.request().resourceType() === 'image';
-        const vendor = url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/npm/lightgallery@2.8.3/');
-        return local || image || vendor ? route.continue() : route.abort();
+        if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.startsWith('/npm/lightgallery@2.8.3/')) {
+          const file = path.basename(url.pathname);
+          const folder = url.pathname.includes('/fonts/') ? 'lightgallery/fonts' : 'lightgallery';
+          const asset = path.join(evidence, '..', 'site', folder, file);
+          if (fs.existsSync(asset)) return route.fulfill({ path: asset });
+        }
+        const imagesLoaded = url.href === 'https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js';
+        return local || image || imagesLoaded ? route.continue() : route.abort();
       });
       const page = await context.newPage();
       await page.goto(base + 'research.html', { waitUntil: 'domcontentloaded' });
@@ -61,11 +68,14 @@ const label = 'オオジョウゴタケ？';
       await page.goto(base + encodeURIComponent(label) + '.html', { waitUntil: 'domcontentloaded' });
       assert.equal(await page.getByRole('heading', { name: '候補名あり' }).count(), 1);
       assert.equal(await page.locator('.knowledge-panel,[data-food-safety]').count(), 0);
+      assert.equal(await page.evaluate(() => typeof window.imagesLoaded), 'function');
+      assert.equal(await page.evaluate(() => typeof window.lightGallery), 'function');
       const photo = page.locator('a.gallery-item').first();
       await page.waitForFunction(() => document.querySelector('a.gallery-item[data-lg-id]'));
       if (mobile) await photo.tap();
       else await photo.click();
       const lightGallery = page.locator('.lg-current .lg-image');
+      await lightGallery.waitFor({ state: 'visible' });
       await lightGallery.evaluate(image => image.decode());
       assert.equal(await lightGallery.getAttribute('src'), await photo.getAttribute('href'));
       await context.close();

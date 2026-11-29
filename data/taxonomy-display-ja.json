@@ -510,6 +510,66 @@
       "organization": "斜里町立知床博物館",
       "title": "五十嵐・袰屋（2011）知床博物館研究報告33 No.8 IG-6825",
       "url": "https://shiretoko-museum.jpn.org/media/shuppan/kempo/3302s_igarashi-horoya.pdf"
+    },
+    "gbif-ramaria-gmnh": {
+      "organization": "群馬県立自然史博物館（GBIF提供）",
+      "title": "キホウキタケ名義の標本 FF1003744",
+      "url": "https://www.gbif.org/occurrence/1829651160"
+    },
+    "gbif-ramaria-tns": {
+      "organization": "国立科学博物館（GBIF提供）",
+      "title": "キホウキタケ名義の標本 TNS 79127",
+      "url": "https://www.gbif.org/occurrence/4521542893"
+    },
+    "rishiri-sato": {
+      "organization": "利尻町立博物館",
+      "title": "佐藤清吉・山晋・佐藤雅彦「利尻島のキノコ（I）」p.12 RTMFU333",
+      "url": "https://rishiri-town.jp/wp-content/uploads/2024/05/1704.pdf"
+    },
+    "gbif-hygrophorus-kpm": {
+      "organization": "神奈川県立生命の星・地球博物館（GBIF提供）",
+      "title": "サクラシメジモドキ標本 KPM-NC0011423",
+      "url": "https://www.gbif.org/occurrence/234502452"
+    },
+    "kim-jang2016": {
+      "organization": "韓国菌学会",
+      "title": "Kim・Jang（2016）辺山半島国立公園の外生菌根性きのこ",
+      "url": "https://www.kjmycology.or.kr/wp-content/uploads/2025/02/KJM-4404-02.pdf"
+    },
+    "han-agrocybe2020": {
+      "organization": "Genomics, Proteomics & Bioinformatics",
+      "title": "Liang ほか（2020）ヤナギマツタケのゲノム解析",
+      "url": "https://academic.oup.com/gpb/article/18/3/341/7229805"
+    },
+    "tufc-cyclocybe30149": {
+      "organization": "鳥取大学 菌類きのこ遺伝資源研究センター",
+      "title": "TUFC 30149 ヤナギマツタケの菌名・旧名",
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=30149"
+    },
+    "beech-cortinarius2024": {
+      "organization": "Ecology Letters",
+      "title": "2024年 ブナの結実と菌類の子実体の長期調査",
+      "url": "https://doi.org/10.1111/ele.14460"
+    },
+    "filippova2015": {
+      "organization": "Environmental Dynamics and Global Climate Change",
+      "title": "Filippova ほか（2015）西シベリアの菌類目録",
+      "url": "https://www.ugrasu.ru/upload/iblock/5cb/7ukn1sldqj5278v4go6a1kkyd3m2ux5a.pdf"
+    },
+    "ufsc-lycoperdon": {
+      "organization": "サンタカタリーナ連邦大学 MIND.Funga",
+      "title": "Lycoperdon perlatum 種別ページ",
+      "url": "https://mindfunga.ufsc.br/lycoperdon-perlatum/?lang=en"
+    },
+    "agaricus-isotope": {
+      "organization": "Environmental Microbiology",
+      "title": "Halbwachs ほか（2018）安定同位体による栄養様式の研究",
+      "url": "https://eprints.gla.ac.uk/164296/7/164296.pdf"
+    },
+    "shirakawa2022-ome": {
+      "organization": "日本森林学会",
+      "title": "白川ほか（2022）青梅の外生菌根菌の種多様性調査 表2",
+      "url": "https://doi.org/10.4005/jjfs.104.351"
     }
   },
   "entries": {
@@ -846,6 +906,13 @@
           "sources": [
             "maff"
           ]
+        },
+        "ecology": {
+          "value": "腐生菌",
+          "note": "西シベリアの調査報告では、同じ学名の菌を木材に由来する有機物を利用する腐生菌として記載しています。",
+          "sources": [
+            "filippova2015"
+          ]
         }
       }
     },
@@ -987,6 +1054,13 @@
           "latin": "Agaricus",
           "sources": [
             "maff"
+          ]
+        },
+        "ecology": {
+          "value": "腐生菌",
+          "note": "英国の標本を用いた研究では、同じ学名の菌を草地の腐生菌として扱っています。",
+          "sources": [
+            "agaricus-isotope"
           ]
         }
       }
@@ -1137,6 +1211,13 @@
           "latin": "Lycoperdon",
           "sources": [
             "kahaku-lycoperdon"
+          ]
+        },
+        "ecology": {
+          "value": "腐生菌",
+          "note": "大学の菌類資料では、同じ学名の菌を地上生の腐生菌として扱っています。",
+          "sources": [
+            "ufsc-lycoperdon"
           ]
         }
       }
@@ -2077,6 +2158,13 @@
           "sources": [
             "kyoto"
           ]
+        },
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "韓国の国立公園で、同じ学名の菌が外生菌根菌として記録されています。",
+          "sources": [
+            "kim-jang2016"
+          ]
         }
       }
     },
@@ -2100,6 +2188,13 @@
           "latin": "Cortinarius",
           "sources": [
             "kahaku-cortinarius"
+          ]
+        },
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "ヨーロッパの森林調査で、同じ学名の菌が外生菌根菌として扱われています。",
+          "sources": [
+            "beech-cortinarius2024"
           ]
         }
       }
@@ -2141,6 +2236,13 @@
           "latin": "Amanitaceae",
           "sources": [
             "kyoto"
+          ]
+        },
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "青梅市の調査では、Amanita pantherina として子実体とコナラの菌根から記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
           ]
         }
       }
@@ -2583,6 +2685,14 @@
           "sources": [
             "expansion-matsuyama-ramaria"
           ]
+        },
+        "season": {
+          "value": "国内には、Ramaria flava の名で8月と10月に採集された標本があります。",
+          "note": "国内の黄色いホウキタケ類の一般的な発生期は確認中です。",
+          "sources": [
+            "gbif-ramaria-gmnh",
+            "gbif-ramaria-tns"
+          ]
         }
       }
     },
@@ -2628,6 +2738,14 @@
           "note": "この国内標本に限る。近縁種 H. capreolarius と区別する。",
           "sources": [
             "shiretoko-igarashi2011"
+          ]
+        },
+        "season": {
+          "value": "利尻島の調査では秋に発生し、広島県で10月に採集された標本もあります。",
+          "note": "Hygrophorus purpurascens として報告された記録です。",
+          "sources": [
+            "rishiri-sato",
+            "gbif-hygrophorus-kpm"
           ]
         }
       }
@@ -2741,6 +2859,14 @@
             "ibamuseum-kitazawa2023"
           ],
           "latin": "Cyclocybe"
+        },
+        "ecology": {
+          "value": "植物の残骸を分解する菌",
+          "note": "旧学名 Agrocybe cylindracea で、栽培株がわらやおがくずなどを炭素源として利用すると報告されています。",
+          "sources": [
+            "han-agrocybe2020",
+            "tufc-cyclocybe30149"
+          ]
         }
       }
     },
@@ -2839,6 +2965,74 @@
           "note": "千葉県立中央博物館の調査で、同じ学名の菌が腐生菌として記録されています。",
           "sources": [
             "chiba-fukiharu2024"
+          ]
+        }
+      }
+    },
+    "kotengutakemodoki": {
+      "expected": {
+        "name": "コテングタケモドキ",
+        "scientific": "Amanita pseudoporphyria",
+        "family": "テングタケ科",
+        "genus": "テングタケ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "千葉県立中央博物館の調査で、同じ学名の菌が外生菌根菌として記録されています。",
+          "sources": [
+            "chiba-fukiharu2024"
+          ]
+        }
+      }
+    },
+    "tamagotengutakemodoki": {
+      "expected": {
+        "name": "タマゴテングタケモドキ",
+        "scientific": "Amanita longistriata",
+        "family": "テングタケ科",
+        "genus": "テングタケ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "韓国の国立公園で、同じ学名の菌が外生菌根菌として記録されています。",
+          "sources": [
+            "kim-jang2016"
+          ]
+        }
+      }
+    },
+    "budounigaiguchi": {
+      "expected": {
+        "name": "ブドウニガイグチ",
+        "scientific": "Tylopilus vinosobrunneus",
+        "family": "イグチ科",
+        "genus": "ニガイグチ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌",
+          "note": "青梅市の調査で、同じ学名の菌が子実体と土壌試料から取り出した根端から記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
+          ]
+        }
+      }
+    },
+    "kurifuusentake": {
+      "expected": {
+        "name": "クリフウセンタケ",
+        "scientific": "Cortinarius tenuipes",
+        "family": "フウセンタケ科",
+        "genus": "フウセンタケ属"
+      },
+      "fields": {
+        "ecology": {
+          "value": "外生菌根菌として報告",
+          "note": "青梅市の調査で、同じ学名の子実体が外生菌根菌の一覧に記録されています。",
+          "sources": [
+            "shirakawa2022-ome"
           ]
         }
       }

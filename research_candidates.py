@@ -17,6 +17,13 @@ QUESTION = re.compile(r"([^?？]+)[?？]$")
 HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
 IMAGE_BLOCK_TAGS = {"p", "figure", "img", "a"}
 IMAGE_INLINE_TAGS = {"a", "img", "br", "span", "strong", "em", "b", "i"}
+MUSHROOM_UNCERTAINTY = re.compile(
+    r"(?:キノコ|きのこ|菌類)(?:なの)?か(?:どうか)?[^。]{0,24}(?:不明|不確か|分から|わから|判断)"
+)
+UNRELATED_SECTION = re.compile(
+    r"^(?:(?:帰り道|帰り|ここから|おまけ)(?:で|には|は|に)?[、：:\s]*)?"
+    r"(?:風景|景色|植物|草花|樹木|野鳥|昆虫|動物)"
+)
 
 
 def candidate_base(label):
@@ -62,8 +69,11 @@ def dom_candidates(body, block_tags, classify_block, normalize_text):
                 clear = clear and pure_image_block and all(image.get("src") for image in images)
                 seen_photo = True
             elif content:
+                if MUSHROOM_UNCERTAINTY.search(content):
+                    clear = False
                 kind = classify_block(content)["status"]
-                if kind != "ordinary_non_subject_text" or content[-1] not in "。！!":
+                if (kind != "ordinary_non_subject_text" or content[-1] not in "。！!"
+                        or UNRELATED_SECTION.match(content)):
                     break
                 # Prose between photos is allowed. A paragraph before the first
                 # photo makes the association unclear.

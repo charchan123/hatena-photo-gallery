@@ -109,6 +109,20 @@ def test_one_failed_or_missing_image_holds_group_and_does_not_seed_exif(tmp_path
     assert {row["decision"] for row in audit} == {"candidate_scope_unclear"}
 
 
+def test_unrelated_prose_and_explicit_doubt_about_fungal_identity_stop_candidate_scope(tmp_path):
+    entries, _, _, audit, *_ = evaluate(tmp_path, {
+        "a": heading(LABEL) + image(1) + "<p>帰り道で風景を撮った。</p>" + image(2),
+    })
+    assert len(entries) == 1
+    assert [row["decision"] for row in audit] == ["add", "candidate_scope_unclear"]
+
+    entries, _, _, audit, *_ = evaluate(tmp_path, {
+        "a": heading(LABEL) + image(1) + "<p>キノコかどうか不明。</p>",
+    })
+    assert entries == []
+    assert [row["decision"] for row in audit] == ["candidate_scope_unclear"]
+
+
 def test_duplicate_url_and_repeated_heading_are_held(tmp_path):
     entries, _, _, audit, *_ = evaluate(tmp_path, {
         "a": heading(LABEL) + image(), "b": heading(LABEL) + image()})

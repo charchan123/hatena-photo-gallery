@@ -1,6 +1,6 @@
 # 候補名付き写真の収録監査
 
-基準の main は `0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237`、公開版は `899e58c0f5e8f9fdaaa80afd8dbc9ef9d3c4c3d3` です。対象は[2026年10月3日富士山(山梨県)](https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155)です。
+開始時の main は `0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237`、公開版は `899e58c0f5e8f9fdaaa80afd8dbc9ef9d3c4c3d3` です。中断後は図鑑情報を更新した main `bc38c1567cb50e5ffa046c2e758a0e1deac67c4d` と公開コミット `a591ecfe604ef292387e9b2e17d03abe8646937c` を基準に再検証しました。対象は[2026年10月3日富士山(山梨県)](https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155)です。
 
 ## 収録されなかった原因
 
