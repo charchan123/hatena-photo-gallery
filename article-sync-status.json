@@ -7,10 +7,10 @@
   "new_images": 0,
   "deleted_images": 0,
   "updated_articles": 0,
-  "classification_changes": 3,
+  "classification_changes": 0,
   "possible_url_changes": 0,
   "url_changes": 0,
-  "last_success_at": "2026-11-29T02:17:37.296774+00:00",
+  "last_success_at": "2026-11-29T05:56:24.676813+00:00",
   "classification_review_count": 486,
   "fetch_error": null,
   "id_compatibility_error": null,
@@ -30,12 +30,11 @@
     "html_image_representation_difference_articles": 0
   },
   "research_candidate_counts": {
-    "add": 3,
-    "existing": 83
+    "existing": 86
   },
   "published_article_count": 112,
   "detected_image_count": 988,
-  "previous_photo_count": 935,
+  "previous_photo_count": 938,
   "candidate_gallery_photo_count": 938,
   "missing_published_photo_keys": 0,
   "missing_published_article_ids": 0,
@@ -61,7 +60,7 @@
     "pending": 0,
     "states": {},
     "history_persisted": true,
-    "history_head": "e9fb08fed2c9af94051358da80ba1d435f317b6908319e085a31f3868c0a4d8d"
+    "history_head": "74fe6adfdd9c3b742e785798baf9b06f95dd0ba52a629c7326b502252a6a6722"
   },
   "retirement": {
     "migration_id": "hatena-draft-photo-retirement-2026-10-12",
@@ -71,8 +70,8 @@
     "manifest_sha256": "4e081702d97bb62b0a05de33f02244e3af8376082e31a77fd03feda3b1d0a36c"
   },
   "best_shot_references_preserved": 17,
-  "research_cases_preserved": 66,
-  "preserved_photo_ids": 935,
+  "research_cases_preserved": 67,
+  "preserved_photo_ids": 938,
   "gallery_photo_count": 938,
   "retired_output_inspection": {
     "result": "PASS",
@@ -80,8 +79,8 @@
     "retired_ids_absent": 7,
     "shared_image_urls_preserved": 0
   },
-  "automatic_added_photo_count": 3,
-  "automatic_added_at": "2026-11-29T02:17:37.296774+00:00",
+  "automatic_added_photo_count": 0,
+  "automatic_added_at": null,
   "name_migration_count": 0,
   "name_migrations_applied_this_run": 0,
   "manual_adoption_count": 0,
