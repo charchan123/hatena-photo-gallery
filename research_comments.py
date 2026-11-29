@@ -76,7 +76,10 @@ def prepare(cases, registry=None):
 def mount(case_id, prepared):
     thread = prepared['bindings'].get(case_id)
     if not thread:
-        return '<p class="research-comments-pending">コメントの紐付けは管理人の確認待ちです。以前の履歴は下の保管欄から確認できます。</p>'
+        note = 'このキノコへのコメントは、現在受付準備中です。'
+        if prepared.get('archived'):
+            note += '過去のコメントは、ページ下部の「過去の研究ケースのコメント」でご覧いただけます。'
+        return f'<p class="research-comments-pending">{note}</p>'
     return thread_mount(thread)
 
 def thread_mount(thread, archived=False):
