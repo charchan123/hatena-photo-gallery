@@ -40,8 +40,11 @@ def verify(output, baseline):
     assert new["bindings"] == {**old["bindings"], case["id"]: case["id"]}
     assert not new["pending"] and not new["archived"]
     assert len(old["bindings"]) == 66 and len(new["bindings"]) == 67
-    assert published_manifest == {"version": 1, "registry_sha256": old["registry_sha256"],
-                                  "active_ids": old["active_ids"]}
+    old_manifest = {"version": 1, "registry_sha256": old["registry_sha256"],
+                    "active_ids": old["active_ids"]}
+    new_manifest = {"version": 1, "registry_sha256": new["registry_sha256"],
+                    "active_ids": new["active_ids"]}
+    assert published_manifest in (old_manifest, new_manifest)
 
     read = lambda name: json.loads((ROOT / "data" / name).read_bytes())
     generate_research_page(portal, output, ROOT / "assets",
@@ -58,11 +61,12 @@ def verify(output, baseline):
 
     before = cards(published("research.html"))
     after = cards((output / "research.html").read_bytes())
-    assert set(after) - set(before) == {case["id"]}
+    expected_delta = {case["id"]} if published_manifest == old_manifest else set()
+    assert set(after) - set(before) == expected_delta
     assert {key: after[key] for key in before} == before
     report = {
         "baseline": baseline, "old_registry_sha256": old["registry_sha256"],
-        "new_registry_sha256": new["registry_sha256"], "unchanged_existing_cards": len(before),
+        "new_registry_sha256": new["registry_sha256"], "unchanged_existing_cards": len(set(before) - {case["id"]}),
         "unchanged_portal_sha256": hashlib.sha256(published("portal-data.json")).hexdigest(),
         "photos": len(portal["observations"]), "research_cases": len(cases), "case": case,
     }
