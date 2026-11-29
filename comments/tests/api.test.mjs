@@ -36,7 +36,9 @@ function setup() {
     manifest = true,
     network = false,
     manifestRedirect = false,
-    humanChecks = 0;
+    humanChecks = 0,
+    manifestDigest = sha,
+    activeIds = [id];
   const worker = createWorker({
     clock: () => now,
     fetcher: async (url, options) => {
@@ -52,7 +54,7 @@ function setup() {
       }
       assert.equal(options.redirect, "manual", "Workers requires manual redirect handling");
       if (manifestRedirect) return Response.redirect("https://other.example/cases.json");
-      return Response.json({version: 1, registry_sha256: sha, active_ids: manifest ? [id] : []});
+      return Response.json({version: 1, registry_sha256: manifestDigest, active_ids: manifest ? activeIds : []});
     },
   });
   let ip = 0;
@@ -94,6 +96,7 @@ function setup() {
     packet,
     human: (v) => (human = v),
     manifest: (v) => (manifest = v),
+    useManifest(digest, ids) { manifestDigest = digest; activeIds = ids; },
     manifestRedirect: (v) => (manifestRedirect = v),
     humanChecks: () => humanChecks,
     network: (v) => (network = v),
@@ -454,4 +457,61 @@ test("restore before a later post-and-delete retains its receipt against resurre
   assert.equal(replay.data.comment.body, null);
   assert.equal(s.db.sql.prepare("SELECT count(*) n FROM comments").get().n, 1);
   s.db.sql.close();
+});
+
+test("append migration preserves populated DB and only matching three-way registry permits new posts", async () => {
+  const s = setup();
+  const target = "research-1897f747ee31385c";
+  const targetRoute = "/v1/cases/" + target + "/comments";
+  const backup = async () => (await s.call("/admin/backup", null, { admin: true })).data;
+  const packet = s.packet();
+  const visitor = (await s.post(packet)).data.comment;
+  assert.equal((await action(s, visitor.id, "reply", "公式返信の検証")).status, 200);
+  assert.equal((await s.call(route + "/" + visitor.id + "/reports", {
+    request_id: crypto.randomUUID(), reason: "合成通報", turnstile_token: "synthetic-challenge",
+  })).status, 200);
+  const deleted = s.packet();
+  const erased = (await s.post(deleted)).data.comment;
+  assert.equal((await s.call(route + "/" + erased.id + "/delete", { delete_token: deleted.delete_token })).status, 200);
+  const before = await backup();
+  const tables = ["comments", "requests", "reports", "audit", "limits", "sqlite_sequence"];
+  const rows = Object.fromEntries(tables.map(t => [t, s.db.sql.prepare("SELECT * FROM " + t).all()]));
+  const oldMetadata = before.data.metadata;
+
+  s.db.migrate("0004_add_research_1897f747ee31385c.sql");
+  for (const table of tables) assert.deepEqual(s.db.sql.prepare("SELECT * FROM " + table).all(), rows[table]);
+  const sha = s.db.sql.prepare("SELECT value FROM metadata WHERE key='registry_sha256'").get().value;
+  const after = await backup();
+  assert.equal(after.data.cases.length, 67);
+  assert.equal(after.data.aliases.length, 67);
+  for (const table of ["cases", "aliases"]) {
+    assert.deepEqual(after.data[table].filter(r => (r.id || r.alias) !== target), before.data[table]);
+  }
+  assert.deepEqual(after.data.metadata.filter(r => r.key !== "registry_sha256"),
+    oldMetadata.filter(r => r.key !== "registry_sha256"));
+  assert.deepEqual(Object.fromEntries(["comments", "requests", "reports", "audit"].map(t => [t, after.data[t]])),
+    Object.fromEntries(["comments", "requests", "reports", "audit"].map(t => [t, before.data[t]])));
+  await verifyBackup(before, secret);
+  await verifyBackup(after, secret);
+  const local = mkdtempSync(join(tmpdir(), "registry-67-restore-"));
+  await assert.rejects(restoreLocal(before, after, join(local, "incompatible.sqlite"), secret), /CASE_BINDING_MISMATCH/);
+  await restoreLocal(after, after, join(local, "current.sqlite"), secret);
+
+  // D1-only, Pages+D1, then all three. Digest mismatch blocks creation, but
+  // old reads and idempotent deletion receipts remain available.
+  assert.equal((await s.post(s.packet())).status, 409);
+  s.useManifest(sha, [id, target]);
+  assert.equal((await s.call(targetRoute, s.packet())).status, 409);
+  assert.equal((await s.call(route)).status, 200);
+  assert.equal((await s.post(deleted)).data.comment.state, "deleted");
+  s.env.REGISTRY_SHA256 = sha;
+  const targetPacket = s.packet();
+  const added = await s.call(targetRoute, targetPacket);
+  assert.equal(added.status, 200);
+  assert.equal(added.data.comment.case_id, target);
+  assert.equal((await s.call(route)).data.comments.some(c => c.id === added.data.comment.id), false);
+  assert.equal((await s.call(targetRoute)).data.comments.length, 1);
+  assert.equal((await s.call(route + "/" + visitor.id + "/delete", { delete_token: packet.delete_token })).status, 200);
+  assert.equal((await s.call(targetRoute + "/" + added.data.comment.id + "/delete",
+    { delete_token: targetPacket.delete_token })).status, 200);
 });

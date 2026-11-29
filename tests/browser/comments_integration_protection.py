@@ -184,6 +184,22 @@ CANDIDATE_BLOBS = {
     'research_candidates.py': '7e9c724e5c5f09c000b98f8ce54881addf34a0de',
     'sync_adoptions.py': '78d8e2bb51ccfcb63f39364e199f8f14134977fa',
 }
+COMMENT67_BASE = '312ec8e3e43ba0dc434c9a8710ff319c32709011'
+COMMENT67_NEW = ('comments/staging/cases.json', 'comments/tools/check_case_67.py', 'comments/migrations/0004_add_research_1897f747ee31385c.sql')
+COMMENT67_BLOBS = {
+    'comments/cases.json': '87890864017145009f788fe2c1eb2f1763072ee1',
+    'comments/staging/benchmark-registry.mjs': '595e0aadb610eb6aa49be8a61b22e02eb1353d81',
+    'comments/staging/build.py': 'f3e22afd135ed58ea9b3a8716599c54c04c2a47d',
+    'comments/staging/worker.mjs': 'f637b5e79e71916fa3b998433d843594e094c1ed',
+    'comments/staging/wrangler.example.jsonc': '30f4061cbb188bcd176daf2eb38b9caf6a7c3eb3',
+    'comments/tools/seed.py': 'bd170064ae81987b95ea2613925a6817c84c6b96',
+    'comments/tests/d1.mjs': '72f6213e231c202620538171e2c5645e6de9c11c',
+    'comments/tests/api.test.mjs': '79cd49460d20127c315496e8b282aa1770a5cce8',
+    'comments/tests/registry.test.mjs': '464bdd23ab8626d9efe5c9c303a9f01ce70710fa',
+    'comments/staging/cases.json': 'd9f779af613b879133b2e92099e62920c4d8548d',
+    'comments/tools/check_case_67.py': 'b6d04f930f552bd96b0933338ea1e7bc257991ef',
+    'comments/migrations/0004_add_research_1897f747ee31385c.sql': '0cba0298f4631efc2f4bb44c01de4ac4d4a89d7a',
+}
 PUBLIC_CONFIG = 'comments/public-config.json'
 PRODUCTION_ORIGIN = 'https://kinoko-research-comments.sasama-bb.workers.dev'
 RELEASE_ID = 'research-comments-production-20261120'
@@ -195,6 +211,11 @@ def assert_staging_source(path, content):
     Preserve all old frozen checks; use exact SHA pins for the intended update,
     rather than exempting the entire staging directory from byte protection.
     """
+    if path in {"comments/staging/worker.mjs", "comments/staging/build.py",
+                "comments/staging/wrangler.example.jsonc"}:
+        blob = hashlib.sha1(b'blob ' + str(len(content)).encode('ascii') + b'\0' + content).hexdigest()
+        if blob == COMMENT67_BLOBS[path]:
+            return
     if path not in CPU_RUNTIME:
         assert content == git('show', f'{PR137}:{path}'), path
         return
@@ -216,6 +237,10 @@ def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
+        return
+    if path in COMMENT67_BLOBS and git('rev-parse', base).decode().strip() == COMMENT67_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == COMMENT67_BLOBS[path], path
         return
     if path in RESEARCH_COMMENT_COPY_BLOBS and git('rev-parse', base).decode().strip() == RESEARCH_COMMENT_COPY_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
@@ -395,6 +420,13 @@ def collect(base='origin/main'):
             blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
             assert hashlib.sha1(blob).hexdigest() == CANDIDATE_BLOBS[path], path
             hashes[path] = hashlib.sha256(content).hexdigest()
+    for path in set(COMMENT67_NEW) - set(protected):
+        if (ROOT / path).is_file():
+            assert git('rev-parse', base).decode().strip() == COMMENT67_BASE
+            content = (ROOT / path).read_bytes()
+            blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
+            assert hashlib.sha1(blob).hexdigest() == COMMENT67_BLOBS[path], path
+            hashes[path] = hashlib.sha256(content).hexdigest()
     if GUIDE_EXPANSION_DATA not in protected and (ROOT / GUIDE_EXPANSION_DATA).is_file():
         assert git('rev-parse', base).decode().strip() == GUIDE_EXPANSION_BASE
         content = (ROOT / GUIDE_EXPANSION_DATA).read_bytes()
@@ -451,9 +483,18 @@ def collect(base='origin/main'):
         assert all(p['observation_id'] in candidate_ids for p in case['photos'])
     manifest = read('comments/staging/manifest.json')
     published = json.loads(git('show', 'origin/gh-pages:research-comment-cases.json'))
-    assert manifest == published
-    assert manifest['registry_sha256'] == registry_digest(registry)
-    assert sorted(manifest['active_ids']) == sorted(r['id'] for r in registry['cases'])
+    staged_path = ROOT / 'comments/staging/cases.json'
+    staging = read('comments/staging/cases.json') if staged_path.is_file() else registry
+    assert manifest == {'version': 1, 'registry_sha256': registry_digest(staging),
+                        'active_ids': sorted(r['id'] for r in staging['cases'])}
+    from_base = json.loads(git('show', f'{base}:comments/cases.json'))
+    old_state = prepare(cases, from_base)
+    approved_manifests = [
+        {'version': 1, 'registry_sha256': candidate['registry_sha256'],
+         'active_ids': candidate['active_ids']} for candidate in (old_state, state)
+    ]
+    assert published in approved_manifests
+    assert sorted(state['active_ids']) == sorted(r['id'] for r in registry['cases'])
     snapshot = json.loads(git('show', 'origin/gh-pages:article-sync-snapshot.json'))
     from bs4 import BeautifulSoup
     selections = set()

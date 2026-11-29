@@ -1,21 +1,33 @@
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 export class LocalD1 {
-  constructor() {
+  constructor({ current = false } = {}) {
     this.sql = new DatabaseSync(":memory:");
     this.sql.exec("PRAGMA foreign_keys=ON");
-    for (const n of [
+    const initial = [
       "0001_comments.sql",
       "0002_guards.sql",
       "0003_reviewed_cases.sql",
-    ])
+    ];
+    const folder = new URL("../migrations/", import.meta.url);
+    const files = current ? readdirSync(folder).filter(n => n.endsWith(".sql")).sort() : initial;
+    for (const n of files) this.migrate(n);
+  }
+  migrate(name) {
+    this.sql.exec("BEGIN");
+    try {
       this.sql.exec(
         readFileSync(
-          fileURLToPath(new URL("../migrations/" + n, import.meta.url)),
+          fileURLToPath(new URL("../migrations/" + name, import.meta.url)),
           "utf8",
         ),
       );
+      this.sql.exec("COMMIT");
+    } catch (error) {
+      this.sql.exec("ROLLBACK");
+      throw error;
+    }
   }
   prepare(sql) {
     const db = this;

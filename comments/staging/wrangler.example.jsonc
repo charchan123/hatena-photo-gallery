@@ -13,5 +13,5 @@
     "RELEASE_APPROVAL": "not-approved", "ALLOWED_ORIGINS": "",
     "TURNSTILE_HOSTNAME": "", "TURNSTILE_SITE_KEY": "", "MANIFEST_URL": "staging:bundled"
   },
-  "d1_databases": [{"binding":"DB", "database_name":"REQUIRES_STAGING_APPROVAL", "database_id":"00000000-0000-0000-0000-000000000000", "remote":false, "migrations_dir":"../migrations"}]
+  "d1_databases": [{"binding":"DB", "database_name":"REQUIRES_STAGING_APPROVAL", "database_id":"00000000-0000-0000-0000-000000000000", "remote":false, "migrations_dir":"../.wrangler/staging-initial-migrations"}]
 }

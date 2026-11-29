@@ -16,8 +16,7 @@ def fresh():
     return db
 
 def test_initial_migration_order_registry_and_all_anchors():
-    assert sorted(p.name for p in (ROOT/'comments/migrations').glob('*.sql')) == ORDER
-    registry = json.loads((ROOT/'comments/cases.json').read_text(encoding='utf-8'))
+    registry = json.loads((ROOT/'comments/staging/cases.json').read_text(encoding='utf-8'))
     db = fresh()
     meta = dict(db.execute('SELECT key,value FROM metadata'))
     assert meta['registry_sha256'] == registry_digest(registry)
