@@ -113,3 +113,23 @@ def test_current_render_id_collision_never_mounts_one_thread_on_two_mushrooms():
     second=deepcopy(one);second['photos'][0]['observation_id']='different-photo'
     state=prepare([one,second],r)
     assert state['bindings']=={} and len(state['pending'])==2
+
+
+def test_pending_comment_copy_only_mentions_archive_when_present():
+    from research_comments import mount
+    portal = {'version': 1, 'observations': [source()]}
+    cases = build_research_cases(portal)
+    pending = prepare(cases, {'version': 1, 'cases': []})
+    message = mount(cases[0]['case_id'], pending)
+    assert message == '<p class="research-comments-pending">このキノコへのコメントは、現在受付準備中です。</p>'
+    registry = registry_for(portal)
+    changed = deepcopy(portal)
+    changed['observations'][0]['gallery_name'] = '候補？'
+    changed_cases = build_research_cases(changed)
+    state = prepare(changed_cases, registry)
+    assert state['archived']
+    message = mount(changed_cases[0]['case_id'], state)
+    assert 'このキノコへのコメントは、現在受付準備中です。' in message
+    assert 'ページ下部の「過去の研究ケースのコメント」' in message
+    assert 'data-research-thread' not in message
+    assert 'data-research-thread' in mount(cases[0]['case_id'], prepare(cases, registry))
