@@ -32,9 +32,12 @@ const label = 'オオジョウゴタケ？';
       const page = await context.newPage();
       await page.goto(base + 'research.html', { waitUntil: 'domcontentloaded' });
       const card = page.locator('.research-case').filter({
-        has: page.getByRole('heading', { name: label, exact: true }),
+        has: page.locator('h2').filter({ hasText: /^オオジョウゴタケ？$/ }),
       });
-      assert.equal(await card.count(), 1);
+      await card.waitFor({ state: 'attached' });
+      assert.equal(await card.count(), 1, name + ' candidate case');
+      await card.scrollIntoViewIfNeeded();
+      await card.getByRole('heading', { name: label, exact: true }).waitFor();
       assert.match(await card.innerText(), /候補名あり/);
       assert.match(await card.innerText(), /2026年10月3日/);
       assert.match(await card.innerText(), /3枚/);
@@ -44,7 +47,6 @@ const label = 'オオジョウゴタケ？';
         'https://exsudoporus-ruber.hatenablog.jp/entry/2026/10/15/064155');
       const links = card.locator('.research-photo');
       assert.equal(await links.count(), 3);
-      await card.scrollIntoViewIfNeeded();
       for (const image of await links.locator('img').all()) {
         await image.evaluate(el => { el.loading = 'eager'; });
         await image.evaluate(el => el.decode());
@@ -66,7 +68,9 @@ const label = 'オオジョウゴタケ？';
       await dialog.waitFor({ state: 'hidden' });
 
       await page.goto(base + encodeURIComponent(label) + '.html', { waitUntil: 'domcontentloaded' });
-      assert.equal(await page.getByRole('heading', { name: '候補名あり' }).count(), 1);
+      const candidateHeading = page.locator('main h2, section h2').filter({ hasText: /^候補名あり$/ });
+      await candidateHeading.waitFor({ state: 'attached' });
+      assert.equal(await candidateHeading.count(), 1);
       assert.equal(await page.locator('.knowledge-panel,[data-food-safety]').count(), 0);
       assert.equal(await page.evaluate(() => typeof window.imagesLoaded), 'function');
       assert.equal(await page.evaluate(() => typeof window.lightGallery), 'function');
