@@ -23,6 +23,7 @@ from feature_ui import (_write_feature_page, generate_feature_page, load_feature
                         load_feature_v2_inputs, validate_feature_facets)
 from feature_overlay import validate_feature_production_state
 from research_ui import generate_research_page
+from research_candidates import dom_candidates
 from best_shot_ui import generate_best_shot_pages
 from multi_subject import build_multi_subject_photo_overlays
 
@@ -1070,6 +1071,7 @@ def extract_shadow_metadata(article_files, article_metadata=None, taxonomy="load
             ):
                 link.decompose()
 
+        candidates = dom_candidates(body, SUBJECT_BLOCK_TAGS, classify_subject_block, normalize_subject_text)
         current_subject = None
         subject_source_block_text = None
         subject_source_candidate_reason = None
@@ -1174,6 +1176,9 @@ def extract_shadow_metadata(article_files, article_metadata=None, taxonomy="load
                     "category_match_type": category_match_type,
                     **category_evidence,
                 }
+            if context := candidates.get(id(element)):
+                row["candidate_label"], row["candidate_block"], row["candidate_scope_clear"] = context
+                row["candidate_image_position"] = element_index
             metadata.append(row)
             article_rows.append(row)
         if article_rows:
@@ -2974,6 +2979,14 @@ def build_gallery(*, sync_run=None):
         fallback_reason = f"shadow metadata extraction failed: {error}"
         print(f"Phase 3C.3 production fallback: {fallback_reason}")
 
+    exif_cache = load_exif_cache()
+    candidate_projection = {}
+    if production_mode == "phase3c_hybrid" and hasattr(sync_run, "project_research_candidates"):
+        production_entries, shadow_metadata, verified_exif, candidate_projection = (
+            sync_run.project_research_candidates(production_entries, shadow_metadata, taxonomy)
+        )
+        exif_cache.update(verified_exif)
+
     status = {
         "version": 1, "production_mode": production_mode,
         "cutover_active": production_mode == "phase3c_hybrid",
@@ -2985,6 +2998,7 @@ def build_gallery(*, sync_run=None):
         ),
         "net_image_delta_vs_legacy": len(production_entries) - len(legacy_entries),
         "validation": validation,
+        **candidate_projection,
         "hybrid_report_version": (
             hybrid_report.get("version") if isinstance(hybrid_report, dict) else None
         ),
@@ -3001,7 +3015,6 @@ def build_gallery(*, sync_run=None):
     except Exception as error:
         print(f"Phase 3C.3 production status save failed: {error}")
 
-    exif_cache = load_exif_cache()
     exif_cache = build_exif_cache(production_entries, exif_cache)
     save_exif_cache(exif_cache)
 

@@ -1,0 +1,18 @@
+{
+  "approval": "NOT_REQUESTED",
+  "registry_sha256": "240e897c1edfddcef4d658f774885373be254c704c7f03b7535ac4f606bb10c5",
+  "case": {
+    "id": "research-1897f747ee31385c",
+    "label": "オオジョウゴタケ？",
+    "article_identity": [
+      "article_id",
+      "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032090025324"
+    ],
+    "observation_ids": [
+      "obs-41a174c75ad50e7286f292d429e5c06bd81f62d5748167423957f6f0953b23f6",
+      "obs-61facdf386ef5b2ffa40fd0962920c8385e4d71453d5f76f6bd6221e783285ea",
+      "obs-0cf9ddbe0e071feeb89c2dae28087327dcddd8e680268864a0b17a5bec4843b1"
+    ],
+    "render_ids": ["research-1897f747ee31385c"]
+  }
+}

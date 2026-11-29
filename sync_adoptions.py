@@ -83,7 +83,7 @@ class _AnonymousImageAuth(requests.auth.AuthBase):
         return request
 
 
-def image_hash(src):
+def fetch_public_image(src):
     """Bounded unauthenticated GET to the exact public Hatena CDN URL. No redirects."""
     if not public_image_url(src):fail('ADOPTION_IMAGE_HOST_UNSUPPORTED')
     response=None
@@ -100,11 +100,15 @@ def image_hash(src):
             if image.format not in {'JPEG','PNG','WEBP'} or image.width*image.height>60_000_000:
                 fail('ADOPTION_IMAGE_FORMAT_UNSUPPORTED')
             image.verify()
-        return hashlib.sha256(data).hexdigest()
+        return bytes(data)
     except SyncError:raise
     except Exception:fail('ADOPTION_IMAGE_FETCH_OR_DECODE_FAILED')
     finally:
         if response is not None:response.close()
+
+
+def image_hash(src):
+    return hashlib.sha256(fetch_public_image(src)).hexdigest()
 
 
 def fingerprint(image,shadow):

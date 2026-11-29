@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 from mushroom_knowledge import validate_mushroom_master, validate_sources
+from research_candidates import STATUS as CANDIDATE_STATUS, REASON as CANDIDATE_REASON
 
 
 GUIDE_EXPANSION_FILE = Path(__file__).resolve().parent / "data" / "guide-expansion.json"
@@ -17,6 +18,7 @@ GUIDE_EXPANSION_FILE = Path(__file__).resolve().parent / "data" / "guide-expansi
 CLASSIFICATION_STATUSES = (
     "confirmed_named_mushroom",
     "confirmed_mushroom_identity_uncertain",
+    CANDIDATE_STATUS,
     "manual_review_name_conflict",
     "legacy_review",
     "legacy_undetected",
@@ -33,7 +35,7 @@ def _match_shadows(production_entries, shadow_metadata):
     """Match ordered occurrences without collapsing duplicate source URLs."""
     by_src = defaultdict(list)
     for row in shadow_metadata:
-        if isinstance(row, dict) and row.get("src"):
+        if isinstance(row, dict) and row.get("src") and not row.get("candidate_review_reason"):
             by_src[row["src"]].append(row)
     consumed = set()
     matches = []
@@ -74,6 +76,9 @@ def _classification_status(gallery_name, shadow):
     if shadow.get("subject_type") == "review":
         return "legacy_review"
     if shadow.get("subject_type") == "mushroom":
+        if (shadow.get("classification_reason") == CANDIDATE_REASON
+                and gallery_name == shadow.get("gallery_name") == shadow.get("detected_label")):
+            return CANDIDATE_STATUS
         if gallery_name == "不明":
             return "confirmed_mushroom_identity_uncertain"
         if shadow.get("gallery_name") and gallery_name == shadow.get("gallery_name"):
@@ -124,6 +129,8 @@ def _article(shadow, article_metadata):
 
 
 def _knowledge_link(gallery_name, taxonomy_by_name, master_ids):
+    if isinstance(gallery_name, str) and any(mark in gallery_name for mark in ("?", "？")):
+        return None, None
     taxonomy = taxonomy_by_name.get(gallery_name)
     if not taxonomy or taxonomy.get("subject_type") != "mushroom":
         return None, None
@@ -275,7 +282,8 @@ def build_portal_data(*, production_entries, shadow_metadata, article_metadata,
         "shadow_missing_observation_count": match_counts["shadow_missing"],
         "exif_dated_observation_count": sum(row["capture"]["date"] is not None for row in observations),
         "exif_undated_observation_count": sum(row["capture"]["date"] is None for row in observations),
-        **{f"{name}_count": status_counts[name] for name in CLASSIFICATION_STATUSES},
+        **{f"{name}_count": status_counts[name] for name in CLASSIFICATION_STATUSES
+           if name != CANDIDATE_STATUS or status_counts[name]},
         "master_linked_subject_count": sum(row["mushroom_master_id"] is not None for row in subjects),
         "master_unlinked_subject_count": sum(row["mushroom_master_id"] is None for row in subjects),
         "knowledge_record_count": len(master_entries),
