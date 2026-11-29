@@ -146,8 +146,8 @@ async function stop() {
     "https://charchan123.github.io/hatena-photo-gallery/research.html";
   await page.goto(url);
   check(
-    (await page.locator("[data-research-thread]").count()) === 66,
-    "66 stable case mounts",
+    (await page.locator("[data-research-thread]").count()) === 67,
+    "67 stable case mounts",
   );
   check((await stats()).publicCalls === 0 && activityRequests === 0, "closed config does not load comment activity");
   check(await page.locator(".research-case-order").isHidden(), "closed config hides ordering");
@@ -438,6 +438,20 @@ async function stop() {
     text.selectNodeContents(element);
     return text.getClientRects().length > 1 && element.scrollWidth <= element.clientWidth + 1;
   }), "empty comments guidance wraps on a narrow phone");
+  const addedId = "research-1897f747ee31385c";
+  for (const [width, tag] of [[1280, "desktop"], [390, "mobile"]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(url + "#comments-" + addedId);
+    const added = page.locator(`[data-research-thread="${addedId}"]`);
+    const card = added.locator("..");
+    await added.getByText(/まだコメントはありません/).waitFor();
+    check((await card.locator(".research-photo").count()) === 3, "new thread retains precisely three photos");
+    check(await card.getByRole("heading", { name: "オオジョウゴタケ？" }).isVisible(),
+      "new mount shows the reviewed candidate label");
+    check(await added.locator(".comments-status").evaluate(el =>
+      el.getBoundingClientRect().right <= window.innerWidth), "new thread fits viewport");
+    await card.screenshot({ path: path.join(out, `case-67-${tag}.png`) });
+  }
   fs.writeFileSync(
     path.join(out, "result.json"),
     JSON.stringify(
@@ -445,7 +459,7 @@ async function stop() {
         assertions,
         local_only: true,
         production_writes: false,
-        seed_cases: 66,
+        seed_cases: 67,
       },
       null,
       2,

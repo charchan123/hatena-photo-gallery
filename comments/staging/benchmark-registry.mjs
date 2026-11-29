@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
 import { cpus } from "node:os";
-import registry from "../cases.json" with { type: "json" };
+import registry from "./cases.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 import { canonical, digest } from "../worker.mjs";
 import { LocalD1 } from "../tests/d1.mjs";
