@@ -205,10 +205,21 @@ def assert_staging_source(path, content):
 def git(*args):
     return subprocess.check_output(['git', *args], cwd=ROOT)
 
+# PR #193: only the exact two reader-facing source blobs against this frozen main.
+RESEARCH_COMMENT_COPY_BASE = '807dcb2c98c202e7f9cf8cfaa8e2d11a854625a3'
+RESEARCH_COMMENT_COPY_BLOBS = {
+    'research_comments.py': '8d13fc90079fbf5f4e2f62efd425b1c96e46c81c',
+    'assets/research-comments.js': '6b8130cc33b15cefe613d5d0ec9bf2d032e8caa9',
+}
+
 def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
+        return
+    if path in RESEARCH_COMMENT_COPY_BLOBS and git('rev-parse', base).decode().strip() == RESEARCH_COMMENT_COPY_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == RESEARCH_COMMENT_COPY_BLOBS[path], path
         return
     if path in CANDIDATE_BLOBS and git('rev-parse', base).decode().strip() == CANDIDATE_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
