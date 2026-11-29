@@ -322,8 +322,17 @@ for p in protected:
     else:
         assert_reviewed_source(base, p, after_bytes)
     hashes[p] = hashlib.sha256(before_bytes).hexdigest()
-for p in ('portal-data.json','article-sync-snapshot.json','research-comment-cases.json'):
+for p in ('portal-data.json','article-sync-snapshot.json'):
     assert (root/'published'/p).read_bytes() == (root/'after'/p).read_bytes(), p
+comment_manifest = 'research-comment-cases.json'
+if git('rev-parse', base).decode().strip() == COMMENT67_BASE:
+    # Keep the immutable before/after visual comparison separate from the
+    # single reviewed digest transition in the generated manifest.
+    subprocess.run([sys.executable, str(repo/'audit/research-comment-case-67-20261129/verify.py'),
+                    str(root/'case-67-review')], cwd=repo, check=True)
+    assert (root/'case-67-review'/comment_manifest).read_bytes() == (root/'after'/comment_manifest).read_bytes()
+else:
+    assert (root/'published'/comment_manifest).read_bytes() == (root/'after'/comment_manifest).read_bytes()
 config = json.loads((root/'after/research-comments-config.json').read_text())
 assert config == json.loads((repo/'comments/public-config.json').read_bytes())
 assert json.loads((root/'published/research-comments-config.json').read_bytes()) in (
