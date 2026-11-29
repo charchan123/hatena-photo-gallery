@@ -118,7 +118,7 @@
         }
       }
       grid.append(...new Set([...ranked, ...cards]));
-      status.textContent = ranked.size ? "" : "新着順の対象になるコメントはありません。";
+      status.textContent = ranked.size ? "" : "調査中のキノコには、まだコメントがありません。";
       showCases();
     }
     controls.hidden = false;
