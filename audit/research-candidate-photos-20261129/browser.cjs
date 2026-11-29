@@ -57,8 +57,16 @@ const label = 'オオジョウゴタケ？';
       else await links.first().click();
       const dialog = page.getByRole('dialog', { name: '写真拡大' });
       await dialog.waitFor();
-      await dialog.locator('img').evaluate(el => el.decode());
-      assert.equal(await dialog.locator('img').getAttribute('src'), await links.first().getAttribute('href'));
+      const enlarged = dialog.locator('img');
+      await enlarged.evaluate(el => el.decode());
+      assert.equal(await enlarged.getAttribute('src'), await links.first().getAttribute('href'));
+      const fit = await enlarged.evaluate(img => {
+        const box = img.getBoundingClientRect();
+        return getComputedStyle(img).objectFit === 'contain'
+          && box.left >= 0 && box.right <= innerWidth
+          && box.top >= 0 && box.bottom <= innerHeight;
+      });
+      assert.ok(fit, name + ' contains the full image within the viewport');
       await page.screenshot({ path: path.join(evidence, name + '-expanded.png') });
       if (mobile) await dialog.getByRole('button', { name: '次の写真' }).tap();
       else await page.keyboard.press('ArrowRight');

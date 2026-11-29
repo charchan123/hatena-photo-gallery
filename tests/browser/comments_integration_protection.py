@@ -172,6 +172,7 @@ GUIDE_DISPLAY_DATA_BLOB = 'b1e84cbc158924218cfe968f3b3b9af9217230ef'
 CANDIDATE_BASE = 'bc38c1567cb50e5ffa046c2e758a0e1deac67c4d'
 CANDIDATE_NEW = {'research_candidates.py', 'data/research-candidate-names.json'}
 CANDIDATE_BLOBS = {
+    'assets/research.css': '478c8c02f898673fbfe0e3951d4723a73ce46b21',
     'admin/static/admin.js': 'cdaf5fac57a8d4a0f4a3f0b869c000dad5cb63da',
     'admin/sync.py': '6b2eb02bd5dc094c27e262f62b1f6ed2cc25ac75',
     'article_sync.py': 'e71175c1bce494a8f884b3b129c955bd39b4c326',

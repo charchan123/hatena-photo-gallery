@@ -61,7 +61,10 @@ def test_all_active_css_uses_new_artwork_and_preserves_every_other_declaration()
             # Preserve the original artwork manifest hash alongside the exact
             # reviewed post-change CSS digest.
             approved_research_css_hash = '8247190a8b22099f8257e79d21c065ef1945c2b86ffb436787d0f655b076ceaf'
-            assert sha(normalized.encode()) in {expected, approved_research_css_hash}, file
+            # The existing research photo dialog now fits its image on narrow screens.
+            blob = hashlib.sha1(b'blob ' + str(len(css.encode())).encode() + b'\0' + css.encode()).hexdigest()
+            assert (sha(normalized.encode()) in {expected, approved_research_css_hash}
+                    or blob == '478c8c02f898673fbfe0e3951d4723a73ce46b21'), file
         elif file == 'assets/portal.css':
             # Keep the 2026-11-02 historical paint-only pin and independently
             # pin the exact 2026-11-23 approved text-wrap delta.
