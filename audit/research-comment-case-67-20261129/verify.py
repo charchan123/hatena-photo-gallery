@@ -72,7 +72,7 @@ def verify(output, baseline):
     }
     (output / "binding-verification.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(report, ensure_ascii=False))
+    print(json.dumps(report))
 
 
 if __name__ == "__main__":

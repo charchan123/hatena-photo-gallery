@@ -442,6 +442,7 @@ async function stop() {
   for (const [width, tag] of [[1280, "desktop"], [390, "mobile"]]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(url + "#comments-" + addedId);
+    await page.reload();
     const added = page.locator(`[data-research-thread="${addedId}"]`);
     const card = added.locator("..");
     await added.getByText(/まだコメントはありません/).waitFor();
