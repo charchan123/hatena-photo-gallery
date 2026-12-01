@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "tns-f-64232": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/64232",
+      "title": "国立科学博物館 TNS-F-64232 ドクヤマドリ",
+      "access": "標本台帳"
+    },
+    "snet-volemus-kpm": {
+      "url": "https://science-net.kahaku.go.jp/search/detail?cls=collect11&pkey=140195",
+      "title": "S-Net 神奈川県立生命の星・地球博物館 Lactarius volemus",
+      "access": "保存標本データ"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ドクヤマドリ",
+      "scientific_source_name": "Boletus venenatus",
+      "fields": {
+        "features": {
+          "value": "厚生労働省資料では傘は直径8〜20cmほどで、丸く盛り上がる黄褐色です。傘の裏の管孔は傷がつくと青くなり、後に褐色に変わります。",
+          "source_ids": [
+            "mhlw-venenatus"
+          ],
+          "source_location": "特徴欄、傘の大きさ・形と色",
+          "evidence_status": "official_reference"
+        },
+        "habitat": {
+          "value": "国立科学博物館には、トドマツ林の地上に点在していた個体の採集記録があります。",
+          "source_ids": [
+            "tns-f-64232"
+          ],
+          "source_location": "TNS-F-64232 生育環境欄",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "habitat_observation"
+        },
+        "season": {
+          "value": "国立科学博物館のこの標本は8月採集です。",
+          "source_ids": [
+            "tns-f-64232"
+          ],
+          "source_location": "TNS-F-64232 採集年月日",
+          "evidence_status": "collection_catalog"
+        },
+        "similarity": {
+          "value": "厚生労働省はヤマドリタケモドキを混同例として挙げています。変色の有無だけで食用判断はできません。",
+          "source_ids": [
+            "mhlw-venenatus"
+          ],
+          "source_location": "間違いやすい食用キノコ欄",
+          "evidence_status": "official_reference"
+        }
+      },
+      "scope_notes": "原記載の本文は未確認です。標本の林分は菌根形成の証拠ではありません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "dokuyamadori",
+      "published_scientific_name": "Boletus venenatus",
+      "revision_sha256": "9a1692fbacde2db6ac8c90994d94386978e52bf1e18e601f76989c80ec9e7c5b"
+    },
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactarius volemus",
+      "fields": {
+        "taxonomy_note": {
+          "value": "神奈川県立生命の星・地球博物館には Lactarius volemus 名義の国内標本があります。東京都青梅の研究にはチチタケ属までの資料もあります。",
+          "source_ids": [
+            "snet-volemus-kpm",
+            "shirakawa2022-ome"
+          ],
+          "source_location": "S-Net の保存標本、白川ほか表2 p.357 Lactifluus sp. LC667102",
+          "evidence_status": "mixed_document_and_specimen"
+        }
+      },
+      "scope_notes": "両記録は別材料です。根端・子実体の欄と記録の学名を確認しました。Lactifluus sp. やアオゾメツチカブリを狭義チチタケの生態に採用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "revision_sha256": "b8d4c0fee3e1e00791808c24a6c7307380ae55074a3519d33b45ea20f63808bc"
+    },
+    {
+      "gallery_name": "カニノツメ",
+      "scientific_source_name": "Linderia bicolumnata",
+      "fields": {
+        "season": {
+          "value": "山口市宮野で12月に採集・確認された例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.100、Clathrus bicolumnatus 種別行",
+          "evidence_status": "regional_checklist"
+        }
+      },
+      "scope_notes": "旧組合せ名での一地域の採集です。写真への適用は別として、托の形態の原典照合を続けます。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kaninotume",
+      "published_scientific_name": "Linderia bicolumnata",
+      "revision_sha256": "619bded24896df159797c31ae749a1e2f9150d74424d4a75d3c052ba4a05201b"
+    },
+    {
+      "gallery_name": "ガンタケ",
+      "scientific_source_name": "Amanita rubescens",
+      "fields": {
+        "ecology_evidence": {
+          "value": "真鶴半島周辺の研究では、南郷山で採集したガンタケ名義の子実体を、調査表でマツの菌根菌に区分しています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表2 p.17、KPM-NC 24353 (A)、栄養様式凡例",
+          "evidence_status": "full_text",
+          "evidence_kind": "species_mode_assignment"
+        }
+      },
+      "scope_notes": "日本産の旧広義名と公表写真の範囲の確定待ちです。表の区分は同種を根端から分離したことを示しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "gantake",
+      "published_scientific_name": "Amanita rubescens",
+      "revision_sha256": "d864db10384e96954c00c6d15c9ff8804addae33ec2cae363cee25b46dfa0a7f"
+    },
+    {
+      "gallery_name": "ツルタケ",
+      "scientific_source_name": "Amanita vaginata",
+      "fields": {
+        "ecology_evidence": {
+          "value": "真鶴半島のお林で採集されたツルタケ名義の子実体は、調査表でスダジイの菌根菌に区分されています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表1 p.11、KPM-NC 23801、栄養様式凡例",
+          "evidence_status": "full_text",
+          "evidence_kind": "species_mode_assignment"
+        }
+      },
+      "scope_notes": "地域の子実体の名義と調査表の区分です。変種・近縁種と掲載写真の適用範囲が未確定です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "turutake",
+      "published_scientific_name": "Amanita vaginata var.vaginata",
+      "revision_sha256": "509dbbf18b1da5833bdc15027b00c7a855f45e1027fc53537d64ca590a894674"
+    }
+  ]
+}
