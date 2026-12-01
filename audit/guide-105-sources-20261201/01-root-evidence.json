@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "suillus-pictus-genets-2004": {
+      "url": "https://doi.org/10.1111/j.1469-8137.2004.01188.x",
+      "title": "Genet distribution of sporocarps and ectomycorrhizas of Suillus pictus in a Japanese white pine plantation",
+      "access": "査読原著本文"
+    },
+    "shirakawa2022-ome": {
+      "url": "https://doi.org/10.4005/jjfs.104.351",
+      "title": "白川ほか（2022）東京都多摩地域北西部の広葉樹二次林における外生菌根菌の種多様性評価",
+      "access": "回収した査読原著PDF。#189の出典IDを再利用。"
+    },
+    "endo-amanita-2016": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S1340354016000140",
+      "title": "日本のAmanita hemibapha 名義と A. caesareoides のタイプ比較",
+      "access": "著者要旨。分類保留の根拠。"
+    },
+    "astraeus-japan-2010": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S1340354010701558",
+      "title": "Identification of Japanese Astraeus, based on morphological and phylogenetic analyses",
+      "access": "著者要旨。分類保留の根拠。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ベニハナイグチ",
+      "mushroom_master_id": "benihanaiguti",
+      "scientific_source_name": "Suillus pictus",
+      "status": "display_candidate",
+      "fields": {
+        "ecology": {
+          "value": "国内のヒメコマツ植栽林の調査で、ヒメコマツの根に外生菌根を形成することが確認されています。",
+          "source_ids": [
+            "suillus-pictus-genets-2004"
+          ],
+          "source_location": "Results: Spatial distribution and biomass of ectomycorrhizas／Fig.7",
+          "evidence_status": "original_full_text"
+        },
+        "season": {
+          "value": "国内のヒメコマツ植栽林で2002年に行われた調査では、子実体は6月、7月、9月に記録され、9月下旬に多く見られました。",
+          "source_ids": [
+            "suillus-pictus-genets-2004"
+          ],
+          "source_location": "Results: Fruiting phenology／Fig.6",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "現行掲載学名と同じ S. pictus 名義です。地域調査の発生月と一般的な発生期は区別します。",
+      "revision_sha256": "04619f015e7d77ed896f7007ccd866fdd366145757a910e1bd5f17834e261862"
+    },
+    {
+      "gallery_name": "クサウラベニタケ",
+      "mushroom_master_id": "kusaurabenitake",
+      "scientific_source_name": "Entoloma rhodopolium",
+      "status": "scope_hold",
+      "fields": {
+        "ecology_evidence": {
+          "value": "東京都青梅市の調査では、クサウラベニタケ名義の2系統を区別しています。Entoloma rhodopolium 1 は子実体のみ、同 2 はコナラの菌根・アカマツの菌根・土壌試料由来の根端に記録されています。",
+          "source_ids": [
+            "shirakawa2022-ome"
+          ],
+          "source_location": "表2 p.356、LC667086 / LC667166。参照ITSのアクセッションは LC497703 / LC497702。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "地域論文のMOTUと公開写真がどの分類群に属するかは未確認。旧広義名に一律適用しません。",
+      "revision_sha256": "2b1125d7aecf1e43857dd4651b2140c3f17346050f51835582e480c9f87a7e88"
+    },
+    {
+      "gallery_name": "タマゴタケ",
+      "mushroom_master_id": "tamagotake",
+      "scientific_source_name": "Amanita hemibapha",
+      "status": "scope_hold",
+      "fields": {},
+      "scope": "国内で従来 A. hemibapha とされた資料の一部はタイプ比較で A. caesareoides とされたため、両名義の根端・宿主記録を混ぜません。写真の分類適用を先に確認。",
+      "research_source_ids": [
+        "endo-amanita-2016"
+      ],
+      "revision_sha256": "b8504081cdd7a24c942bd18a039796ced80416b9d796ef6cf65bd46d3e426611"
+    },
+    {
+      "gallery_name": "ツチグリ",
+      "mushroom_master_id": "tutiguri",
+      "scientific_source_name": "Astraeus hygrometricus",
+      "status": "scope_hold",
+      "fields": {},
+      "scope": "日本産を形態とITSで検討した論文の著者要旨に国内の複数グループが記録されています。公開学名の範囲と供試材料の同定を照合してから宿主・栄養様式の報告を採用します。",
+      "research_source_ids": [
+        "astraeus-japan-2010"
+      ],
+      "revision_sha256": "908f0107843c22adebc2a82016c38b7b07e3ca18f18f4461ffad7107c246b72b"
+    }
+  ]
+}
