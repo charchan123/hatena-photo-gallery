@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "madhosingh-1962-coprinus": {
+      "url": "https://phytopath.ca/wp-content/uploads/cpds-archive/vol42/CPDS_Vol_42_No_3_1962.pdf#page=56",
+      "title": "C. Madhosingh (1962) pH and decay studies on wood-inhabiting organisms. Can. Plant Dis. Survey 42(3), 155–158",
+      "access": "原著PDF本文・表1"
+    },
+    "tns-f-47329": {
+      "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j05&id=620&p=7&s=sci",
+      "title": "国立科学博物館 筑波実験植物園 TNS-F-47329 クロハツ",
+      "access": "標本台帳"
+    },
+    "hasegawa-armillaria-conifers": {
+      "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/3436/files/hasegawa_ah23.pdf#page=76",
+      "title": "Ecology of Armillaria species on conifers in Japan, Chapter 3, Table 3-1",
+      "access": "研究学位論文本文。掲載種の適用は審査待ち。"
+    },
+    "justo-pluteus-2014": {
+      "url": "https://www.mapress.com/phytotaxa/content/2014/f/p00180p085f.pdf",
+      "title": "Justo et al. (2014) Molecular phylogeny and phylogeography of Holarctic species of Pluteus section Pluteus",
+      "access": "出版社PDF抜粋。種別の全文は未確認。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キララタケ",
+      "mushroom_master_id": "kiraratake",
+      "scientific_source_name": "Coprinus micaceus",
+      "status": "display_candidate",
+      "fields": {
+        "ecology": {
+          "value": "Coprinus micaceus と同定された北米の菌を用いた試験では、カバノキ材を腐朽させることが確認されています。",
+          "source_ids": [
+            "madhosingh-1962-coprinus"
+          ],
+          "source_location": "pp.155–158、Decay Studies・表1。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "旧学名による北米の試験結果の範囲です。現行の食毒説明と資料間の相違はそのまま審査対象とします。",
+      "revision_sha256": "88815e4e81b7fff714a731186212e70763fde6aa507cd63d47cefaab2340e133"
+    },
+    {
+      "gallery_name": "クロハツ",
+      "mushroom_master_id": "kurohatu",
+      "scientific_source_name": "Russula nigricans",
+      "status": "display_candidate",
+      "fields": {
+        "habitat": {
+          "value": "筑波実験植物園では、暖温帯の落葉広葉樹林区画で採集された例があります。",
+          "source_ids": [
+            "tns-f-47329"
+          ],
+          "source_location": "TNS-F-47329、KH-TBG12-623、DNA AB0065。区画欄。",
+          "evidence_status": "collection_record"
+        },
+        "season": {
+          "value": "筑波実験植物園では7月に採集された標本があります。",
+          "source_ids": [
+            "tns-f-47329"
+          ],
+          "source_location": "TNS-F-47329、採集年月日。",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope": "植物園内の区画と採集月です。菌根の相手や近縁の別種との識別には適用しません。",
+      "revision_sha256": "be9e9366af9ecf56ecb69aada1c1c18a41119800dbd0b3e04f6028e4ef9d73c9"
+    },
+    {
+      "gallery_name": "ナラタケ",
+      "mushroom_master_id": "naratake",
+      "scientific_source_name": "Armillariella mellea",
+      "status": "scope_hold",
+      "fields": {
+        "ecology_evidence": {
+          "value": "日本の針葉樹由来のナラタケ類の比較には、Armillaria mellea と同定されたヒノキ由来の分離株があり、生木由来と枯死木由来の事例を区別しています。",
+          "source_ids": [
+            "hasegawa-armillaria-conifers"
+          ],
+          "source_location": "第3章 Table 3-1 と分類凡例。AS-1、AS-2、93-43 など。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "分離株の同定結果を、旧広義名で掲載される写真や食毒情報に一括適用しません。刊行論文と標本範囲の照合を続けます。",
+      "revision_sha256": "fb218dfe5260db3ab33ee24cbaa63e6aab92cd71060e6e0eecf096c478c6c687"
+    },
+    {
+      "gallery_name": "ウラベニガサ",
+      "mushroom_master_id": "urabenigasa",
+      "scientific_source_name": "Pluteus atricapillus",
+      "status": "scope_hold",
+      "fields": {},
+      "scope": "Pluteus cervinus 周辺を複数の系統に分けた改訂を追跡しました。取得できた著者PDFは冒頭の抜粋に限られるため、日本産の該当標本と基質の対応は本文の種別項から確認します。",
+      "research_source_ids": [
+        "justo-pluteus-2014"
+      ],
+      "revision_sha256": "7a2abe2eaef43ae483ec11db508e93b81dd241eac73f75a213a7f472e101fa76"
+    }
+  ]
+}
