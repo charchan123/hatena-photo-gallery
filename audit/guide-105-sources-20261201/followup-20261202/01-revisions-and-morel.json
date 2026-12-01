@@ -43,11 +43,11 @@
           "evidence_kind": "habitat_observation"
         }
       },
-      "scope_notes": "朽ち木上の発生と木材腐朽を区別します。論文では狭義種の菌根を推定とし、公開写真19枚の狭義種への対応は個別に確認します。",
+      "scope_notes": "朽ち木上の発生と木材腐朽を区別します。論文では狭義種の菌根を推定とし、公開写真7枚の狭義種への対応は個別に確認します。",
       "status": "scope_hold",
       "mushroom_master_id": "kikubanaiguchi",
       "published_scientific_name": null,
-      "revision_sha256": "afa39eb58b2cd205b552651a3d5f482ec3d297045f5afb518735bb096a762f02"
+      "revision_sha256": "72cca55f68815f0799c369ba26bfe23a6c2c403915dc8fafc2e78ec8004b177a"
     },
     {
       "gallery_name": "ドクツルタケ",
