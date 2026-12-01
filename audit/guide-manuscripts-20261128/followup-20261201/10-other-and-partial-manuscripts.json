@@ -1,11 +1,6 @@
 {
   "date": "2026-12-01",
   "sources": {
-    "stadler-daldinia-2014": {
-      "url": "https://www.studiesinmycology.org/sim/Sim77/SIM77.pdf",
-      "title": "Stadler et al. (2014) A polyphasic taxonomy of Daldinia (Xylariaceae), Studies in Mycology 77",
-      "access": "査読論文PDFの系統図"
-    },
     "worrall-decay-1997": {
       "url": "https://www.forestpathology.org/pdfs/worrall1997decay.pdf",
       "title": "Worrall et al. (1997) Comparison of wood decay among diverse lignicolous fungi, Mycologia",
@@ -50,14 +45,14 @@
         "habitat": {
           "value": "日本産の菌株には、コナラ属の樹木を由来とする記録があります。",
           "source_ids": [
-            "stadler-daldinia-2014"
+            "stadler2014-daldinia"
           ],
           "source_location": "D. childiae、株 CBS 116987、JX658463（系統図）。",
           "evidence_status": "original_full_text"
         }
       },
       "scope_notes": "国内株の由来はコナラ属まで確認。生死・部位・栄養様式はこの株の系統図の情報だけでは判断しません。",
-      "revision_sha256": "e048ee082e1a7ff661588cb1f57136313352f11fd4c412632829b175c34aba16"
+      "revision_sha256": "81368bbe2efc0729c27942aeb591f3e321814f889069d9d6bc195228ba51b5ae"
     },
     {
       "gallery_name": "ニカワホウキタケ",
