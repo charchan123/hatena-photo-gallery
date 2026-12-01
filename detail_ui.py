@@ -503,6 +503,10 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
         name = subject["gallery_name"]
         master = masters.get(subject.get("mushroom_master_id"))
         classification_counts = subject.get("classification_counts")
+        candidate = isinstance(classification_counts, dict) and bool(
+            classification_counts.get("confirmed_mushroom_candidate_name"))
+        if candidate:
+            master = None
         taxonomy = subject.get("taxonomy")
         review_pending = isinstance(classification_counts, dict) and any(
             classification_counts.get(key, 0) >= 1
@@ -523,6 +527,7 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
                 display_sources=display_sources,
             ) if master is not None else None,
             "knowledge_pending": master is None and (review_pending or taxonomy_pending),
+            **({"candidate_name": True} if candidate else {}),
             "articles": _articles_for(name, observations),
         }
     return views
@@ -575,6 +580,9 @@ def render_detail_sections(view):
                      'このページの情報を、キノコを採ったり、調理したり、食べたりする判断には使わないでください。'
                      '毒性についての記載がなくても、安全とは限りません。</p>'
                      f'{source_html}</section>')
+    elif view.get("candidate_name") is True:
+        parts.append('<section class="knowledge-pending"><h2>候補名あり</h2>'
+                     '<p>写真のキノコは同定されていません。</p></section>')
     elif view.get("knowledge_pending") is True:
         parts.append('<section class="knowledge-pending"><h2>図鑑情報は現在整理中です</h2>'
                      '<p>キノコの図鑑や研究資料などを参考に、情報を調べています。確認できた内容から順次追加していきます。</p></section>')

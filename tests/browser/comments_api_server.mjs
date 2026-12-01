@@ -1,7 +1,7 @@
 import http from "node:http";
 import { createWorker } from "../../comments/worker.mjs";
 import { LocalD1 } from "../../comments/tests/d1.mjs";
-const db = new LocalD1(),
+const db = new LocalD1({ current: true }),
   rows = db.sql.prepare("SELECT * FROM cases ORDER BY rowid").all(),
   id = rows[0].id,
   secret = "isolated-browser-secret-".repeat(3),

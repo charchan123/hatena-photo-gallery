@@ -140,6 +140,9 @@ assert backlog_names == {r["掲載名"] for r in checked}
 assert backlog_names - new_names == {r["掲載名"] for r in review} - seen
 assert len(backlog_names - new_names) == SUMMARY["remaining_without_package"] == 28
 assert len(by_name["センニンタケ"]["legacy_scope"]) == 3
+# Evidence uses the historical snapshots above. Scope checks use the main
+# snapshot integrated for the December follow-up.
+AUDIT_DIFF_BASE = "4a2988ca1a6a7581a8651a065f45c3d443be59dd"
 assert all(f.startswith("audit/guide-manuscripts-20261128/") for f in
-           git("diff", "--name-only", SUMMARY["main"]).decode().splitlines())
+           git("diff", "--name-only", AUDIT_DIFF_BASE).decode().splitlines())
 print("PASS: 65 exact priority matches, other 24, 2 partial records, 97 revisions, 28 outstanding items and five pending decisions")

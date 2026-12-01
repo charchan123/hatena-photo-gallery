@@ -14,8 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import requests
 from bs4 import BeautifulSoup
 import main
-from comments_integration_protection import (GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
-                                             GUIDE_EXPANSION_BASE, assert_reviewed_source)
+from comments_integration_protection import (
+    CANDIDATE_BASE, COMMENT67_BASE, GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
+    GUIDE_EXPANSION_BASE, GUIDE_105_FOLLOWUP_BASE, RESEARCH_COMMENT_COPY_BASE,
+    assert_reviewed_source,
+)
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
 from records_ui import build_observation_records, generate_records_page
@@ -187,7 +190,8 @@ for p in html_files:
                                '8de52dfcc1c4d5756ea6e7a87b4fc150df2cdb1f',
                                '27be968fb371d6e7f0a552abe860ec203af04954',
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
-                               'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE}
+                               'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}
         if git('rev-parse', base).decode().strip() not in css_only_baselines:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
@@ -284,7 +288,8 @@ for p in protected:
     before_bytes = git('show', f'{base}:{p}')
     after_bytes = (repo / p).read_bytes()
     if (p in approved_copy_source_blobs
-            and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE}):
+            and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can
         # legitimately match the previous revision. The exact Git blob stays pinned.
         expected_blob = (
@@ -320,8 +325,17 @@ for p in protected:
     else:
         assert_reviewed_source(base, p, after_bytes)
     hashes[p] = hashlib.sha256(before_bytes).hexdigest()
-for p in ('portal-data.json','article-sync-snapshot.json','research-comment-cases.json'):
+for p in ('portal-data.json','article-sync-snapshot.json'):
     assert (root/'published'/p).read_bytes() == (root/'after'/p).read_bytes(), p
+comment_manifest = 'research-comment-cases.json'
+if git('rev-parse', base).decode().strip() == COMMENT67_BASE:
+    # Keep the immutable before/after visual comparison separate from the
+    # single reviewed digest transition in the generated manifest.
+    subprocess.run([sys.executable, str(repo/'audit/research-comment-case-67-20261129/verify.py'),
+                    str(root/'case-67-review')], cwd=repo, check=True)
+    assert (root/'case-67-review'/comment_manifest).read_bytes() == (root/'after'/comment_manifest).read_bytes()
+else:
+    assert (root/'published'/comment_manifest).read_bytes() == (root/'after'/comment_manifest).read_bytes()
 config = json.loads((root/'after/research-comments-config.json').read_text())
 assert config == json.loads((repo/'comments/public-config.json').read_bytes())
 assert json.loads((root/'published/research-comments-config.json').read_bytes()) in (

@@ -3,6 +3,7 @@ import hashlib
 import html
 import json
 from pathlib import Path
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,7 +12,7 @@ from research_comments import registry_digest, thread_mount
 
 def build(target=None):
     target = Path(target) if target else Path(__file__).with_name('generated')
-    registry = json.loads((ROOT/'comments/cases.json').read_text(encoding='utf-8'))
+    registry = json.loads((Path(__file__).with_name('cases.json')).read_text(encoding='utf-8'))
     manifest = json.loads(Path(__file__).with_name('manifest.json').read_text(encoding='utf-8'))
     if (manifest != {'version':1,'registry_sha256':registry_digest(registry),
                      'active_ids':sorted(r['id'] for r in registry['cases'])}):
@@ -40,4 +41,13 @@ def build(target=None):
     return target
 
 if __name__=='__main__':
+    from comments.tools.seed import verify_initial_seed, INITIAL_MIGRATIONS
+
+    verify_initial_seed()
+    initial_dir = ROOT / 'comments/.wrangler/staging-initial-migrations'
+    initial_dir.mkdir(parents=True, exist_ok=True)
+    if any(path.name not in INITIAL_MIGRATIONS for path in initial_dir.iterdir()):
+        raise ValueError('unexpected migration in the isolated staging directory')
+    for name in INITIAL_MIGRATIONS:
+        shutil.copyfile(ROOT / 'comments/migrations' / name, initial_dir / name)
     build()

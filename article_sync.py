@@ -20,12 +20,20 @@ if __name__ == "__main__":
     sys.modules["article_sync"] = sys.modules[__name__]
 
 from bs4 import BeautifulSoup
+from research_candidates import STATUS as CANDIDATE_STATUS, REASON as CANDIDATE_REASON, candidate_base, tentative_label
 
-SAFE_NEW = {"confirmed_named_mushroom", "confirmed_mushroom_identity_uncertain"}
+SAFE_NEW = {"confirmed_named_mushroom", "confirmed_mushroom_identity_uncertain", CANDIDATE_STATUS}
 HASH = re.compile(r"^[0-9a-f]{64}$")
-STATES = {"non_mushroom", "unidentified_mushroom", "named_mushroom", "conflict", "unclassified", "ambiguous"}
+STATES = {"candidate_named_mushroom", "non_mushroom", "unidentified_mushroom", "named_mushroom", "conflict", "unclassified", "ambiguous"}
 REVIEW_STATES = {"unidentified_mushroom", "conflict", "unclassified", "ambiguous"}
-REASONS = {"no_detected_label", "taxonomy_unavailable", "taxonomy_unmatched", "taxonomy_mushroom",
+CANDIDATE_REVIEW_REASONS = {
+    "candidate_scope_unclear", "candidate_not_a_name", "candidate_name_ambiguous",
+    "candidate_non_mushroom", "candidate_name_unverified", "candidate_alt_conflict",
+    "candidate_article_conflict", "candidate_source_unsupported", "candidate_duplicate_url",
+    "candidate_existing_case_or_photo", "candidate_retired_or_deleted", "candidate_image_fetch_failed",
+    "candidate_page_name_collision",
+}
+REASONS = {CANDIDATE_REASON, *CANDIDATE_REVIEW_REASONS, "no_detected_label", "taxonomy_unavailable", "taxonomy_unmatched", "taxonomy_mushroom",
            "taxonomy_non_mushroom", "taxonomy_review", "shadow_metadata_missing", "unspecified"}
 
 
@@ -104,6 +112,12 @@ def reconcile_ids(current, previous):
                         or classification.get("subject_state_status") != "accepted_subject"
                         or classification.get("classification_confidence") != "high"):
                     raise SyncError("NEW_PHOTO_CLASSIFICATION_REQUIRES_REVIEW")
+                if classification["status"] == CANDIDATE_STATUS and (
+                        classification.get("classification_reason") != CANDIDATE_REASON
+                        or not candidate_base(row["gallery_name"])
+                        or row["gallery_name"] != classification.get("detected_label")
+                        or row.get("mushroom_master_id") is not None):
+                    raise SyncError("NEW_PHOTO_CLASSIFICATION_REQUIRES_REVIEW")
                 row["observation_id"] = "obs-" + digest(
                     "hatena-photo-v2\0" + key[0] + "\0" + key[1] + "\0" + str(ordinal))
     observation_groups(result)
@@ -143,6 +157,11 @@ def inventory(article_files, metadata, shadows):
                 state = "conflict"
             elif subject == "non_mushroom":
                 state = "non_mushroom"
+            elif shadow.get("candidate_review_reason") in CANDIDATE_REVIEW_REASONS:
+                state = ("non_mushroom" if shadow["candidate_review_reason"] == "candidate_non_mushroom"
+                         else "ambiguous")
+            elif shadow.get("classification_reason") == CANDIDATE_REASON:
+                state = "candidate_named_mushroom"
             elif subject == "mushroom" and shadow.get("gallery_name") == "不明":
                 state = "unidentified_mushroom"
             elif subject == "mushroom" and shadow.get("gallery_name"):
@@ -151,7 +170,7 @@ def inventory(article_files, metadata, shadows):
                 state = "unclassified"
             else:
                 state = "ambiguous"
-            reason = shadow.get("classification_reason", "shadow_metadata_missing")
+            reason = shadow.get("candidate_review_reason") or shadow.get("classification_reason", "shadow_metadata_missing")
             images.append({"url_hash": digest(src), "ordinal": ordinal, "state": state,
                            "reason": reason if reason in REASONS else "unspecified",
                            "name_hash": digest(shadow.get("gallery_name") or ""),
@@ -378,8 +397,45 @@ class SyncRun:
             raise SyncError("EMPTY_HARVEST")
         self.article_files, self.metadata = article_files, metadata
 
+    def project_research_candidates(self, entries, shadows, taxonomy):
+        import main
+        from research_candidates import project
+        from sync_adoptions import fetch_public_image
+
+        if not any(tentative_label(row) for row in shadows):
+            return entries, shadows, {}, {}
+        if self.article_files is None:
+            raise SyncError("HARVEST_NOT_COMPLETED")
+        from sync_deletions import healthy_fetch
+
+        articles = inventory(self.article_files, self.metadata, shadows)
+        healthy_fetch(self.status["fetch_audit"], articles, self.excluded_draft_hashes)
+
+        def fetch_image(src):
+            try:
+                return main.extract_exif_from_bytes(fetch_public_image(src)) or {}
+            except SyncError:
+                return None
+
+        self.raw_research_shadows = shadows
+        projected, view, exif, audit = project(
+            entries, shadows, self.metadata, articles,
+            self.previous, self.previous_snapshot or {}, taxonomy,
+            excluded_drafts=self.excluded_draft_hashes, retirement_manifest=self.retirement.manifest,
+            adoptions=self.adoptions.manifests,
+            comment_registry=read_json(Path(__file__).parent / "comments/cases.json"),
+            verify_name=main.is_subject_label_candidate, page_filename=main.safe_filename, fetch_image=fetch_image,
+        )
+        self.candidate_audit = audit
+        self.status["research_candidate_counts"] = dict(Counter(row["decision"] for row in audit))
+        return projected, view, exif, {
+            "pre_candidate_projection_image_count": len(entries),
+            "research_candidate_projection_delta": len(projected) - len(entries),
+        }
+
     def project_names(self, portal, entries, shadows):
-        raw_articles = inventory(self.article_files, self.metadata, shadows)
+        raw_shadows = getattr(self, "raw_research_shadows", shadows)
+        raw_articles = inventory(self.article_files, self.metadata, raw_shadows)
         return self.name_migrations.project(portal, entries, raw_articles)
 
     def project_adoptions(self, portal, entries, shadows):
@@ -388,9 +444,10 @@ class SyncRun:
         phase = read_json(main.PHASE3C_PRODUCTION_STATUS_FILE)
         if phase.get("cutover_active") is not True or phase.get("validation", {}).get("valid") is not True:
             raise SyncError("ADOPTION_RAW_PHASE3C_INVALID")
-        raw_articles = inventory(self.article_files, self.metadata, shadows)
+        raw_shadows = getattr(self, "raw_research_shadows", shadows)
+        raw_articles = inventory(self.article_files, self.metadata, raw_shadows)
         from sync_adoptions import source_occurrences
-        sources = source_occurrences(self.article_files, self.metadata, shadows, raw_articles)
+        sources = source_occurrences(self.article_files, self.metadata, raw_shadows, raw_articles)
         projected, view_shadows = self.adoptions.project(portal, entries, shadows, sources)
         if phase["production_image_count"] != len(entries):
             raise SyncError("ADOPTION_RAW_PHASE3C_INVALID")
@@ -497,6 +554,12 @@ class SyncRun:
                 or status.get("build_ok") is not True or not all(flags)
                 or phase.get("production_image_count") != len(portal["observations"])):
             raise SyncError("OUTPUT_INTEGRITY_ERROR")
+        if "pre_candidate_projection_image_count" in phase:
+            before_manual = phase.get("raw_phase3c_image_count", phase["production_image_count"])
+            if (phase["hybrid_candidate_image_count"] != phase["pre_candidate_projection_image_count"]
+                    or phase["pre_candidate_projection_image_count"] + phase["research_candidate_projection_delta"]
+                    != before_manual):
+                raise SyncError("CANDIDATE_OUTPUT_COUNT_INVALID")
         if self.adoptions.manifests:
             if (phase.get("raw_phase3c_image_count", -1) + len(self.adoptions.targets) != len(portal["observations"])
                     or phase.get("manual_adoption_count") != len(self.adoptions.targets)):

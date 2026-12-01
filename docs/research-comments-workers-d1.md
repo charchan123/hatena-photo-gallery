@@ -14,7 +14,7 @@ Windows管理室の「研究室のコメント」からケース名検索、未�
 
 ## 永続IDとケース対応の承認
 
-`comments/cases.json` は現在の公開66ケースを独立取得した対応表です。各 `id` は**現在のresearch case_idそのもの**で、再採番していません。
+`comments/cases.json` は公開研究ケースを審査して登録する対応表です。初期66件の根拠は `comments/staging/cases.json` に固定しています。各 `id` は**現在のresearch case_idそのもの**で、再採番していません。
 
 - 既存 `research_ui.build_research_cases()` のID計算・同定レジストリは変更しません。
 - コメントIDのアンカーは記事の安定識別子＋写真observation_idの**完全な集合**です。名前・EXIF・画像URLでは照合しません。
@@ -25,7 +25,7 @@ Windows管理室の「研究室のコメント」からケース名検索、未�
 
 名前変更のみで、記事と全写真が完全一致することを人間が確認した場合に限り、同じ恒久IDの `render_ids` へ新しい表示IDを**追加**します。元ID・アンカーを上書きしません。統合・分割はこの単純aliasでは解決せず、別設計と明示判断が必要です。
 
-`python comments/tools/seed.py` は対応表を検証して初回seed SQLを再生成する**オフラインのツール**です。既存DBへ初回seedを再適用しないでください。稼働後のalias追加は、アンカーを変えない専用D1 migrationと新registry hashの承認が必要です。対応表変更後は公開manifest・D1 metadata・WorkerのREGISTRY_SHA256を同時に照合するまで新規投稿が停止します。
+`python comments/tools/seed.py` は対応表を検証して凍結した初期seed SQLのバイト一致を検証する**オフラインのツール**です。既存DBへ初回seedを再適用しないでください。67件目の追加は[個別の移行手順](research-comment-case-67-release.md)を参照してください。稼働後のalias追加は、アンカーを変えない専用D1 migrationと新registry hashの承認が必要です。対応表変更後は公開manifest・D1 metadata・WorkerのREGISTRY_SHA256を同時に照合するまで新規投稿が停止します。
 
 日次同期はCloudflareへ問い合わせません。生成する `research-comment-cases.json` には現在有効な承認済み恒久IDだけを入れます。Workerは投稿前にこの固定GitHub Pages URLをGETし、registry hashとactive IDを検証します。取得失敗や差異では投稿だけを停止します。研究室・写真・日次同期の生成自体をAPI障害で止めません。
 

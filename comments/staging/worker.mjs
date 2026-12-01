@@ -1,6 +1,6 @@
 // Separate entry: production never imports this module or its manifest policy.
 import { createWorker } from "../worker.mjs";
-import registry from "../cases.json" with { type: "json" };
+import registry from "./cases.json" with { type: "json" };
 import manifest from "./manifest.json" with { type: "json" };
 import { createAccessVerifier } from "./access.mjs";
 import { createRegistryChecker } from "./registry.mjs";

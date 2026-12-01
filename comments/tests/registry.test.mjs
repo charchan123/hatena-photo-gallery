@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import registry from "../cases.json" with { type: "json" };
+import registry from "../staging/cases.json" with { type: "json" };
 import manifest from "../staging/manifest.json" with { type: "json" };
 import { createRegistryChecker } from "../staging/registry.mjs";
 import { stagingFixture } from "./staging-fixture.mjs";
