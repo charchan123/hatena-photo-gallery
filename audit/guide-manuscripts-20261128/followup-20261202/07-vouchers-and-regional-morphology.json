@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "moiwa-hygrophorus-chrysodon": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=132",
+      "title": "きのこ写真＆解説 ウコンガサ Hygrophorus chrysodon",
+      "access": "specialist_secondary"
+    },
+    "kahaku-tnsf-27208": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/27208",
+      "title": "国立科学博物館 アシボソノボリリュウタケ TNS-F-27208",
+      "access": "specimen_catalogue"
+    },
+    "snet-kpm-nc0010753": {
+      "url": "https://science-net.kahaku.go.jp/search/detail?cls=collect11&pkey=134831",
+      "title": "神奈川県立生命の星・地球博物館 クロアシボソノボリリュウ KPM-NC0010753",
+      "access": "specimen_catalogue"
+    },
+    "ishikawa-helvella-atra": {
+      "url": "https://www.pref.ishikawa.lg.jp/ringyo/kinoko/data/kuroasibosonoboriryuutake.html",
+      "title": "石川県林業試験場 クロアシボソノボリリュウタケ",
+      "access": "institution_fulltext"
+    },
+    "snet-ff1000092": {
+      "url": "https://science-net.kahaku.go.jp/search/detail?cls=collect11&pkey=1428102",
+      "title": "群馬県立自然史博物館 ニカワハリタケ FF1000092",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ウコンガサ",
+      "scientific_source_name": "Hygrophorus chrysodon",
+      "fields": {
+        "features": {
+          "value": "幼菌の傘には黄色い細かな鱗片があります。成長すると鱗片が目立たなくなり、傘は白っぽく見えます。白いひだはやや疎らで、柄に沿って下がります。",
+          "source_ids": [
+            "moiwa-hygrophorus-chrysodon"
+          ],
+          "source_location": "形態記載（傘、ひだ）",
+          "evidence_status": "specialist_secondary"
+        },
+        "regional_record": {
+          "value": "北海道士別市では、2003年10月1日採集の標本が国立科学博物館に収蔵されています。",
+          "source_ids": [
+            "tns-f-65155"
+          ],
+          "source_location": "TNS-F-65155",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "北海道の採集月と観察資料の形態を個別に記録しています。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-7614de7c65c14b1b",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "82a27b8b45947f83d373081860fc92dbffec076ff0cd81f9180f3ca19817ff3a",
+      "previous_field_revisions": {
+        "features": null,
+        "regional_record": null
+      },
+      "revision_sha256": "84989edbaee2ae753bf5ee9255f84ee5f050aa036a772fbc693aa4c4fd27409b"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "scientific_source_name": "Helvella elastica",
+      "fields": {
+        "regional_record": {
+          "value": "国立科学博物館には、Helvella elastica として登録された1992年11月の石川県産標本があります。",
+          "source_ids": [
+            "kahaku-tnsf-27208"
+          ],
+          "source_location": "TNS-F-27208",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "台帳の和名はアシボソノボリリュウタケです。国内の旧同定標本に現行の狭義学名を適用するには、形態・配列による再同定が必要です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4",
+      "previous_field_revisions": {
+        "regional_record": "8c1b06e5dbac1882326e87d2577062ecd1a949a57a495cf031eba077c2873245"
+      },
+      "revision_sha256": "c6c256d44ae862048b23fa609f29c42c17034c1e0fcd364287519901c56f10e8"
+    },
+    {
+      "gallery_name": "クロアシボソノボリリュウ",
+      "scientific_source_name": "Helvella atra",
+      "fields": {
+        "regional_record": {
+          "value": "神奈川県立生命の星・地球博物館の台帳には、Helvella atra 名義で2002年10月26日の標本記録があります。",
+          "source_ids": [
+            "snet-kpm-nc0010753"
+          ],
+          "source_location": "KPM-NC0010753（S-Net 134831）",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "博物館標本の旧同定です。現行分類への確認は保留します。石川県図鑑の項目は食毒を不明と記載しています。",
+      "status": "scope_hold",
+      "food_evidence": [
+        {
+          "category": "unknown_in_source",
+          "source_ids": [
+            "ishikawa-helvella-atra"
+          ],
+          "source_location": "食毒欄",
+          "note": "資料中で不明。分類改訂後の狭義種へ適用する根拠も別途必要です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-ed2e6cc401703e81",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "459b9a1b76faf3ccc947d7e7679dd5a72443de4b3777ca610c570c7a2b160adf",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "3f6fc2433f60fa5b19bcd3c041cfcbd9994a7ad4feece14a722ec83f68702d1d"
+    },
+    {
+      "gallery_name": "ニカワハリタケ",
+      "scientific_source_name": "Pseudohydnum gelatinosum",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県立自然史博物館の標本目録には、花咲武尊牧場で1999年9月17日に記録された材料があります。",
+          "source_ids": [
+            "snet-ff1000092"
+          ],
+          "source_location": "FF1000092（S-Net 1428102）",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "Pseudohydnum gelatinosum の旧同定です。近年区別された種への対応や掲載写真の学名は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-f61ff32e05ce86e8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "f430a991484579604a16e09d75b87aae170bf259b5f5acfd2c1d4760c5d203ca"
+    }
+  ]
+}
