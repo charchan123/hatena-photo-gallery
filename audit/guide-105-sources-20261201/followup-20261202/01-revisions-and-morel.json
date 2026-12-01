@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "sato-hattori-2015": {
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0128184",
+      "title": "Sato & Hattori (2015) New Species of Boletellus Section Boletellus, PLoS ONE 10:e0128184",
+      "access": "査読原著本文",
+      "doi": "10.1371/journal.pone.0128184"
+    },
+    "auricularia-japan-2018": {
+      "url": "https://www.jstage.jst.go.jp/article/jjom/59/1/59_jjom.H30-02/_article/-char/ja",
+      "title": "日本産キクラゲ・アラゲキクラゲの分子系統と形態比較による分類学的検討、日本菌学会会報59",
+      "access": "査読原著PDF本文も取得",
+      "doi": "10.18962/jjom.jjom.H30-02"
+    },
+    "kahaku-auricularia-reexamination": {
+      "url": "https://sites.google.com/site/ornithomyces/gyoseki/taxonomic-reexamination-of-auricularia-specimens",
+      "title": "国立科学博物館収蔵 Auricularia 属の標本再検討",
+      "access": "機関掲載の研究概要"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キクバナイグチ",
+      "scientific_source_name": "Boletellus emodensis",
+      "fields": {
+        "similarity": {
+          "value": "国内の分類研究では、従来広い意味でキクバナイグチとされてきた標本から、傘の鱗片の間に鮮黄色の肉が見える種や、柄の上部が淡色の種が区別されています。",
+          "source_ids": [
+            "sato-hattori-2015"
+          ],
+          "source_location": "Taxonomy と Discussion、Fig. 1・5",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        },
+        "habitat_evidence": {
+          "value": "分類研究の狭義種はシイ類と常緑のナラ類の混交林で、地上のほか切り株や朽ち木にも発生が記録されています。",
+          "source_ids": [
+            "sato-hattori-2015"
+          ],
+          "source_location": "Taxonomy: B. emodensis の Habitat",
+          "evidence_status": "full_text",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "朽ち木上の発生と木材腐朽を区別します。論文では狭義種の菌根を推定とし、公開写真19枚の狭義種への対応は個別に確認します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kikubanaiguchi",
+      "published_scientific_name": null,
+      "revision_sha256": "afa39eb58b2cd205b552651a3d5f482ec3d297045f5afb518735bb096a762f02"
+    },
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "fields": {
+        "similarity": {
+          "value": "日本産の研究では、白い子実体をつくるドクツルタケと近縁2種を比較対象とし、形態観察と分子系統解析を組み合わせています。",
+          "source_ids": [
+            "kasuyavirosa"
+          ],
+          "source_location": "日本菌学会第64回大会、同発表要旨",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "taxonomic_comparison"
+        }
+      },
+      "scope_notes": "大会要旨の範囲。白い外見での種確定や旧広義名の生態・症例の移し替えは保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "revision_sha256": "5ff805789afbe4c9027482835ffb55775423801e1a289a640c6406eefd88d292"
+    },
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia polytricha",
+      "fields": {
+        "taxon_evidence": {
+          "value": "国内の旧名義標本・菌株を調べた研究では、A. polytricha とされていた資料を含む26試料が A. cornea と同定されました。",
+          "source_ids": [
+            "auricularia-japan-2018"
+          ],
+          "source_location": "本文の標本・菌株比較、結果／摘要",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        },
+        "similarity": {
+          "value": "標本の再同定では背面の毛や子実体内部の髄層、胞子などの形態が調べられています。",
+          "source_ids": [
+            "kahaku-auricularia-reexamination"
+          ],
+          "source_location": "科博標本の再検討、結果",
+          "evidence_status": "institutional_research_summary"
+        }
+      },
+      "scope_notes": "比較した試料の結果です。公開写真と旧名義の地域記録をまとめて改名する根拠には使用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "revision_sha256": "1b5a6c7a4a075e02c6cf5800ddf36e5b50d07fcdc5c3b2e521e52c73987a7551"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus cibarius",
+      "fields": {
+        "taxonomy_note": {
+          "value": "日本産の分類研究では、欧州産アンズタケと同じ系統に入る北海道の標本と、本州から琉球で採集され別種として記載された C. anzutake が区別されています。",
+          "source_ids": [
+            "yamashina-ogawa2018"
+          ],
+          "source_location": "Results と Taxonomy、C. anzutake",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        },
+        "similarity": {
+          "value": "研究では両種はよく似ており、形態と複数の遺伝子の比較で区別しています。",
+          "source_ids": [
+            "yamashina-ogawa2018"
+          ],
+          "source_location": "Results、形態・rDNA／tef-1 系統比較",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        }
+      },
+      "scope_notes": "日本産・旧学名の範囲を分けて確認します。個々の写真と菌根・食毒資料への適用は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "revision_sha256": "a0619f1bc45f62055075dff1c07b1580a53b5a83f8fa8dee7c2d4a93f561d62d"
+    },
+    {
+      "gallery_name": "ヒロメノトガリアミガサタケ",
+      "scientific_source_name": "Morchella nipponensis",
+      "fields": {
+        "features": {
+          "value": "原記載の子実体は高さ15〜23cmが中心で、大きいものは30cmに達しました。傘は細長く、縦長で底の浅いくぼみが並び、成熟した柄には褐色の細かな粒が目立ちます。",
+          "source_ids": [
+            "mycoscience-nipponensis"
+          ],
+          "source_location": "Mycoscience 63 p.285、Fig. 3、種記載",
+          "evidence_status": "full_text"
+        },
+        "habitat": {
+          "value": "国内の記載には、標高約500〜1,000mの山地でクロベの下に発生した記録があります。",
+          "source_ids": [
+            "mycoscience-nipponensis"
+          ],
+          "source_location": "p.286 Habitat and distribution",
+          "evidence_status": "full_text",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "クロベは発生場所にあった樹木です。栄養様式や菌根形成は引き続き保留します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hiromenotogariamigasatake",
+      "published_scientific_name": "Morchella nipponensis",
+      "revision_sha256": "821592d2de7163a5c8495ecbd0906e99faeadc27165b327053a3afd7d3b62e60"
+    }
+  ]
+}
