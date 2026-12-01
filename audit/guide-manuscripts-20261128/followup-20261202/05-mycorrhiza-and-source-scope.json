@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "yamada-jjom-2003": {
+      "url": "https://www.jstage.jst.go.jp/article/jjom/44/1/44_jjom.H14-09/_pdf",
+      "title": "山田明義（2003）外生菌根菌の総合的研究、日本菌学会会報 44、pp.8–17",
+      "access": "author_fulltext",
+      "doi": "10.18962/jjom.H14-09"
+    },
+    "ishikawa-clavaria-zollingeri": {
+      "url": "https://www.pref.ishikawa.lg.jp/ringyo/kinoko/data/murasakihoukitake.html",
+      "title": "石川県林業試験場 いしかわ きのこ図鑑 ムラサキホウキタケ",
+      "access": "institution_fulltext"
+    },
+    "if-boletus-rhodocarpus-474706": {
+      "url": "https://www.indexfungorum.org/Names/NamesRecord.asp?RecordID=474706",
+      "title": "Index Fungorum Boletus rhodocarpus、記録474706",
+      "access": "nomenclatural_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ニオイコベニタケ",
+      "scientific_source_name": "Russula mariae",
+      "fields": {
+        "ecology": {
+          "value": "山田の研究では、ニオイコベニタケの菌株がアカマツの根に外生菌根を形成することを、室内で確かめています。",
+          "source_ids": [
+            "yamada-jjom-2003"
+          ],
+          "source_location": "pp.9–10「アカマツにおける外生菌根の研究」、図2",
+          "evidence_status": "author_fulltext",
+          "evidence_kind": "experimental_mycorrhiza"
+        }
+      },
+      "scope_notes": "実験対象はアカマツです。他樹種との共生や掲載個体の宿主は、この試験からは判断できません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-2baf9977a1218c63",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "51f5710f98fe004302028d97d50be527df74b4cb96b9b9f12d6d05358f9ed37c",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "ca07deee82c92c40b21e80c607f1125675f606ba212ed4e6c7ff892cfdc703b7"
+    },
+    {
+      "gallery_name": "シロハツ",
+      "scientific_source_name": "Russula delica",
+      "fields": {
+        "ecology_evidence": {
+          "value": "山田は、シロハツの名で扱った材料について、アカマツ外生菌根研究に関連して菌根を記載したと報告しています。",
+          "source_ids": [
+            "yamada-jjom-2003"
+          ],
+          "source_location": "p.9「アカマツにおける外生菌根の研究」、文献 Yamada 1998b",
+          "evidence_status": "author_fulltext",
+          "evidence_kind": "author_review_of_root_description"
+        }
+      },
+      "scope_notes": "研究者の総説を確認しました。1998年の菌根記載と国内の狭義種への対応を確認してから表示欄を判断します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "23505f917556a693145c35ba47bbf44e86249ad591df6d96f7cfb4ca118266a3"
+    },
+    {
+      "gallery_name": "ムラサキホウキタケ",
+      "scientific_source_name": "Clavaria zollingerii",
+      "fields": {
+        "features": {
+          "value": "枝分かれを数回繰り返し、全体が小さな樹木のような形になります。",
+          "source_ids": [
+            "ishikawa-clavaria-zollingeri"
+          ],
+          "source_location": "形態の備考",
+          "evidence_status": "institution_fulltext"
+        },
+        "habitat": {
+          "value": "石川県林業試験場の図鑑では、林内に発生するとされています。",
+          "source_ids": [
+            "ishikawa-clavaria-zollingeri"
+          ],
+          "source_location": "発生場所",
+          "evidence_status": "institution_fulltext"
+        }
+      },
+      "scope_notes": "石川県の図鑑は学名を Clavaria zollingerii と表記しています。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "ishikawa-clavaria-zollingeri"
+          ],
+          "source_location": "食毒欄",
+          "note": "県の図鑑に食用区分の記載があります。原稿の食毒区分は審査待ちです。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-a05409dfb327f5bc",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c1e2b6debe7e2df9f847ac9e285202d39d8a2fab424a6cd98f138f30a392d119",
+      "previous_field_revisions": {
+        "features": null,
+        "habitat": null
+      },
+      "revision_sha256": "488873a4e5ead1ec85cca6b7ebfacc441183ec1af490a39155bcfd64ef184959"
+    },
+    {
+      "gallery_name": "コゲエノヘラタケ",
+      "scientific_source_name": "Spathularia velutipes",
+      "fields": {
+        "similar_species": {
+          "value": "ヘラタケと似た形ですが、石川県の資料では、柄を覆う短い毛と暗色でしわのある頭部を違いとして挙げています。",
+          "source_ids": [
+            "appendix-a57f007e081cbf"
+          ],
+          "source_location": "p.1「コゲエノヘラタケ」",
+          "evidence_status": "institution_fulltext"
+        },
+        "habitat": {
+          "value": "石川県の資料では、ブナ帯の林床に発生するとされています。",
+          "source_ids": [
+            "appendix-a57f007e081cbf"
+          ],
+          "source_location": "p.1「コゲエノヘラタケ」",
+          "evidence_status": "institution_fulltext"
+        }
+      },
+      "scope_notes": "資料は石川県の記録に基づきます。発生基質や栄養様式の直接試験は確認中です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "unknown_in_source",
+          "source_ids": [
+            "appendix-a57f007e081cbf"
+          ],
+          "source_location": "p.1 食毒の記載",
+          "note": "資料では食毒を不明としています。食用・不食・毒性の確認数には加えません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-f795fa1b05035eb2",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "472a0d177af5a350739d8c9279fa510b5ff26fbef7ba81d47ef56a0bf1c1fad5",
+      "previous_field_revisions": {
+        "similar_species": null,
+        "habitat": "472a0d177af5a350739d8c9279fa510b5ff26fbef7ba81d47ef56a0bf1c1fad5"
+      },
+      "revision_sha256": "c606b95341aa105a62db5cf1083f2171b9ab62daf03a6cd9adf849a19cadfebf"
+    },
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "scientific_source_name": "Boletus rhodocarpus",
+      "fields": {
+        "type_record": {
+          "value": "Index Fungorum の原記載書誌には、正基準標本 KPM NC0007127 が記録されています。日本のコメツガとシラビソが優占する高地林の地上が採集環境として挙げられています。",
+          "source_ids": [
+            "if-boletus-rhodocarpus-474706"
+          ],
+          "source_location": "記録474706 Typification Details、Host-Substratum/Locality",
+          "evidence_status": "nomenclatural_catalogue"
+        }
+      },
+      "scope_notes": "原記載本文の形態記載は未取得です。標本の森林構成から菌根の宿主は確定しません。",
+      "status": "source_unavailable",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "previous_field_revisions": {
+        "type_record": null
+      },
+      "revision_sha256": "8f7e7a603668197e089b6382e0b867dc511b7c8275c86e9996cb897117ff7be0"
+    }
+  ]
+}
