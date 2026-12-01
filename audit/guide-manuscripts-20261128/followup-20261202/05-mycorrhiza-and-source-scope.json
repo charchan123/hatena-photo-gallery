@@ -3,7 +3,7 @@
   "sources": {
     "yamada-jjom-2003": {
       "url": "https://www.jstage.jst.go.jp/article/jjom/44/1/44_jjom.H14-09/_pdf",
-      "title": "山田明義（2003）外生菌根菌の総合的研究、日本菌学会会報 44、pp.8–17",
+      "title": "山田明義（2003）アカマツ林における外生菌根菌の生態と菌根形態に関する研究、および菌根性きのこ類の人工増殖に関する総合的研究、日本菌学会会報 44:9–18",
       "access": "author_fulltext",
       "doi": "10.18962/jjom.H14-09"
     },
@@ -28,7 +28,7 @@
           "source_ids": [
             "yamada-jjom-2003"
           ],
-          "source_location": "pp.9–10「アカマツにおける外生菌根の研究」、図2",
+          "source_location": "pp.10–11「アカマツにおける外生菌根の研究」、図2",
           "evidence_status": "author_fulltext",
           "evidence_kind": "experimental_mycorrhiza"
         }
@@ -41,7 +41,7 @@
       "previous_field_revisions": {
         "ecology": null
       },
-      "revision_sha256": "ca07deee82c92c40b21e80c607f1125675f606ba212ed4e6c7ff892cfdc703b7"
+      "revision_sha256": "7386e5ff5f0170fc18fcfd7f38e62d7416944a6567afb26b35606c5df13abdd8"
     },
     {
       "gallery_name": "シロハツ",
@@ -52,12 +52,12 @@
           "source_ids": [
             "yamada-jjom-2003"
           ],
-          "source_location": "p.9「アカマツにおける外生菌根の研究」、文献 Yamada 1998b",
+          "source_location": "p.10「アカマツにおける外生菌根の研究」",
           "evidence_status": "author_fulltext",
           "evidence_kind": "author_review_of_root_description"
         }
       },
-      "scope_notes": "研究者の総説を確認しました。1998年の菌根記載と国内の狭義種への対応を確認してから表示欄を判断します。",
+      "scope_notes": "研究者本人の総説を確認しました。1996年のアカマツを扱った原著と、別に1998年のシラカンバを扱った記載があり、個別の根試料と現行の分類範囲の照合を保留します。",
       "status": "scope_hold",
       "candidate_id": "guide-review-4893fb7b83b5aa19",
       "original_scope": "new-from-34",
@@ -65,7 +65,7 @@
       "previous_field_revisions": {
         "ecology_evidence": null
       },
-      "revision_sha256": "23505f917556a693145c35ba47bbf44e86249ad591df6d96f7cfb4ca118266a3"
+      "revision_sha256": "1907928a07cb39d98dc4247b68d91a07742e88e43fde72a2a1abae690ee425b0"
     },
     {
       "gallery_name": "ムラサキホウキタケ",
