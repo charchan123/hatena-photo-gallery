@@ -95,16 +95,16 @@
       "status": "scope_hold",
       "fields": {
         "ecology_evidence": {
-          "value": "東京都青梅市の調査では、Tricholoma ustale 名義で土壌試料に由来する根端から記録されています。",
+          "value": "東京都青梅市の調査では、Tricholoma ustale 名義の子実体から配列が得られています。",
           "source_ids": [
             "shirakawa2022-ome"
           ],
-          "source_location": "表2 p.358、LC667126、比較配列 LC574895。S・Q・P欄は空。",
+          "source_location": "表2 p.358、LC667126、比較配列 LC574895。S欄のみ。",
           "evidence_status": "original_full_text"
         }
       },
-      "scope": "直接の根端記録ですが、旧広義のカキシメジと対象分類群の対応、登録された比較配列の再同定を先に確認します。",
-      "revision_sha256": "a09e7ff9f6baea3af8c6cd6d6c6d6fab6ec90b66e4960a7f6fbc66ef19410bd2"
+      "scope": "根端の記録はありません。旧広義のカキシメジと対象分類群の対応、比較配列の再同定を確認します。",
+      "revision_sha256": "9a1e36531b78577dff41345e5f80e853a627b39d0156713dcf41eed9451f27d5"
     }
   ]
 }
