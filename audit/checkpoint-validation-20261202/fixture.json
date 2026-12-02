@@ -1,0 +1,32 @@
+{
+  "purpose": "Synthetic recovery fixture; keep outside production and guide PRs",
+  "destination_pr": 194,
+  "base_head": "b696b21979bf60344e8a237250008a72a77a277b",
+  "checkpoint_branch": "checkpoint/guide-enrichment",
+  "manuscript": {
+    "id": "checkpoint-fixture-001",
+    "text": "検証用の原稿です。",
+    "applies_to_revision_sha256": "b696b21979bf60344e8a237250008a72a77a277b",
+    "approval": "test_only"
+  },
+  "sources": [
+    {
+      "id": "synthetic-source-001",
+      "title": "架空の出典（検証用）",
+      "locator": "1頁"
+    }
+  ],
+  "completed": [
+    "原稿と出典の保存"
+  ],
+  "held": [
+    {
+      "item": "検証用保留",
+      "reason": "適用範囲の照合待ち"
+    }
+  ],
+  "remaining": [
+    "基準HEAD照合",
+    "検証用統合の確認"
+  ]
+}
