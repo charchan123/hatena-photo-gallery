@@ -59,7 +59,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.58, No.100の直前の属見出し",
+          "source_location": "p.59, No.100の直前の属見出し",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         },
@@ -68,7 +68,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.58, No.100, HYNK25084・25603",
+          "source_location": "p.59, No.100, HYNK25084・25603",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         },
@@ -77,7 +77,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.58, No.100, HYNK25084・25603",
+          "source_location": "p.59, No.100, HYNK25084・25603",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         }
@@ -92,7 +92,7 @@
         "habitat_detail": "2ee158c85bcf02a582019ffe1229f486cef0e3db1f6cd980c8d436f28baa060f",
         "regional_season": null
       },
-      "revision_sha256": "5e1543bfa6ee078f9b33682e05fb7be48ee5c663ae9b9065a9082e8423d0087d"
+      "revision_sha256": "c7d1abd900e98b31bbeef8e2c1804af8eb43bcc8a36d9f7c32509c39ae51bcce"
     },
     {
       "gallery_name": "ニカワホウキタケ",
@@ -137,7 +137,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.56, No.86, HYNK25633 (LC912554)・HYNK25746",
+          "source_location": "p.57, No.86, HYNK25633 (LC912554)・HYNK25746",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         },
@@ -146,7 +146,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.56, No.86, HYNK25633・25746",
+          "source_location": "p.57, No.86, HYNK25633・25746",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         }
@@ -160,7 +160,7 @@
         "habitat_detail": null,
         "regional_season": null
       },
-      "revision_sha256": "66622db80e07fd6f02a5ae50c9a1e7e7185ddae08008a2296a62262d2d0e7c8f"
+      "revision_sha256": "959cf428fd5fc1389b28ce6134c42d8403e5be28d2928168c4560373df7238d7"
     },
     {
       "gallery_name": "モリノカレバタケ",
