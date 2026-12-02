@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-03",
+  "round": 6,
+  "draft_pr": 188,
+  "base_draft_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "previous_checkpoint_sha": "92a2e4dac8a06bdc5b9c49fcde3eef5f3d775d7c",
+  "resume": {
+    "done": "国内の樗谿公園採集品、標本、菌株番号、基質を照合。旧名の範囲も限定。",
+    "next": "TUFC 101662・NaK20190403-03・TUMH 63657のいずれかを明示した腐朽試験の材料表を探索する。旧名義の白山902–1は収蔵ラベルと形質照合を優先。"
+  },
+  "sources": {
+    "tufc-mycena-stipata-101662": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=101662",
+      "title": "鳥取大学 TUFC 101662、TUMH 63657、NaK20190403-03",
+      "access": "culture_catalogue"
+    },
+    "indexfungorum-mycena-stipata-135104": {
+      "url": "https://www.indexfungorum.org/names/namesrecord.asp?RecordID=135104",
+      "title": "Index Fungorum 135104, Mycena stipata（1987）",
+      "access": "nomenclature_record"
+    },
+    "ikeda-hakusan-alcalina": {
+      "url": "https://www.pref.ishikawa.lg.jp/hakusan/publish/report/documents/report10-4.pdf",
+      "title": "池田良幸『白山のハラタケ目のキノコ』石川県白山自然保護センター研究報告 第10集",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アクニオイタケ",
+      "scientific_source_name": "Mycena stipata; M. alcalina sensu auct.",
+      "status": "display_candidate",
+      "resolution": "B",
+      "scope_notes": "国内の現行名で子実体と菌株を結び付けられました。分離源は担子胞子で、腐朽枝は子実体の発生基質です。公開菌株台帳の文献欄は空欄で、TUFC 101662を用いた材の質量減少・分解試験は未確認です。旧名義の採集記録は別に扱い、腐朽能力の記述は保留します。",
+      "fields": {
+        "habitat_detail": {
+          "value": "鳥取市・樗谿公園では、2019年4月3日にアカマツの腐朽枝上で採集された標本TUMH 63657があり、そこから得た担子胞子の菌株がTUFC 101662として保存されています。",
+          "source_ids": [
+            "tufc-mycena-stipata-101662"
+          ],
+          "source_location": "TUFC 101662 来歴・分離源・採集地・標本情報 NaK20190403-03",
+          "evidence_status": "culture_catalogue",
+          "evidence_kind": "voucher_and_culture_with_fruiting_substrate"
+        },
+        "research_name_scope": {
+          "value": "Index FungorumはMycena stipataの成立根拠をKühner（1938）のM. alcalinaという扱いに限定しています。白山の旧名義M. alcalinaの採集番号902–1はスギ林内の切株の記録で、現行種への再同定には標本の照合が必要です。",
+          "source_ids": [
+            "indexfungorum-mycena-stipata-135104",
+            "ikeda-hakusan-alcalina"
+          ],
+          "source_location": "Index Fungorum Editorial comment、池田の目録 No.26・採集番号902–1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_name_concept"
+        }
+      },
+      "previous_field_revisions": {
+        "habitat_detail": "bd1b465ed3f90d73a0cf3fa0ff414ad0c5a5edc934556aa936c0b729ea9110f4",
+        "research_name_scope": null
+      },
+      "candidate_id": "guide-review-54701aafe6166775",
+      "applies_to_revision_sha256": "53825d1534b802ec5b34393db49cf3ab99508d99d7ac03f6ffccb7cf843798a6",
+      "original_scope": "priority65",
+      "revision_sha256": "ce7d20cad552e7f6e7c745888f43f2665f2cb4e04de371330a3c845de306897e"
+    }
+  ]
+}
