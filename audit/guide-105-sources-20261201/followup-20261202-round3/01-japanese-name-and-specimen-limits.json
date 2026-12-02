@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "ota-armillaria-1998": {
+      "url": "https://www.apsnet.org/publications/plantdisease/1998/May/Pages/82_5_537.aspx",
+      "title": "Ota et al. (1998), Biological Species of Armillaria in Japan, Plant Disease 82:537–543",
+      "access": "author_abstract",
+      "doi": "10.1094/PDIS.1998.82.5.537"
+    },
+    "hokkaido-entoloma-2019": {
+      "url": "https://www.jstage.jst.go.jp/article/shokueishi/60/5/60_144/_pdf",
+      "title": "食品衛生学雑誌 60巻5号（2019）144–150、北海道産クサウラベニタケ近縁群、表1",
+      "access": "primary_fulltext",
+      "doi": "10.3358/shokueishi.60.144"
+    },
+    "yang-doi-amanita-1999": {
+      "url": "https://www.kahaku.go.jp/research/publication/botany/download/25-3/Yang_Doi1999_B25_3_107-130.pdf",
+      "title": "Yang & Doi (1999), A Contribution to the Knowledge of Amanitae (Amanitaceae, Agaricales) in Japan, Bull. Natn. Sci. Mus. Tokyo Ser. B 25:107–130",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ナラタケ",
+      "scientific_source_name": "Armillaria spp.",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "日本産のナラタケ属を比較した研究は、交配試験で10のグループを区別し、7グループを既知種に対応させています。",
+          "source_ids": [
+            "ota-armillaria-1998"
+          ],
+          "source_location": "著者要旨、pp.537–543",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "mating_compatibility"
+        }
+      },
+      "scope_notes": "掲載学名の旧称を狭義の Armillaria mellea に一律に対応させる根拠には使えません。本文の分離株表と写真の採集根拠を次に照合します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "naratake",
+      "published_scientific_name": "Armillariella mellea",
+      "applies_to_revision_sha256": "fb218dfe5260db3ab33ee24cbaa63e6aab92cd71060e6e0eecf096c478c6c687",
+      "previous_field_revisions": {
+        "taxonomy_comparison": null
+      },
+      "revision_sha256": "c17c13733feba05834e906009282582134bca34127669d9f0de108edcdc44003"
+    },
+    {
+      "gallery_name": "クサウラベニタケ",
+      "scientific_source_name": "Entoloma rhodopolium sensu lato",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "北海道の調査では、クサウラベニタケ名義で収集した材料から Entoloma eminens と、既知種と一致しない材料が報告されています。",
+          "source_ids": [
+            "hokkaido-entoloma-2019"
+          ],
+          "source_location": "pp.146–147 表1、考察",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "sequence_based_reidentification"
+        }
+      },
+      "scope_notes": "北海道の標本結果です。他地域の中毒記録や写真に割り当てず、表1の標本と本州の分類改訂で使われた参照材料を照合します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kusaurabenitake",
+      "published_scientific_name": "Entoloma rhodopolium",
+      "applies_to_revision_sha256": "0ce237fc6e053e173b18acf1fbd32c89f855425b46b276f455a8190b767e82de",
+      "previous_field_revisions": {
+        "taxonomy_comparison": null
+      },
+      "revision_sha256": "85e3e83ec584f522955d01fd18fd4cd83bee7c7dc836e60afc025812c8e708a1"
+    },
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa sensu lato",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "日本産の白いテングタケ類を扱った国立科学博物館の報告には、シロタマゴテングタケ近縁群の標本と、欧州産の Amanita virosa との形態比較が掲載されています。",
+          "source_ids": [
+            "yang-doi-amanita-1999"
+          ],
+          "source_location": "pp.127–128、A. subjunquillea var. alba、TNS-F-237599・237594・237748",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "comparative_vouchers"
+        }
+      },
+      "scope_notes": "論文掲載名は A. subjunquillea var. alba です。旧同定の可能性を検討する材料で、掲載写真の学名・食毒区分は人間による確認が必要です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "5ff805789afbe4c9027482835ffb55775423801e1a289a640c6406eefd88d292",
+      "previous_field_revisions": {
+        "taxonomy_comparison": null
+      },
+      "revision_sha256": "288f20ec0307ff9588c2d57ae2cefdf16b6e5134bd46961574e3966125b76276"
+    }
+  ]
+}
