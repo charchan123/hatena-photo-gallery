@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 194,
+  "base_draft_sha": "e24e7a9521ea30cb706d83f53417cf66a7c79616",
+  "previous_checkpoint_sha": "e24e7a9521ea30cb706d83f53417cf66a7c79616",
+  "resume": {
+    "completed": "房総のむらの収蔵標本を公開対象5種に照合した。",
+    "next": "採集記録と区別して分類改訂本文、多数種の菌根・腐朽試験と照合する。"
+  },
+  "sources": {
+    "fukiharu-boso-fungi-2022": {
+      "url": "https://www.chiba-muse.or.jp/NATURAL/files/1650350389217/simple/Journal_16-1_5fukiharu.pdf",
+      "title": "吹春俊光ほか（2022）県立房総のむらの大型菌類相．千葉中央博研究報告16(1):23–47",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ハチノスタケ",
+      "scientific_source_name": "Neofavolus alveolaris",
+      "fields": {
+        "regional_season": {
+          "value": "房総のむらでは、2020年11月4日に標本が採集されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.43, No.258, CBM-FB 45196",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "目録の組合せ名は公開台帳の Polyporus alveolaris に対応。6月・9月・10月の目撃は別に掲載されています。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hatinosutake",
+      "published_scientific_name": "Polyporus alveolaris",
+      "applies_to_revision_sha256": "e7f4273eb9fc94f7a506eb690818d2fdc6158b91da9efb91e441c6b39676cfe2",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "711157524748d6f8c4f03e437ac00ef39904b53f58374e804cacb331e6cf9e4d"
+    },
+    {
+      "gallery_name": "アシナガイグチ",
+      "scientific_source_name": "Boletellus elatus",
+      "fields": {
+        "regional_season": {
+          "value": "房総のむらでは、2005年9月17日にアシナガイグチの標本が採集されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.38, No.164, CBM-FB 35821",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "和名と標本にひもづく学名を示します。公開学名の追加判断は保留です。",
+      "status": "display_candidate",
+      "mushroom_master_id": "asinagaiguti",
+      "published_scientific_name": null,
+      "applies_to_revision_sha256": "24c2b523f88f3722c1437effc91f5c89c75b8d160230ececc7445bc517a22d82",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "077c72c32024a7f278909ebe04778d04dd6ca5cf619e5ec446dfab38193881bd"
+    },
+    {
+      "gallery_name": "キニガイグチ",
+      "scientific_source_name": "Tylopilus balloui sensu Fukiharu et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらでこの学名により登録された標本には、7月と9月の資料があります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.39, No.186, CBM-FB 34827・37249・39726",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "目録の綴りは balloui。広域名義の日本産材料として扱い、狭義種の季節欄は保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kinigaiguchi",
+      "published_scientific_name": "Tylopilus ballouii (Peck) Sing.",
+      "applies_to_revision_sha256": "bc0d187afac59606e77b6bb1bae6d63190435698556bfa487a2cc95516771ad6",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "cdeb1628e6c6473508f59be7da14ce85673cba4956e1f4b9cdfd326703829c74"
+    },
+    {
+      "gallery_name": "ツチグリ",
+      "scientific_source_name": "Astraeus ryoocheoninii",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらの目録では、ツチグリを A. ryoocheoninii として扱い、糟谷氏が同定した複数の標本を示しています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.39, No.188, CBM-FB 24609・9275・24655",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "公開の A. hygrometricus 名義の資料と分けます。掲載写真への割当は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tutiguri",
+      "published_scientific_name": "Astraeus hygrometricus",
+      "applies_to_revision_sha256": "908f0107843c22adebc2a82016c38b7b07e3ca18f18f4461ffad7107c246b72b",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "7983fbe5728146f25b11d65567e690c0fe9fa821d2458344d38cd655851e2d5a"
+    },
+    {
+      "gallery_name": "キクバナイグチ",
+      "scientific_source_name": "Boletellus emodensis sensu lato",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらの目録で、2018年7月5日採集の標本がキクバナイグチ広義として記録されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.38, No.165, CBM-FB 43770",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "原典が明示した広義の記録です。タイプ系統を確認するまで、現在の狭義名への適用は保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kikubanaiguchi",
+      "published_scientific_name": "Boletellus emodensis (Berkeley) Singer",
+      "applies_to_revision_sha256": "c7df6dc961171b816e2bda983a5408fdd6118f0740c09f99be0f717af6ef6cc0",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "a8c4cad37533388ebd9f0d4e7f9c1ec45449a6244daaadfd1c955ac47dfdfcea"
+    }
+  ]
+}
