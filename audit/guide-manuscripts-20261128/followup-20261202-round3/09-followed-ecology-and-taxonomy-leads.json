@@ -82,27 +82,17 @@
           "source_location": "丹沢大山の標本台帳、調査番号445、標本20050628117",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_habitat_observation"
-        },
-        "season": {
-          "value": "神奈川県の丹沢調査には6月下旬の採集例があります。",
-          "source_ids": [
-            "env-c2005"
-          ],
-          "source_location": "20050628117、採集日欄",
-          "evidence_status": "survey_fulltext",
-          "evidence_kind": "regional_collection_month"
         }
       },
-      "scope_notes": "自然林は採集環境です。発生基質や全国の一般的な発生期を示す資料とは区別します。",
+      "scope_notes": "自然林は採集環境です。台帳の標本番号では日付を推定せず、採集日が明記された資料を次に確認します。",
       "status": "display_candidate",
       "candidate_id": "guide-review-fb97985f2430f1a4",
       "original_scope": "new-from-34",
       "applies_to_revision_sha256": "3f707ac719962f682c182eb0b594116b36730de6749a75a0bc1f8fa095fff8c8",
       "previous_field_revisions": {
-        "habitat": null,
-        "season": null
+        "habitat": null
       },
-      "revision_sha256": "9e28fc774f1ff3662e5bcf153ebc53d12e8ff24f5b0d911fbdf803beabe7f8e7"
+      "revision_sha256": "5ec2e2a47b46cad20a7a535dfcdb3502f4cf4039f4cb34c5cd5c1b1611470d27"
     },
     {
       "gallery_name": "ムラサキホウキタケ",
