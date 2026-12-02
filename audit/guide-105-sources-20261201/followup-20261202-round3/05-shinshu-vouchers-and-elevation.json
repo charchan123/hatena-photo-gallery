@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Ampulloclitocybe clavipes",
+      "fields": {
+        "habitat": {
+          "value": "長野県菅平高原ではアカマツの落葉由来の菌株があります。中央アルプスでは、標高約1,500 mのカラマツ林の地上から子実体が採集されています。",
+          "source_ids": [
+            "nbrc-hotei-104524",
+            "calostoma"
+          ],
+          "source_location": "NBRC 104524、樋熊ほかp.36、HYNK029・HYNK149",
+          "evidence_status": "mixed_document_and_specimen",
+          "evidence_kind": "voucher_and_isolate_substrates"
+        },
+        "regional_season": {
+          "value": "西駒演習林では7月下旬と10月下旬の標本記録があります。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "p.36、HYNK029・HYNK149",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "菅平は菌株の分離源、西駒演習林は子実体の採集環境として記録します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "applies_to_revision_sha256": "1f331dfaea6535a9de19b5f8c614fd52e9ef99ff39e9d30c716f7fb3dbeb0f05",
+      "previous_field_revisions": {
+        "habitat": "1f331dfaea6535a9de19b5f8c614fd52e9ef99ff39e9d30c716f7fb3dbeb0f05",
+        "regional_season": null
+      },
+      "revision_sha256": "1a585430ca24dd95666f8a4acad0ae527767a32f57529b6a8736097359c158ff"
+    },
+    {
+      "gallery_name": "クチベニタケ",
+      "scientific_source_name": "Calostoma japonicum",
+      "fields": {
+        "habitat": {
+          "value": "中央アルプスの調査では、標高約1,400〜1,500 mのミズナラ林と、ミズナラ・カラマツが混じる林の地上で採集されています。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "p.40、HYNK050・HYNK407",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "地上で採集された子実体の記録です。ミズナラと菌根を形成したかは別の根拠を要します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kutibenitake",
+      "published_scientific_name": "Calostoma japonicum",
+      "applies_to_revision_sha256": "2e85b51777da7a282dc86f870d027e5e5e2e34a5e0577994b5afb339986f646e",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "revision_sha256": "5a32eecfba5352da2c7b27888ab496b9c7977e2197e4fa872bfecc23d75e7ba3"
+    },
+    {
+      "gallery_name": "キララタケ",
+      "scientific_source_name": "Coprinellus micaceus",
+      "fields": {
+        "habitat": {
+          "value": "信州大学の調査では、標高1,358 mの地点で、腐朽が進んだ倒木に群生した記録があります。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "p.38、旧 Coprinus micaceus、HYNK073",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        },
+        "season": {
+          "value": "中央アルプスの西駒演習林には6月上旬の採集例があります。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "p.38、HYNK073、2024年6月10日",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "国内の子実体の基質記録です。前回の北米の腐朽試験とは資料の適用範囲が異なります。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kiraratake",
+      "published_scientific_name": "Coprinus micaceus",
+      "applies_to_revision_sha256": "88815e4e81b7fff714a731186212e70763fde6aa507cd63d47cefaab2340e133",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": null
+      },
+      "revision_sha256": "15337f8a1570d091ebb49bfd953e1d93c6e6ae04358d21fb619cbfe9d6b70a06"
+    },
+    {
+      "gallery_name": "ウスタケ",
+      "scientific_source_name": "Turbinellus floccosus",
+      "fields": {
+        "habitat": {
+          "value": "中央アルプスの調査では、標高約1,500〜1,750 mのコメツガ・シラビソ林の地上に群生した記録があります。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "pp.40・43、HYNK388・HYNK150",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "taxonomy_note": {
+          "value": "調査報告ではウスタケとフジウスタケを別の種として扱い、それぞれの標本を示しています。",
+          "source_ids": [
+            "calostoma"
+          ],
+          "source_location": "pp.40・43、T. floccosus と T. fujisanensis の掲載行",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "資料中の地上発生と採集林分を保存します。旧属 Gomphus の名義・撮影対象に適用する際は形態を照合します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "usutake",
+      "published_scientific_name": "Gomphus floccosus",
+      "applies_to_revision_sha256": "d424e3a7656b68e6b1c005f2bf5ec18897dfb20c068087a38684f145a176b4f3",
+      "previous_field_revisions": {
+        "habitat": null,
+        "taxonomy_note": null
+      },
+      "revision_sha256": "e45ad8015187e149c5fdb17b44a8c87ee8b7425ebba3517cbd11cd718a6385a3"
+    }
+  ]
+}
