@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "ac73f4c1cbafa07fe6de132814c2f547fb0f039a",
+  "resume": {
+    "completed": "三重県資料から大型テングタケの特徴・生育環境を補足。和名だけの資料と神奈川のタイプ記載補助標本を照合。",
+    "next": "既存原稿との整合、正しい改訂順序、出典参照、公開影響の最終検証。"
+  },
+  "sources": {
+    "kmc-minoh-fungi-2012": {
+      "url": "https://kmc-jp.net/wp-content/uploads/2017/08/%E9%96%A2%E8%A5%BF%E8%8F%8C%E9%A1%9E%E8%AB%87%E8%A9%B1%E4%BC%9A%E4%BC%9A%E5%A0%B1%EF%BC%92%EF%BC%99%E5%8F%B7.pdf",
+      "title": "関西菌類談話会（2012）会報29号、箕面公園菌類観察会",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "オオオニテングタケ",
+      "scientific_source_name": "Amanita macrocarpa",
+      "fields": {
+        "scientific_candidate": {
+          "value": "Amanita macrocarpa",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, 学名",
+          "evidence_status": "specialist_secondary"
+        },
+        "family": {
+          "value": "テングタケ科",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, 科名",
+          "evidence_status": "specialist_secondary"
+        },
+        "features": {
+          "value": "三重県の資料では、傘は直径10～35 cmで淡黄褐色から淡褐色を帯び、褐色の角錐形のいぼがつきます。ひだはクリーム色で密に並び、柄の上部には白い膜状のつばがあります。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, 種の概要",
+          "evidence_status": "specialist_secondary"
+        },
+        "habitat": {
+          "value": "三重県の資料は、アカマツの混じるコナラ林やシイ林などで単生または散生すると記載しています。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, 種の概要",
+          "evidence_status": "specialist_secondary"
+        },
+        "season": {
+          "value": "三重県の資料には、夏から秋に発生すると記載されています。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, 種の概要",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "資料の和名に対応する記述として保存。撮影個体との対応と学名欄への採用は人の確認が必要です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-11ed7ef1b539db15",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "7f4b1d6dda4d8c68b3adf40e52e54ee241e2e61112e8c0970175844beac4ac4e",
+      "previous_field_revisions": {
+        "scientific_candidate": null,
+        "family": null,
+        "features": null,
+        "habitat": null,
+        "season": null
+      },
+      "revision_sha256": "3a6b880690fec444c8d4ac61f37986f4316440731f5e1b0d8268327882ac5728"
+    },
+    {
+      "gallery_name": "ウスキテングタケ",
+      "scientific_source_name": "Amanita orientigemata sensu Mie Red Data Book",
+      "fields": {
+        "taxonomy_note": {
+          "value": "三重県の資料では、ウスキテングタケの学名に A. orientigemata を用いています。台帳の A. gemmata 名義とは分けて、原記載と国内標本を照合する必要があります。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "p.706, ウスキテングタケ",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "県資料の学名の綴りをそのまま記録。学名の採用と過去の食毒資料の適用を保留。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-29c5793621ce3366",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "f054fe2a747b6b58fe42529e274addb1f4d91ec31191d790f8fa83b6486ee6e7",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "4b2f36fda3533788f6626560a5c5783fde3d01243314575f4d5e031337867027"
+    },
+    {
+      "gallery_name": "ハマクサギタマゴタケ",
+      "scientific_source_name": "Amanita sp.",
+      "fields": {
+        "regional_record": {
+          "value": "大阪府の箕面公園で2010年7月18日に行われた調査では、この和名で記録され、学名はテングタケ属の未同定種とされています。",
+          "source_ids": [
+            "kmc-minoh-fungi-2012"
+          ],
+          "source_location": "p.11, 第481回例会・観察品リスト",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "種の確定、収蔵の有無、当該標本の番号は未確認。シイ・カシ林は観察会全体の環境です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-260cf755ab04872d",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "85f603f4a732c31c3bdcd71e786cb988f38acd03e53b694b10d8c0b6a4c482e9",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "cb06f4ce854ae75e87e0cb99f446af935c88c7896cb963ff6bd61bcbb5019488"
+    },
+    {
+      "gallery_name": "オオシトネタケ",
+      "scientific_source_name": "Gyromitra japonica",
+      "fields": {
+        "habitat_detail": {
+          "value": "神奈川県の新治市民の森では、同日に土上と木材上からそれぞれ未成熟の標本が採集されています。",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "p.14, Additional specimens examined, ILLS00122882（土上）・ILLS00122881（材上）, Table 1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_substrate"
+        },
+        "regional_season": {
+          "value": "原記載に用いられた神奈川県の2標本は、2024年4月7日採集です。",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "p.14, Additional specimens examined, ILLS00122882・ILLS00122881",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "以前の山口採集記録とは名義と地域を分けました。採集した基質だけから腐朽の有無や栄養様式は割り当てません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-0fc3619f0f3ae443",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0213a45c03da14ea36549ff933d65743fbe9ef636f981f87b19d6bd389f0450c",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "d467ff46b3950da3a6a76c13de701bf7874ef190ada3eaff24e17da18cd5d2f1"
+    }
+  ]
+}
