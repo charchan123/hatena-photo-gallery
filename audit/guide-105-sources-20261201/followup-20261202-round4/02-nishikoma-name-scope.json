@@ -25,7 +25,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.56, No.85, HYNK25194/LC912440, KX213805, KU721538",
+          "source_location": "p.57, No.85, HYNK25194/LC912440, KX213805, KU721538",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         }
@@ -38,7 +38,7 @@
       "previous_field_revisions": {
         "taxonomy_note": null
       },
-      "revision_sha256": "1361a39e98a8eadfdf9acb6a426e2a7b29f128dca6f0b107da7b464187f5b1f7"
+      "revision_sha256": "196e238b9bdf0dc410bb182b5edb77f4084a4a54a0362efedf7b1001a915cd5f"
     },
     {
       "gallery_name": "ツルタケ",
@@ -73,7 +73,7 @@
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.57, No.91, HYNK25307",
+          "source_location": "p.58, No.91, HYNK25307",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_field_observation"
         }
@@ -86,7 +86,7 @@
       "previous_field_revisions": {
         "taxonomy_note": null
       },
-      "revision_sha256": "8ed2bd4c4a527d1477070a7feae1d22d0191ac6bd88d73930ceb575a66bd670f"
+      "revision_sha256": "02b16d4ee38483d8a3a5a6b8bf84ed6bf53faa7dc9ff567d43b92888f4708c84"
     },
     {
       "gallery_name": "ドクツルタケ",
