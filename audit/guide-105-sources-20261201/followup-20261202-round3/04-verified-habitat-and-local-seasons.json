@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "kahaku-linderia-49339": {
+      "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j08&id=1305&p=1",
+      "title": "国立科学博物館 筑波実験植物園きのこ図鑑 カニノツメ TNS-F-49339",
+      "access": "specimen_catalogue"
+    },
+    "kahaku-calostoma-79094": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/79094",
+      "title": "国立科学博物館 クチベニタケ TNS-F-79094",
+      "access": "specimen_catalogue"
+    },
+    "kanagawa-kaentake-25232": {
+      "url": "https://nh.kanagawa-museum.jp/new-arrival/curator-topics/news20161103.html",
+      "title": "神奈川県立生命の星・地球博物館 2016年カエンタケ発生解説、KPM-NC 25232",
+      "access": "institution_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カニノツメ",
+      "scientific_source_name": "Linderia bicolumnata",
+      "fields": {
+        "habitat": {
+          "value": "筑波実験植物園では、常緑広葉樹林の区画で採集された標本があります。",
+          "source_ids": [
+            "kahaku-linderia-49339"
+          ],
+          "source_location": "常緑広葉樹林区画 W1、TNS-F-49339",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "season": {
+          "value": "山口市宮野の12月の記録に加え、茨城県つくば市では10月下旬の標本があります。",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "kahaku-linderia-49339"
+          ],
+          "source_location": "山口県目録p.100、筑波実験植物園 TNS-F-49339（2012年10月25日）",
+          "evidence_status": "mixed_document_and_specimen",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "常緑広葉樹林区画は採集場所です。標本票には発生基質や宿主の記載がありません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kaninotume",
+      "published_scientific_name": "Linderia bicolumnata",
+      "applies_to_revision_sha256": "619bded24896df159797c31ae749a1e2f9150d74424d4a75d3c052ba4a05201b",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": "619bded24896df159797c31ae749a1e2f9150d74424d4a75d3c052ba4a05201b"
+      },
+      "revision_sha256": "776ea98c726fcc626b3e98413512caff8b51ea6ea0ed9e088c519ee12bead155"
+    },
+    {
+      "gallery_name": "クチベニタケ",
+      "scientific_source_name": "Calostoma japonicum",
+      "fields": {
+        "season": {
+          "value": "山口県の採集・確認記録には9〜11月と1・2・4月の例があり、新潟県妙高市の笹ヶ峰ダム周辺には9月下旬の標本記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "kahaku-calostoma-79094"
+          ],
+          "source_location": "山口県目録p.97、TNS-F-79094（2016年9月26日）",
+          "evidence_status": "mixed_document_and_specimen",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "県ごとの標本・観察月です。全国の一般的な発生期は既存表示と照合します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kutibenitake",
+      "published_scientific_name": "Calostoma japonicum",
+      "applies_to_revision_sha256": "fc3a383749e688656a644075e9914265844f0448498bc815f5aec196ebd16f19",
+      "previous_field_revisions": {
+        "season": "fc3a383749e688656a644075e9914265844f0448498bc815f5aec196ebd16f19"
+      },
+      "revision_sha256": "2e85b51777da7a282dc86f870d027e5e5e2e34a5e0577994b5afb339986f646e"
+    },
+    {
+      "gallery_name": "カエンタケ",
+      "scientific_source_name": "Podostroma cornu-damae",
+      "fields": {
+        "habitat": {
+          "value": "神奈川県立生命の星・地球博物館は、ナラ枯れの被害が広がった低地林で、枯れた木の周りから見つかった例を紹介しています。",
+          "source_ids": [
+            "kanagawa-kaentake-25232"
+          ],
+          "source_location": "学芸員トピックス、神奈川県産標本 KPM-NC 25232",
+          "evidence_status": "institution_secondary",
+          "evidence_kind": "field_association_only"
+        },
+        "season": {
+          "value": "山口県岩国市の寂地山では9月の採集・確認記録があり、神奈川県にも9月採集の標本があります。",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "kanagawa-kaentake-25232"
+          ],
+          "source_location": "山口県目録p.144、KPM-NC 25232（2016年9月）",
+          "evidence_status": "mixed_document_and_specimen",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "枯死木の周囲での観察です。枯死の原因や子実体の直接の基質を示す記録とは区別します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kaentake",
+      "published_scientific_name": "Podostroma cornu-damae",
+      "applies_to_revision_sha256": "1db6924580236af406cce1b532422ea3a7e14422786aedb23209d7d31d70e215",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": "1db6924580236af406cce1b532422ea3a7e14422786aedb23209d7d31d70e215"
+      },
+      "revision_sha256": "a8ea2c56c22ec81f590d19456ce5d0ec177f6010b999de42e426543ce4262f2f"
+    },
+    {
+      "gallery_name": "ウスムラサキシメジ",
+      "scientific_source_name": "Lepista graveolens",
+      "fields": {
+        "habitat": {
+          "value": "青森県の事例報告では、渓流沿いの雑木林で多数の子実体が見つかりました。同報告は、林内の腐植上に発生することにも触れています。",
+          "source_ids": [
+            "aomori-lepista-incident-1995"
+          ],
+          "source_location": "採集時の状況、Discussion の分布と生育環境",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_and_literature_habitat"
+        },
+        "season": {
+          "value": "青森県の事例報告には、9月中旬の採集記録があります。",
+          "source_ids": [
+            "aomori-lepista-incident-1995"
+          ],
+          "source_location": "中毒事例の採集状況、1994年9月18日",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "採集と腐植の記載です。分解試験・栄養様式を直接測定した根拠は未確認です。",
+      "status": "display_candidate",
+      "mushroom_master_id": "usumurasakishimeji",
+      "applies_to_revision_sha256": "cd9f8e8eac771e880e051a69289c04a3f007eb7dbc1f8e92a22d30b46caf71ed",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": null
+      },
+      "revision_sha256": "83912d328c8b745450e8214bb65732a34999947545c7471309c074accea7b367"
+    },
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactarius volemus",
+      "fields": {
+        "reference_vouchers": {
+          "value": "群馬県上野村の菌類目録には、旧学名 Lactarius volemus で登録された採集資料もあります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録192",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "historical_voucher_link"
+        }
+      },
+      "scope_notes": "2007年の分子系統研究の試料とは別の採集資料です。現行の狭義種に適用するには標本の再照合が必要です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "applies_to_revision_sha256": "0c653c96f4d3e9ab58b7aa654c59522cf583c65c2f9221e639250bf864d5a6bc",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "9c35f5224adc1f6624c1ec8b3a117c7cce5de6193b5f623052b5faea7337efb4"
+    }
+  ]
+}
