@@ -1,0 +1,163 @@
+{
+  "round": 7,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "38c9881c336cd5c83ab68cdfa4201ddf9cfba804",
+  "previous_checkpoint_sha": "fac727a9a55b5f6510a619f75ca82118285da9bc",
+  "sources": {
+    "harrington-cryptoporus-1980": {
+      "url": "https://faculty.sites.iastate.edu/tcharrin/files/inline-files/Cvolvatus.pdf",
+      "title": "Harrington (1980) Release of Airborne Basidiospores from the Pouch Fungus, Cryptoporus volvatus, Mycologia 72:926–936",
+      "doi": "10.1080/00275514.1980.12021268",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "フジイロチャワンタケモドキ",
+      "scientific_source_name": "Peziza praetervisa",
+      "candidate_id": "guide-review-0e969bdc073607af",
+      "applies_to_revision_sha256": "b8630f87c06cc558990e27b0f9b80c16e42650ddcbea3fa9b72049a32196ffda",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "fields": {
+        "habitat": {
+          "value": "千葉市の平和公園では、焼け跡の土の上の発生が報告されています。",
+          "source_ids": [
+            "appendix-5d0c69c901c601"
+          ],
+          "source_location": "Peziza praetervisa 節、CBM-FA 12172・12173・12175・12176",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "1995年5月2日の千葉の記録。神奈川の初報には落葉上の例があります。",
+      "revision_sha256": "62ff250fcc704bfbb7f5bf116c3ced68ee6dc83ec611ec3db20ccadfb69d6f19"
+    },
+    {
+      "gallery_name": "フジイロチャワンタケモドキ",
+      "scientific_source_name": "Peziza praetervisa",
+      "candidate_id": "guide-review-0e969bdc073607af",
+      "applies_to_revision_sha256": "b8630f87c06cc558990e27b0f9b80c16e42650ddcbea3fa9b72049a32196ffda",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "features": "b8630f87c06cc558990e27b0f9b80c16e42650ddcbea3fa9b72049a32196ffda"
+      },
+      "fields": {
+        "features": {
+          "value": "千葉の標本では、柄のない直径5〜10 mmほどの皿状で、内側は薄紫から茶色がかった紫、裏面は乳白色です。胞子表面にはいぼ状の模様があります。",
+          "source_ids": [
+            "appendix-5d0c69c901c601"
+          ],
+          "source_location": "Peziza praetervisa 節、図13・20E",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "国内の著者同定と標本範囲。",
+      "revision_sha256": "e1f99611f9d466661f47b336c2b4d942cd65598709e17bfba6b3c4e39b762fe9"
+    },
+    {
+      "gallery_name": "ヒトクチタケ",
+      "scientific_source_name": "Cryptoporus volvatus",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "岐阜県のアカマツ二次林で、複数の甲虫が子実体の袋状の部分を利用していました。北米の野外研究では、成熟した子実体から空中へ放出された胞子も測定されています。",
+          "source_ids": [
+            "harrington-cryptoporus-1980",
+            "cryptoporus-beetles-1995"
+          ],
+          "source_location": "Harrington Table I・Discussion、Setsuda Results・Spore dispersal",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "北米での胞子放出と国内での甲虫利用は別の野外記録です。",
+      "revision_sha256": "40111dff3e542adc1f395226e5a418b799553855ed0d99f61d0348dceefe174e"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round7-hitokuchi-air",
+      "gallery_name": "ヒトクチタケ",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "category": "胞子散布",
+      "title": "小さな穴から、空中へ",
+      "reader_text": "ヒトクチタケの胞子を受け止める野外実験では、袋のような子実体の穴から、空中にも大量の胞子が出ていました。甲虫が出入りするという別の研究と合わせると、胞子の移動には複数の経路がありそうです。",
+      "source_ids": [
+        "harrington-cryptoporus-1980",
+        "cryptoporus-beetles-1995"
+      ],
+      "source_urls": {
+        "harrington-cryptoporus-1980": "https://faculty.sites.iastate.edu/tcharrin/files/inline-files/Cvolvatus.pdf",
+        "cryptoporus-beetles-1995": "https://cir.nii.ac.jp/crid/2051433316942776576"
+      },
+      "source_location": "Harrington pp.926–936 Table I、Discussion。Setsuda (1995) pp.609–620",
+      "research_note": "北米で子実体7点。",
+      "scope_and_uncertainty": "空中放出は実測。昆虫との経路別寄与は未確定。",
+      "reader_value": "二つの研究を読み比べられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "b61ab7d848fe9e7a8251d5cc7900408009a969c18e1f0beafa48e498ea0e5216"
+    },
+    {
+      "note_id": "round7-fujiiro-cup",
+      "gallery_name": "フジイロチャワンタケモドキ",
+      "candidate_id": "guide-review-0e969bdc073607af",
+      "applies_to_revision_sha256": "b8630f87c06cc558990e27b0f9b80c16e42650ddcbea3fa9b72049a32196ffda",
+      "category": "観察・形態",
+      "title": "小さな紫の皿、その表面の胞子",
+      "reader_text": "千葉の標本では、直径5〜10ミリの小さな皿の内側に、薄紫から茶色がかった紫が見られました。顕微鏡で見ると、胞子の表面は平らではなく、細かい突起で覆われています。",
+      "source_ids": [
+        "appendix-5d0c69c901c601"
+      ],
+      "source_urls": {
+        "appendix-5d0c69c901c601": "https://www.chiba-muse.or.jp/NATURAL/cms/wp-content/uploads/2024/01/journalsp_05-06nagao.pdf"
+      },
+      "source_location": "Peziza praetervisa 節、図13・20E、CBM-FA 12172",
+      "research_note": "平和公園の検査標本。",
+      "scope_and_uncertainty": "資料の同定範囲に限定します。",
+      "reader_value": "写真の皿と、顕微鏡で見える特徴をつなげます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "baca08875232c79d3fafa363c765218ec9ab38b0b46b930dc2c8eb58e3a2fa3e"
+    },
+    {
+      "note_id": "round7-kaben-yeast-family",
+      "gallery_name": "カベンタケモドキ",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "category": "研究でわかったこと",
+      "title": "子実体をつくる、酵母に近い菌",
+      "reader_text": "カベンタケモドキは目で見える子実体をつくりますが、系統では分裂酵母などを含むグループに属します。ゲノムを調べた研究では、複雑な形をつくる他の菌にも共通する遺伝子が見つかりました。",
+      "source_ids": [
+        "nguyen-neolecta-2017"
+      ],
+      "source_urls": {
+        "nguyen-neolecta-2017": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5309816/"
+      },
+      "source_location": "Introduction、Results、Discussion",
+      "research_note": "Neolecta irregularis のゲノム比較。",
+      "scope_and_uncertainty": "各遺伝子の機能は本種で直接実証された範囲を超えます。",
+      "reader_value": "外見から予想しにくい系統が伝わります。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "475dabeb48830fc9e79b4ea5422aa89c809f2dd35954120d0b3a830203819d76"
+    }
+  ]
+}
