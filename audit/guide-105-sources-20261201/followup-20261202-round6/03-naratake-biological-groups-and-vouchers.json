@@ -11,7 +11,7 @@
   "sources": {
     "hasegawa-armillaria-thesis": {
       "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/3436/files/hasegawa_ah23.pdf",
-      "title": "長谷川絵里、東京大学リポジトリ博士論文、Armillariaの分類・生態、第2章",
+      "title": "長谷川絵里（2011）『日本の針葉樹に産するナラタケ属菌のDNA配列による識別と生態』東京大学博士論文、第2章",
       "access": "primary_fulltext"
     },
     "hasegawa-armillaria-2010": {
@@ -22,8 +22,9 @@
     },
     "ota-hokkaido-armillaria-2009": {
       "url": "https://www.jstage.jst.go.jp/article/mycosci/50/6/50_MYC50442/_pdf",
-      "title": "Ota, Hasegawa & Hattori (2009), Seven Armillaria species identified from Hokkaido Island, northern Japan, Mycoscience 50:442–447",
-      "access": "primary_fulltext"
+      "title": "Ota, Sotome & Hasegawa (2009), Seven Armillaria species identified from Hokkaido Island, northern Japan, Mycoscience 50:442–447",
+      "access": "primary_fulltext",
+      "doi": "10.1007/s10267-009-0505-1"
     },
     "hokkaido-boribori-2009": {
       "url": "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F8744362",
