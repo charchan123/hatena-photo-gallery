@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "kahaku-tnsf-66285": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/66285",
+      "title": "国立科学博物館標本 TNS-F-66285、Lactarius indigo",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キクバナイグチ",
+      "scientific_source_name": "Boletellus emodensis s. str.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "狭義の Boletellus emodensis として比較された国内標本には、千葉県長南町の TNS-F-61561、柏市の TNS-F-61439・61440 などがあります。",
+          "source_ids": [
+            "sato-hattori-2015"
+          ],
+          "source_location": "Taxonomy、B. emodensis の Species examined、Fig. 5",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "taxonomic_vouchers"
+        }
+      },
+      "scope_notes": "インドの正基準標本 K(M):178451 と日本産材料の比較が追えます。掲載写真の候補形質をこれらの参照標本と照合するまで分類保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kikubanaiguchi",
+      "published_scientific_name": "Boletellus emodensis (Berkeley) Singer",
+      "applies_to_revision_sha256": "72cca55f68815f0799c369ba26bfe23a6c2c403915dc8fafc2e78ec8004b177a",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "acad32b1697b6b55dfeedb8782c040691b57de2fbcb4d7eb7c97b0cc3b81631b"
+    },
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia cornea",
+      "fields": {
+        "reference_vouchers": {
+          "value": "日本産の改訂では、旧名 Auricularia polytricha で保存された群馬・静岡の菌株が A. cornea に再同定されています。",
+          "source_ids": [
+            "auricularia-japan-2018"
+          ],
+          "source_location": "表2、群馬 MAFF 430170、静岡 MAFF 430169",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "sequence_based_reidentification"
+        }
+      },
+      "scope_notes": "再同定済みの群馬株は群馬県立自然史博物館 FF1003163 とは標本・菌株番号が異なります。両記録の来歴を確認し、写真への適用は別途審査します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "applies_to_revision_sha256": "3a8691c7105e67c6e72fa0d78f768d2dbf9649032fb4ed17cbeb741a60e605b6",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "4aa8302fad97dfd439a9c8be5c18f599bfe4f77ab33f22fc373f01ffaaba10a9"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus anzutake",
+      "fields": {
+        "reference_vouchers": {
+          "value": "日本産アンズタケの原記載には、正基準標本 TNS-F-61925 の傘や胞子などの図版と、同じ標本に由来する参照配列が示されています。",
+          "source_ids": [
+            "yamashina-ogawa2018"
+          ],
+          "source_location": "p.159、Fig. 1（A–E、H）、Holotype、ex-holotype ITS LC085359",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "type_specimen_reference"
+        }
+      },
+      "scope_notes": "原記載の基準材料と、菌根を扱った後続研究へ照合できます。公開学名や写真の分類判断は審査待ちです。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "51606fc549652c7bed693c06f941f1eb5981960baa2f221faa9f7bf2acf52509",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "d76390ea474cadef953d004907d7f9262cd35f22d8f20a30fa117765022ea868"
+    },
+    {
+      "gallery_name": "ルリハツタケ",
+      "scientific_source_name": "Lactarius indigo / L. subindigo",
+      "fields": {
+        "reference_vouchers": {
+          "value": "国立科学博物館の台帳には、福島県いわき市から Lactarius indigo、千葉県船橋市から L. subindigo として登録された標本があります。",
+          "source_ids": [
+            "kahaku-rurihatsu",
+            "kahaku-tnsf-66285"
+          ],
+          "source_location": "TNS-F-74178、TNS-F-66285、学名・採集地欄",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "alternative_names_on_vouchers"
+        }
+      },
+      "scope_notes": "台帳上の学名を記録しました。配列・形態を使った両標本の再同定と掲載材料との照合は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "rurihatutake",
+      "published_scientific_name": "Lactarius indigo",
+      "applies_to_revision_sha256": "bb67c2320f1df818fc48f1c548e24309119958af0738d8c3fea2d471445fe8b2",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "0dffd0338d6108a590f9ed378882d4377cf0b4f5af332b382359ce48fb6f32dd"
+    }
+  ]
+}
