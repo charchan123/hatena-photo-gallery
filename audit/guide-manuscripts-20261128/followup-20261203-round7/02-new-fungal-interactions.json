@@ -10,11 +10,6 @@
       "title": "Homma et al. (2006) Fruiting-body formation, cultivation properties, and host specificity of Asterophora lycoperdoides",
       "doi": "10.1007/S10267-006-0305-9",
       "access": "primary_fulltext"
-    },
-    "cryptoporus-beetle-field": {
-      "url": "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F10654919",
-      "title": "Ecological Study of Beetles Inhabiting Cryptoporus volvatus (II), Japanese Journal of Entomology",
-      "access": "primary_fulltext"
     }
   },
   "records": [
@@ -76,21 +71,21 @@
       "title": "袋の中にやって来る甲虫",
       "reader_text": "ヒトクチタケには、子実体の中に入り込む甲虫がいます。国内の観察では、甲虫が来る時期と胞子がつくられる時期が重なり、研究者は甲虫が胞子を運ぶ可能性を指摘しました。",
       "source_ids": [
-        "cryptoporus-beetle-field"
+        "cryptoporus-beetles-1995"
       ],
       "source_urls": {
-        "cryptoporus-beetle-field": "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F10654919"
+        "cryptoporus-beetles-1995": "https://cir.nii.ac.jp/crid/2051433316942776576"
       },
-      "source_location": "Results、Spore dispersal of Cryptoporus volvatus",
+      "source_location": "pp.609–620、Results・Spore dispersal of Cryptoporus volvatus。国立国会図書館の原著PDF https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F10654919",
       "research_note": "生態観察と著者の散布に関する議論。",
       "scope_and_uncertainty": "主要な散布経路の割合は確認していません。",
       "reader_value": "小さな開口部と昆虫の動きに注目できます。",
       "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
-      "origin": "new",
+      "origin": "reused",
       "evidence_status": "primary_fulltext",
       "status": "candidate",
       "approval": "human_review_pending",
-      "revision_sha256": "f58c4c99b73170d98f88b6914191f4489b7c6d39de46cabb5b1dcb0f07fdbfc6"
+      "revision_sha256": "40464b4a9fd3057c368d7522404d8d96c6c94f4dab0d762441c51ffeebe5a33e"
     },
     {
       "note_id": "round7-aozome-hidden-pores",
