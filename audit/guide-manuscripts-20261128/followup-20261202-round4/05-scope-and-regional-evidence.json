@@ -146,11 +146,11 @@
       "scientific_source_name": "Suillus spectabilis",
       "fields": {
         "regional_record": {
-          "value": "西駒演習林周辺の菌類報告の付表では、キノボリイグチを過年度に亜高山帯で確認したとしています。",
+          "value": "西駒演習林周辺の菌類報告の付表では、キノボリイグチを過年度に山地帯で確認したとしています。",
           "source_ids": [
             "shinshu-nishikoma-fungi-2025"
           ],
-          "source_location": "p.67, 付表 Suillus spectabilis、前回欄・標高帯",
+          "source_location": "p.68, 付表 Suillus spectabilis、前回欄・山地帯欄",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "regional_checklist"
         }
@@ -163,7 +163,7 @@
       "previous_field_revisions": {
         "regional_record": null
       },
-      "revision_sha256": "07d9c8094166306e41a5b9b1569b6391094744ca0ac7f3842aceae80605e60d8"
+      "revision_sha256": "17d4c254b95d6558fcb7fbbf155e16e0f44c55048176bdb92cd432df18366f47"
     }
   ]
 }
