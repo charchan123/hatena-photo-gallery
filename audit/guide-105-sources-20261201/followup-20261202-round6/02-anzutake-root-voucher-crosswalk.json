@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-02",
+  "round": 6,
+  "draft_pr": 194,
+  "base_draft_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "previous_checkpoint_sha": "b9645b9b0ac2655b77d39b72fa012f1b27edd127",
+  "resume": {
+    "done": "既知の原著の表3とNITE寄託菌株を照合し、ミズナラ根端由来配列をタイプと比較。",
+    "next": "掲載観察に対応する標本を探し、原記載の比較形質・核rDNA・tef-1を同じ材料から照合する。"
+  },
+  "sources": {
+    "nbrc-anzutake-root-113265": {
+      "url": "https://www.nite.go.jp/nbrc/dbrp/dataview?dataId=STNB0000000113265",
+      "title": "NITE DBRP, Cantharellus anzutake NBRC 113265 / C-23",
+      "access": "culture_catalogue"
+    },
+    "nbrc-anzutake-root-113269": {
+      "url": "https://www.nite.go.jp/nbrc/dbrp/dataview?dataId=STNB0000000113269",
+      "title": "NITE DBRP, Cantharellus anzutake NBRC 113269 / EN-60",
+      "access": "culture_catalogue"
+    },
+    "insdc-anzutake-root-loci": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/LC368814.1,LC368816.1,LC368818.1,LC085359.1",
+      "title": "INSDC LC368814.1 and LC368818.1 (C-23), LC368816.1 (EN-60), LC085359.1 (TNS-F-61925)",
+      "access": "sequence_archive"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus anzutake",
+      "status": "scope_hold",
+      "resolution": "B",
+      "scope_notes": "LC368816.1はtef-1であり、正基準標本のrDNAとの直接比較には使いません。今回の根端・菌株の照合は狭義C. anzutakeの原稿候補を支えます。現公開名C. cibariusや掲載写真への適用は保留です。第5次のTUFC 101777との比較は子実体由来の別資料として保持します。",
+      "fields": {
+        "ecology_evidence": {
+          "value": "狭義アンズタケでは、乗鞍高原のミズナラの外生菌根から分離したC-23（NBRC 113265）、長野県南箕輪村のヨーロッパトウヒの外生菌根から分離したEN-60（NBRC 113269）の研究記録があります。",
+          "source_ids": [
+            "ogawa-anzutake-2019",
+            "nbrc-anzutake-root-113265",
+            "nbrc-anzutake-root-113269",
+            "insdc-anzutake-root-loci"
+          ],
+          "source_location": "Ogawa et al. (2019) p.50 Table 3 C-23-M / S-201-M；NITE DBRP来歴・分離源；C-23のrDNA LC368814.1・tef-1 LC368818.1、EN-60のtef-1 LC368816.1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "root_to_culture_and_locus_crosswalk"
+        },
+        "root_marker_comparison": {
+          "value": "ミズナラ根端由来C-23のrDNAと、正基準標本TNS-F-61925由来のrDNAでは、共通517塩基のうち516塩基が一致します。C-23側515番がA、タイプ側1277番がCで、比較区間に挿入・欠失はありません。",
+          "source_ids": [
+            "insdc-anzutake-root-loci",
+            "ogawa-anzutake-2019"
+          ],
+          "source_location": "LC085359.1の763〜1279番とLC368814.1の1〜517番。正鎖の末端ギャップを無得点とする半大域比較（一致+2・置換−3・内部ギャップ−5）。座標は1始まり・両端含む。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "root_ribosomal_region_comparison"
+        }
+      },
+      "previous_field_revisions": {
+        "ecology_evidence": null,
+        "root_marker_comparison": null
+      },
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "ea6dc2f23016ee500d5ecf57a27997e023794c7b1fefb4090c94b9acc34ec804",
+      "revision_sha256": "ca9c662827cddc56fd5fd90485e7170e610dd381ea921e32e0c70e8534156873"
+    }
+  ]
+}
