@@ -20,7 +20,7 @@
       "scientific_source_name": "Mycena stipata",
       "fields": {
         "feature_detail": {
-          "value": "北欧の検索資料では、針葉樹の木材に束になって出ることが多く、硝酸を思わせるにおいがあると記載されています。",
+          "value": "北欧の検索資料では、傘は湿ると粘り気があり、針葉樹の古い幹や切り株に束になって出る例が記載されています。",
           "source_ids": [
             "funga-nordica-mycena"
           ],
@@ -37,7 +37,7 @@
       "previous_field_revisions": {
         "feature_detail": null
       },
-      "revision_sha256": "c209f20ade418f8c20850f5e1b1926675e7233031ea4c687044d0eda4e3b7f65"
+      "revision_sha256": "9e7241711709c919870a3c5068c4440c29dd2694e5b069b2990236d4b499539e"
     },
     {
       "gallery_name": "イボテングタケ",
