@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "b6bc540e86d5c9aad9dc6d7f2b91c7b49b222739",
+  "resume": {
+    "completed": "史料の毒性区分と流通記録を分離し、同名でも適用範囲の確認が必要な標本を記録した。",
+    "next": "同名の国外標本はHKAS標本ラベル・配列と国内の原記載標本との照合へ進む。"
+  },
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "カバイロコナテングタケ",
+      "scientific_source_name": "Amanita rufoferruginea",
+      "fields": {},
+      "scope_notes": "中国雲南省普洱市の標本を伴う民族菌類学調査の毒性分類です。国内症例や毒成分分析の結果としては扱いません。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_toxic",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "p.6 表4、HKAS-111723",
+          "note": "調査では毒性ありに分類されています。記録の範囲は雲南の調査材料です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-4b5f0cf87c9efdd9",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "2fafa2626da5a020a1ceab06aa093f6aef02016740c55b9600ea94965b3eb56f",
+      "previous_field_revisions": {},
+      "revision_sha256": "d153774e7db75ab333f04b4dae226838f8f9b26efa9c0b70c8fccc3148be36eb"
+    },
+    {
+      "gallery_name": "ニガイグチモドキ",
+      "scientific_source_name": "Tylopilus neofelleus",
+      "fields": {},
+      "scope_notes": "資料の毒性分類と、同じ調査内での市場流通の観察を別の事実として保持します。毒性の実験や国内症例の根拠には使いません。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_toxic",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "p.14 表4、HKAS-123985",
+          "note": "雲南の市場・林地調査では、毒性ありに分類された一方、市場で流通した記録もあります。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-328e5a9bfe4fad4f",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "600ae96defda91052e90c3d0b777ccfec90b1dd38dd8b83237b06c2d0c762aea",
+      "previous_field_revisions": {},
+      "revision_sha256": "9cf898f6064f9a4aee2d9402e1cf92d4b96939e922af76f1efd273af050ec8d5"
+    },
+    {
+      "gallery_name": "クサハツ",
+      "scientific_source_name": "Russula foetens",
+      "fields": {
+        "food_scope_note": {
+          "value": "雲南の調査はHKAS-111702をRussula foetens名義で記録し、毒性ありに分類しています。標本同定が日本産の同名資料と同じ分類範囲かを確認する必要があります。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "p.12 表4、HKAS-111702",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_ethnomycological_category"
+        }
+      },
+      "scope_notes": "同名の標本を伴う海外資料です。東アジアの類似種との照合を終えてから、国内原稿への適用を判断します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-a8db68e6b0c6eccf",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "99c76a754505a6b9030b5d0ec5bbb8d35e1394fea0b6aa78bd5508cc9aa06619",
+      "previous_field_revisions": {
+        "food_scope_note": null
+      },
+      "revision_sha256": "a4e53c5fa8f55a1408318e0b3555a42d04aa6660f3fcf5ed076fbf8fb6aa55b8"
+    },
+    {
+      "gallery_name": "ムラサキホウキタケ",
+      "scientific_source_name": "Clavaria zollingeri",
+      "fields": {
+        "food_scope_note": {
+          "value": "雲南の調査はHKAS-111865をClavaria zollingeri名義で記録し、食不適に分類しています。表中にレクチンへの言及もあります。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "p.7 表4、HKAS-111865",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_ethnomycological_category"
+        }
+      },
+      "scope_notes": "民族菌類学的な食不適区分を記録しました。レクチンの言及を、この標本への毒性試験や中毒症例の根拠として扱うには分析原典の確認が必要です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-a05409dfb327f5bc",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c1e2b6debe7e2df9f847ac9e285202d39d8a2fab424a6cd98f138f30a392d119",
+      "previous_field_revisions": {
+        "food_scope_note": null
+      },
+      "revision_sha256": "b02c3ee025efa4361dcd25daf3d9da6a4be6b76a53b3fd3f308f97571328cc89"
+    }
+  ]
+}
