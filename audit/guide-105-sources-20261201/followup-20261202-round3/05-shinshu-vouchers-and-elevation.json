@@ -105,7 +105,7 @@
           "source_ids": [
             "calostoma"
           ],
-          "source_location": "pp.40・43、HYNK388・HYNK150",
+          "source_location": "pp.41・43、HYNK388・HYNK150",
           "evidence_status": "survey_fulltext",
           "evidence_kind": "voucher_habitat_observation"
         },
@@ -114,7 +114,7 @@
           "source_ids": [
             "calostoma"
           ],
-          "source_location": "pp.40・43、T. floccosus と T. fujisanensis の掲載行",
+          "source_location": "pp.41・43、T. floccosus と T. fujisanensis の掲載行",
           "evidence_status": "survey_fulltext"
         }
       },
@@ -127,7 +127,7 @@
         "habitat": null,
         "taxonomy_note": null
       },
-      "revision_sha256": "e45ad8015187e149c5fdb17b44a8c87ee8b7425ebba3517cbd11cd718a6385a3"
+      "revision_sha256": "8a774f365fbf2c8e0af194cb2c225da537302e20e653c478349c410bbafa24d2"
     }
   ]
 }
