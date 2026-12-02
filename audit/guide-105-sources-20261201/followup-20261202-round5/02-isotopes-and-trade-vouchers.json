@@ -79,7 +79,7 @@
           "source_ids": [
             "wang-puer-ethnomycology-2022"
           ],
-          "source_location": "Table 4, p.11, HKAS-122387",
+          "source_location": "Table 4, p.10, HKAS-122387",
           "evidence_status": "primary_fulltext"
         }
       },
@@ -91,7 +91,7 @@
       "previous_field_revisions": {
         "reference_vouchers": null
       },
-      "revision_sha256": "8235afd8011c3b6bca26f2bd66ee55f0a4fddb59ba7c0cd2a5b7dd4522aadeb9"
+      "revision_sha256": "159c4e4304c18ea489b62966e8d59c30b68b1a470ddfc0a5b37b990f7e8db83b"
     },
     {
       "gallery_name": "キニガイグチ",
