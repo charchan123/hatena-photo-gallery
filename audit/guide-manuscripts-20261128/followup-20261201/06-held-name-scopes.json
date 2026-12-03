@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-01",
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "ベニタケ",
+      "catalog_key_sha256": "6b4494985aa5dbef26647cf3885f7f8c9adb2ed923ded367496c1aee65a19f1c",
+      "catalog_item_sha256": "a1e9b77f0a493d9b4db66ac6c859b99d68204bc9f9aca9756718eaae7f5602a9",
+      "candidate_id": "guide-review-6b4494985aa5dbef",
+      "proposed_master_id": null,
+      "scope": "scope-hold",
+      "taxon_scope": "掲載名はベニタケ類を指し得ます。個別種の学名・形態・食毒は付与せず、観測ごとの元記事の同定根拠と標本を確認します。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        }
+      },
+      "source_ids": [],
+      "prior_ref": "",
+      "review_category": "D",
+      "observations": [
+        {
+          "observation_id": "obs-028d6ba768e75eafe9c5cbcf06258351f68c146593183f58d57ad8ac295ddd0b",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398548767320"
+        },
+        {
+          "observation_id": "obs-c99732f592ee576a91e3649427c7a7e921cec24b03388421d3fc1c3461417bcb",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398474349308"
+        },
+        {
+          "observation_id": "obs-e989525127df8399f2bd07bf6b40c7b3d15a19643e7cff2c42a7b51746bea36f",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398439435822"
+        },
+        {
+          "observation_id": "obs-91c27f377157142b563b4bb764f3be4bbb1090aad455971b6c075bc67c375070",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398439435822"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "family",
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "b37af21f14c14b4f0652be40cc032e263dd78ce44876f619ce10ceea6d918032"
+    },
+    {
+      "gallery_name": "ノイバラハルシメジ",
+      "catalog_key_sha256": "597c2b9f059f89ebdea23ebeb8368e07504b68ede1d7edd8a454774ffe653da7",
+      "catalog_item_sha256": "377da6fcefce33eb75e2830ad73eeb0214fe1b7cf2f6a7567c8e859607bc4a4e",
+      "candidate_id": "guide-review-597c2b9f059f89eb",
+      "proposed_master_id": null,
+      "scope": "scope-hold",
+      "taxon_scope": "静岡県目録 No.367 に Entoloma clypeatum f. hybridum の名義があります。小林（2004）の変種・品種レベルの採集根と宿主の対応は本文を入手して確認し、広義のハルシメジ類の発生や生活様式は転用しません。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "taxonomy_note": {
+          "value": "県目録にはノイバラハルシメジを Entoloma clypeatum f. hybridum とした記録があります。",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.367",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020"
+      ],
+      "prior_ref": "#158 intake-review-52.csv",
+      "review_category": "D",
+      "observations": [
+        {
+          "observation_id": "obs-c99289aa48833ee198273b9fe81040ed3fb9be8b947e4c266f3eb9f3eb6811ec",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-17179246901376267315"
+        },
+        {
+          "observation_id": "obs-c175910255f17c9f46ade4180ec6052d1dfc1f609b7b046d3c8306be887d4f63",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398342372775"
+        },
+        {
+          "observation_id": "obs-9721c0291de1a2385599a57143f00c8d5c2aa93c79c77e13f9a50a0dc8fc28f7",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398342372775"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "family",
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "6eb48b219ceab9078732afbd017b9f0ed515d8e5e01a6dde4a197de36905dd09"
+    },
+    {
+      "gallery_name": "ミヤマミドリニガイグチ",
+      "catalog_key_sha256": "f43c102a750ed7864272d35d2406d2289fc4871c93dba6479d1f36393b020355",
+      "catalog_item_sha256": "f75305559c0ddd5d031ea0c8fa1551e3341632bbc0fb5fcda4207eec16fa34be",
+      "candidate_id": "guide-review-f43c102a750ed786",
+      "proposed_master_id": null,
+      "scope": "scope-hold",
+      "taxon_scope": "ミドリニガイグチ（静岡県目録 No.807、Tylopilus virens）からの名前推定を保留します。仮称の使い手と標本番号、国内文献の比較記載を照合します。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        }
+      },
+      "source_ids": [],
+      "prior_ref": "remaining-7.md",
+      "review_category": "D",
+      "observations": [
+        {
+          "observation_id": "obs-74953ef5c3e42b8ae412cc5e385f35efaa7b2fb34831a58234764e88d466713b",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032069970406"
+        },
+        {
+          "observation_id": "obs-2b62846aa1cef78c030b0b9463cf77c406921d416d0fc34dd49f03c35f9ac8c7",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565232514288"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "family",
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "b44b02c1684d07920e22f12b6d4348541997354947d108df0099251f76e69ffe"
+    },
+    {
+      "gallery_name": "ツバマツオウジ",
+      "catalog_key_sha256": "3f8a4c27d46d941784c35c5022183728def4a6755f6e45c7b9c8ca8d409ad7b6",
+      "catalog_item_sha256": "4a2801d1c9d107792975b902c46953eaf2c54dac3e6174ff02176cb9ff252f69",
+      "candidate_id": "guide-review-3f8a4c27d46d9417",
+      "proposed_master_id": null,
+      "scope": "scope-hold",
+      "taxon_scope": "静岡県目録 No.1119 はツバマツオウジを仮称として扱います。広義のマツオウジとの対応確定には、保存標本と形態・配列を比較した資料を確認します。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "taxonomy_note": {
+          "value": "県目録にはツバマツオウジ（仮称）に Neolentinus lepideus を当てた例があります。",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.1119",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020"
+      ],
+      "prior_ref": "remaining-7.md",
+      "review_category": "D",
+      "observations": [
+        {
+          "observation_id": "obs-adc5c926a4099f1d1081bd0e3f872c7471259f611d59f741e506a3484dbbf651",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398548767320"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "family",
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "baf61f9411fb6f3d94a466d6812dd11d4316192d179beaa0d99dca6308af35f5"
+    },
+    {
+      "gallery_name": "ワセヌメリササタケ",
+      "catalog_key_sha256": "2e0d455caf9dc1bd9bc808ead6d1df537345682cdd76aab0c6456a75cbe93837",
+      "catalog_item_sha256": "84f3035d2cb6611e422a73bb5456a4004e6cb1adb0a8d20161ad37689c5539eb",
+      "candidate_id": "guide-review-2e0d455caf9dc1bd",
+      "proposed_master_id": null,
+      "scope": "scope-hold",
+      "taxon_scope": "山口県目録では仮称で種小名なし。独立種や既知種と判定するには、仮称を当てた標本の照合が必要です。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "taxonomy_note": {
+          "value": "山口県の目録では、ワセヌメリササタケを仮称のフウセンタケ属の一種として記録しています。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.75 種別行。直後の朽木の備考は別種。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "regional_record": {
+          "value": "山口市仁保と徳地に6月・7月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.75。仮称の範囲内の記録。",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "remaining-7.md",
+      "review_category": "D",
+      "observations": [
+        {
+          "observation_id": "obs-3aaf7cedd5e7fc643cf4e395ebcbe1de8009927243f9bea0139e2e1e88865627",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032069978063"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "family",
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "b033b8d109e8bed2d05662975450f7be9a3a1ce024d1a72d333c6cefaa3a7caf"
+    }
+  ]
+}

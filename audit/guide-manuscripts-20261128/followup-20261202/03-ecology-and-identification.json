@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "hughes-megacollybia-2007": {
+      "url": "https://www.tropicalfungi.org/wp-content/uploads/25.-Hughes-et-al-2007-Megacollybia-RTMI.pdf",
+      "title": "Hughes et al. (2007) Megacollybia (Agaricales), Rep. Tottori Mycol. Inst. 45:1–57",
+      "access": "原著PDF本文"
+    },
+    "tottori-tu101350": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/en/catalog/info?id=101350",
+      "title": "鳥取大学 TUFC 101350 Amanita ibotengutake",
+      "access": "菌株台帳"
+    },
+    "entoloma-murrayi-complex": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11819469/",
+      "title": "Two new species of the Entoloma quadratum–murrayi complex in Japan",
+      "access": "査読原著本文"
+    },
+    "hyogo-teiten-2020-03": {
+      "url": "https://hyogo-kinoko.jp/wp/wp-content/uploads/2020/05/teiten2020_03.pdf",
+      "title": "兵庫きのこ研究会 修法が原定点観察会（2020年3月）",
+      "access": "地域観察資料"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ヒロヒダタケ",
+      "scientific_source_name": "Megacollybia clitocyboidea",
+      "fields": {
+        "taxonomy_note": {
+          "value": "分類研究は、日本のヒロヒダタケとして扱われる材料から北海道産をタイプに指定し、M. clitocyboidea を記載しています。",
+          "source_ids": [
+            "hughes-megacollybia-2007"
+          ],
+          "source_location": "種記載 pp.17–20、ホロタイプ TENN 62231、Fig. 4–7",
+          "evidence_status": "full_text"
+        },
+        "regional_record": {
+          "value": "新種記載では国内の広葉樹林や一部の竹林で、腐った切り株の周囲や埋もれた木・根からの発生が挙げられています。",
+          "source_ids": [
+            "hughes-megacollybia-2007"
+          ],
+          "source_location": "M. clitocyboidea 種記載 Habitat",
+          "evidence_status": "full_text",
+          "evidence_kind": "substrate_observation"
+        },
+        "features_evidence": {
+          "value": "同種の傘は約3.5〜10.8cmで、幼時は丸く盛り上がり、その後広がって中央がへこみます。中心に濃い褐色が残り、外側に繊維状の模様が見られます。",
+          "source_ids": [
+            "hughes-megacollybia-2007"
+          ],
+          "source_location": "同種記載 Pileus",
+          "evidence_status": "full_text"
+        }
+      },
+      "scope_notes": "既存原稿の Oudemansiella platyphylla は旧名義です。掲載写真の現行種の確認前に、別名義の食毒・生態・形態を置き換えません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-82e9732b3a3e9ebe",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "89ea159c40be09cf962cc2ae0650787f731b0f71a45d406a7e8ece15ed62c09a",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "regional_record": null,
+        "features_evidence": null
+      },
+      "revision_sha256": "a1e955e8bd351ed590f55dce3dd518d2dd05e03eae549ec3e58d309fd9d90d12"
+    },
+    {
+      "gallery_name": "イボテングタケ",
+      "scientific_source_name": "Amanita ibotengutake",
+      "fields": {
+        "regional_record": {
+          "value": "鳥取大学の採集台帳には、鳥取市の広葉樹林内の地上で9月に採集された資料があります。",
+          "source_ids": [
+            "tottori-tu101350"
+          ],
+          "source_location": "TUFC 101350、採集地・Habitat・Date",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "一採集環境です。広葉樹との菌根形成や役割は未確認です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-98280b1d75f55811",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "26114d06519bd75fe7573bbc92fe15a1af4ccdb327cb4e3a23d43d9b1730db7a",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "d92948f1b2a16c1b95e0497f6368d736abfde1255dd73ba6db5fbd58310d889a"
+    },
+    {
+      "gallery_name": "キイボカサタケ",
+      "scientific_source_name": "Entoloma flavescens",
+      "fields": {
+        "similarity": {
+          "value": "国内の原記載では、旧来キイボカサタケとされていた日本産の材料を E. flavescens とし、北米の E. murrayi とは胞子の大きさや菌糸のつくり、遺伝子で比較しています。",
+          "source_ids": [
+            "entoloma-murrayi-complex"
+          ],
+          "source_location": "Taxonomy: E. flavescens、Remarks",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        },
+        "regional_record": {
+          "value": "記載標本には京都のコナラ・アラカシ混交林や、岐阜のモミ・ツガ混交林の地上での採集例があります。",
+          "source_ids": [
+            "entoloma-murrayi-complex"
+          ],
+          "source_location": "Additional specimens examined、TNS-F-82980・82996",
+          "evidence_status": "full_text",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "既存原稿の E. murraii／murrayi 名義を自動で置き換えません。原著の土壌分解者の記述は推定です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-2543ef74f547ea25",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "bfecc3e79185e39e2dca5f88c97def3a176d16858bd28329e3e9d5aa4900c45b",
+      "previous_field_revisions": {
+        "similarity": null,
+        "regional_record": null
+      },
+      "revision_sha256": "217e3a989c71d227fae25d3ccdda7510a847f3bfba7c38fde92dd418df8c6fc6"
+    },
+    {
+      "gallery_name": "アクニオイタケ",
+      "scientific_source_name": "Mycena stipata",
+      "fields": {
+        "regional_record": {
+          "value": "兵庫県の定点観察資料には、コケの付いた木材に発生したものが掲載されています。",
+          "source_ids": [
+            "hyogo-teiten-2020-03"
+          ],
+          "source_location": "修法が原の観察資料、アクニオイタケ写真と項目",
+          "evidence_status": "expert_observation",
+          "evidence_kind": "substrate_observation"
+        }
+      },
+      "scope_notes": "木材由来の国内登録菌株を確認できていません。野外の基質記録を分解試験として扱いません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-54701aafe6166775",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "53825d1534b802ec5b34393db49cf3ab99508d99d7ac03f6ffccb7cf843798a6",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "49a2c6298980b8862ae5c399dea34f27d67e7314a689d31980ee2fc50675ebd7"
+    },
+    {
+      "gallery_name": "ヒメコナカブリツルタケ",
+      "scientific_source_name": "Amanita farinosa",
+      "fields": {
+        "ecology": {
+          "value": "神奈川県真鶴半島のお林の調査では、Amanita farinosa 名義の子実体がスダジイの菌根菌に区分されています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表1 p.11、A. farinosa 種別行と本文の方法",
+          "evidence_status": "full_text",
+          "evidence_kind": "species_mode_assignment"
+        }
+      },
+      "scope_notes": "調査表の種別区分です。この標本と同じ菌をスダジイの根端で同定したという意味ではありません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f02e67de1032fc0b",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "59955eea28f11b9e9b43930c8352860843a7f2e093646de2b409f825bc3f6339",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "e46cc092ca4ddac7f132f93e3764a0279432d16de3d5ed6a781fd7b7a10a5f9e"
+    }
+  ]
+}

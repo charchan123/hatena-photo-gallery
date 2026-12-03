@@ -1,0 +1,120 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "c30c7de7d0140ba05feab7f6377589a07b5e27b4",
+  "sources": {},
+  "records": [],
+  "reader_notes": [
+    {
+      "note_id": "round7-itachi-wood",
+      "gallery_name": "イタチタケ",
+      "candidate_id": "guide-review-be3b3913ad5a8e81",
+      "applies_to_revision_sha256": "1b873830562993762d5ba0aa016b525e9be42012e34f09317bc00df9ce1555ff",
+      "category": "分解",
+      "title": "ブナの木の、どの成分が減る？",
+      "reader_text": "ブナの木を分解したあと、何が減ったのでしょう。イタチタケの仲間として採集された菌のうち、木材成分まで調べた3株では、どれもリグニンという木を支える成分より、炭水化物のほうが大きな割合で減りました。",
+      "source_ids": [
+        "fukasawa-beech-decay-2005"
+      ],
+      "source_urls": {
+        "fukasawa-beech-decay-2005": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en"
+      },
+      "source_location": "Table 1, p.98",
+      "research_note": "1062237、F2-10-10、F2-3-12でリグニン3.9・6.3・5.7%、炭水化物15.0・25.4・16.6%。PC5は質量のみ。",
+      "scope_and_uncertainty": "ブナ材の培養試験に限定します。",
+      "reader_value": "倒木を分解する過程を成分という視点で読めます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "dcfa6e419b0617c9381b52577454cd88777459b4be04ebfa10ca3c0d9932124d",
+      "revision_sha256": "38f218de8e03dc0ce95cd68557431564c9b27984026fc47bc2ef7e767db67fc8"
+    },
+    {
+      "note_id": "round7-chishio-wood",
+      "gallery_name": "チシオタケ",
+      "candidate_id": "guide-review-05154e3fdf116097",
+      "applies_to_revision_sha256": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c",
+      "category": "分解",
+      "title": "ブナ材の減り方に株ごとの違い",
+      "reader_text": "チシオタケとされた2株を使った実験では、ブナ材の重さは片方で約2％、もう片方で約7％減りました。同じ名前で記録された菌でも、実験で木材を分解する量には違いが出ました。",
+      "source_ids": [
+        "fukasawa-beech-decay-2005"
+      ],
+      "source_urls": {
+        "fukasawa-beech-decay-2005": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en"
+      },
+      "source_location": "Table 1, p.98",
+      "research_note": "1062508ではなく1052508が1.6%、1062206が7.0%。",
+      "scope_and_uncertainty": "試験条件での平均値。野外速度や全菌株には広げません。",
+      "reader_value": "種名だけでは分解量が一つに決まらないことが伝わります。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "c72248b003539c6bc84808d1fa14503b9725b3b7597b8d7a2c248f0a4b5e92c0",
+      "revision_sha256": "fee041a60aaa55d8a72abcdacd3ea2d678623e65779bf0bbf55d72ea7c1d82e0"
+    },
+    {
+      "note_id": "round7-beni-isotope",
+      "gallery_name": "ベニヒガサ",
+      "candidate_id": "guide-review-ac913dbc893f4d64",
+      "applies_to_revision_sha256": "d3dcc39f614af8f0c8ea505988ded4865dd78081a4ea6e4911d5663c3d5eed09",
+      "category": "栄養と謎",
+      "title": "ミズゴケの湿地で見つかった手掛かり",
+      "reader_text": "ヨーロッパのミズゴケ湿地で採れたベニヒガサ2点は、ほかの多くのアカヤマタケ類より低い窒素同位体の値を示しました。窒素には重さの違う種類があり、その比率は、どこから窒素を得たかを探る手掛かりになります。",
+      "source_ids": [
+        "halbwachs-waxcap-isotopes-2018"
+      ],
+      "source_urls": {
+        "halbwachs-waxcap-isotopes-2018": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/10.1111/1462-2920.14327"
+      },
+      "source_location": "Results, Other sites in Europe、Discussion、S3・S5",
+      "research_note": "欧州湿地試料の同位体測定。",
+      "scope_and_uncertainty": "ミズゴケとの共生や宿主は確定していません。",
+      "reader_value": "生育場所と栄養の謎を結び付けられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "5b93a18b8550e8d395843cd1483e574fee6461ab8939236fa2b9cea537d0f838",
+      "revision_sha256": "256283a884c22a28ce697c9d8465a431705e9189300f58aa3aa7112b6daaab93"
+    }
+  ],
+  "editorial_review": [
+    {
+      "note_id": "round7-itachi-wood",
+      "reviewed_revision_sha256": "dcfa6e419b0617c9381b52577454cd88777459b4be04ebfa10ca3c0d9932124d",
+      "decision": "revise",
+      "reason": "問いから入り、リグニンを短く説明。測定した3株に限定。"
+    },
+    {
+      "note_id": "round7-chishio-wood",
+      "reviewed_revision_sha256": "c72248b003539c6bc84808d1fa14503b9725b3b7597b8d7a2c248f0a4b5e92c0",
+      "decision": "revise",
+      "reason": "試験値を冒頭に残し、野外の速度と混同しない形に変更。"
+    },
+    {
+      "note_id": "round7-beni-isotope",
+      "reviewed_revision_sha256": "5b93a18b8550e8d395843cd1483e574fee6461ab8939236fa2b9cea537d0f838",
+      "decision": "revise",
+      "reason": "具体的な試料数と測定値の方向を示し、低値を宿主の証拠としない。"
+    },
+    {
+      "note_id": "round7-kegawa-wood",
+      "reviewed_revision_sha256": "fa2e161e0d453ef382b78b1852130a0c8c4c8acfda51191e6f9db1d4ee38ae2f",
+      "decision": "retain",
+      "reason": "土地と木の具体名が分かりやすく、地域資料間の範囲も明示。"
+    },
+    {
+      "note_id": "round7-barairo-type",
+      "reviewed_revision_sha256": "6727484cc80f7ca94fdcf80dd38a86fc578d68271cd5c01a27c069f55c6ae70f",
+      "decision": "retain",
+      "reason": "富士山と傘の観察点が自然につながり、現在の文章を維持。"
+    }
+  ]
+}

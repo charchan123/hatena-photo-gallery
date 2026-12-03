@@ -1,0 +1,166 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "カベンタケモドキ",
+      "scientific_source_name": "Neolecta irregularis",
+      "fields": {
+        "genus": {
+          "value": "ヒメカンムリタケ属",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.44、Neolecta 属見出し・種別項目137付近",
+          "evidence_status": "survey_fulltext"
+        },
+        "habitat_detail": {
+          "value": "中央アルプス西駒演習林では、標高約1,400 mの広葉樹林下で、地上に群生した記録があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.44、HYNK016・HYNK507、2024年10月",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "札幌の標本記録に加える地域例です。宿主・栄養様式の根拠とは区別します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "previous_field_revisions": {
+        "genus": null,
+        "habitat_detail": null
+      },
+      "revision_sha256": "ce2866d56744eda8272f822c6dc47808a7fe522a9888d8aac7e5c85646c1ba3a"
+    },
+    {
+      "gallery_name": "アケボノアワタケ",
+      "scientific_source_name": "Harrya chromapes",
+      "fields": {
+        "habitat": {
+          "value": "中央アルプスの西駒演習林では、標高1,594 mのコメツガとミズナラがある林の地上から採集されています。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.40、種別項目77、HYNK139（2024年7月24日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "資料上の和名アケボノアワタケに紐付けます。アイカシワギタケへの転用や共生樹種の判断には別の根拠が必要です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-c8e533c2874cd298",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0a99dee36018397803a6774bc6c3b91f7ad80b409474e86e7e11ac650403f7be",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "revision_sha256": "62ef35ba78b41cf435b347d63ce87d848ec2a2a152a0fc86ed192e2b439c55af"
+    },
+    {
+      "gallery_name": "キカラハツタケ",
+      "scientific_source_name": "Lactarius scrobiculatus",
+      "fields": {
+        "habitat": {
+          "value": "信州大学の調査では、標高2,675 mのハイマツ林の地上で採集されています。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.42、種別項目105、HYNK319、ITS LC860636",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "season": {
+          "value": "中央アルプスの高山帯では、9月上旬に採集された標本があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.42、HYNK319、2024年9月5日",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "子実体標本とその配列を確認できる地域例です。ハイマツの根端を同定した記録ではありません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-8acd4187afc240f9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1b1e74226fa198a00fbfe4d2d47aa38ead56b629c9e00f01c36520f7a795f24a",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": null
+      },
+      "revision_sha256": "0e145e0ec1dd743958cbe7189f45861ab40f6393b7a2e4f6b12a1311a0b9a527"
+    },
+    {
+      "gallery_name": "キサマツモドキ",
+      "scientific_source_name": "Tricholomopsis decora",
+      "fields": {
+        "habitat_detail": {
+          "value": "中央アルプスでは、標高約1,400 mで広葉樹の倒木、約2,200 mで針葉樹の倒木に出た記録があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.39、種別項目74、HYNK089・HYNK177",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        },
+        "regional_season": {
+          "value": "中央アルプスでは、7月上旬と下旬の採集例が報告されています。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.39、HYNK089・HYNK177",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "既存のオオシラビソ枯木と鳴沢村の10月標本も別の地域例として保持します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-28a7ac823777dd5a",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "d63c53bea9ce58bed5f078764c4a343bd240ae35b54539f643b0e7318eaaaa77",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "14b9214538b12a6f937b5db0bd9b5034a2eb73456307a4f0086d00a586e8b184"
+    },
+    {
+      "gallery_name": "ムラサキホウキタケ",
+      "scientific_source_name": "Clavaria zollingeri",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林では、標高1,795 mのシラビソとコメツガの林の地上に群生した標本が記録されています。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.34、種別項目11、HYNK237、ITS LC860611",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "regional_season": {
+          "value": "中央アルプスの西駒演習林には8月下旬の採集例があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.34、HYNK237（2024年8月22日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "石川県の一般的な秋の記載に添える地域例です。林分の樹木を宿主とは扱いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-a05409dfb327f5bc",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c1e2b6debe7e2df9f847ac9e285202d39d8a2fab424a6cd98f138f30a392d119",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "0e30ebebf64fd7174b3ce0726f21f2fe035d1ba157c9361352c2ebc79786d9d1"
+    }
+  ]
+}

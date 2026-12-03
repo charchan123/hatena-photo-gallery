@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "amiet-egli-1991": {
+      "url": "https://doi.org/10.5169/seals-766447",
+      "title": "Amiet & Egli (1991), Die Ektomykorrhiza des Grubigen Milchlings an Fichte, Schweizerische Zeitschrift für Forstwesen 142:53–60",
+      "access": "primary_fulltext",
+      "doi": "10.5169/seals-766447"
+    },
+    "zhang-clitopilus-2026": {
+      "url": "https://doi.org/10.3897/imafungus.17.179417",
+      "title": "Zhang et al. (2026), Ecological genomics of saprotrophy to biotrophy transitions in the genus Clitopilus, IMA Fungus 17:e179417",
+      "access": "primary_fulltext",
+      "doi": "10.3897/imafungus.17.179417"
+    },
+    "moiwa-xerocomellus-chrysenteron": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=391",
+      "title": "藻岩山きのこ観察会 キッコウアワタケ Xerocomellus chrysenteron",
+      "access": "specialist_secondary"
+    },
+    "moiwa-clavaria-fragilis": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=702",
+      "title": "藻岩山きのこ観察会 シロソウメンタケ Clavaria fragilis",
+      "access": "specialist_secondary"
+    },
+    "ncbi-clavaria-fragilis": {
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?name=Clavaria+fragilis",
+      "title": "NCBI Taxonomy、Clavaria fragilis と C. vermicularis の異名関係",
+      "access": "nomenclatural_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キカラハツタケ",
+      "scientific_source_name": "Lactarius scrobiculatus",
+      "fields": {
+        "ecology": {
+          "value": "スイスの研究では、この学名で同定した子実体とヨーロッパトウヒの外生菌根が菌糸の束でつながっている様子を観察し、根の構造を顕微鏡で記載しています。",
+          "source_ids": [
+            "amiet-egli-1991"
+          ],
+          "source_location": "pp.53–60、Material und Methoden、Résumé",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_rhizomorph_link"
+        }
+      },
+      "scope_notes": "欧州材料の報告で、遺伝子による根端同定前の研究です。中央アルプスの子実体に付いた配列は別資料です。ハイマツが国内の宿主であるという判断には使いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-8acd4187afc240f9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1b1e74226fa198a00fbfe4d2d47aa38ead56b629c9e00f01c36520f7a795f24a",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "5ae268b993c2900f3838acf3b6e3e8fd0145769061ae8bb0f53b16c7e4cdbfe7"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "scientific_source_name": "Clitopilus prunulus / C. cf. prunulus",
+      "fields": {
+        "ecology_evidence": {
+          "value": "比較研究では、C. prunulus とした子実体由来の菌株と、近縁と暫定同定した根端由来の菌株を別に扱っています。",
+          "source_ids": [
+            "zhang-clitopilus-2026"
+          ],
+          "source_location": "Table 1、Discussion、CFCC 84496 と CGMCC 41599",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "distinguishes_root_and_fruitbody_isolates"
+        }
+      },
+      "scope_notes": "国内調査の菌根性区分と、FungalTraits の属単位の栄養様式には適用範囲の差があります。この研究の根端株も C. cf. prunulus のため、日本産の狭義種の生態欄は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "f67a80902859bef0326bc5b774a9b4c826390e70f2870d45af88faa7ae7c3598"
+    },
+    {
+      "gallery_name": "キッコウアワタケ",
+      "scientific_source_name": "Xerocomellus chrysenteron",
+      "fields": {
+        "features": {
+          "value": "傘の表面はビロード状で、成長するとひびが入り、裂け目に淡い赤みが見えます。観察資料では黄色い管孔の青変も記録されています。",
+          "source_ids": [
+            "moiwa-xerocomellus-chrysenteron"
+          ],
+          "source_location": "傘と管孔の形態欄",
+          "evidence_status": "specialist_secondary"
+        },
+        "habitat": {
+          "value": "筑波実験植物園では、砂礫地の植物を集めた区画から採集された標本があります。",
+          "source_ids": [
+            "tns-f-39575"
+          ],
+          "source_location": "TNS-F-39575、区画 W8、2011年6月15日",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "植物園の標本は旧属 Xerocomus 名義です。区画は採集場所として扱い、自然の海岸生育や菌根宿主を意味しません。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "moiwa-xerocomellus-chrysenteron"
+          ],
+          "source_location": "食毒欄",
+          "note": "観察会資料による食用区分の記載です。掲載写真と個体の適用範囲は未承認です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-481887a427913826",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "ea02731360f720064db06600e106b643fa4bc98a851948a7cdbc946fc2adfd4c",
+      "previous_field_revisions": {
+        "features": null,
+        "habitat": null
+      },
+      "revision_sha256": "6b0c35d8e0cdd3c08bb920b1250976f4e1578794fd028e9fe6e6ebc866a6d7ad"
+    },
+    {
+      "gallery_name": "シロソウメンタケ",
+      "scientific_source_name": "Clavaria fragilis",
+      "fields": {
+        "similarity": {
+          "value": "観察資料では、直立した細い子実体と、しばしば先端が分かれる類似種を比較しています。",
+          "source_ids": [
+            "moiwa-clavaria-fragilis"
+          ],
+          "source_location": "類似種の欄と形態説明",
+          "evidence_status": "specialist_secondary"
+        },
+        "taxonomy_note": {
+          "value": "分類データベースでは Clavaria vermicularis を C. fragilis の異名として扱っています。",
+          "source_ids": [
+            "ncbi-clavaria-fragilis"
+          ],
+          "source_location": "Clavaria fragilis、heterotypic synonym",
+          "evidence_status": "nomenclatural_catalogue"
+        }
+      },
+      "scope_notes": "資料の学名と候補名の異名対応を記録します。栄養様式の根拠は調査継続です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "moiwa-clavaria-fragilis"
+          ],
+          "source_location": "食毒欄",
+          "note": "観察会資料が Clavaria fragilis として食用区分を記載しています。該当写真の同定と承認は別途必要です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-def64789245b4d79",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "9aa9b1ec8995d611c5d19545a7748af496f91cc7ea773c95dbb91440c15f9891",
+      "previous_field_revisions": {
+        "similarity": null,
+        "taxonomy_note": null
+      },
+      "revision_sha256": "04001a1a2d37bb87d22c8485077c970d6654b6e0d13e5795329f1cea92220e5f"
+    },
+    {
+      "gallery_name": "ウコンガサ",
+      "scientific_source_name": "Hygrophorus chrysodon",
+      "fields": {},
+      "scope_notes": "前回確認した観察会資料について、食毒区分に明示的な記載を確認しました。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "moiwa-hygrophorus-chrysodon"
+          ],
+          "source_location": "食毒欄",
+          "note": "同じ名称・学名の資料上の区分です。写真同定や食用の承認とは別に保存します。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-7614de7c65c14b1b",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "82a27b8b45947f83d373081860fc92dbffec076ff0cd81f9180f3ca19817ff3a",
+      "previous_field_revisions": {},
+      "revision_sha256": "3c6331b00406e0593f052f5a9e12aa7fe968bff17f5a40acbfa34a5c34eb934f"
+    }
+  ]
+}

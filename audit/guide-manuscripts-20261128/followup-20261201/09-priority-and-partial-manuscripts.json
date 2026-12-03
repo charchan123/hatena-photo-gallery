@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "snet-boletinus-3840894": {
+      "url": "https://science-net.kahaku.go.jp/specimen/3840894",
+      "title": "S-Net 埼玉県立自然の博物館 ウツロベニハナイグチ",
+      "access": "標本データ、記録年月日欄"
+    },
+    "snet-boletinus-1427973": {
+      "url": "https://science-net.kahaku.go.jp/specimen/1427973",
+      "title": "S-Net 群馬県立自然史博物館 ウツロベニハナイグチ",
+      "access": "標本データ、記録年月日欄"
+    },
+    "sugawara-hydnum-2022": {
+      "url": "https://doi.org/10.1080/00275514.2021.2024407",
+      "title": "Sugawara et al. (2022) Systematic revision of Hydnum species in Japan",
+      "access": "査読原著本文"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "イタチタケ",
+      "candidate_id": "guide-review-be3b3913ad5a8e81",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "1b873830562993762d5ba0aa016b525e9be42012e34f09317bc00df9ce1555ff",
+      "fields": {
+        "ecology": {
+          "value": "神奈川県真鶴半島のお林と湯河原町南郷山の調査では、イタチタケは腐生菌に分類されています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表1 p.12、表2 p.17。Psathyrella candolleana、KPM-NC 23698・23795・24364。表1・2の凡例。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "生活様式の種別区分です。個別の木材や落葉の分解能力はこの表からは分かりません。",
+      "revision_sha256": "d9f6dd97cbf3ba307c3ce06a9bf6e4e694bd671a5e99e87968fadef3a28365ee"
+    },
+    {
+      "gallery_name": "ヒメカバイロタケ",
+      "candidate_id": "guide-review-d515f66400c31175",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "a07b69175fceab64b232bbb60b813ffa7d6201a767c409150e1f23bc7c1ed04d",
+      "fields": {
+        "ecology": {
+          "value": "神奈川県湯河原町南郷山の調査では腐生菌として記録されています。京都の採集台帳には針葉樹の枯れ木からの記録があります。",
+          "source_ids": [
+            "orihara-manazuru-2017",
+            "tottori-tu100477"
+          ],
+          "source_location": "表2 p.18、KPM-NC 24281・24373。鳥取大学 TUFC 100477、Habitat欄。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "調査での種別区分と標本台帳の基質を区別しています。",
+      "revision_sha256": "0aa986465e3c63011d33135df49e162f00fa8c3bb4dbc3647313173b064dc083"
+    },
+    {
+      "gallery_name": "シロハツ",
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "fields": {
+        "season": {
+          "value": "山口県では6月と7月、東京都では12月に採集・確認された例があります。",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "kahaku-delica234156"
+          ],
+          "source_location": "p.121、Russula delica、TNS-F-234156 採集年月日。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "各地の採集記録です。国立科学博物館の標本には生育環境の記載がありません。シロハツモドキとは別に確認します。",
+      "revision_sha256": "974cd6d2f66fc621da6eedc77092db1747f1bca7650b71fbeb77155a6073d946"
+    },
+    {
+      "gallery_name": "ウツロベニハナイグチ",
+      "candidate_id": "guide-review-9d221e45e5995e49",
+      "scope": "partial2",
+      "applies_to_revision_sha256": "c9832073b36b58a128a6588b4b2bd59b5c5dd80413d647978dea5c96b1d6acc7",
+      "fields": {
+        "season": {
+          "value": "富士山の既存資料にある10月の標本に加え、埼玉県では8月、群馬県では10月の標本記録があります。",
+          "source_ids": [
+            "shibata1997",
+            "snet-boletinus-3840894",
+            "snet-boletinus-1427973"
+          ],
+          "source_location": "富士山の産地・標本記録、S-Netの2件の記録年月日欄。",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope_notes": "いずれも地域の採集記録です。S-Netは Boletinus asiaticus 名義で、現行属名の選択は分類改訂と照合します。",
+      "revision_sha256": "d24f3808d29a85e76e02484c146140344fafe1b773497f5aa11bb632d8e642ac"
+    },
+    {
+      "gallery_name": "カノシタ",
+      "candidate_id": "guide-review-b1d56d9b1b426c67",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "7d62d5ee031534e7162b325f235555e207425ce6383c33ea19493ce62d293392",
+      "fields": {
+        "taxonomy_note": {
+          "value": "日本のカノシタ属の分類改訂では、以前カノシタ類の学名として使われた Hydnum repandum やその変種名の記録の一部を、日本をタイプ産地とする H. repando-orientale に結び付けています。",
+          "source_ids": [
+            "sugawara-hydnum-2022"
+          ],
+          "source_location": "Introduction、H. repando-orientale の文献名義の比較。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "山口県目録の旧名義の個々の観測に現行名を割り当てず、標本の再同定を待ちます。",
+      "revision_sha256": "543bacd7fcb721708b4fee2915961abf21fd742332bbbe48c7a6aff08f769ba8"
+    }
+  ]
+}

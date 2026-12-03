@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "9c0f73acbd68900412feb7321a1ccac15f3e0cd0",
+  "resume": {
+    "completed": "信州大学2025年度報告の本文から5項目の採集環境・地域期・日本語属名を抽出。",
+    "next": "同報告の配列表と他の森林調査資料から名称適用範囲と新規の基質を照合。"
+  },
+  "sources": {
+    "shinshu-nishikoma-fungi-2025": {
+      "url": "https://soar-ir.repo.nii.ac.jp/record/2003652/files/AFC24-5.pdf",
+      "title": "今井日菜ほか（2026）2025年度の西駒演習林および木曽駒ヶ岳稜線の大型菌類相調査．信州大学農学部AFC報告24:31–68",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カベンタケモドキ",
+      "scientific_source_name": "Neolecta irregularis",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林では、標高1,906 mのコメツガ・ダケカンバ林と標高1,400 mのカラマツ・ブナ林の地上から採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.63, No.134, HYNK25601 (ITS LC912541), HYNK25635",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林の2標本は、いずれも2025年10月9日に採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.63, No.134, HYNK25601・25635",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "同報告の標本に限定します。発生基質の詳細や栄養様式は保留です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "previous_field_revisions": {
+        "habitat_detail": "ce2866d56744eda8272f822c6dc47808a7fe522a9888d8aac7e5c85646c1ba3a",
+        "regional_season": null
+      },
+      "revision_sha256": "ac16c60e754bc6b2d4c896bd3e2631047b78d42d2222e81c007074fb79e63f38"
+    },
+    {
+      "gallery_name": "フサヒメホウキタケ",
+      "scientific_source_name": "Artomyces pyxidatus",
+      "fields": {
+        "genus": {
+          "value": "フサヒメホウキタケ属",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.59, No.100の直前の属見出し",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "habitat_detail": {
+          "value": "西駒演習林ではカラマツ・ミズナラ林の倒木と、コメツガ・シラビソ・ダケカンバ林の切り株で採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.59, No.100, HYNK25084・25603",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林で2025年7月と10月に採集記録があります。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.59, No.100, HYNK25084・25603",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "Artomyces pyxidatus は既存台帳 Clavicorona pyxidata と同種の組合せ。基質記録として扱います。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f284e4a3f510b02f",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "ff30a4a370a0675a6f9a03d5a455637ba6eea9d496de2357e42f902182f45f68",
+      "previous_field_revisions": {
+        "genus": null,
+        "habitat_detail": "2ee158c85bcf02a582019ffe1229f486cef0e3db1f6cd980c8d436f28baa060f",
+        "regional_season": null
+      },
+      "revision_sha256": "c7d1abd900e98b31bbeef8e2c1804af8eb43bcc8a36d9f7c32509c39ae51bcce"
+    },
+    {
+      "gallery_name": "ニカワホウキタケ",
+      "scientific_source_name": "Calocera viscosa",
+      "fields": {
+        "genus": {
+          "value": "ニカワホウキタケ属",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.61, No.122直前の属見出し",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "habitat_detail": {
+          "value": "西駒演習林の標高1,750 mと1,817 mのコメツガ・ダケカンバ林で、地表を覆う落葉などの上から採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.61, No.122, HYNK25093 (LC912419)・HYNK25410 (LC912490)",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "報告のリター上という記載を採用。地表の堆積物の下にある基質は不明です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-fcfc89592038f833",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "3c92cc7637e317c40c8ae30a35d156d99ee70ae33043f9293089b8dccf91781a",
+      "previous_field_revisions": {
+        "genus": null,
+        "habitat_detail": null
+      },
+      "revision_sha256": "910ed36b889d038e1864d1de4eb27f4d2cbb4e6c7bbfefae7b5091cb94f21da0"
+    },
+    {
+      "gallery_name": "シロヌメリイグチ",
+      "scientific_source_name": "Suillus viscidus",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林の標高約1,380 mのカラマツ林では、地上に単生または散生していた記録があります。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.57, No.86, HYNK25633 (LC912554)・HYNK25746",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林では2025年10月9日と30日に採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.57, No.86, HYNK25633・25746",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "既存台帳の Suillus laricinus に対し資料は既存追補も扱う同物異名 S. viscidus。根の宿主の直接記録とは区別します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-626aedc176ceb731",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "106eeea5edc8cbf354fbb43912c0af9c4a2a7740d245d9590b7a3bdc26de8ded",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "959cf428fd5fc1389b28ce6134c42d8403e5be28d2928168c4560373df7238d7"
+    },
+    {
+      "gallery_name": "モリノカレバタケ",
+      "scientific_source_name": "Gymnopus dryophilus",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林ではカラマツ・ミズナラ林と、より標高の高いコメツガ・ダケカンバ林の落葉などの上で採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.53, No.44, HYNK25036 (LC912397)・HYNK25049 (LC912404)",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "既存台帳 Collybia dryophila の組替え名。標高は各1,540 mと1,921 mです。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-d5437e3c269c6b9c",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "93acb177409b6470d9d23fa1b2bea3e39902c917c77144c6cafa247977f2e3bb",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "c5c7ac5d2e7ef902e3fd4db733d373dabb1276323fef3643a33a16fe252ab351"
+    }
+  ]
+}

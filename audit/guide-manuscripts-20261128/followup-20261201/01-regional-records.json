@@ -1,0 +1,476 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "jataff-252": {
+      "url": "https://www.jataff.or.jp/kinoko/252.htm",
+      "title": "農林水産・食品産業技術振興協会 きのこ図鑑 アイシメジ",
+      "access": "種別ページ本文"
+    },
+    "tns-f-107620": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/107620",
+      "title": "国立科学博物館 TNS-F-107620 アイシメジ",
+      "access": "標本データ"
+    },
+    "nybg-harrya-chromapes": {
+      "url": "https://sweetgum.nybg.org/science/projects/boletineae/taxon-details/?irn=506593",
+      "title": "New York Botanical Garden Boletineae, Harrya chromapes",
+      "access": "種別ページ本文"
+    },
+    "chawantake-gyromitra-japonica": {
+      "url": "https://chawantake.sakura.ne.jp/data/Gyromitra_japonica.html",
+      "title": "京都のキノコ チャワンタケ類 Gyromitra japonica",
+      "access": "個別観察本文。学名の改訂論文とは別。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アイカシワギタケ",
+      "catalog_key_sha256": "eadb3f845edfba0e3d6a82480b6276c588090f2f4a4ed6a23db7e7eaba59eeed",
+      "catalog_item_sha256": "6afc19dc968ff1d94a25b2651bdb92c2bec5c777092def50499476d63a2859a1",
+      "candidate_id": "guide-review-eadb3f845edfba0e",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内目録の Cortinarius cyanites の適用範囲に限定します。近縁種との識別と写真への適用には追加確認が必要です。",
+      "scientific_source_name": "Cortinarius cyanites",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Cortinarius cyanites",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.312",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "フウセンタケ科",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.71",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "フウセンタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.71",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県には岩国市と光市で7月、山口市で9月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.71。図版VI-100・101はp.156。",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-72db574d73cf8da4a02176447543018f3176a9625b3b9c72c3a02ffddb62e832",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032069684926"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "de3353050085f0e96c4c12002b33e1efaf16548cf2cf0a35010b1593e412f34e"
+    },
+    {
+      "gallery_name": "アイシメジ",
+      "catalog_key_sha256": "410df40a4816a714eb70118b0829ed1ac08f6178a5213c2131bd15cefe3cd033",
+      "catalog_item_sha256": "42ebebe625aea4a445904abb44008451cd6cbbb5143b5a72c29299eb42a1ff1d",
+      "candidate_id": "guide-review-410df40a4816a714",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "山口県目録、国立科学博物館標本と国内専門資料の掲載学名に限定します。森林の樹種を菌根の相手としては扱いません。",
+      "scientific_source_name": "Tricholoma sejunctum",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Tricholoma sejunctum",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.740",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "キシメジ科",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.33",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "キシメジ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.33",
+          "evidence_status": "original_checked_20261201"
+        },
+        "features": {
+          "value": "傘は鐘形から平らに開き、中央に小さな盛り上がりが残ります。黄色から灰黄色の傘に暗緑色の繊維模様があり、白いひだは傘の縁に近い部分が黄色みを帯びます。",
+          "source_ids": [
+            "jataff-252"
+          ],
+          "source_location": "特徴欄",
+          "evidence_status": "specialist_page_checked_20261201"
+        },
+        "habitat": {
+          "value": "アカマツやツガなどの針葉樹林、ナラ類などの広葉樹林の地上に発生するとされています。",
+          "source_ids": [
+            "jataff-252"
+          ],
+          "source_location": "種別説明",
+          "evidence_status": "specialist_page_checked_20261201"
+        },
+        "season": {
+          "value": "専門資料は秋の発生を記載しています。山口県の採集・確認記録には10〜12月、国立科学博物館の北海道産標本には10月の例があります。",
+          "source_ids": [
+            "jataff-252",
+            "yamaguchi-fungi",
+            "tns-f-107620"
+          ],
+          "source_location": "種別説明、p.33、TNS-F-107620",
+          "evidence_status": "original_checked_20261201"
+        },
+        "similarity": {
+          "value": "シモフリシメジとの比較では、傘の縁寄りのひだの色が資料に挙げられています。写真だけでは種を確定できません。",
+          "source_ids": [
+            "jataff-252"
+          ],
+          "source_location": "特徴欄",
+          "evidence_status": "specialist_page_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "jataff-252",
+        "shizuoka-fungi2020",
+        "tns-f-107620",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-1ae064890dbde4a832f0b0ac233d3ba5ddcb11f156fa9a607f721205016aaabf",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565275408562"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "ecology"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "c56d886dc310a148d01032df706a4de9d9e93a6ea457e69f056911becb0aca9d"
+    },
+    {
+      "gallery_name": "アケボノアワタケ",
+      "catalog_key_sha256": "c8e533c2874cd298a0658620fbe12f83d349a133f5b2b5882cc4cc542740ad91",
+      "catalog_item_sha256": "5bf7394a37f219c9166c53711a64632bdedb47f4790aaf2b56d14181c10d349e",
+      "candidate_id": "guide-review-c8e533c2874cd298",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内の採集・確認名義と国外標本に由来する属改訂の範囲を分けます。国外の菌根相手と国内掲載写真への適用は保留です。",
+      "scientific_source_name": "Harrya chromapes",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Harrya chromapes",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.83。目録の表記。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "イグチ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.802",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "アケボノアワタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.83",
+          "evidence_status": "original_checked_20261201"
+        },
+        "features": {
+          "value": "国外の分類資料では、傘はばら色から灰色を帯びた桃色で、柄の基部は鮮黄色です。柄には細かな桃色の小片が見られます。",
+          "source_ids": [
+            "nybg-harrya-chromapes"
+          ],
+          "source_location": "Description、Distribution。国内標本を説明する欄ではありません。",
+          "evidence_status": "specialist_page_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の採集・確認記録には6〜9月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.83",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "nybg-harrya-chromapes",
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#158 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-dd582d582c6c43e571f14c87ed158acde59efd6fa4ac3ad5e62f6a5ee20e4094",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565232514288"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "0a99dee36018397803a6774bc6c3b91f7ad80b409474e86e7e11ac650403f7be"
+    },
+    {
+      "gallery_name": "オオシトネタケ",
+      "catalog_key_sha256": "0fc3619f0f3ae443bf7cee1827a980d0cf9f95b29e0795731470066b21c36009",
+      "catalog_item_sha256": "101d328817ac11f7380de1bf7d2deb6c3aa6a39976b08d1f5b9daaf4b1530396",
+      "candidate_id": "guide-review-0fc3619f0f3ae443",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内で使われた Discina parma / Gyromitra parma は誤適用の報告があるため参考名義です。新しい分類での現行名や個々の旧記録の対応はタイプに基づく論文と照合します。",
+      "scientific_source_name": null,
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "family": {
+          "value": "フクロシトネタケ科",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "pp.133–134。旧資料名義での科。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "features": {
+          "value": "京都の観察例では、胞子の表面に網目状の隆起があり、網目が交わるところが両端で高くなっています。",
+          "source_ids": [
+            "chawantake-gyromitra-japonica"
+          ],
+          "source_location": "特徴・コメント（観察例）",
+          "evidence_status": "specialist_observation_checked_20261201"
+        },
+        "habitat": {
+          "value": "山口県の調査には広葉樹の倒木での記録があります。京都の観察例ではコナラなどの朽ち木が挙げられています。",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "chawantake-gyromitra-japonica"
+          ],
+          "source_location": "pp.133–134、フクロシトネタケの比較備考。京都のコメント。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の旧名義での採集・確認記録は4月です。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.133：萩市・光市・山口市。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "similarity": {
+          "value": "フクロシトネタケは同様の場所に出て外見も似ると報告されています。成熟した個体の胞子を確認する必要があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.134：フクロシトネタケの比較備考。",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "chawantake-gyromitra-japonica",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-c6a22fac50c30a41c4af1bb3e53a526e7d4b5aa9fc8ac912f79eb784024ab2db",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-17179246901370402841"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "scientific",
+        "genus",
+        "ecology"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "0213a45c03da14ea36549ff933d65743fbe9ef636f981f87b19d6bd389f0450c"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "catalog_key_sha256": "67522401fe0c6803f64952d76a0ceedf78d10c9bcf1b6d965a4e45090f8c6714",
+      "catalog_item_sha256": "66b48ed2f40541db82d97648cf5e75f6862989435d035bc9b79aa29912102e48",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内の Helvella elastica 名義の照合です。欧州改訂に基づく狭義の学名と国内資料の生活様式欄は、再同定と根・基質の証拠を待ちます。",
+      "scientific_source_name": "Helvella elastica",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Helvella elastica",
+          "source_ids": [
+            "yamaguchi-fungi",
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "p.134、No.39。両目録では末尾に「タケ」を付す。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "ノボリリュウタケ科",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.134",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "ノボリリュウタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.134",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県美祢市秋吉台の採集・確認記録には6月、7月、11月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.134",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-dd2eab59766b06d6296b381cb5b538a59a6af118c805221e36bb5ccff35ed01a",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398336921147"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4"
+    }
+  ]
+}
