@@ -1,0 +1,90 @@
+{
+  "round": 7,
+  "date": "2026-12-03",
+  "draft_pr": 194,
+  "round_start_checkpoint_sha": "cf36406efb7b73c1d458fbc139d56b30c20cebd3",
+  "previous_checkpoint_sha": "cf36406efb7b73c1d458fbc139d56b30c20cebd3",
+  "sources": {},
+  "records": [],
+  "reader_notes": [
+    {
+      "note_id": "round7-doku-roots",
+      "gallery_name": "ドクツルタケ",
+      "mushroom_master_id": "dokutsurutake",
+      "applies_to_revision_sha256": "436df554ca1f07b0bbe3597364728abfcab2dfdc842b15ff0710f713ed18dddd",
+      "category": "樹木との関係",
+      "title": "石鎚山で見つかった、根の先のつながり",
+      "reader_text": "愛媛県の石鎚山では、ブナ属の木の根先にできた菌根から、ドクツルタケの学名の基準標本と同じITS配列が見つかりました。ITSは菌の見分けに使われるDNAの一部で、この比較では562文字分が一致しました。",
+      "source_ids": [
+        "miyamoto-ishizuchi-roots-2015",
+        "insdc-ishizuchi-ym5285",
+        "insdc-amanita-virosa-its"
+      ],
+      "source_urls": {
+        "miyamoto-ishizuchi-roots-2015": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4511943/",
+        "insdc-ishizuchi-ym5285": "https://www.ncbi.nlm.nih.gov/nuccore/AB922861.1",
+        "insdc-amanita-virosa-its": "https://www.ncbi.nlm.nih.gov/nuccore/OM451556.1"
+      },
+      "source_location": "Miyamoto Methods、YM5285／AB922861.1、LIP 0402243／OM451556.1",
+      "research_note": "第6次01の範囲を再利用。",
+      "scope_and_uncertainty": "石鎚山の当該根端。写真の種や毒性判断には使いません。",
+      "reader_value": "地上のキノコと足元の木の根を結び付けます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "20050150aeb755f67da7567e7cce05651e37f459f8e4cb73015cc77034b785c4"
+    },
+    {
+      "note_id": "round7-hotei-isotopes",
+      "gallery_name": "ホテイシメジ",
+      "mushroom_master_id": "hoteishimeji",
+      "applies_to_revision_sha256": "9a9b848cf7ed70dd73d4e36b5e62829968c9696bd7a04af4011c2e632c1c93f6",
+      "category": "栄養と謎",
+      "title": "炭素と窒素から、栄養の出どころを探る",
+      "reader_text": "スウェーデンの森林調査では、ホテイシメジを落ち葉などの有機物から栄養を得る腐生菌として扱い、子実体の炭素と窒素を測りました。窒素だけでは菌根菌と値が重なる例もあり、研究者は炭素の値も手掛かりにしています。",
+      "source_ids": [
+        "taylor-fungal-isotopes-2003"
+      ],
+      "source_urls": {
+        "taylor-fungal-isotopes-2003": "https://nph.onlinelibrary.wiley.com/doi/10.1046/j.1469-8137.2003.00838.x"
+      },
+      "source_location": "Appendix 1 Clitocybe clavipes、Discussion",
+      "research_note": "子実体の安定同位体測定。",
+      "scope_and_uncertainty": "腐生菌として研究で扱われた範囲。基質別の分解能力は未測定。",
+      "reader_value": "見た目から分からない栄養経路を測る発想が伝わります。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "f5b24e506e9ba8d2412a136d6ef839b50074d854cd162287a64ce8e5e411348d"
+    },
+    {
+      "note_id": "round7-hachi-pores",
+      "gallery_name": "ハチノスタケ",
+      "mushroom_master_id": "hatinosutake",
+      "applies_to_revision_sha256": "d729013ab9cb85c31120c5c8f7305c82aedd3b7c1aa5e8c32e57e105eb206594",
+      "category": "観察・形態",
+      "title": "傘の裏にある大きな網目",
+      "reader_text": "傘の裏には、胞子をつくる管の入り口が蜂の巣のように並びます。分類研究では、傘の表の鱗片は古い子実体で取れることがあるとされているので、写真を見比べるときは傘の裏にも注目です。",
+      "source_ids": [
+        "sotome-favolus-2013"
+      ],
+      "source_urls": {
+        "sotome-favolus-2013": "https://ppbio.inpa.gov.br/sites/default/files/Sotome%20et%20al.%20inpresso.pdf"
+      },
+      "source_location": "p.250 Remarks、Neofavolus alveolaris",
+      "research_note": "旧学名 Polyporus alveolaris。",
+      "scope_and_uncertainty": "裏面の形だけで同定を確定しません。",
+      "reader_value": "写真の表裏を見比べる観察に結び付きます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "f318cb7b5884a548489af32e0fc86d4bfc858bf5bf2c76b44147b555b94fa00d"
+    }
+  ]
+}

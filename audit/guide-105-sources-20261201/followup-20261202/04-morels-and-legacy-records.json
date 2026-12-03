@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "ifo-morchella-diversity": {
+      "url": "https://www.ifo.or.jp/rc_pdf/38.pdf",
+      "title": "発酵研究所 IFO Research Communications 38『日本産アミガサタケ類の多様性解明と栽培化実現に向けた系統分類的整理』",
+      "access": "機関掲載の研究報告本文"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アミガサタケ",
+      "scientific_source_name": "Morchella esculenta",
+      "fields": {
+        "season": {
+          "value": "筑波実験植物園では4月に採集された標本があります。",
+          "source_ids": [
+            "kahaku-morel"
+          ],
+          "source_location": "TNS-F-57987、KH-TBG13-0126、採集日と区画",
+          "evidence_status": "collection_catalog"
+        },
+        "habitat": {
+          "value": "筑波実験植物園で採集された標本の区画は、暖温帯落葉広葉樹林です。",
+          "source_ids": [
+            "kahaku-morel"
+          ],
+          "source_location": "TNS-F-57987、採集区画",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "標本台帳の学名と採集区画に限定します。区画から宿主を推定せず、国内の旧学名を一律に狭義の種に読み替えません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "amigasatake",
+      "published_scientific_name": "Morchella esculenta (L.) Pers.",
+      "revision_sha256": "eac56c24afff16ad145525417ddad1d056c3b87355b2c1946fbc70ac72766d11"
+    },
+    {
+      "gallery_name": "チャアミガサタケ",
+      "scientific_source_name": "Morchella esculenta var. umbrina",
+      "fields": {
+        "season_evidence": {
+          "value": "山口県ではこの変種名で、美祢市、萩市、山口市に4月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.136、Morchella esculenta var. umbrina 種別行",
+          "evidence_status": "regional_checklist"
+        }
+      },
+      "scope_notes": "旧変種名での記録です。本州の標本を現行の系統に対応づける原典を追います。",
+      "status": "scope_hold",
+      "mushroom_master_id": "chaamigasatake",
+      "published_scientific_name": "Morchella esculenta var. umbrina",
+      "revision_sha256": "e2aaff16af60719e0c225d261ad78118a027cb0b3e790df7e9e4c6d7d78f53ce"
+    },
+    {
+      "gallery_name": "トガリアミガサタケ",
+      "scientific_source_name": "Morchella conica",
+      "fields": {
+        "taxonomy_note": {
+          "value": "日本産のアミガサタケ類を比較した研究報告では、黒色系統の資料がさらに3つの推定種に分かれています。",
+          "source_ids": [
+            "ifo-morchella-diversity"
+          ],
+          "source_location": "『日本産アミガサタケ類の多様性解明と栽培化実現に向けた系統分類的整理』結果・考察、PDF該当節",
+          "evidence_status": "institutional_research_report",
+          "evidence_kind": "taxonomic_comparison"
+        }
+      },
+      "scope_notes": "3群は研究報告の仮称です。広義の M. conica と、公開写真・山口県目録 p.136 の対応に再同定が必要です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "togariamigasatake",
+      "published_scientific_name": "Morchella conica",
+      "revision_sha256": "883fe69fc371aecba0d17bc776177e55c9a7ab82a0cb0bafed4fb8b9adc1cbed"
+    },
+    {
+      "gallery_name": "キイロスッポンタケ",
+      "scientific_source_name": "Phallus costatus",
+      "fields": {
+        "habitat_evidence": {
+          "value": "京都大学芦生研究林の短報要旨では、別名義の P. flavocostatus が腐朽した広葉樹の倒木から発生し、標本が大阪市立自然史博物館に収蔵されています。",
+          "source_ids": [
+            "akaishi-sakuma-ashiu"
+          ],
+          "source_location": "赤石・佐久間（2021）短報要旨、OSA-MY-7318",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "substrate_observation"
+        },
+        "similarity": {
+          "value": "同資料ではヒメスッポンタケと、托の色、胞子の大きさ、托の断面にある泡状組織の層数を比較しています。",
+          "source_ids": [
+            "akaishi-sakuma-ashiu"
+          ],
+          "source_location": "同要旨、同定の段落",
+          "evidence_status": "author_abstract"
+        }
+      },
+      "scope_notes": "公開学名 P. costatus と、資料掲載 P. flavocostatus の種範囲・タイプの対応は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kiirosuppontake",
+      "published_scientific_name": "Phallus costatus",
+      "revision_sha256": "5a55ff555e577836c7d5c6ecc4e42bc760b0d5fbfbc4de5758704c8e2c09b73e"
+    },
+    {
+      "gallery_name": "カバイロツルタケ",
+      "scientific_source_name": "Amanita vaginata var. fulva",
+      "fields": {
+        "season_evidence": {
+          "value": "山口県目録の A. fulva 名義には、6月、7月、10月に採集・確認された記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.47、Amanita fulva 種別行",
+          "evidence_status": "regional_checklist"
+        }
+      },
+      "scope_notes": "既存の変種名と別組合せ名の適用範囲を照合します。ツルタケの菌根区分は本項目にも転用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kabairoturutake",
+      "published_scientific_name": null,
+      "revision_sha256": "f9d5dc8ead6993924a6a9a805af03f2408e7e1553690309ce64e766fc30e3975"
+    }
+  ]
+}

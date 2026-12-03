@@ -1,0 +1,29 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 194,
+  "round_start_checkpoint_sha": "553b70e6a88c32f1e07e1e5ea18e57f1487ce19c",
+  "sources": {},
+  "records": [],
+  "reader_notes": [],
+  "editorial_review": [
+    {
+      "note_id": "round7-maku-flies",
+      "reviewed_revision_sha256": "43d2dd9acf5ff6df294789ada09576a14e38fd7211d9c73847c75f08b905d265",
+      "decision": "retain",
+      "reason": "現在の短い見出しと本文で発芽の実験結果を伝えられる。"
+    },
+    {
+      "note_id": "round7-tsuchi-rays",
+      "reviewed_revision_sha256": "a696aa1ca787c135795f9b993288bcc8daa224cce31856646905e9a291276ffd",
+      "decision": "retain",
+      "reason": "開閉が写真に結び付く。属レベルである条件を維持。"
+    },
+    {
+      "note_id": "round7-morel-fire-carbon",
+      "reviewed_revision_sha256": "f15cfc31c93f74a9cc89832f48f2f5999b7200ef4420d0b9721ba5beee29d9eb",
+      "decision": "hold",
+      "reason": "米国の火災跡の研究材料と日本の掲載種との対応は未確定。試作用の保留例に限定。"
+    }
+  ]
+}

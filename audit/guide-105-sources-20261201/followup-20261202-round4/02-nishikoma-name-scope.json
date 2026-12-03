@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 194,
+  "base_draft_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "previous_checkpoint_sha": "9758ae3f77a37cad6e5d97518718c76d12ed99ab",
+  "resume": {
+    "completed": "西駒報告で公開台帳の5種を照合。標本に基づく1種の表示候補と4種の比較記録。",
+    "next": "同報告の確実に対応する標本を拾い、類似種であれば当該種への転用を避ける。"
+  },
+  "sources": {
+    "shinshu-nishikoma-fungi-2025": {
+      "url": "https://soar-ir.repo.nii.ac.jp/record/2003652/files/AFC24-5.pdf",
+      "title": "今井日菜ほか（2026）2025年度の西駒演習林および木曽駒ヶ岳稜線の大型菌類相調査．信州大学農学部AFC報告24:31–68",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ベニハナイグチ",
+      "scientific_source_name": "Suillus spraguei sensu Imai et al.",
+      "fields": {
+        "taxonomy_note": {
+          "value": "木曽駒ヶ岳の標本のITS配列は、米国の S. spraguei の参照配列よりも、中国産 S. phylopictus のタイプ由来配列に近い結果でした。報告では日本産の再検討を求めています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.57, No.85, HYNK25194/LC912440, KX213805, KU721538",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "1標本のITS比較。公開写真と日本全体の学名の再割当は保留。",
+      "status": "scope_hold",
+      "mushroom_master_id": "benihanaiguti",
+      "published_scientific_name": null,
+      "applies_to_revision_sha256": "04619f015e7d77ed896f7007ccd866fdd366145757a910e1bd5f17834e261862",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "196e238b9bdf0dc410bb182b5edb77f4084a4a54a0362efedf7b1001a915cd5f"
+    },
+    {
+      "gallery_name": "ツルタケ",
+      "scientific_source_name": "Amanita aff. vaginata",
+      "fields": {
+        "taxonomy_note": {
+          "value": "西駒演習林の標本は、傘の放射状の溝やつばを欠く柄がツルタケに似ていました。ITS配列は比較した A. vaginata の複数の参照配列と類似性が低く、報告では近縁の別系統の可能性が示されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.49, No.9, HYNK25648/LC912562",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "原著が近縁種として扱うため狭義種の地域記録にしません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "turutake",
+      "published_scientific_name": "Amanita vaginata var.vaginata",
+      "applies_to_revision_sha256": "7c356b00e4e212c070734a54364ec269cff82ba5d00ba05de1eeb4537c362853",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "f7fb77aefc2a1099c1c3bfb893a487fe414bc30444cb5c25e167ffd6173a7f91"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus cibarius",
+      "fields": {
+        "taxonomy_note": {
+          "value": "木曽駒ヶ岳の標高2,771 mで、オウシュウアンズタケ名義の標本が採集されています。国内で記載された C. anzutake と公開項目の範囲を見直す際に比較できる記録です。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.58, No.91, HYNK25307",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "この標本の配列番号は該当行にありません。C. anzutake や公開写真には転用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "d76390ea474cadef953d004907d7f9262cd35f22d8f20a30fa117765022ea868",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "02b16d4ee38483d8a3a5a6b8bf84ed6bf53faa7dc9ff567d43b92888f4708c84"
+    },
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa sensu Imai et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "西駒演習林で A. virosa と報告された標本には、カラマツ・ダケカンバ林の2025年8月の標本と、ダケカンバを含む林の9月の標本があります。そのうち複数にITS配列番号が付いています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "pp.49–50, No.10, HYNK25278/LC912453, HYNK25375/LC912477, HYNK25483/LC912506",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "論文名義を保持。現行タイプ系統との直接比較、写真への適用を保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "3bca2bddb4812e415ea1d984706f7583f359c06b84cf9be4a5f4cb9ac476d014",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "b94f6791a74319362a73ac48d3e8276d1c1170f3a912f93a24f7674e5e95649c"
+    },
+    {
+      "gallery_name": "キララタケ",
+      "scientific_source_name": "Coprinellus micaceus",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林の標高1,345 mのカラマツ・広葉樹林で、切り株のそばの地面から束になって発生した標本が採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.53, No.49, HYNK25057/LC912410",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林では2025年6月4日に採集記録があります。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.53, No.49, HYNK25057",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "採集地の記録です。切り株そのものの材や恒常的な発生期は確認していません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kiraratake",
+      "published_scientific_name": "Coprinus micaceus",
+      "applies_to_revision_sha256": "15337f8a1570d091ebb49bfd953e1d93c6e6ae04358d21fb619cbfe9d6b70a06",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "23ca8c81d34ec06be210ed94833a5a04a3a97ee065ec2b51a838eda88d7d2f70"
+    }
+  ]
+}
