@@ -1,0 +1,7 @@
+# 再開記録
+
+基準HEADは 553b70e6a88c32f1e07e1e5ea18e57f1487ce19c。統合先はDraft #194。第8次の未統合差分は、checkpointとDraftの実際のHEADをGitで照合する。本文の根拠と適用範囲は各JSONの source_location と scope_and_uncertainty に保存した。
+
+## 次の照合
+
+ホコリタケのGregory（1949）とベニテングタケのStintzing & Schliemann（2007）は著者要旨を確認済みで、優先して本文を探す。ツチグリは国内の証拠標本に対応した湿度実測が必要。ルリハツタケには国内材料の既存保留を適用。スッポンタケ類Pseudocolus fusiformisの揮発性成分研究は原典を確認したが、今回の台帳対象との対応を採用していない。

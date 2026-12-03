@@ -1,0 +1,248 @@
+{
+  "edition": 8,
+  "public_observation_snapshot": "3c0d3b2265f5026050c69c7aff822cf40c195f72:portal-data.json",
+  "cases": [
+    {
+      "gallery_name": "ドクツルタケ",
+      "mushroom_master_id": "dokutsurutake",
+      "applies_to_revision_sha256": "436df554ca1f07b0bbe3597364728abfcab2dfdc842b15ff0710f713ed18dddd",
+      "note_id": "round7-doku-roots",
+      "note_revision_sha256": "7e24ae60bfb6a046d4d0c9c475ef6e8e56afcb06e639c711ec24b8cbb30cf9b3",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-30bbf425ffa9112a3f8d0f058a91f0d3d2f6184bb67487e63d7038dad93024c8",
+          "gallery_name": "ドクツルタケ",
+          "mushroom_master_id": "dokutsurutake",
+          "existing_classification": "confirmed_named_mushroom"
+        },
+        {
+          "observation_id": "obs-0a8bc02643b6cb393de9b61059b070d3b4f9b96a9a91770a61f954a8a14c5774",
+          "gallery_name": "ドクツルタケ",
+          "mushroom_master_id": "dokutsurutake",
+          "existing_classification": "confirmed_named_mushroom"
+        }
+      ],
+      "photo_basis": "master_id_and_gallery_label",
+      "basic_information": {
+        "scientific_name": "Amanita virosa",
+        "features": "白色で、傘は卵形から円錐形を経て開く。柄の上部につば、基部につぼがある。",
+        "habitat": "針葉樹林・広葉樹林の地上。",
+        "food_safety": {
+          "status": "poisonous_confirmed",
+          "source_ids": [
+            "mhlw-dokutsurutake"
+          ],
+          "notes": "食用可否の自己判断には使用しない。毒性の記録がないことは安全を意味しない。"
+        },
+        "season": "初夏〜秋"
+      },
+      "reader_heading": "白いキノコとブナの根先",
+      "reader_text": "愛媛県の石鎚山では、ブナの仲間の根先で、ドクツルタケの学名の基準となる標本とDNAの一部が一致する菌が見つかりました。地上に現れる白いキノコの仲間が、地下で木の根に関わっていることを示す記録です。",
+      "research_note": "第6次01の範囲を再利用。",
+      "source_ids": [
+        "miyamoto-ishizuchi-roots-2015",
+        "insdc-ishizuchi-ym5285",
+        "insdc-amanita-virosa-its"
+      ],
+      "source_urls": {
+        "miyamoto-ishizuchi-roots-2015": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4511943/",
+        "insdc-ishizuchi-ym5285": "https://www.ncbi.nlm.nih.gov/nuccore/AB922861.1",
+        "insdc-amanita-virosa-its": "https://www.ncbi.nlm.nih.gov/nuccore/OM451556.1"
+      },
+      "source_location": "Miyamoto Methods、YM5285／AB922861.1、LIP 0402243／OM451556.1",
+      "scope_and_uncertainty": "石鎚山の当該根端。写真の種や毒性判断には使いません。",
+      "display_conditions": "既存の毒性警告を常時表示。根端との照合範囲を本文の近くに残す。",
+      "prototype_reason": "既存の毒性警告と研究情報を同じ画面に配置する例。"
+    },
+    {
+      "gallery_name": "マクキヌガサタケ",
+      "mushroom_master_id": "makukinugasatake",
+      "applies_to_revision_sha256": "b2f0ae44e840570a97f45a02c01f1f55c7ccabbc3d849c2bc8bcd090e05790dc",
+      "note_id": "round7-maku-flies",
+      "note_revision_sha256": "43d2dd9acf5ff6df294789ada09576a14e38fd7211d9c73847c75f08b905d265",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-9eb5079621bc207b307a90356570725148f170b8d70a33f803520acef403d143",
+          "gallery_name": "マクキヌガサタケ",
+          "mushroom_master_id": "makukinugasatake",
+          "existing_classification": "confirmed_named_mushroom"
+        }
+      ],
+      "photo_basis": "master_id_and_gallery_label",
+      "basic_information": {
+        "scientific_name": "Dictyophora duplicata",
+        "features": "白い中空の柄が伸び、傘の裏から網目のある幕が柄の途中まで垂れます。",
+        "habitat": "針葉樹林や広葉樹林の地上に発生します。",
+        "food_safety": {
+          "status": "unknown",
+          "source_ids": [],
+          "notes": ""
+        },
+        "season": "夏から秋"
+      },
+      "reader_heading": "ハエのおなかを通る胞子",
+      "reader_text": "このキノコの胞子を含む粘液を食べたハエを調べると、腸の中から発芽できる胞子が見つかりました。キノコのそばにいる小さなハエが、胞子の移動に関わることを示した実験です。",
+      "research_note": "旧名 Dictyophora duplicata 名義の実験材料。",
+      "source_ids": [
+        "tuno-dictyophora-1998",
+        "tns-f-42421"
+      ],
+      "source_urls": {
+        "tuno-dictyophora-1998": "https://www.researchgate.net/publication/36435639_Spore_dispersal_of_Dictyophora_fungi_Phallaceae_by_Flies",
+        "tns-f-42421": "https://db.kahaku.go.jp/webmuseum/col_b2_01/42421"
+      },
+      "source_location": "Tuno pp.7–15 Methods, Results、TNS-F-42421",
+      "scope_and_uncertainty": "研究材料に限定。掲載写真の同定とは別です。",
+      "display_conditions": "京都の旧名義試料に限る。基本欄を更新する場合は実験の繰り返しを避ける。",
+      "prototype_reason": "短い豆知識と、昆虫・発芽試験の詳細を展開できる例。"
+    },
+    {
+      "gallery_name": "ホコリタケ",
+      "mushroom_master_id": "hokoritake",
+      "applies_to_revision_sha256": "dbb3d18fe3989812a46a0de72f286aebb36fa8d8dde97efffb8e8c7e31fde6a1",
+      "note_id": "round8-hokori-rain",
+      "note_revision_sha256": "3dc6935ea3536644448a0c4d842e0a401e613814db07339bd2316fa60b9235cb",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-d187f2b7f83d2ec0a94e612e228e2d0a3338349f0b10fb2180f57354bf8679f7",
+          "gallery_name": "ホコリタケ",
+          "mushroom_master_id": "hokoritake",
+          "existing_classification": "legacy_review"
+        },
+        {
+          "observation_id": "obs-863a25fc9ab69ce622416b5d782c813de91ccf851a4efbad94eb2da6e5c94f6f",
+          "gallery_name": "ホコリタケ",
+          "mushroom_master_id": "hokoritake",
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "master_id_and_gallery_label",
+      "basic_information": {
+        "scientific_name": "Lycoperdon perlatum",
+        "features": "暗褐色の針でおおわれる、内部は白色後暗褐色の紛状となる。",
+        "habitat": "林地、朽木",
+        "food_safety": {
+          "status": "edibility_reported",
+          "source_ids": [
+            "research-ishikawa-hokoritake"
+          ],
+          "notes": "食用可否の自己判断には使用しない。毒性の記録がないことは安全を意味しない。 石川県の食毒欄は「幼時食」。幼時に限定された食利用の記録であり、時期を限定しない食用判断へ拡張しない。公的資料に食用記述があるという記録であり安全保証ではない。"
+        },
+        "season": "梅雨～秋"
+      },
+      "reader_heading": "雨粒が当たると胞子がふわり",
+      "reader_text": "ホコリタケの紙のような表面に雨粒が当たると、小さな穴から胞子が飛び出します。高速撮影を使った実験では、雨粒や木から落ちるしずくで、この動きが起きることが示されました。",
+      "research_note": "Lycoperdon perlatum 型の雨滴衝突実験。高速シュリーレン撮影で放出を検出。",
+      "source_ids": [
+        "gregory-lycoperdon-1949"
+      ],
+      "source_urls": {
+        "gregory-lycoperdon-1949": "https://www.sciencedirect.com/science/article/pii/S0007153649800301"
+      },
+      "source_location": "著者要旨、pp.11–15",
+      "scope_and_uncertainty": "著者要旨で確認した範囲。雨での放出を観察するために押したり採取したりする必要はありません。",
+      "display_conditions": "著者要旨。自然観察のみを提案する。",
+      "prototype_reason": "写真で穴に目が向く短い豆知識の例。"
+    },
+    {
+      "gallery_name": "ツチグリ",
+      "mushroom_master_id": "tutiguri",
+      "applies_to_revision_sha256": "7983fbe5728146f25b11d65567e690c0fe9fa821d2458344d38cd655851e2d5a",
+      "note_id": "round7-tsuchi-rays",
+      "note_revision_sha256": "a696aa1ca787c135795f9b993288bcc8daa224cce31856646905e9a291276ffd",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-6fffbf067c6cc7e938bcccae0589d6d89c04ecc152d332beba70e98e2227344c",
+          "gallery_name": "ツチグリ",
+          "mushroom_master_id": "tutiguri",
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "master_id_and_gallery_label",
+      "basic_information": {
+        "scientific_name": "Astraeus hygrometricus",
+        "features": "外皮は星形に開き、乾湿によって開閉する。",
+        "habitat": "林内裸地",
+        "food_safety": {
+          "status": "unknown",
+          "source_ids": [
+            "research-ishikawa-tutiguri"
+          ],
+          "notes": "食用可否の自己判断には使用しない。毒性の記録がないことは安全を意味しない。 石川県の食毒欄は「不食」。"
+        },
+        "season": "春～秋"
+      },
+      "reader_heading": "湿り気で開く星形",
+      "reader_text": "ツチグリの仲間は、外側の皮が裂けて星のような形になります。この裂片は湿ると開き、乾くと内側へ曲がります。雨の前後の写真を見比べると、色や大きさとは違う変化に気づけます。",
+      "research_note": "Astraeus 属レベルの吸湿性。",
+      "source_ids": [
+        "phosri-astraeus-2004"
+      ],
+      "source_urls": {
+        "phosri-astraeus-2004": "https://www.rjb.csic.es/jardinbotanico/ficheros/documentos/pdf/pubinv/MPME/453_Phosri%5B1%5D_Astraeus.pdf"
+      },
+      "source_location": "Introduction pp.453–454",
+      "scope_and_uncertainty": "写真の狭義種は保留。属の観察例です。",
+      "display_conditions": "属の事例を狭義種に適用しない。狭義種名への割当は試験用。",
+      "prototype_reason": "湿った時と乾いた時の形を説明する例。"
+    },
+    {
+      "gallery_name": "アミガサタケ",
+      "mushroom_master_id": "amigasatake",
+      "applies_to_revision_sha256": "eac56c24afff16ad145525417ddad1d056c3b87355b2c1946fbc70ac72766d11",
+      "note_id": "round7-morel-fire-carbon",
+      "note_revision_sha256": "f15cfc31c93f74a9cc89832f48f2f5999b7200ef4420d0b9721ba5beee29d9eb",
+      "prototype_status": "prototype_hold_only",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-8cfd1718b517061381e0262c86fccbbf35217d500883d43f16bcf0b16b44b1a7",
+          "gallery_name": "アミガサタケ",
+          "mushroom_master_id": "amigasatake",
+          "existing_classification": "confirmed_named_mushroom"
+        },
+        {
+          "observation_id": "obs-c8fc7cfd6b20fec822deee0ac6e713f57f919555960398ce80356988072fe2ea",
+          "gallery_name": "アミガサタケ",
+          "mushroom_master_id": "amigasatake",
+          "existing_classification": "confirmed_named_mushroom"
+        }
+      ],
+      "photo_basis": "master_id_and_gallery_label",
+      "basic_information": {
+        "scientific_name": "Morchella esculenta (L.) Pers.",
+        "features": "網目を持つ卵形の頭部と柄からなり、内部は空洞。高さは5～12cmと記載。",
+        "habitat": "林内の地上や道端。",
+        "food_safety": {
+          "status": "unknown",
+          "source_ids": [
+            "research-fukui-amigasatake"
+          ],
+          "notes": "食用可否の自己判断には使用しない。毒性の記録がないことは安全を意味しない。福井市自然史博物館は食用利用と生食中毒を併記。今回単純な食用・毒の区分へ一般化せずunknownを保持。"
+        },
+        "season": "春。"
+      },
+      "reader_heading": "山火事の跡で見つかった古い炭素",
+      "reader_text": "米国の山火事跡で見つかったアミガサタケの仲間を調べると、子実体の炭素は、火事の直後に植物が取り込んだものより古いと推定されました。キノコの年齢ではなく、栄養のもとになった炭素の年代です。",
+      "research_note": "標本OSC 153584–153612。Morchella 19点の年代推定平均11年。",
+      "source_ids": [
+        "hobbie-morel-fire-2016"
+      ],
+      "source_urls": {
+        "hobbie-morel-fire-2016": "https://www.fs.usda.gov/pnw/pubs/journals/pnw_2016_hobbie001.pdf"
+      },
+      "source_location": "Results, Fig. 2、Discussion pp.642–644",
+      "scope_and_uncertainty": "米国の火災跡の属資料。日本の掲載種に適用できる根拠は未確認です。",
+      "display_conditions": "米国火災跡の材料。公開候補から外し、内部の保留表示だけで使用。",
+      "prototype_reason": "適用保留でカードを非表示にする動作試験。"
+    }
+  ]
+}
