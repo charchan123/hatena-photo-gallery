@@ -6,3 +6,5 @@
 - 添付の試作専用データは含めない。公開ポータルの観測・図鑑情報だけを使う。
 - 実装は観察写真の既存タイルとLightGalleryを維持し、図鑑タブの代表写真も同じギャラリーへ観測IDで接続する。
 - checkpoint/guide-v7-production-20261205 を起点に、mainとの差分と最新CIを確認する。本番へのpushや公開には別途承認が必要。
+- 統合レビュー先は Draft PR #197（draft/guide-v7-production-20261205）。最新状態は `git ls-remote origin refs/heads/checkpoint/guide-v7-production-20261205 refs/pull/197/head` で確認する。初期試作の #196 および図鑑調査の #188・#194 は読み取り専用。
+- ローカル確認では Python の一時ディレクトリに充分な空き容量を確保し、`python -m pytest -q` を実行する。関連する既存ブラウザ監査は固定Gitコミットと公開データを読み取り専用で利用する。確認用ZIPの再生成・再配布時は作業環境で生成し、公開リポジトリにHTML、架空原稿、写真を追加しない。
