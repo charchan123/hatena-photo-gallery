@@ -52,7 +52,8 @@
 
   const hero = photoCard.querySelector(".guide-photo-hero");
   const date = photoCard.querySelector("time");
-  const region = photoCard.querySelector(".capture-meta span");
+  const region = photoCard.querySelector(".capture-region");
+  const regionNote = photoCard.querySelector(".capture-region-note");
   const row = photoCard.querySelector(".guide-thumb-row");
   const thumbs = Array.from(row.querySelectorAll(".guide-thumb-btn"));
   const play = photoCard.querySelector(".guide-play");
@@ -93,6 +94,8 @@
     date.dateTime = data.date;
     region.textContent = data.region;
     region.title = data.regionBasis;
+    regionNote.textContent = data.regionNote || "";
+    regionNote.hidden = !data.regionNote;
     thumbs.forEach((t, j) => {
       t.setAttribute("aria-pressed", String(i === j));
       t.classList.toggle("is-active", i === j);

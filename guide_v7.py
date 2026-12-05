@@ -11,6 +11,11 @@ from detail_ui import _format_published
 
 ICONS = {'book': '<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>', 'images': '<rect x="3" y="3" width="15" height="15" rx="2"/><path d="m3 14 5-5 10 8M21 7v12a2 2 0 0 1-2 2H7"/>', 'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>', 'mushroom': '<path d="M3 12a9 9 0 0 1 18 0c0 2-18 2-18 0ZM10 14l-1 6q3 2 6 0l-1-6"/>', 'tree': '<path d="m12 3-6 8h3l-5 7h16l-5-7h3l-6-8ZM12 18v4"/>', 'calendar': '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>', 'warn': '<path d="M10.3 4 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01"/>', 'bulb': '<path d="M9 18h6M10 22h4M8 15a6 6 0 1 1 8 0c-1 .8-1 1.4-1 3H9c0-1.6 0-2.2-1-3Z"/>', 'notebook': '<rect x="5" y="3" width="15" height="18" rx="2"/><path d="M9 3v18M2 7h5M2 12h5M2 17h5M12 8h5M12 12h5"/>', 'right': '<path d="m9 18 6-6-6-6"/>', 'down': '<path d="m6 9 6 6 6-6"/>', 'play': '<path d="m8 5 12 7-12 7Z"/>', 'pause': '<path d="M9 5v14M15 5v14"/>'}
 
+ICONS.update({
+    "pin": '<path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+    "external": '<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',
+})
+
 TAXONOMY = ("学名", "科名", "属名")
 FACT_ICONS = {"生態": "mushroom", "特徴": "search", "生育環境": "tree",
               "資料に記載された発生時期": "calendar"}
@@ -55,12 +60,21 @@ def capture_label(observation):
         basis = "元記事タイトルに記載の地域（個別の撮影地点は未確認）"
         # A dated essay title is not necessarily a location.
         if region and re.search(r"都|道|府|県|市|町|村|郡|富士山|山(?:$|[（(])|湖|半島|公園", region):
-            region = f"記事の地域：{region}"
+            region = region.strip()
         else:
             region = ""
     return (parsed.isoformat() if parsed else "",
             f"{parsed.year}年{parsed.month}月{parsed.day}日" if parsed else "撮影日未確認",
             region or "撮影場所未確認", basis if region else "")
+
+
+def region_note(region, basis):
+    """Article regions are not independently confirmed photo locations."""
+    if not basis:
+        return "観察記事からも地域を特定できません"
+    if basis.startswith("元記事") and re.search(r"[・&＆、,，/／〜～~→]|(?:市|町|村|郡|県|府|都|道)\s*(?:と|および|及び)\s*", region):
+        return "観察記事に記載された地域"
+    return ""
 
 
 def public_photos(view, registered):
@@ -120,7 +134,8 @@ def _carousel(photos, name):
         day, label, location, basis = map(escape, capture_label(photo))
         thumbs.append(f'<button type="button" class="guide-thumb-btn" aria-label="写真 {i} を表示" '
                       f'aria-pressed="false" data-id="{ident}" data-src="{url}" data-date="{day}" '
-                      f'data-label="{label}" data-region="{location}" data-region-basis="{basis}">'
+                      f'data-label="{label}" data-region="{location}" data-region-basis="{basis}" '
+                      f'data-region-note="{escape(region_note(*capture_label(photo)[2:]))}">'
                       f'<img src="{url}?width=300" alt="" loading="lazy"></button>')
     inactive = " hidden" if len(photos) == 1 else ""
     first = photos[0]
@@ -128,7 +143,10 @@ def _carousel(photos, name):
     return (f'<div class="guide-photo-card"><a class="guide-photo-hero" href="{escape(first["src"])}" '
             f'aria-label="{escape(name)}の代表写真を拡大"><img src="{escape(first["src"])}" '
             f'alt="{escape(name)}の観察写真"></a><div class="guide-photo-caption"><div class="capture-meta">'
-            f'<time datetime="{day}">{label}</time><span title="{basis}">{region}</span></div>'
+            f'<div class="capture-line">{icon("calendar")}<time datetime="{day}">{label}</time></div>'
+            f'<div class="capture-line">{icon("pin")}<span class="capture-region" title="{basis}">{region}</span></div>'
+            f'<small class="capture-region-note"{"" if region_note(*capture_label(first)[2:]) else " hidden"}>'
+            f'{escape(region_note(*capture_label(first)[2:]))}</small></div>'
             f'<button class="guide-play" type="button"{inactive}>{icon("pause")}'
             f'<span>一時停止</span></button></div>'
             f'<div class="guide-thumb-nav"><button class="guide-thumb-arrow" type="button" data-step="-1" '

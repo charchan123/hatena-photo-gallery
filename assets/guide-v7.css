@@ -139,3 +139,17 @@
   .detail-page .subject-record-list { grid-template-columns:minmax(0,1fr); }
 }
 .detail-page .guide-safety .knowledge-warning { padding:0; border:0; background:none; color:inherit; }
+
+/* Compact capture metadata; preserve the approved 1px gap and 1.5 line-height. */
+.detail-page .capture-line { display:flex; align-items:baseline; gap:5px; min-width:0; }
+.detail-page .capture-line svg { width:12px; height:12px; flex:none; align-self:flex-start; margin-top:.16em; }
+.detail-page .capture-region-note { font-size:.68rem; color:#637363; line-height:1.5; }
+/* Subject caption only; shared viewer geometry and toolbar remain unchanged. */
+.exif-capture-row { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:6px; font-size:13px; font-weight:400; color:#d4d4d4; line-height:1.5; }
+.exif-capture-item,.exif-region-link { display:inline-flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:5px; min-width:0; overflow-wrap:anywhere; }
+.exif-capture-row svg { width:13px; height:13px; flex:none; color:#bbb; }
+.exif-capture-divider { color:#777; }
+.exif-capture-row .exif-region-link { color:#d4d4d4; text-decoration:underline; text-underline-offset:2px; }
+.exif-capture-row .exif-region-link:hover,.exif-capture-row .exif-region-link:focus-visible { color:white; }
+.exif-region-note { font-size:11px; line-height:1.4; color:#bcbcbc; }
+@media (max-width:520px),(max-height:600px) { .exif-capture-row { font-size:12px; gap:4px; } .exif-capture-row svg { width:12px; height:12px; } }

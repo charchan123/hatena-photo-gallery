@@ -236,16 +236,16 @@ RESEARCH_COMMENT_COPY_BLOBS = {
 # Only these exact Ver.7 display source revisions are allowed against this main.
 GUIDE_V7_BASE = '8b9186663857ebf8fbf9bb1224230e6f57629829'
 GUIDE_V7_BLOBS = {
-    'main.py': '8b88582d52670b5253d8e391c270a917c96309a8',
+    'main.py': '4be3442e863a2efc4f30c56a30b4bfe0424232ab',
     'best_shot_ui.py': '410fd24f582705b008ded3f8259044b4e8de12b4',
     'detail_ui.py': '3c15a737490f293e3128231458e1031794f47f26',
     'records_ui.py': '4fcfa049def756e0bd9da36ab551ac6124228354',
     'research_ui.py': '68b2001eafcd38aca0d637c063db908e5128a3fd',
     'assets/gallery.js': 'dbce7dd169d40838ef117f370ffc6dd14a0d2c44',
-    'guide_v7.py': '7c96b2c368607cc370819700e3d27756f2e850e1',
+    'guide_v7.py': 'b1349184574e9f69fd3f58f51010bf5bd1e9978a',
     'article_title.py': 'fccd8c9443abce28cbdd420c195554f074f34ccd',
-    'assets/guide-v7.js': 'f4b6169358d86e5c4ff146b21cdc1fec87969de0',
-    'assets/guide-v7.css': 'e091c7e209acd9357afeb748216486e518cbe517',
+    'assets/guide-v7.js': '91e4e385f02d64456a35c3e88a0c38f194a64660',
+    'assets/guide-v7.css': 'c4eabb9f8c3b29498af3c75693e6a1dea01766f4',
 }
 
 

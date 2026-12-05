@@ -2,7 +2,7 @@ import hashlib
 import json
 
 from article_title import format_article_title
-from guide_v7 import approved_notes, capture_label, public_photos, render_guide, render_records, safety
+from guide_v7 import approved_notes, capture_label, public_photos, render_guide, render_records, safety, region_note
 
 
 def test_title_display_and_capture_are_distinct():
@@ -13,7 +13,8 @@ def test_title_display_and_capture_are_distinct():
     assert format_article_title("2026年10月3日") == "2026年10月3日"
     photo = {"capture": {"date": "2026-03-31"}, "article": {
         "title": "2026年10月3日 浜松市・磐田市（前編）", "published": "2026-10-08"}}
-    assert capture_label(photo)[:3] == ("2026-03-31", "2026年3月31日", "記事の地域：浜松市・磐田市")
+    assert capture_label(photo)[:3] == ("2026-03-31", "2026年3月31日", "浜松市・磐田市")
+    assert region_note(*capture_label(photo)[2:]) == "観察記事に記載された地域"
     photo["capture"] = {"location": "浜松市"}
     assert capture_label(photo)[:3] == ("", "撮影日未確認", "浜松市")
     assert capture_label({"article": {"title": "2026年3月31日 春の散策"}})[2] == "撮影場所未確認"
@@ -69,3 +70,39 @@ def test_article_links_survive_missing_images_and_history():
     assert 'href="https://example.org/0"' in output
     assert 'src="https://example.org/target.jpg?width=300"' in output
     assert "さらに見る（2件）" in output
+
+
+def test_capture_caption_compact_and_linked():
+    from html import unescape
+    from main import build_caption_html
+    photo = {"capture": {"date": "2025-10-05"}, "article": {
+        "title": "2025年10月5日富士山(山梨県)", "url": "https://example.org/article"}}
+    caption = unescape(build_caption_html("ドクツルタケ", {"focal": "17mm", "date": "2025年10月5日"}, photo))
+    assert caption.count("2025年10月5日") == 1
+    assert "exif-capture-row" in caption and "exif-region-link" in caption
+    assert "富士山(山梨県)" in caption and "記事の地域：" not in caption
+    assert 'href="https://example.org/article"' in caption
+    assert "観察記事に記載された地域" not in caption
+    photo["article"]["title"] = "2025年10月5日静岡県浜松市"
+    assert not region_note(*capture_label(photo)[2:])
+    photo["article"]["title"] = "2025年10月5日浜松市と磐田市"
+    assert region_note(*capture_label(photo)[2:]) == "観察記事に記載された地域"
+    photo["article"]["title"] = "2025年10月5日浜松市・磐田市"
+    assert "観察記事に記載された地域" in unescape(build_caption_html("試験", {}, photo))
+    photo["article"]["title"] = "散策"
+    caption = unescape(build_caption_html("試験", {}, photo))
+    assert "撮影場所未確認" in caption and "観察記録を見る" in caption
+    assert 'href="https://example.org/article"' in caption
+    photo["article"]["url"] = "javascript:alert(1)"
+    assert "javascript:" not in unescape(build_caption_html("試験", {}, photo))
+
+
+def test_carousel_region_note_tracks_each_observation():
+    from guide_v7 import _carousel
+    base = {"src": "https://example.org/p.jpg", "capture": {"date": "2025-10-05"}}
+    photos = [{**base, "observation_id": "one", "article": {"title": "2025年10月5日富士山(山梨県)"}},
+              {**base, "observation_id": "two", "article": {"title": "2025年10月5日浜松市・磐田市"}}]
+    rendered = _carousel(photos, "試験")
+    assert "記事の地域：" not in rendered
+    assert 'data-region-note="観察記事に記載された地域"' in rendered
+    assert 'class="capture-region-note" hidden' in rendered
