@@ -19,6 +19,7 @@ from season_ui import generate_season_page, load_fresh_portal_data
 from records_ui import generate_records_page, render_record_cards, render_record_preview_rows
 from update_notices import load_notice_events, render_section_notice
 from detail_ui import build_detail_views, render_detail_sections, poison_spore_attribute
+from guide_v7 import icon as guide_icon, http_url, public_photos, render_guide, render_records, safety, capture_label, region_note
 from feature_ui import (_write_feature_page, generate_feature_page, load_feature_facets,
                         load_feature_v2_inputs, validate_feature_facets)
 from feature_overlay import validate_feature_production_state
@@ -194,6 +195,8 @@ def copy_shared_assets():
         "poison-spores.js",
         "mosaic-layout.js",
         "detail.css",
+        "guide-v7.css",
+        "guide-v7.js",
         "favorite.css",
         "portal.css",
         "record-stars.css",
@@ -391,7 +394,7 @@ def build_exif_cache(entries, cache: dict):
 # ===========================
 # EXIF → caption HTML（gap方式・日付統合）
 # ===========================
-def build_caption_html(alt, exif: dict):
+def build_caption_html(alt, exif: dict, observation=None):
     title = html.escape(alt)
 
     model = exif.get("model") or ""
@@ -401,6 +404,8 @@ def build_caption_html(alt, exif: dict):
     exposure = exif.get("exposure") or ""
     focal = exif.get("focal") or ""
     date = exif.get("date") or ""
+    if observation and capture_label(observation)[0]:
+        date = capture_label(observation)[1]
 
     # 2行目：カメラ名 / レンズ名
     middle_parts = []
@@ -410,7 +415,7 @@ def build_caption_html(alt, exif: dict):
         middle_parts.append(lens)
     middle_html = " / ".join(middle_parts)
 
-    # 3行目：焦点距離 / F値 / SS / ISO / 日付（gap方式）
+    # 3行目：焦点距離 / F値 / SS / ISO（観測情報のない写真のみ日付も維持）
     bottom_spans = []
 
     if focal:
@@ -422,7 +427,7 @@ def build_caption_html(alt, exif: dict):
         bottom_spans.append(f"<span>{html.escape(exp_str)}</span>")
     if iso:
         bottom_spans.append(f"<span>ISO{html.escape(iso)}</span>")
-    if date:
+    if date and not observation:
         bottom_spans.append(f"<span>{html.escape(date)}</span>")
 
     bottom_html = ""
@@ -438,6 +443,27 @@ def build_caption_html(alt, exif: dict):
     if bottom_html:
         html_block += bottom_html
 
+    article = (observation or {}).get("article") or {}
+    url = http_url(article.get("url"))
+    if observation:
+        _, _, region, basis = capture_label(observation)
+        note = region_note(region, basis)
+        date_part = (f'<span class="exif-capture-item">{guide_icon("calendar")}'
+                     f'{html.escape(date or "撮影日未確認")}</span>')
+        place = f'{guide_icon("pin")}{html.escape(region)}'
+        if url:
+            link_text = place if basis else "観察記録を見る"
+            place = (f'<a class="exif-region-link" href="{html.escape(url, quote=True)}" '
+                     f'target="_blank" rel="noopener noreferrer" title="観察記事を読む" '
+                     f'aria-label="{html.escape(region + "：観察記事を読む", quote=True)}">'
+                     f'{link_text}{guide_icon("external")}</a>')
+            if not basis:
+                place = f'<span class="exif-capture-item">{guide_icon("pin")}撮影場所未確認</span>{place}'
+        divider = '<span class="exif-capture-divider" aria-hidden="true">｜</span>' if date_part else ""
+        html_block += (f'<div class="exif-capture-row">{date_part}{divider}'
+                       f'<span class="exif-capture-item" title="{html.escape(basis, quote=True)}">{place}</span></div>')
+        if note:
+            html_block += f'<div class="exif-region-note">{html.escape(note)}</div>'
     html_block += "</div>"
 
     return html.escape(html_block, quote=True)
@@ -2204,6 +2230,18 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
     # ① 各キノコページ
     for alt, imgs in display_grouped.items():
         escaped_alt = html.escape(alt)
+        view = detail_views.get(alt) or {}
+        has_guide = bool(view.get("knowledge"))
+        photos = public_photos(view, grouped.get(alt, []))
+        photo_map = {p["src"]: p for p in photos}
+        tabs = (
+            '<div class="view-tabs" role="tablist" aria-label="表示切り替え">'
+            f'<button type="button" class="view-tab" id="tab-guide" role="tab" aria-selected="false" '
+            f'tabindex="-1" aria-controls="guide-view">{guide_icon("book")} 図鑑情報</button>'
+            f'<button type="button" class="view-tab" id="tab-gallery" role="tab" aria-selected="true" '
+            f'aria-controls="gallery-view">{guide_icon("images")} 観察写真</button></div>'
+        ) if has_guide else ""
+        panel = ' id="gallery-view" role="tabpanel" aria-labelledby="tab-gallery"' if has_guide else ' id="gallery-view"'
         html_parts = [f"""<!doctype html>
 <html lang="ja">
 <head>
@@ -2212,6 +2250,7 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
 <title>{escaped_alt}｜キノコ図鑑</title>
 {STYLE_TAG}
 <link rel="stylesheet" href="assets/detail.css">
+<link rel="stylesheet" href="assets/guide-v7.css">
 {LIGHTGALLERY_TAGS}
 </head>
 <body class="detail-page">
@@ -2226,7 +2265,9 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
       </div>
     </header>
 
-    <div class="detail-hub-body">
+    {tabs}
+    <div class="detail-hub-body"{panel}>
+      {safety(view, gallery=True)}
       <div class="detail-section-heading">
         <span class="detail-eyebrow">OBSERVATION PHOTOS</span>
         <h3>観察写真</h3>
@@ -2244,7 +2285,12 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
         for src in imgs:
             thumb = src + "?width=300"
             exif = exif_cache.get(src, {}) or {}
-            caption_attr = build_caption_html(alt, exif)
+            observation = photo_map.get(src)
+            caption_attr = build_caption_html(alt, exif, observation)
+            observation_attr = (f'data-observation-id="{html.escape(observation["observation_id"], quote=True)}" '
+                                if observation else '')
+            safe_src = html.escape(src, quote=True)
+            thumb = html.escape(thumb, quote=True)
 
             is_shared = src in display_only.get(alt, set())
             shared_label = '<span class="shared-subject-indicator">複数種が写る写真</span>' if is_shared else ''
@@ -2252,24 +2298,24 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
             favorite_star = '<span class="thumb-fav">☆</span>' if src in registered_urls else ''
             favorite_guard = 'data-favorite-eligible="false" ' if src not in registered_urls else ''
             html_parts.append(
-                f'<a class="gallery-item" href="{src}" '
-                f'{favorite_guard}'
+                f'<a class="gallery-item" href="{safe_src}" '
+                f'{observation_attr}{favorite_guard}'
                 f'data-exthumbimage="{thumb}" '
                 f'data-sub-html="{caption_attr}">'
                 f'{favorite_star}'
                 f'<span class="spores"></span>'
                 f'{shared_label}'
-                f'<img src="{src}" alt="{display_alt}" loading="lazy">'
+                f'<img src="{safe_src}" alt="{display_alt}" loading="lazy">'
                 f'</a>'
             )
 
-        html_parts.append("""      </div>
-    </div>
-  </section>
-""")
-
-        # Evidence-backed knowledge and article links follow the primary photo gallery.
-        html_parts.append(render_detail_sections(detail_views.get(alt)))
+        html_parts.append("      </div></div>")
+        if has_guide:
+            html_parts.append(render_guide(view, photos))
+        else:
+            html_parts.append(render_detail_sections({**view, "articles": []}))
+        html_parts.append("</section>")
+        html_parts.append(render_records(view))
 
         html_parts.append(f"""
   <section class="detail-index-panel" aria-labelledby="detail-index-title">
@@ -2286,6 +2332,7 @@ def generate_gallery(entries, exif_cache, detail_views=None, multi_subject_overl
   </footer>
 </main>
 {SCRIPT_TAG}
+<script src="assets/guide-v7.js"></script>
 </body>
 </html>
 """)

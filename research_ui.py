@@ -2,6 +2,7 @@
 
 from datetime import date, datetime, timezone
 import hashlib
+from article_title import format_article_title
 import html
 import json
 import os
@@ -153,7 +154,7 @@ def render_research_page(model, identified=None, comments=None):
                 f'<img src="{src}" alt="{name}の観察写真 {number}" loading="lazy"></a>'
             )
         article = case["article"]
-        title = html.escape(str(article.get("title") or "タイトル不明"))
+        title = html.escape(format_article_title(str(article.get("title") or "タイトル不明")))
         url = _safe_web_url(article.get("url"))
         article_text = (
             f'<a href="{html.escape(url, quote=True)}" target="_top">{title}</a>'

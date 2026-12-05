@@ -62,7 +62,7 @@ def comparable_before(document):
     return re.sub(r'>\s+<', '><', move_monthly_badges_only(document))
 
 
-def presentation_independent_content(document):
+def presentation_independent_content(document, *, format_legacy_titles=False):
     """Protect every selection, source photo, caption, link and monthly grouping."""
     soup = BeautifulSoup(document, 'html.parser')
     cards = []
@@ -70,13 +70,16 @@ def presentation_independent_content(document):
         photo = card.select_one('a.best-shot-photo')
         image = photo.select_one('img')
         article = card.select_one('a.best-shot-article')
+        title = article.get('title') if article else None
+        if format_legacy_titles and title is not None:
+            title = re.sub(r'^(\d{4}年\d{1,2}月\d{1,2}日)(?!\d)[ \t\u3000]*(?=\S)', r'\1　', title)
         cards.append({
             'selection_id': card['data-selection-id'],
             'photo_href': photo['href'], 'image_src': image['src'],
             'image_alt': image['alt'], 'name': card.select_one('h3').get_text(),
             'meta': [p.get_text() for p in card.select('.best-shot-meta')],
             'comment': card.select_one('.best-shot-comment').get_text(),
-            'article': None if article is None else (article['href'], article.get('title'), article.get_text()),
+            'article': None if article is None else (article['href'], title, article.get_text()),
             'annual_badge': bool(card.select_one('.best-shot-badge')),
         })
     return {
@@ -98,7 +101,7 @@ if exhibition_pin.is_file():
     }
     renderer_bytes = Path('best_shot_ui.py').read_bytes()
     # Verify the 2026-11-21 audit pin against the unchanged pre-copy main.
-    # This PR permits only its approved annual-introduction string edit.
+    # Compare the historical pin and allow only the two named display edits.
     pinned_renderer_bytes = subprocess.check_output(
         ['git', 'show', 'f791217b192c561a16541be2211758b8ec6ab3d0:best_shot_ui.py'])
     pinned_blob = (b'blob ' + str(len(pinned_renderer_bytes)).encode('ascii')
@@ -107,10 +110,16 @@ if exhibition_pin.is_file():
     old_intro = '"その年に選んだ、とっておきの一枚を月ごとに振り返ります。"'.encode('utf-8')
     new_intro = 'f"{year}年に撮影したキノコの中から、ベストショットを月ごとにまとめています。"'.encode('utf-8')
     assert pinned_renderer_bytes.count(old_intro) == 1
-    assert renderer_bytes == pinned_renderer_bytes.replace(old_intro, new_intro, 1)
-    assert presentation_independent_content(before.render_best_shot_page(old_model)) == presentation_independent_content(current.render_best_shot_page(baseline_model))
+    old_import = b'from datetime import date, datetime, timedelta, timezone\n'
+    old_title = b'title = esc(entry["article_title"], True)'
+    assert pinned_renderer_bytes.count(old_import) == pinned_renderer_bytes.count(old_title) == 1
+    expected_renderer = (pinned_renderer_bytes.replace(old_intro, new_intro, 1)
+                         .replace(old_import, old_import + b'from article_title import format_article_title\n', 1)
+                         .replace(old_title, b'title = esc(format_article_title(entry["article_title"]), True)', 1))
+    assert renderer_bytes == expected_renderer
+    assert presentation_independent_content(before.render_best_shot_page(old_model), format_legacy_titles=True) == presentation_independent_content(current.render_best_shot_page(baseline_model))
     for old, new in zip(old_model['years'], baseline_model['years']):
-        assert presentation_independent_content(before.render_best_shot_year_page(old)) == presentation_independent_content(current.render_best_shot_year_page(new))
+        assert presentation_independent_content(before.render_best_shot_year_page(old), format_legacy_titles=True) == presentation_independent_content(current.render_best_shot_year_page(new))
 else:
     assert comparable_before(before.render_best_shot_page(old_model)) == without_shared_gallery_additions(current.render_best_shot_page(baseline_model))
     for old, new in zip(old_model['years'], baseline_model['years']):

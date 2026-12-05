@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
+from article_title import format_article_title
 import html
 import json
 import os
@@ -265,7 +266,7 @@ def _card(entry, hero=False, exhibit_number=1):
     location = f'<p class="best-shot-meta">場所：{esc(entry["location"])}</p>' if entry["location"] else ""
     article = ""
     if _http_url(entry["article_url"]):
-        title = esc(entry["article_title"], True)
+        title = esc(format_article_title(entry["article_title"]), True)
         article = (f'<a class="best-shot-article" href="{esc(entry["article_url"], True)}" '
                    f'target="_top" title="{title}">この日の観察記録を見る</a>')
     classes = "best-shot-card best-shot-card--hero" if hero else "best-shot-card"

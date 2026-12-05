@@ -466,6 +466,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
     // iframe 高さ同期（最終・統合版）
     // =========================
+    if (document.body.classList.contains("detail-page")) {
+      document.addEventListener("guide:layout-change", () => sendHeight("guide-v7"));
+    }
     let __lastSentHeight = -1;
     let __heightScheduled = false;
     let __heightForceRequested = false;
@@ -1102,7 +1105,11 @@ galleries.forEach(gallery => {
     gallery.querySelectorAll("img").forEach(img => fadeObs.observe(img));
   }
 
+  let initialized = false;
+  let openGuidePhoto;
   function initializeGallery() {
+    if (initialized) return;
+    initialized = true;
     refreshDetailMosaic(gallery);
     gallery.style.visibility = "visible";
 
@@ -1139,6 +1146,14 @@ galleries.forEach(gallery => {
       pause: 3000,
       progressBar: true,
     });
+
+    openGuidePhoto = event => {
+      const {observationId, trigger} = event.detail;
+      const item = Array.from(lg.items).findIndex(anchor => anchor.dataset.observationId === observationId);
+      if (item < 0 || lg.lgOpened) return;
+      event.preventDefault();
+      lg.openGallery(item, trigger);
+    };
 
     // Use the same instance/options/styles as the guide. Capture activation before
     // the vendor click handler so the authenticated parent snapshots scroll first.
@@ -1289,7 +1304,18 @@ galleries.forEach(gallery => {
     }
     gallery.addEventListener('click', initializeBestShotOnClick, true);
     gallery.dataset.bestShotGalleryReady = 'true';
-  } else imagesLoaded(gallery, initializeGallery);
+  } else {
+    // The detail photo link remains usable while the hidden tile images load.
+    if (gallery.closest("#gallery-view")) {
+      gallery.addEventListener("guide:open-photo", event => {
+        if (typeof lightGallery !== "function") return;
+        initializeGallery();
+        openGuidePhoto?.(event);
+      });
+      gallery.addEventListener("guide:gallery-visible", () => refreshDetailMosaic(gallery));
+    }
+    imagesLoaded(gallery, initializeGallery);
+  }
 
   if (gallery.classList.contains("gallery")
       && document.body.classList.contains("detail-page")) {
