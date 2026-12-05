@@ -473,6 +473,8 @@ def _knowledge(master, source_map, *, display_entry=None, display_sources=None):
         source = source_map.get(source_id)
         if isinstance(source, dict):
             sources.append({key: source.get(key) for key in ("source_id", "organization", "title", "url")})
+            if source.get("language"):
+                sources[-1]["language"] = source["language"]
     existing_urls = {source["url"] for source in sources}
     for key in dict.fromkeys(display_refs):
         source = display_sources[key]

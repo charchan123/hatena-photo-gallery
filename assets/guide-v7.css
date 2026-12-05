@@ -138,3 +138,4 @@
   .detail-page .detail-hub > .knowledge-panel { padding:16px 12px 20px; }
   .detail-page .subject-record-list { grid-template-columns:minmax(0,1fr); }
 }
+.detail-page .guide-safety .knowledge-warning { padding:0; border:0; background:none; color:inherit; }

@@ -83,7 +83,9 @@ def test_all_recent_rows_badged_without_changing_order_or_links():
     rows = [{"published": NOW.isoformat(), "title": title, "url": f"https://example.test/{i}"}
             for i, title in enumerate(["長いタイトル" * 10, "2026年9月19日静岡県浜松市"])]
     soup = BeautifulSoup(render_record_preview_rows(rows, now=NOW), "html.parser")
-    assert [node.get_text() for node in soup.select(".record-preview-title")] == [r["title"] for r in rows]
+    assert [node.get_text() for node in soup.select(".record-preview-title")] == [
+        "長いタイトル" * 10, "2026年9月19日　静岡県浜松市"]
+    assert rows[1]["title"] == "2026年9月19日静岡県浜松市"
     assert len(soup.select(".record-preview-heading .update-badge--new")) == 2
     assert [a["href"] for a in soup.select("a.record-star-permalink")] == [r["url"] for r in rows]
 

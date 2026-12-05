@@ -19,7 +19,7 @@
     tiles.hidden = view !== "gallery";
     if (!tiles.hidden) gallery.dispatchEvent(new Event("guide:gallery-visible"));
     schedule();
-    if (typeof sendHeight === "function") sendHeight();
+    document.dispatchEvent(new Event("guide:layout-change"));
   }
 
   function hashView() {
@@ -119,6 +119,10 @@
     image.onerror = () => {
       if (ticket !== revision) return;
       failed.add(i);
+      if (!manual && failed.size < thumbs.length) {
+        step(1, false);
+        return;
+      }
       const label = document.createElement("span");
       label.textContent = "画像を読み込めません。元画像を開く";
       hero.replaceChildren(label);
@@ -157,5 +161,6 @@
     new IntersectionObserver(([entry]) => { onscreen = entry.isIntersecting; schedule(); },
       {threshold:0.25}).observe(hero);
   }
+  guide.addEventListener("toggle", () => document.dispatchEvent(new Event("guide:layout-change")), true);
   show(current, false);
 })();

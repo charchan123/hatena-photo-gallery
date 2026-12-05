@@ -53,8 +53,11 @@ def capture_label(observation):
         region = title[match.end():].strip() if match else ""
         region = re.sub(r"\s*[（(]?(?:前編|後編|中編)[）)]?\s*$", "", region).strip()
         basis = "元記事タイトルに記載の地域（個別の撮影地点は未確認）"
-        if region:
+        # A dated essay title is not necessarily a location.
+        if region and re.search(r"都|道|府|県|市|町|村|郡|富士山|山(?:$|[（(])|湖|半島|公園", region):
             region = f"記事の地域：{region}"
+        else:
+            region = ""
     return (parsed.isoformat() if parsed else "",
             f"{parsed.year}年{parsed.month}月{parsed.day}日" if parsed else "撮影日未確認",
             region or "撮影場所未確認", basis if region else "")

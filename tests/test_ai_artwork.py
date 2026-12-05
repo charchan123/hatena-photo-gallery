@@ -117,4 +117,6 @@ def test_generator_logic_outside_asset_delivery_is_identical():
             'ee7ccc74d8d70290d92b16488cc862d0bea1eb28',
             # Guarded candidate-name projection in the daily sync.
             '90ed74fba89771c0512fa21f85279ba0e40da324',
+            # Exact generator revision for the Ver.7 guide detail integration.
+            '8b88582d52670b5253d8e391c270a917c96309a8',
         })

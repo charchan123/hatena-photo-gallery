@@ -466,6 +466,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
     // iframe 高さ同期（最終・統合版）
     // =========================
+    if (document.body.classList.contains("detail-page")) {
+      document.addEventListener("guide:layout-change", () => sendHeight("guide-v7"));
+    }
     let __lastSentHeight = -1;
     let __heightScheduled = false;
     let __heightForceRequested = false;
@@ -1146,7 +1149,7 @@ galleries.forEach(gallery => {
 
     openGuidePhoto = event => {
       const {observationId, trigger} = event.detail;
-      const item = lg.items.findIndex(anchor => anchor.dataset.observationId === observationId);
+      const item = Array.from(lg.items).findIndex(anchor => anchor.dataset.observationId === observationId);
       if (item < 0 || lg.lgOpened) return;
       event.preventDefault();
       lg.openGallery(item, trigger);
