@@ -1,6 +1,7 @@
 """Evidence-backed subject detail view models and HTML rendering."""
 
 from datetime import datetime, timezone
+from article_title import format_article_title
 import html
 import json
 from pathlib import Path
@@ -293,6 +294,7 @@ def _articles_for(gallery_name, observations):
         articles[identity] = {
             "title": article.get("title"), "url": article.get("url"),
             "published": article.get("published"), "_identity": identity,
+            "thumbnail": observation.get("src"),
         }
 
     def key(article):
@@ -496,6 +498,9 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
                   if isinstance(row, dict) and _present(row.get("source_id"))}
     display_entries, display_sources = _load_taxonomy_display(taxonomy_display_path)
     observations = portal_data.get("observations") or []
+    photos_by_name = {}
+    for observation in observations:
+        photos_by_name.setdefault(observation.get("gallery_name"), []).append(observation)
     views = {}
     for subject in portal_data.get("subjects") or []:
         if not isinstance(subject, dict) or not _present(subject.get("gallery_name")):
@@ -528,7 +533,8 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
             ) if master is not None else None,
             "knowledge_pending": master is None and (review_pending or taxonomy_pending),
             **({"candidate_name": True} if candidate else {}),
-            "articles": _articles_for(name, observations),
+            "articles": _articles_for(name, photos_by_name.get(name, [])),
+            "photos": photos_by_name.get(name, []),
         }
     return views
 
@@ -543,7 +549,7 @@ def _format_published(value):
 
 def _render_article(article):
     date = html.escape(_format_published(article.get("published")))
-    title = html.escape(str(article.get("title") or "無題"))
+    title = html.escape(format_article_title(str(article.get("title") or "無題")))
     url = _present(article.get("url"))
     title_html = f'<a href="{html.escape(url, quote=True)}" target="_top">{title}</a>' if url else title
     return (f'<li class="subject-record-item"><time class="subject-record-date">{date}</time>'

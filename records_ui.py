@@ -1,6 +1,7 @@
 """Build and render article-level observation records from portal schema v1."""
 
 from datetime import datetime, timezone, timedelta
+from article_title import format_article_title
 import html
 import os
 import shutil
@@ -95,7 +96,7 @@ def _format_published(value, *, tz=timezone.utc):
 def render_record_cards(records, limit=None, *, now=None):
     cards = []
     for record in (records[:limit] if limit is not None else records):
-        title = html.escape(str(record.get("title") or "無題"))
+        title = html.escape(format_article_title(str(record.get("title") or "無題")))
         url = record.get("url")
         date = html.escape(_format_published(record.get("published")))
         cover = html.escape(str(record.get("cover_src") or ""), quote=True)
@@ -118,7 +119,7 @@ def render_record_preview_rows(records, limit=3, *, now=None):
     from urllib.parse import urlsplit
     rows = []
     for index, record in enumerate(records[:limit]):
-        title = html.escape(str(record.get("title") or "無題"))
+        title = html.escape(format_article_title(str(record.get("title") or "無題")))
         badge = render_record_notice(record, now=now)
         date = html.escape(_format_published(record.get("published"), tz=timezone(timedelta(hours=9))))
         excerpt = html.escape(str(record.get("excerpt") or "").strip())
