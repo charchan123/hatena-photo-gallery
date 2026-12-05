@@ -119,4 +119,6 @@ def test_generator_logic_outside_asset_delivery_is_identical():
             '90ed74fba89771c0512fa21f85279ba0e40da324',
             # Exact generator revision for the Ver.7 guide detail integration.
             '8b88582d52670b5253d8e391c270a917c96309a8',
+            # User-approved capture caption refinement; exact generator blob only.
+            '4be3442e863a2efc4f30c56a30b4bfe0424232ab',
         })
