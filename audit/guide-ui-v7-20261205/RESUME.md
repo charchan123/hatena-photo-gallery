@@ -1,0 +1,8 @@
+# 図鑑UI Ver.7 再開記録
+
+- 基準 main: 8b9186663857ebf8fbf9bb1224230e6f57629829
+- 確認用 gh-pages: f0564b259fd42979fa8c1b79213f3dca3cb48a09
+- 承認済み仕様の添付HTML SHA-256: e0d2b9ee248eb0a68a34c6ae094a6aee5270f1bb6268ef03449d1f775fc959d6
+- 添付の試作専用データは含めない。公開ポータルの観測・図鑑情報だけを使う。
+- 実装は観察写真の既存タイルとLightGalleryを維持し、図鑑タブの代表写真も同じギャラリーへ観測IDで接続する。
+- checkpoint/guide-v7-production-20261205 を起点に、mainとの差分と最新CIを確認する。本番へのpushや公開には別途承認が必要。
