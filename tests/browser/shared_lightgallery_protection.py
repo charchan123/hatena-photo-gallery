@@ -7,7 +7,8 @@ import sys
 from lightgallery_css_guard import verify_gallery_css
 from comments_integration_protection import (
     ACTIVITY_MAIN, CANDIDATE_BASE, CANDIDATE_BLOBS, LINE_MAIN, LINE_FILES,
-    PUBLIC_CONFIG, RELEASE_FILES, REVIEWED, assert_reviewed_source,
+    COMMENT67_BASE, COMMENT67_BLOBS, PUBLIC_CONFIG, RELEASE_FILES, REVIEWED,
+    assert_reviewed_source,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -50,6 +51,10 @@ for p in git('ls-tree', '-rz', '--name-only', MAIN).decode().split('\0'):
                 # step independently against its original baseline.
                 assert_reviewed_source(reviewed_base, p, git('show', f'{CANDIDATE_BASE}:{p}'))
                 assert_reviewed_source(CANDIDATE_BASE, p, published_source)
+            elif p in COMMENT67_BLOBS:
+                # Revalidate the merged case-67 change from its own baseline.
+                assert_reviewed_source(reviewed_base, p, git('show', f'{COMMENT67_BASE}:{p}'))
+                assert_reviewed_source(COMMENT67_BASE, p, published_source)
             else:
                 assert_reviewed_source(reviewed_base, p, published_source)
         assert_reviewed_source(BASE, p, (ROOT / p).read_bytes())

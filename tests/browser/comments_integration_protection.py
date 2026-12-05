@@ -254,10 +254,11 @@ def assert_reviewed_source(base, path, current):
     original = git('show', f'{base}:{path}')
     if current == original:
         return
-    if path in GUIDE_V7_BLOBS and git('rev-parse', base).decode().strip() == GUIDE_V7_BASE:
+    if path in GUIDE_V7_BLOBS:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
-        assert hashlib.sha1(blob).hexdigest() == GUIDE_V7_BLOBS[path], path
-        return
+        if hashlib.sha1(blob).hexdigest() == GUIDE_V7_BLOBS[path]:
+            assert git('rev-parse', base).decode().strip() == GUIDE_V7_BASE, path
+            return
     if path in COMMENT67_BLOBS and git('rev-parse', base).decode().strip() == COMMENT67_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
         assert hashlib.sha1(blob).hexdigest() == COMMENT67_BLOBS[path], path
