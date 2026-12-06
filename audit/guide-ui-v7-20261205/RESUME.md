@@ -15,3 +15,5 @@
 
 - 調査開始時のDraftとcheckpointは 9ebfe29e30d7525e1d5b85e611c121d7118db78c。通常CIは12ワークフロー成功。mainは上記と同じで、最新公開スナップショットは fcd525a86e7b63305bd277758c6f0619246cc873。
 - `shared_lightgallery_fixture.py` で実際の個別ページを読み取り専用で生成し、`shared_lightgallery_guide.cjs … --probe` で同一オリジンと正式な親子オリジンを比較した。旧版では、ローカル1280×844で代表写真のiframe高が1,800px、閉じるボタンの画面上端が-96px、キャプション下端が約1,604pxだった。観察写真は同一オリジンでブラウザの全画面表示に入る別経路。正式オリジンでは両方の表示は収まったが、代表写真の `lgBeforeOpen` が発火した時点ではまだiframe高が1,800px（モバイルは3,001px）だった。
+- 修正後は `shared_lightgallery_guide.cjs` を通常の共有LightGallery CIで走らせる。旧版の実測スクリーンショットは別途提供。自身の環境で再生成する場合は旧版checkoutで `--probe`、修正版で同オプションなしを使用する。
+- 実機用には固定の公開データ f0564b259fd42979fa8c1b79213f3dca3cb48a09 と最終Draft HEADを [RECHECK.md](RECHECK.md) に従って使用する。今回のWindows・Android実機確認はユーザー側の再確認工程。

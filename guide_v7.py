@@ -141,6 +141,7 @@ def _carousel(photos, name):
     first = photos[0]
     day, label, region, basis = map(escape, capture_label(first))
     return (f'<div class="guide-photo-card"><a class="guide-photo-hero" href="{escape(first["src"])}" '
+            'target="_blank" rel="noopener noreferrer" '
             f'aria-label="{escape(name)}の代表写真を拡大"><img src="{escape(first["src"])}" '
             f'alt="{escape(name)}の観察写真"></a><div class="guide-photo-caption"><div class="capture-meta">'
             f'<div class="capture-line">{icon("calendar")}<time datetime="{day}">{label}</time></div>'

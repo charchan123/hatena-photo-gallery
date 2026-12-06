@@ -29,9 +29,10 @@ from lightgallery_css_guard import verify_gallery_css
 root = Path(sys.argv[1]).resolve()
 root.mkdir(parents=True, exist_ok=True)
 base = sys.argv[2] if len(sys.argv) > 2 else 'origin/main'
+published = sys.argv[3] if len(sys.argv) > 3 else 'origin/gh-pages'
 repo = Path(__file__).resolve().parents[2]
 git = lambda *args: subprocess.check_output(['git', *args], cwd=repo)
-with tarfile.open(fileobj=io.BytesIO(git('archive', 'origin/gh-pages'))) as archive:
+with tarfile.open(fileobj=io.BytesIO(git('archive', published))) as archive:
     archive.extractall(root / 'published', filter='data')
 portal = json.loads((root / 'published/portal-data.json').read_text())
 records = build_observation_records(portal)
@@ -384,7 +385,7 @@ for p in (repo/'lightgallery').rglob('*'):
 r=requests.get('https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js',timeout=30)
 r.raise_for_status();assert len(r.content)>1000
 (root/'vendor/imagesloaded.pkgd.min.js').write_bytes(r.content)
-result = {'base_main':git('rev-parse',base).decode().strip(), 'published':git('rev-parse','origin/gh-pages').decode().strip(),
+result = {'base_main':git('rev-parse',base).decode().strip(), 'published':git('rev-parse',published).decode().strip(),
           'generated_html_count':len(html_files),'identical_html_before_after': not exhibition and not guide_v7_revision,
           'best_shot_curated_data_identical': True, 'non_best_shot_html_identical': not guide_v7_revision,
           'guide_v7_retained_content_checked': guide_v7_revision, 'old_display_references':remaining,

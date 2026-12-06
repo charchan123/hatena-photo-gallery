@@ -62,7 +62,8 @@ async function run() {
             "setTimeout(() => iframe.contentWindow.postMessage({type:'photoOpeningAck', id:data.id, ok}, galleryOrigin), 500);");
           return route.fulfill({ contentType: 'text/html', body: html });
         }
-        if (request.resourceType() === 'image' && !url.pathname.endsWith('.webp')) {
+        if ((request.resourceType() === 'image' || url.hostname === 'cdn-ak.f.st-hatena.com') &&
+            !url.pathname.endsWith('.webp')) {
           return route.fulfill({ contentType: 'image/svg+xml',
             body: photo([...url.pathname].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 2 === 0) });
         }
@@ -130,6 +131,18 @@ async function run() {
       }
       assert.ok(Math.abs(m.image.width / m.image.height - m.ratio) < .02, 'image retains aspect ratio');
     }
+    async function swipe(s) {
+      const { width, height } = s.page.viewportSize();
+      const client = await s.context.newCDPSession(s.page);
+      const send = (type, touches) => client.send('Input.dispatchTouchEvent', {type, touchPoints:touches});
+      const start = Math.round(width * .8), y = Math.round(height * .45);
+      await send('touchStart', [{x:start, y}]);
+      for (let step = 1; step <= 8; step++) {
+        await send('touchMove', [{x:Math.round(start - step * width * .07), y}]);
+      }
+      await send('touchEnd', []);
+      await client.detach();
+    }
     const hostState = s => s.page.evaluate(() => {
       const html = document.documentElement, body = document.body;
       return { y:scrollY || body.scrollTop, root:getComputedStyle(html).overflowY,
@@ -195,7 +208,11 @@ async function run() {
       }
       fits(initial);
       assert.equal(await s.frame.locator('.lg-current img.lg-object').getAttribute('src'), url);
-      assert.equal(await s.frame.locator('.lg-sub-html').evaluate(node => node.innerHTML), caption);
+      assert.ok(await s.frame.locator('.lg-sub-html').evaluate((node, caption) => {
+        const expected = document.createElement('template');
+        expected.innerHTML = caption;
+        return node.innerHTML === expected.innerHTML;
+      }, caption), 'the selected photograph keeps its complete capture caption');
       if (host) {
         assert.equal(during.open, true);
         assert.equal(during.root, 'hidden');
@@ -221,7 +238,20 @@ async function run() {
         await s.page.keyboard.press('ArrowRight');
         await s.frame.waitForFunction(src => document.querySelector('.lg-current img.lg-object')?.src !== src, url);
         await s.frame.waitForTimeout(450);
-        fits(await geometry(s));
+        const next = await geometry(s);
+        fits(next);
+        assert.ok(initial.ratio < 1 && next.ratio > 1, 'portrait and landscape slides');
+        if (width === 1280) {
+          await s.frame.locator('.lg-zoom-in').click();
+          await s.frame.locator('.lg-outer.lg-zoomed').waitFor();
+          await s.frame.locator('.lg-actual-size').click();
+        } else if (rotate) {
+          const beforeSwipe = await s.frame.locator('.lg-current img.lg-object').getAttribute('src');
+          await swipe(s);
+          await s.frame.waitForFunction(src => document.querySelector('.lg-current img.lg-object')?.src !== src, beforeSwipe);
+          await s.frame.waitForTimeout(450);
+          fits(await geometry(s));
+        }
       }
       await close(s, type === 'tile' && width === 1280);
       const after = await hostState(s);
@@ -235,11 +265,83 @@ async function run() {
       }
       if (type === 'hero') {
         assert.equal(await s.frame.locator('#tab-guide').getAttribute('aria-selected'), 'true');
-        assert.ok(await trigger.evaluate(a => document.activeElement === a), 'focus restored to representative photo');
+        await s.frame.waitForFunction(() => document.activeElement === document.querySelector('.guide-photo-hero'));
         await s.page.waitForTimeout(350);
         assert.equal((await hostState(s)).y, after.y, 'restoring focus does not cause a delayed jump');
       }
       report.cases.push({width, host, type, single, rotate, initial, started, before, during, after});
+      await s.context.close();
+    }
+
+    async function withFallback(host, fault) {
+      const s = await setup({ width:390, host, fault });
+      const trigger = await select(s, 'hero');
+      const url = await trigger.getAttribute('href');
+      const before = await position(s, trigger);
+      if (fault) {
+        await trigger.evaluate(a => { a.click(); a.click(); });
+        const opening = await s.page.waitForFunction(() => window.embedEvidence.messages.find(m => m.type === 'photoOpening'));
+        const { id } = await opening.jsonValue();
+        if (fault === 'timeout') {
+          // Valid origin with a stale ID, and the right ID from the wrong window.
+          await s.page.evaluate(target => document.querySelector('iframe').contentWindow.postMessage(
+            {type:'photoOpeningAck', id:'stale', ok:true}, target), CH);
+          await s.frame.evaluate(id => window.postMessage({type:'photoOpeningAck', id, ok:true}, location.origin), id);
+          await s.frame.waitForTimeout(100);
+          assert.equal(await s.frame.locator('.lg-show').count(), 0);
+        }
+        await s.page.waitForFunction(id => window.embedEvidence.messages.some(m => m.type === 'photoOpeningCancel' && m.id === id), id);
+        assert.equal(await s.page.evaluate(() => window.embedEvidence.messages.filter(m => m.type === 'photoOpening').length), 1);
+      }
+      const [popup] = await Promise.all([s.page.waitForEvent('popup'), trigger.click()]);
+      await popup.waitForURL(url);
+      assert.equal(await s.frame.locator('.lg-show').count(), 0);
+      const after = await hostState(s);
+      assert.equal(after.open, false);
+      assert.equal(after.root, before.root);
+      assert.equal(after.y, before.y);
+      assert.equal(await s.frame.locator('#tab-guide').getAttribute('aria-selected'), 'true');
+      report.cases.push({ case:'native fallback', host, fault, before, after });
+      await s.context.close();
+    }
+
+    async function delayedApproval() {
+      const s = await setup({ width:390, host:'root', fault:'delay' });
+      const trigger = await select(s, 'hero');
+      const before = await position(s, trigger);
+      await trigger.evaluate(a => { a.click(); a.click(); });
+      await s.page.waitForFunction(() => !!document.querySelector('[data-kinoko-lightbox]:popover-open'));
+      assert.equal(await s.frame.locator('.lg-show').count(), 0, 'LightGallery waits for the matched ACK');
+      await opened(s);
+      fits(await geometry(s));
+      await close(s, true);
+      assert.equal((await hostState(s)).y, before.y);
+      assert.equal(await s.page.evaluate(() => window.embedEvidence.messages.filter(m => m.type === 'photoOpening').length), 1);
+      report.cases.push({ case:'delayed ACK and rapid double click' });
+      const reopen = await position(s, trigger);
+      await trigger.evaluate(a => a.click());
+      await s.frame.locator('#tab-gallery').evaluate(a => a.click());
+      await s.page.waitForFunction(() => window.embedEvidence.messages.some(m => m.type === 'photoOpeningCancel'));
+      assert.equal(await s.frame.locator('.lg-show').count(), 0);
+      await s.page.waitForFunction(() => !document.querySelector('[data-kinoko-lightbox]:popover-open'));
+      assert.equal((await hostState(s)).y, reopen.y);
+      report.cases.push({ case:'tab change during delayed ACK cancels the opening' });
+      await s.context.close();
+    }
+
+    async function verifyResearch() {
+      const s = await setup({ width:390, host:'root', research:true });
+      const trigger = s.frame.locator('.research-photo').nth(4);
+      const before = await position(s, trigger);
+      await trigger.click();
+      const dialog = s.frame.locator('.best-shot-dialog[open]');
+      await dialog.waitFor();
+      assert.equal(await dialog.locator('img').getAttribute('src'), await trigger.getAttribute('href'));
+      assert.equal((await hostState(s)).open, true);
+      await dialog.locator('.shot-close').click();
+      await s.page.waitForFunction(() => !document.querySelector('[data-kinoko-lightbox]:popover-open'));
+      assert.equal((await hostState(s)).y, before.y);
+      report.cases.push({ case:'research observer retains embedded open and scroll restoration' });
       await s.context.close();
     }
 
@@ -254,6 +356,11 @@ async function run() {
       for (const type of ['hero', 'tile']) await verifyCase(width, host, type, {rotate:width === 390 && host === 'body'});
     }
     await verifyCase(390, 'root', 'hero', {single:true});
+    await delayedApproval();
+    await withFallback('local', null);
+    await withFallback('root', 'reject');
+    await withFallback('root', 'timeout');
+    await verifyResearch();
     assert.deepEqual(report.errors, []);
   } finally {
     await browser.close();
