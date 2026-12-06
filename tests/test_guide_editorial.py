@@ -56,7 +56,10 @@ def baseline_views(portal, tmp_path):
 
 def test_fixed_published_guide_models_and_html(tmp_path, portal):
     before = baseline_views(portal, tmp_path)
-    after = build_detail_views(portal)
+    # Replay the exact first approved release, independently of future edits.
+    approved = tmp_path / "group1-approved.json"
+    approved.write_bytes(git_file("6de379d539bac2cd34e645b61454515a14f55edf", "data/guide-editorial-overrides.json"))
+    after = build_detail_views(portal, editorial_path=approved)
     assert before.keys() == after.keys()
     assert sum(view["knowledge"] is not None for view in before.values()) == 105
     assert {name for name in before if before[name] != after[name]} == EDITS.keys()

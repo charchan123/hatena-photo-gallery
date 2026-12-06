@@ -62,6 +62,13 @@ const server=http.createServer((req,res)=>{
   c.on('response',r=>{const u=new URL(r.url());if(u.hostname==='s.hatena.ne.jp')network.push({mode,path:u.pathname,status:r.status()})});
   return c;
  }
+ // Drain registered route callbacks before disposing their request context.
+ // Do not suppress route errors: a failed read must still fail the test.
+ async function closeContext(c){
+  for(const p of c.pages())await p.unrouteAll({behavior:'wait'});
+  await c.unrouteAll({behavior:'wait'});
+  await c.close();
+ }
  async function dates(p){return p.locator('.record-preview-date').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {y:r.y,text:e.textContent}}));}
  async function bounds(p){
   check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -138,7 +145,7 @@ const server=http.createServer((req,res)=>{
   // Inspect native controls, never click real add buttons.
   if(width===390)for(const frame of p.frames().filter(f=>f.url().includes('/add_star_iframe.html')))nativeButtons.push({uri:new URL(frame.url()).searchParams.get('url'),controls:await frame.locator('button,a').evaluateAll(es=>es.map(e=>({tag:e.tagName,label:e.getAttribute('aria-label')||e.getAttribute('title')||e.textContent})).slice(0,8))});
   if(width===1280){await p.goto(base+'/before/missing-feature.html');check(await p.locator('.portal-guide-row').count(),2);await capture(p,{path:path.join(shots,'1280-missing-feature-before.png'),fullPage:true,animations:'disabled'});}
-  await live.close();
+  await closeContext(live);
  }
  // A real Pages origin and a cross-origin blog embed are simulated by browser-only fulfilment.
  // Real Star endpoints remain read-only; third-party cookies are explicitly restricted when CDP supports it.
@@ -155,7 +162,7 @@ const server=http.createServer((req,res)=>{
  check(await embed.evaluate(()=>window.Hatena.Star.SiteConfig),{parentUnchanged:true});
  const embeddedURIs=await pageFrame.locator('.record-star-permalink').evaluateAll(es=>es.map(e=>e.href));check(embeddedURIs,fixture.records.map(r=>r.uri));
  check(await pageFrame.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
- metrics.push({phase:'Pages-origin-and-cross-origin-embed',width:390,third_party_cookies_restricted:cookieRestriction,uris:embeddedURIs,read_only:true});await embedContext.close();
+ metrics.push({phase:'Pages-origin-and-cross-origin-embed',width:390,third_party_cookies_restricted:cookieRestriction,uris:embeddedURIs,read_only:true});await closeContext(embedContext);
  for(const mode of ['zero','one','fourteen','few','many','collapsed','anonymous','unknown','error']){
   const c=await context(mode),q=await c.newPage();q.on('pageerror',e=>errors.push(e.message));
   for(const width of [1280,1024,900,899,768,680,390,320,640]){
@@ -184,7 +191,7 @@ const server=http.createServer((req,res)=>{
    await row.locator('a.record-star-permalink').press('Enter');await q.waitForURL(fixture.records[0].uri);check(q.url(),fixture.records[0].uri);
    await q.goto(base+'/after/new-top.html');await q.locator('.record-preview-thumb').first().click();await q.waitForURL(fixture.records[0].uri);check(q.url(),fixture.records[0].uri);
   }
-  await c.close();
+  await closeContext(c);
  }
  for(const mode of ['few','many']){
   const c=await context(mode,{viewport:{width:390,height:844},hasTouch:true,isMobile:true}),q=await c.newPage();
@@ -194,23 +201,23 @@ const server=http.createServer((req,res)=>{
   check(await q.locator('[data-record-star-profile]:not([data-record-star-hidden])').count()>0,true);
   check(await q.evaluate(()=>navigator.maxTouchPoints>0),true);
   check(await q.locator('[data-record-star-profile]:not([data-record-star-hidden])').evaluateAll(es=>es.every(e=>{const r=e.getBoundingClientRect();return r.width>=28&&r.height>=28})),true);
-  metrics.push({phase:'touch-'+mode,width:390,no_overflow:true,targets:await q.locator('[data-record-star-profile]:not([data-record-star-hidden])').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height}}))});await c.close();
+  metrics.push({phase:'touch-'+mode,width:390,no_overflow:true,targets:await q.locator('[data-record-star-profile]:not([data-record-star-hidden])').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {width:r.width,height:r.height}}))});await closeContext(c);
  }
  // If the blog-specific renderer is unavailable, the original official SiteConfig path is retained.
  const fallbackContext=await context('profile-failure'),fallback=await fallbackContext.newPage();await fallback.goto(base+'/after/new-top.html');
  await fallback.waitForFunction(n=>{const s=document.querySelector('.record-stars');return n===0?!!s?.querySelector('.record-stars-unconfirmed')&&!!s?.querySelector('.record-stars-native[data-ready]'):s?.dataset.total===String(n)},fixture.records[0].total);
  check(await fallback.locator('[data-hatena-star]').count(),3);check(new URL(await fallback.locator('iframe').first().getAttribute('src')).searchParams.get('url'),fixture.records[0].uri);await bounds(fallback);
- metrics.push({phase:'profile-renderer-blocked',generic_original_uri_fallback:true});await fallbackContext.close();
+ metrics.push({phase:'profile-renderer-blocked',generic_original_uri_fallback:true});await closeContext(fallbackContext);
  const missingContext=await context('missing-adapter'),missing=await missingContext.newPage();
  await missing.goto(base+'/after/new-top.html');check(await missing.locator('[data-hatena-star]').count(),0);
  check(await missing.evaluate(()=>window.Hatena.Star.SiteConfig),{entryNodes:{}});check(network.filter(r=>r.mode==='missing-adapter'&&r.path.includes('siteconfig')).length,0);
- metrics.push({phase:'adapter-script-blocked',no_auto_registration:true,only_original_article_links:true});await missingContext.close();
+ metrics.push({phase:'adapter-script-blocked',no_auto_registration:true,only_original_article_links:true});await closeContext(missingContext);
  const slowContext=await context('slow'),slow=await slowContext.newPage();
  await slow.goto(base+'/after/new-top.html',{waitUntil:'commit'});
  await slow.waitForFunction(()=>document.body?.hasAttribute('data-record-stars-loading-fallback')&&parseFloat(getComputedStyle(document.body).opacity)>.99,{},{timeout:5000});
  check(await slow.evaluate(()=>document.readyState==='interactive'),true);
  check(await slow.locator('.record-stars-total').allTextContents(),Array(3).fill('元記事でスターを見る・追加する'));metrics.push({phase:'stalled-vendor',html_visible_before_vendor_finishes:true,no_guessed_total:true});
- await slow.waitForLoadState('domcontentloaded');await slowContext.close();
+ await slow.waitForLoadState('domcontentloaded');await closeContext(slowContext);
  check(writes,[]);check(errors,[]);await browser.close();server.close();
  fs.writeFileSync(path.join(root,'result.json'),JSON.stringify({assertions,fixture,metrics,nativeButtons,network,writes,errors,real_star_addition:'NOT_ATTEMPTED',authenticated_addition:'UNVERIFIED',zero_total:'No inferred zero; empty or unavailable native data keeps a focus-revealed original-article link and a blank visible count slot',native_template_sha256:crypto.createHash('sha256').update(liveTemplate||'').digest('hex')},null,2));
  console.log(`PASS: ${assertions} Hatena Star assertions; original permalinks, native colours/counts, four widths and zoom-equivalent widths; no live star writes`);

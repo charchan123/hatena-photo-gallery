@@ -104,6 +104,187 @@
         "record": "guide-editorial-group1-20261206",
         "revision_sha256": "c3d0e451093edee09a2ee0018994c9e38257a5e12ddfe3fb6bc3c270e42a39a8"
       }
+    },
+    "usutake": {
+      "scientific_name": "Gomphus floccosus",
+      "expected_identity_sha256": "5ba58f551a096b3abd42b065b79e6aee5a4e2299f5b1212fd5a5d4688577ce90",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は中央は基部まで窪む。傘の下面はヒダ、垂生、しわ状。柄は赤褐色～黄褐色。",
+            "note": null
+          },
+          "value": "幼いときは角笛のような形をしており、成長すると上部がラッパ状に広がります。内側は黄色から黄褐色で鱗片があり、外側には黄白色の脈のようなしわがあります。",
+          "sources": [
+            "research-ishikawa-usutake",
+            "kyoto-rdb-usutake-2015"
+          ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "針葉樹林",
+            "note": null
+          },
+          "value": "針葉樹林に発生します。モミ林の地上で見つかった記録があります。",
+          "sources": [
+            "research-ishikawa-usutake",
+            "kyoto-rdb-usutake-2015"
+          ]
+        },
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "外生菌根菌として報告されています。",
+          "sources": [
+            "kyoto-rdb-usutake-2015"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "kyoto-rdb-usutake-2015",
+          "organization": "京都府",
+          "title": "京都府レッドデータブック2015 ウスタケ",
+          "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0048.html"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group2-20261206",
+        "revision_sha256": "f9ed10f0b7b2763b787f6290729f6e9e28281186019e52ddd0758303d85364aa"
+      }
+    },
+    "hoteishimeji": {
+      "scientific_name": "Ampulloclitocybe clavipes",
+      "expected_identity_sha256": "19110fa64a2e5383084879c277b0367687db4b2a1c25914ce81d11a571b7b3fc",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は杯状、放射状繊維紋有。傘の下面はヒダ、垂生、やや疎。柄は中実。",
+            "note": null
+          },
+          "value": "傘の縁は初め内側に巻き、開くと中央が少しくぼみます。傘には放射状の繊維模様があり、白色から淡いクリーム色のひだが柄に沿って下がります。柄は下部が太く、中は詰まっています。",
+          "sources": [
+            "research-ishikawa-hoteisimeji",
+            "mhlw-research-clavipes"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "mhlw-research-clavipes",
+          "organization": "厚生労働科学研究成果データベース",
+          "title": "令和5年度研究分担報告書 自然毒のリスクプロファイル更新案・ホテイシメジ（p.138）",
+          "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202323005A-buntan6.pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group2-20261206",
+        "revision_sha256": "4caef2ebc5098b615f74f24261808f52109d81c92591701d406fd9ea63318723"
+      }
+    },
+    "kaentake": {
+      "scientific_name": "Podostroma cornu-damae",
+      "expected_identity_sha256": "2fb9dbdf34799dfaf0520dae17c5a4daa4dac2c94119dc1c48a9de09ff9ce53a",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "ブナ、コナラなどの広葉樹林の地上。",
+            "note": null
+          },
+          "value": "ブナやコナラなどの広葉樹林の地上に発生します。ナラ枯れの被害が広がった林で、枯れた木の周囲から見つかった例も報告されています。",
+          "sources": [
+            "mhlw-kaentake",
+            "kanagawa-kaentake-25232"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "kanagawa-kaentake-25232",
+          "organization": "神奈川県立生命の星・地球博物館",
+          "title": "学芸員トピックス カエンタケの発生状況（2016年11月3日）",
+          "url": "https://nh.kanagawa-museum.jp/new-arrival/curator-topics/news20161103.html"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group2-20261206",
+        "revision_sha256": "d66ae53e3e18c6853dc1556a3b80195f90aa3cc821e00d9fe642c1f2bdafed6d"
+      }
+    },
+    "usumurasakishimeji": {
+      "scientific_name": "Lepista graveolens",
+      "expected_identity_sha256": "878b8dec245848d890cd4590df3a01352dde20428f59514a9b8afcb444906f18",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "腐植のある林内の地上に発生します。",
+            "note": null
+          },
+          "value": "腐植のある林内の地上に発生します。青森県では、渓流沿いの雑木林に多数発生していた例が報告されています。",
+          "sources": [
+            "guide-expansion-usumurasakishimeji"
+          ]
+        }
+      },
+      "additional_sources": [],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group2-20261206",
+        "revision_sha256": "fe9b793e5c8184a11ea1bb79c94996bfb1d788359514aa3c0bddba6410e6b976"
+      }
+    },
+    "kaninotume": {
+      "scientific_name": "Linderia bicolumnata",
+      "expected_identity_sha256": "82406437dedc4a5d297461a3f66ab56c26b8de143fbe0790725c9b2f53ccc822",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "2本の腕が頂部で結合する、暗緑色の粘液は糞臭を放つ。",
+            "note": null
+          },
+          "value": "2本の腕が伸び、先端でつながった独特の形をしています。暗緑色の粘液には、糞のようなにおいがあります。",
+          "sources": [
+            "research-ishikawa-kaninotume"
+          ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林地、庭園",
+            "note": null
+          },
+          "value": "林内や庭園に発生します。常緑広葉樹林で採集された記録もあります。",
+          "sources": [
+            "research-ishikawa-kaninotume",
+            "kahaku-linderia-49339"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "kahaku-linderia-49339",
+          "organization": "国立科学博物館",
+          "title": "筑波実験植物園きのこ図鑑 カニノツメ TNS-F-49339",
+          "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j08&id=1305&p=1"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group2-20261206",
+        "revision_sha256": "adccf759586064660c435a6c2ba8380b227891691c4b23392fb20785eff3f2af"
+      }
     }
   }
 }

@@ -18,10 +18,11 @@ from comments_integration_protection import (
     CANDIDATE_BASE, COMMENT67_BASE, GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
     GUIDE_EXPANSION_BASE, GUIDE_105_FOLLOWUP_BASE, RESEARCH_COMMENT_COPY_BASE,
     assert_reviewed_source, GUIDE_V7_BASE, GUIDE_V7_BLOBS, GUIDE_EDITORIAL_BASE,
+    GUIDE_EDITORIAL_GROUP2_BASE,
 )
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
-from guide_v7 import public_photos, render_guide
+from guide_v7 import public_photos, render_guide, safety
 from records_ui import build_observation_records, generate_records_page
 from research_ui import generate_research_page
 from season_ui import generate_season_page
@@ -61,18 +62,24 @@ before.__file__ = main.__file__
 sys.modules[before.__name__] = before
 exec(compile(git('show', f'{base}:main.py'), main.__file__, 'exec'), before.__dict__)
 base_sha = git('rev-parse', base).decode().strip()
-editorial_revision = base_sha == GUIDE_EDITORIAL_BASE and (repo / 'guide_editorial.py').is_file()
+editorial_revision = base_sha in {GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE} and (repo / 'guide_editorial.py').is_file()
 baseline_views = views
 approved_guide_panels = {}
+approved_gallery_sources = {}
 if editorial_revision:
     import runpy
-    editorial_tests = runpy.run_path(str(repo / 'tests/test_guide_editorial.py'))
+    editorial_group2 = base_sha == GUIDE_EDITORIAL_GROUP2_BASE
+    editorial_tests = runpy.run_path(str(repo / ('tests/test_guide_editorial_group2.py' if editorial_group2
+                                                 else 'tests/test_guide_editorial.py')))
     pinned_portal = json.loads(git('show', f'{editorial_tests["PUBLISHED"]}:portal-data.json'))
     editorial_tests['test_fixed_published_guide_models_and_html'](root, pinned_portal)
-    editorial_tests['test_reader_note_remains_outside_public_approval'](pinned_portal)
+    if editorial_group2:
+        editorial_tests['test_group2_ledger_retains_first_release']()
+    original_tests = runpy.run_path(str(repo / 'tests/test_guide_editorial.py'))
+    original_tests['test_reader_note_remains_outside_public_approval'](pinned_portal)
     for problem in ('classification', 'old_text', 'forbidden_field', 'missing_source',
                     'invalid_url', 'duplicate_source', 'pending', 'revised_after_approval'):
-        editorial_tests['test_requires_review_on_stale_or_invalid_input'](problem, pinned_portal)
+        original_tests['test_requires_review_on_stale_or_invalid_input'](problem, pinned_portal)
     baseline_views = editorial_tests['baseline_views'](portal, root)
     changed = {name for name in views if views[name] != baseline_views[name]}
     assert changed == editorial_tests['EDITS'].keys()
@@ -81,6 +88,21 @@ if editorial_revision:
         photos = public_photos(baseline_views[name], [e['src'] for e in entries if e['alt'] == name])
         approved_guide_panels[main.safe_filename(name) + '.html'] = (
             render_guide(baseline_views[name], photos), render_guide(views[name], photos))
+        # Poisonous guides also render the same verified source list in the
+        # observation tab. Permit only the source list change, not warning text,
+        # classification, photos or any other HTML.
+        if editorial_group2 and name in {"ウスタケ", "カエンタケ"}:
+            from copy import deepcopy
+            original = baseline_views[name]
+            candidate = views[name]
+            assert original["food_safety_status"] == candidate["food_safety_status"] == "poisonous_confirmed"
+            source_only = deepcopy(original)
+            source_only["knowledge"]["sources"] = candidate["knowledge"]["sources"]
+            old_safety = safety(original, gallery=True)
+            new_safety = safety(source_only, gallery=True)
+            assert old_safety and old_safety != new_safety
+            assert new_safety == safety(candidate, gallery=True)
+            approved_gallery_sources[main.safe_filename(name) + '.html'] = (old_safety, new_safety)
 guide_v7_revision = base_sha == GUIDE_V7_BASE and (repo / 'guide_v7.py').is_file()
 if guide_v7_revision:
     for filename, digest in GUIDE_V7_BLOBS.items():
@@ -251,7 +273,7 @@ for p in html_files:
                                '27be968fb371d6e7f0a552abe860ec203af04954',
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
                                'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE}
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE}
         if base_sha not in css_only_baselines and not guide_v7_revision:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
@@ -298,6 +320,10 @@ for p in html_files:
             old_panel, new_panel = approved_guide_panels[p.name]
             assert normalized.count(old_panel) == 1, p.name
             normalized = normalized.replace(old_panel, new_panel, 1)
+        if p.name in approved_gallery_sources:
+            old_safety, new_safety = approved_gallery_sources[p.name]
+            assert normalized.count(old_safety) == 1, p.name
+            normalized = normalized.replace(old_safety, new_safety, 1)
         # Historical before/after generators receive the same freshly built detail
         # views from the pinned source module. Unlike historical main.py copy
         # edits, knowledge prose already matches on both sides. Any further
@@ -353,7 +379,7 @@ for p in protected:
     after_bytes = (repo / p).read_bytes()
     if (p in approved_copy_source_blobs and not guide_v7_revision
             and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE}):
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can
         # legitimately match the previous revision. The exact Git blob stays pinned.
         expected_blob = (
