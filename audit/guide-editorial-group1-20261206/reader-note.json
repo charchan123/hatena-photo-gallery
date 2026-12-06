@@ -16,7 +16,7 @@
       "url": "https://doi.org/10.1111/j.1469-8137.2004.01188.x"
     }
   ],
-  "source_location": "Results: Spatial distribution and biomass of ectomycorrhizas（Fig. 7を参照）。Fruiting phenology／Fig. 6は発生記録。",
+  "source_location": "Results: Spatial distribution and biomass of ectomycorrhizas、Genet distribution of ectomycorrhizas of S. pictus（Fig. 4、Table 2）。Fig. 6は発生記録。",
   "evidence_status": "original_full_text",
   "research_note": "ヒメコマツの植栽地で、外生菌根と子実体の遺伝的個体を比較しました。",
   "scope_and_uncertainty": "原著の日本産 Suillus pictus 名義の材料に限ります。後続研究の狭義種や掲載写真への適用には追加の確認が必要です。",
@@ -24,5 +24,5 @@
   "approval": "human_review_pending",
   "publication": "unpublished",
   "application_status": "scope_hold",
-  "revision_sha256": "c7357361378e3690701a0c6b8dffa9ba80f7c9a0e3ec182eb3a48faa65f83dc6"
+  "revision_sha256": "207cf589ad5722069c94c5b201198807ac151afdb4058ce40cb8cb41b6c41005"
 }
