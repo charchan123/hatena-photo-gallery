@@ -293,6 +293,11 @@ with sync_playwright() as pw:
                 check(f.locator('.lg-current img.lg-object').count()>0,'photograph enlarged')
                 f.locator('.lg-close').click();p.wait_for_timeout(600)
                 check(f.locator('.lg-outer.lg-visible').count()==0,'photograph closed')
+                if guide_tab.count():
+                    # The Gallery tab adds a same-document history entry.
+                    # Return to the guide before checking cross-page history.
+                    f.evaluate("history.back()")
+                    f.wait_for_function("document.querySelector('#tab-guide').getAttribute('aria-selected') === 'true'")
         p.set_viewport_size({'width':900,'height':390});p.wait_for_timeout(700)
         check(not p.evaluate('document.documentElement.scrollWidth>innerWidth+1'),'rotation overflow')
         # Browser history traverses the actual iframe session history.
