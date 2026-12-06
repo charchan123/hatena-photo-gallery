@@ -238,7 +238,7 @@ GUIDE_V7_BASE = '8b9186663857ebf8fbf9bb1224230e6f57629829'
 GUIDE_V7_BLOBS = {
     'assets/best-shots.css': '862f900dc910b9c423eb0fd2313d888b529f994c',
     'main.py': '088ea84ae3bca50e62783fb0ffdc03ebf767c499',
-    'best_shot_ui.py': '1037e0b31b22c110872f5bc26e2e7a38a4e00a8b',
+    'best_shot_ui.py': 'a564e471d6d36516b488f21c640018ed7e507a75',
     'detail_ui.py': '3c15a737490f293e3128231458e1031794f47f26',
     'records_ui.py': '4fcfa049def756e0bd9da36ab551ac6124228354',
     'research_ui.py': '68b2001eafcd38aca0d637c063db908e5128a3fd',

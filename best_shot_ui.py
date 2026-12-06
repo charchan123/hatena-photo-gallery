@@ -264,7 +264,7 @@ def _card(entry, hero=False, exhibit_number=1, *, observed_locations=None):
     name = esc(entry["gallery_name"])
     badge = '<span class="best-shot-badge">🏆 年間ベスト</span>' if entry["is_annual_best"] else ""
     _, day, region, basis = capture_label({
-        "capture": {"date": entry["capture_date"], "location": entry["location"] or (observed_locations or {}).get(entry["observation_id"])},
+        "capture": {"date": entry["capture_date"], "location": entry["location"] or (observed_locations or {}).get(entry.get("observation_id"))},
         "article": {"title": entry["article_title"]},
     }, strict_article_region=True)
     if entry["location"]:

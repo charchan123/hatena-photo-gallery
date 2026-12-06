@@ -55,6 +55,14 @@ def test_all_active_css_uses_new_artwork_and_preserves_every_other_declaration()
             }
             raw = (ROOT/file).read_bytes()
             blob = b'blob ' + str(len(raw)).encode('ascii') + b'\0' + raw
+            actual = hashlib.sha1(blob).hexdigest()
+            if actual == '862f900dc910b9c423eb0fd2313d888b529f994c':
+                # Best Shot capture styling is the only change to the exhibition CSS.
+                before = ".best-shots-index .best-shot-meta { color:#626964; font-size:.76rem; margin:3px 0; line-height:1.7; }".encode()
+                after = ".best-shots-index .best-shot-capture { margin:3px 0; }\n.best-shot-capture .exif-capture-row { justify-content:flex-start; color:#4f5952; }\n.best-shot-capture .exif-capture-row svg,.best-shot-capture .exif-capture-divider { color:#59655d; }\n.best-shot-capture .exif-capture-row .exif-region-link { color:#365544; }\n.best-shot-capture .exif-capture-row .exif-region-link:is(:hover,:focus-visible) { color:#223c2d; }\n.best-shot-capture .exif-region-note { color:#526259; }".encode()
+                assert raw.count(after) == 1
+                restored = raw.replace(after, before, 1)
+                blob = b'blob ' + str(len(restored)).encode('ascii') + b'\0' + restored
             assert hashlib.sha1(blob).hexdigest() == pins['files'][file]
         elif file == 'assets/research.css':
             # Research card grid and notice copy changed by approved UI work.

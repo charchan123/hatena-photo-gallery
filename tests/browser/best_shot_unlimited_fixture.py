@@ -191,12 +191,13 @@ def assert_capture_only(old_document, new_document, expected, seen):
 
 receipt = json.loads(Path('audit/guide-ui-v7-20261205/best-shot-capture-receipt.json').read_text(encoding='utf-8'))
 fixed = json.loads(subprocess.check_output(['git', 'show', receipt['published'] + ':portal-data.json']))
-fixed_before = prior.build_best_shot_model(config, fixed)
-fixed_after = current.build_best_shot_model(config, fixed)
+fixed_config = json.loads(subprocess.check_output(['git', 'show', f'{PRIOR}:data/best-shots.json']))
+fixed_before = prior.build_best_shot_model(fixed_config, fixed)
+fixed_after = current.build_best_shot_model(fixed_config, fixed)
 assert fixed_before == fixed_after
 expected = {row['selection_id']: row for row in receipt['entries']}
 assert len(expected) == 17 and sum(row['basis'] == 'article' for row in expected.values()) == 5
-assert {entry['selection_id']: entry['observation_id'] for entry in config['entries']} == {
+assert {entry['selection_id']: entry['observation_id'] for entry in fixed_config['entries']} == {
     key: row['observation_id'] for key, row in expected.items()}
 seen = set()
 assert_capture_only(prior.render_best_shot_page(fixed_before), current.render_best_shot_page(fixed_after), expected, seen)
