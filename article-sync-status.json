@@ -10,7 +10,7 @@
   "classification_changes": 0,
   "possible_url_changes": 0,
   "url_changes": 0,
-  "last_success_at": "2026-12-06T06:43:07.189917+00:00",
+  "last_success_at": "2026-12-06T10:30:22.946266+00:00",
   "classification_review_count": 486,
   "fetch_error": null,
   "id_compatibility_error": null,
@@ -60,7 +60,7 @@
     "pending": 0,
     "states": {},
     "history_persisted": true,
-    "history_head": "e48490ac64f7b1e148ec07f7ca3ac3382d87ff9183e7e016a8d0c53994024443"
+    "history_head": "f65dc7f3f9c73129dd08402751aa0bf289e5eeb105759876aa0337907036e898"
   },
   "retirement": {
     "migration_id": "hatena-draft-photo-retirement-2026-10-12",
@@ -75,7 +75,7 @@
   "gallery_photo_count": 938,
   "retired_output_inspection": {
     "result": "PASS",
-    "text_files_checked": 364,
+    "text_files_checked": 366,
     "retired_ids_absent": 7,
     "shared_image_urls_preserved": 0
   },

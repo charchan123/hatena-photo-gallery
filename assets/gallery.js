@@ -156,7 +156,12 @@ document.addEventListener("DOMContentLoaded", () => {
   let pendingShot = null, shotRequestSequence = 0;
   function presentShot(requestId = null, present = null, onFailure = null) {
     try {
-      if (present) present();
+      if (present) {
+        // The user may have changed photos or tabs while the parent prepared.
+        if (present() === false && requestId) {
+          parent.postMessage({type:'photoOpeningCancel', id:requestId}, overlayParentOrigin);
+        }
+      }
       else {
         shotDialog.showModal();
         shotDialog.querySelector('.shot-close').focus({preventScroll:true});
@@ -466,6 +471,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // =========================
     // iframe 高さ同期（最終・統合版）
     // =========================
+    if (document.body.classList.contains("detail-page")) {
+      document.addEventListener("guide:layout-change", () => sendHeight("guide-v7"));
+    }
     let __lastSentHeight = -1;
     let __heightScheduled = false;
     let __heightForceRequested = false;
@@ -1102,7 +1110,11 @@ galleries.forEach(gallery => {
     gallery.querySelectorAll("img").forEach(img => fadeObs.observe(img));
   }
 
+  let initialized = false;
+  let openGuidePhoto;
   function initializeGallery() {
+    if (initialized) return;
+    initialized = true;
     refreshDetailMosaic(gallery);
     gallery.style.visibility = "visible";
 
@@ -1139,6 +1151,36 @@ galleries.forEach(gallery => {
       pause: 3000,
       progressBar: true,
     });
+
+    let guideOpening = false;
+    const resetScrollPosition = lg.settings.resetScrollPosition;
+    const guideNativeFallback = new WeakMap();
+    openGuidePhoto = event => {
+      const {observationId, trigger} = event.detail;
+      const item = Array.from(lg.items).findIndex(anchor => anchor.dataset.observationId === observationId);
+      const href = trigger.href;
+      const panel = trigger.closest('#guide-view');
+      if (item < 0 || !panel || guideNativeFallback.get(trigger) === href ||
+          (parent !== window && (!overlayParentOrigin || !photoOpeningProtocol))) return;
+      event.preventDefault();
+      if (lg.lgOpened || pendingShot) return;
+      requestPhotoOpening(() => {
+        if (!trigger.isConnected || panel.hidden || trigger.href !== href) return false;
+        guideOpening = true;
+        // The authenticated host owns scroll restoration for this activation.
+        if (overlayParentOrigin) lg.settings.resetScrollPosition = false;
+        try {
+          lg.openGallery(item, trigger);
+        } catch (error) {
+          guideOpening = false;
+          lg.settings.resetScrollPosition = resetScrollPosition;
+          throw error;
+        }
+      }, () => {
+        guideNativeFallback.set(trigger, href);
+        trigger.title = '写真を新しいタブで開く（拡大表示との通信を確認できませんでした）';
+      });
+    };
 
     // Use the same instance/options/styles as the guide. Capture activation before
     // the vendor click handler so the authenticated parent snapshots scroll first.
@@ -1177,7 +1219,9 @@ galleries.forEach(gallery => {
     // LightGalleryイベント：お気に入り連携
     // =========================
     gallery.addEventListener('lgBeforeOpen', () => {
-      if (!isBestShot && overlayParentOrigin) window.parent.postMessage({type:'lgOpening'}, overlayParentOrigin);
+      if (!isBestShot && !guideOpening && overlayParentOrigin) {
+        window.parent.postMessage({type:'lgOpening'}, overlayParentOrigin);
+      }
     });
     gallery.addEventListener("lgAfterOpen", () => {
       reserveCaptionSpace();
@@ -1253,14 +1297,20 @@ galleries.forEach(gallery => {
         document.exitFullscreen().catch(() => {});
       }
 
-      // ★ Best Shot waits for the close animation; guide behavior is unchanged.
-      if (!isBestShot) window.parent.postMessage({ type: "lgClosed" }, "*");
+      // Observation tiles keep their existing close/fullscreen behavior.
+      if (!isBestShot && !guideOpening) window.parent.postMessage({ type: "lgClosed" }, "*");
     });
 
     gallery.addEventListener("lgAfterClose", () => {
       if (isBestShot) {
         bestShotTrigger?.focus({preventScroll:true});
-        if (overlayParentOrigin) window.parent.postMessage({type:"lgClosed"}, overlayParentOrigin);
+      }
+      if ((isBestShot || guideOpening) && overlayParentOrigin) {
+        window.parent.postMessage({type:"lgClosed"}, overlayParentOrigin);
+      }
+      if (guideOpening) {
+        guideOpening = false;
+        lg.settings.resetScrollPosition = resetScrollPosition;
       }
       updateThumbnailFavorites();
       updateCardFavorites();
@@ -1289,7 +1339,18 @@ galleries.forEach(gallery => {
     }
     gallery.addEventListener('click', initializeBestShotOnClick, true);
     gallery.dataset.bestShotGalleryReady = 'true';
-  } else imagesLoaded(gallery, initializeGallery);
+  } else {
+    // The detail photo link remains usable while the hidden tile images load.
+    if (gallery.closest("#gallery-view")) {
+      gallery.addEventListener("guide:open-photo", event => {
+        if (typeof lightGallery !== "function") return;
+        initializeGallery();
+        openGuidePhoto?.(event);
+      });
+      gallery.addEventListener("guide:gallery-visible", () => refreshDetailMosaic(gallery));
+    }
+    imagesLoaded(gallery, initializeGallery);
+  }
 
   if (gallery.classList.contains("gallery")
       && document.body.classList.contains("detail-page")) {

@@ -41,7 +41,12 @@ body.best-shots-index { max-width:none; margin:0; padding:0; background:#f3f1eb;
 }
 .best-shots-index .best-shot-exhibit-number { display:block; color:#967f56; font-size:.62rem; letter-spacing:.16em; margin-bottom:8px; }
 .best-shots-index .best-shot-card__body h3 { margin:0 0 8px; color:#262b27; font:600 1.18rem/1.45 "Yu Mincho","Hiragino Mincho ProN",serif; letter-spacing:.045em; }
-.best-shots-index .best-shot-meta { color:#626964; font-size:.76rem; margin:3px 0; line-height:1.7; }
+.best-shots-index .best-shot-capture { margin:3px 0; }
+.best-shot-capture .exif-capture-row { justify-content:flex-start; color:#4f5952; }
+.best-shot-capture .exif-capture-row svg,.best-shot-capture .exif-capture-divider { color:#59655d; }
+.best-shot-capture .exif-capture-row .exif-region-link { color:#365544; }
+.best-shot-capture .exif-capture-row .exif-region-link:is(:hover,:focus-visible) { color:#223c2d; }
+.best-shot-capture .exif-region-note { color:#526259; }
 .best-shots-index .best-shot-comment { flex:1; margin:11px 0 10px; padding-top:10px; border-top:1px solid #e0ded7; color:#414945; font-size:.8rem; line-height:1.8; white-space:pre-wrap; }
 .best-shots-index .best-shot-article { display:block; align-self:flex-start; margin-top:auto; padding-top:8px; color:#285b47; font-size:.78rem; font-weight:700; text-underline-offset:3px; }
 .best-shots-index .best-shot-article:visited { color:#285b47; }
