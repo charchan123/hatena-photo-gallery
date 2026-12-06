@@ -251,10 +251,22 @@ GUIDE_V7_BLOBS = {
 }
 
 
+GUIDE_EDITORIAL_BASE = 'f5fee20a836691195b1016810938ccfd405f02cf'
+GUIDE_EDITORIAL_BLOBS = {
+    'detail_ui.py': 'b883dd358d23bfb1ffd593a887ac52a2bdef260a',
+    'guide_editorial.py': 'de57647ad423804aa06f7f803751b245d62b1f0b',
+    'data/guide-editorial-overrides.json': 'b32b9f97c3bd886b404e825cdc2b9e3bd74a5e96',
+}
+
+
 def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
+        return
+    if path in GUIDE_EDITORIAL_BLOBS and git('rev-parse', base).decode().strip() == GUIDE_EDITORIAL_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == GUIDE_EDITORIAL_BLOBS[path], path
         return
     if path in GUIDE_V7_BLOBS:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
@@ -441,6 +453,12 @@ def collect(base='origin/main'):
             content = (ROOT / path).read_bytes()
             blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
             assert hashlib.sha1(blob).hexdigest() == GUIDE_V7_BLOBS[path], path
+            hashes[path] = hashlib.sha256(content).hexdigest()
+    if git('rev-parse', base).decode().strip() == GUIDE_EDITORIAL_BASE:
+        for path in set(GUIDE_EDITORIAL_BLOBS) - set(protected):
+            content = (ROOT / path).read_bytes()
+            blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
+            assert hashlib.sha1(blob).hexdigest() == GUIDE_EDITORIAL_BLOBS[path], path
             hashes[path] = hashlib.sha256(content).hexdigest()
     for path in CANDIDATE_NEW - set(protected):
         if (ROOT / path).is_file():

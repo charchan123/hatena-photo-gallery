@@ -29,7 +29,7 @@ def write(relative, content):
 portal = json.loads(read_published("portal-data.json"))
 expansion = "--guide-expansion" in sys.argv[3:]
 draft_portal = project_guide_expansion(portal) if expansion else portal
-views = build_detail_views(draft_portal)
+views = build_detail_views(draft_portal, editorial_path=None)
 pages = {}
 draft_pages = {}
 pending_pages = {}
