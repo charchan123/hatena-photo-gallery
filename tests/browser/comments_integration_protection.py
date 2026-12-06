@@ -246,7 +246,8 @@ GUIDE_V7_BLOBS = {
     'guide_v7.py': '5a101097f389b4aec9853a28bd6574748d0ac2c3',
     'article_title.py': 'fccd8c9443abce28cbdd420c195554f074f34ccd',
     'assets/guide-v7.js': '91e4e385f02d64456a35c3e88a0c38f194a64660',
-    'assets/guide-v7.css': 'c4eabb9f8c3b29498af3c75693e6a1dea01766f4',
+    # 2026-12-06: exact approved caption-only CSS; previous blob c4eabb9f8c3b29498af3c75693e6a1dea01766f4.
+    'assets/guide-v7.css': '85adcde8b8958d1f78142b765844e81922339004',
 }
 
 

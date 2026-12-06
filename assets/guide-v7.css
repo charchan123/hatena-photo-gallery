@@ -153,3 +153,38 @@
 .exif-capture-row .exif-region-link:hover,.exif-capture-row .exif-region-link:focus-visible { color:white; }
 .exif-region-note { font-size:11px; line-height:1.4; color:#bcbcbc; }
 @media (max-width:520px),(max-height:600px) { .exif-capture-row { font-size:12px; gap:4px; } .exif-capture-row svg { width:12px; height:12px; } }
+
+/* Approved 2026-12-06 caption refinement: only the enlarged photo viewer.
+   Keep the normal cards, existing title spacing, and viewer geometry unchanged. */
+.detail-page .lg-sub-html .exif-middle {
+  margin-bottom:1px;
+  line-height:1.25;
+}
+.detail-page .lg-sub-html .exif-bottom-row {
+  display:flex;
+  width:fit-content;
+  max-width:100%;
+  margin:0 auto 1px;
+  line-height:1.25;
+}
+/* Match the existing EXIF title, not LightGallery's smaller default h4/p. */
+.best-shots-index .lg-sub-html h4 {
+  margin:0 0 6px;
+  font-size:20px;
+  font-weight:600;
+  color:#fff;
+  overflow-wrap:anywhere;
+}
+.best-shots-index .lg-sub-html p {
+  margin:6px auto 0;
+  max-width:720px;
+  font-size:15px;
+  font-weight:400;
+  line-height:1.5;
+  color:#eee;
+  overflow-wrap:anywhere;
+}
+@media (max-width:520px),(max-height:600px) {
+  .best-shots-index .lg-sub-html h4 { font-size:17px; margin-bottom:3px; }
+  .best-shots-index .lg-sub-html p { font-size:14px; }
+}

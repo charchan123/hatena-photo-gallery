@@ -18,7 +18,7 @@ const mime = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
   '.png': 'image/png', '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2',
 };
-const report = { cases: [], errors: [] };
+const report = { cases: [], errors: [], compactExifChecks: 0 };
 
 function photo(portrait) {
   const [w, h] = portrait ? [600, 900] : [1200, 800];
@@ -213,6 +213,31 @@ async function run() {
         expected.innerHTML = caption;
         return node.innerHTML === expected.innerHTML;
       }, caption), 'the selected photograph keeps its complete capture caption');
+      const typography = await s.frame.locator('.lg-sub-html').evaluate(node => {
+        const middle=node.querySelector('.exif-middle'), bottom=node.querySelector('.exif-bottom-row'),
+          capture=node.querySelector('.exif-capture-row'), title=node.querySelector('.exif-title');
+        if (!middle || !bottom || !capture || !title) return null;
+        const m=getComputedStyle(middle), b=getComputedStyle(bottom), t=getComputedStyle(title);
+        return {middleMargin:m.marginBottom,bottomMargin:b.marginBottom,
+          titleSize:t.fontSize,titleMargin:t.marginBottom,middleSize:m.fontSize,bottomSize:b.fontSize,
+          middleLine:parseFloat(m.lineHeight),bottomLine:parseFloat(b.lineHeight),
+          middleGap:bottom.getBoundingClientRect().top-middle.getBoundingClientRect().bottom,
+          captureGap:capture.getBoundingClientRect().top-bottom.getBoundingClientRect().bottom};
+      });
+      if (typography) {
+        const compact=width<=520 || s.height<=600;
+        assert.equal(typography.titleSize,compact?'17px':'20px');
+        assert.equal(typography.titleMargin,compact?'3px':'6px');
+        assert.equal(typography.middleSize,compact?'12px':'15px');
+        assert.equal(typography.bottomSize,compact?'12px':'14px');
+        assert.equal(typography.middleMargin,'1px');
+        assert.equal(typography.bottomMargin,'1px');
+        assert.ok(Math.abs(typography.middleLine-(compact?15:18.75))<.1);
+        assert.ok(Math.abs(typography.bottomLine-(compact?15:17.5))<.1);
+        assert.ok(Math.abs(typography.middleGap-1)<=1 && Math.abs(typography.captureGap-1)<=1,
+          'compact EXIF row gaps '+JSON.stringify(typography));
+        report.compactExifChecks++;
+      }
       if (host) {
         assert.equal(during.open, true);
         assert.equal(during.root, 'hidden');
@@ -361,6 +386,7 @@ async function run() {
     await withFallback('root', 'reject');
     await withFallback('root', 'timeout');
     await verifyResearch();
+    assert.ok(report.compactExifChecks > 0, 'at least one real four-line EXIF caption measured');
     assert.deepEqual(report.errors, []);
   } finally {
     await browser.close();

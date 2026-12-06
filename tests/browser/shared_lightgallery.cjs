@@ -116,6 +116,23 @@ const mime=f=>({'.html':'text/html','.js':'text/javascript','.css':'text/css','.
    });
    check(box.left>=-1&&box.right<=box.width+1&&box.top>=r.bottom-1&&box.bottom<=box.height+1,'capture row fits and does not overlap the photo');
    check(box.wrap==='wrap'&&box.icon===(width===390?'12px':'13px')&&box.color==='rgb(212, 212, 212)','viewer uses shared wrapping and icon styles');
+   const typography=await f.locator('.lg-sub-html').evaluate(e=>{
+    const title=getComputedStyle(e.querySelector('h4'));
+    const comment=getComputedStyle(e.querySelector('p'));
+    const row=getComputedStyle(e.querySelector('.exif-capture-row'));
+    const note=e.querySelector('.exif-region-note');
+    return {title:title.fontSize,weight:title.fontWeight,margin:title.marginBottom,
+      titleColor:title.color,comment:comment.fontSize,commentLine:parseFloat(comment.lineHeight),
+      date:row.fontSize,note:note?getComputedStyle(note).fontSize:null};
+   });
+   const compact=width===390;
+   check(typography.title===(compact?'17px':'20px')&&typography.weight==='600'&&
+     typography.margin===(compact?'3px':'6px')&&typography.titleColor==='rgb(255, 255, 255)',
+     'Best Shot title matches the guide title '+JSON.stringify(typography));
+   check(typography.comment===(compact?'14px':'15px')&&
+     Math.abs(typography.commentLine-(compact?21:22.5))<.1&&
+     typography.date===(compact?'12px':'13px')&&(typography.note===null||typography.note==='11px'),
+     'Best Shot comment and shared capture typography '+JSON.stringify(typography));
    const source=caption.locator('.exif-region-link');
    check((await source.getAttribute('target'))==='_blank','location opens original article in a separate tab');
    const [popup]=await Promise.all([p.waitForEvent('popup'),source.click()]);
