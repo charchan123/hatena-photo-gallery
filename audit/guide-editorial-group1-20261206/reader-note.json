@@ -1,0 +1,28 @@
+{
+  "note_id": "benihanaiguti-hirose2004-ecm",
+  "mushroom_master_id": "benihanaiguti",
+  "scientific_name": "Suillus pictus",
+  "applies_to_revision_sha256": "04619f015e7d77ed896f7007ccd866fdd366145757a910e1bd5f17834e261862",
+  "category": "樹木・植物との関係",
+  "reader_heading": "ヒメコマツと暮らすキノコ",
+  "reader_text": "国内の研究では、ヒメコマツの根に外生菌根を形成することが確認されています。地上に見えるキノコだけでなく、地下でも木の根と関わりながら暮らしています。",
+  "source_ids": [
+    "suillus-pictus-genets-2004"
+  ],
+  "sources": [
+    {
+      "source_id": "suillus-pictus-genets-2004",
+      "title": "Hirose et al. (2004), Genet distribution of sporocarps and ectomycorrhizas of Suillus pictus in a Japanese white pine plantation",
+      "url": "https://doi.org/10.1111/j.1469-8137.2004.01188.x"
+    }
+  ],
+  "source_location": "Results: Spatial distribution and biomass of ectomycorrhizas、Genet distribution of ectomycorrhizas of S. pictus（Fig. 4、Table 2）。Fig. 6は発生記録。",
+  "evidence_status": "original_full_text",
+  "research_note": "ヒメコマツの植栽地で、外生菌根と子実体の遺伝的個体を比較しました。",
+  "scope_and_uncertainty": "原著の日本産 Suillus pictus 名義の材料に限ります。後続研究の狭義種や掲載写真への適用には追加の確認が必要です。",
+  "status": "candidate",
+  "approval": "human_review_pending",
+  "publication": "unpublished",
+  "application_status": "scope_hold",
+  "revision_sha256": "207cf589ad5722069c94c5b201198807ac151afdb4058ce40cb8cb41b6c41005"
+}

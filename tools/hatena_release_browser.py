@@ -272,14 +272,32 @@ with sync_playwright() as pw:
                 check(f.locator('details').first.get_attribute('open') is not None,'research details open')
                 f.locator('details').first.locator('summary').click()
             if target=='アイタケ.html':
-                f.locator('details').first.locator('summary').click();p.wait_for_timeout(300)
-                check(f.locator('details').first.get_attribute('open') is not None,'subject references open')
-                f.locator('details').first.locator('summary').click()
+                guide_tab = f.locator('#tab-guide')
+                gallery_tab = f.locator('#tab-gallery')
+                if guide_tab.count():
+                    guide_tab.click()
+                    check(guide_tab.get_attribute('aria-selected') == 'true', 'guide tab selected')
+                    references = f.locator('#guide-view details.research')
+                else:
+                    references = f.locator('details').first
+                references.locator('summary').click()
+                check(references.get_attribute('open') is not None,'subject references open')
+                references.locator('summary').click()
+                check(references.get_attribute('open') is None,'subject references closed')
+                if guide_tab.count():
+                    gallery_tab.click()
+                    check(gallery_tab.get_attribute('aria-selected') == 'true', 'observation tab selected')
+                    check(f.locator('#gallery-view').is_visible(), 'observation panel visible')
                 f.locator('a.gallery-item').first.click()
                 f.locator('.lg-outer.lg-visible').wait_for()
                 check(f.locator('.lg-current img.lg-object').count()>0,'photograph enlarged')
                 f.locator('.lg-close').click();p.wait_for_timeout(600)
                 check(f.locator('.lg-outer.lg-visible').count()==0,'photograph closed')
+                if guide_tab.count():
+                    # The Gallery tab adds a same-document history entry.
+                    # Return to the guide before checking cross-page history.
+                    f.evaluate("history.back()")
+                    f.wait_for_function("document.querySelector('#tab-guide').getAttribute('aria-selected') === 'true'")
         p.set_viewport_size({'width':900,'height':390});p.wait_for_timeout(700)
         check(not p.evaluate('document.documentElement.scrollWidth>innerWidth+1'),'rotation overflow')
         # Browser history traverses the actual iframe session history.

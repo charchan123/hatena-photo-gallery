@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 import re
 
+from guide_editorial import EDITORIAL_PATH, apply_editorial_entry, load_editorial_entries
+
 
 FOOD_SAFETY_LABELS = {
     "poisonous_confirmed": "公的・専門資料には毒性の記載があります",
@@ -484,7 +486,8 @@ def _knowledge(master, source_map, *, display_entry=None, display_sources=None):
     return {"rows": rows, "sources": sources}
 
 
-def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PATH):
+def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PATH,
+                       editorial_path=EDITORIAL_PATH):
     """Build detail models using only explicit links in portal schema v1."""
     if not isinstance(portal_data, dict) or portal_data.get("version") != 1:
         raise ValueError("detail UI requires portal-data schema version 1")
@@ -499,6 +502,7 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
     source_map = {row.get("source_id"): row for row in source_rows
                   if isinstance(row, dict) and _present(row.get("source_id"))}
     display_entries, display_sources = _load_taxonomy_display(taxonomy_display_path)
+    editorial_entries = load_editorial_entries(editorial_path)
     observations = portal_data.get("observations") or []
     photos_by_name = {}
     for observation in observations:
@@ -525,14 +529,17 @@ def build_detail_views(portal_data, *, taxonomy_display_path=TAXONOMY_DISPLAY_PA
             and taxonomy.get("subject_type") == "mushroom"
             and subject.get("mushroom_master_id") is None
         )
+        knowledge = None
+        if master is not None:
+            mushroom_id = master["mushroom_id"]
+            knowledge = _knowledge(master, source_map, display_entry=display_entries.get(mushroom_id),
+                                   display_sources=display_sources)
+            knowledge = apply_editorial_entry(master, knowledge, editorial_entries.get(mushroom_id))
         views[name] = {
             "gallery_name": name,
             # Presentation metadata from the same explicit ID join as food labels.
             "food_safety_status": (master.get("food_safety") or {}).get("status") if master else None,
-            "knowledge": _knowledge(
-                master, source_map, display_entry=display_entries.get(master.get("mushroom_id")),
-                display_sources=display_sources,
-            ) if master is not None else None,
+            "knowledge": knowledge,
             "knowledge_pending": master is None and (review_pending or taxonomy_pending),
             **({"candidate_name": True} if candidate else {}),
             "articles": _articles_for(name, photos_by_name.get(name, [])),

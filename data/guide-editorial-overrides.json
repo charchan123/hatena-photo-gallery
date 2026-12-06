@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "entries": {
+    "tamachoreitake": {
+      "scientific_name": "Polyporus tuberaster",
+      "expected_identity_sha256": "7be606bf4b75bcc4580f99176d264eb0ee6e12122dfd577d0f8982dfbe1e2b1c",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林内",
+            "note": null
+          },
+          "value": "林内に発生します。腐朽した木に生えていた記録もあります。",
+          "sources": [
+            "research-ishikawa-tamacyoreitake",
+            "tottori-tu13749"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tottori-tu13749",
+          "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
+          "title": "菌株・採集情報 TUFC 13749／TUMH 63527",
+          "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=13749"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group1-20261206",
+        "revision_sha256": "6259be022153ad10dd9f599324de0ab76dd6c805855f2215016eacfbc872ec5c"
+      }
+    },
+    "hatinosutake": {
+      "scientific_name": "Polyporus alveolaris",
+      "expected_identity_sha256": "59195fdaa3492c591100215cb2205c8f05b7cf771690cae710f568feeafe31c2",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は半円形～腎臓形、小鱗片密生。傘の下面は管孔、ハチの巣状。柄は短い。",
+            "note": null
+          },
+          "value": "傘は半円形から腎臓形で、小さな鱗片が密生します。傘の裏にはハチの巣のような管孔があり、柄は短いです。",
+          "sources": [
+            "research-ishikawa-hatinosutake"
+          ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "広葉樹倒木、枯枝",
+            "note": null
+          },
+          "value": "広葉樹の倒木や枯れ枝に発生します。",
+          "sources": [
+            "research-ishikawa-hatinosutake",
+            "tottori-tu32015"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tottori-tu32015",
+          "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
+          "title": "菌株・採集情報 TMIC 32015",
+          "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=32015"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group1-20261206",
+        "revision_sha256": "b4ec3fa6ab15f06bbad650b8ac2ce9169ebe2371d1384a681ccc9a9bcc2272d6"
+      }
+    },
+    "kinchawantake": {
+      "scientific_name": "Aleuria rhenana",
+      "expected_identity_sha256": "f77001457f5006c7d1cbe196a6c66d591a09267520d8ae14c12fbe0a5344f065",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林内の地上に発生します。",
+            "note": null
+          },
+          "value": "林内の地上に発生します。北海道では、トドマツ林の地上に点々と生えていた記録があります。",
+          "sources": [
+            "guide-expansion-hiroshima-cup",
+            "tns-f-66773"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tns-f-66773",
+          "organization": "国立科学博物館",
+          "title": "標本資料 TNS-F-66773",
+          "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=66773"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group1-20261206",
+        "revision_sha256": "c3d0e451093edee09a2ee0018994c9e38257a5e12ddfe3fb6bc3c270e42a39a8"
+      }
+    }
+  }
+}

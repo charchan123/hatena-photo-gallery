@@ -17,10 +17,11 @@ import main
 from comments_integration_protection import (
     CANDIDATE_BASE, COMMENT67_BASE, GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
     GUIDE_EXPANSION_BASE, GUIDE_105_FOLLOWUP_BASE, RESEARCH_COMMENT_COPY_BASE,
-    assert_reviewed_source, GUIDE_V7_BASE, GUIDE_V7_BLOBS,
+    assert_reviewed_source, GUIDE_V7_BASE, GUIDE_V7_BLOBS, GUIDE_EDITORIAL_BASE,
 )
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
+from guide_v7 import public_photos, render_guide
 from records_ui import build_observation_records, generate_records_page
 from research_ui import generate_research_page
 from season_ui import generate_season_page
@@ -60,6 +61,26 @@ before.__file__ = main.__file__
 sys.modules[before.__name__] = before
 exec(compile(git('show', f'{base}:main.py'), main.__file__, 'exec'), before.__dict__)
 base_sha = git('rev-parse', base).decode().strip()
+editorial_revision = base_sha == GUIDE_EDITORIAL_BASE and (repo / 'guide_editorial.py').is_file()
+baseline_views = views
+approved_guide_panels = {}
+if editorial_revision:
+    import runpy
+    editorial_tests = runpy.run_path(str(repo / 'tests/test_guide_editorial.py'))
+    pinned_portal = json.loads(git('show', f'{editorial_tests["PUBLISHED"]}:portal-data.json'))
+    editorial_tests['test_fixed_published_guide_models_and_html'](root, pinned_portal)
+    editorial_tests['test_reader_note_remains_outside_public_approval'](pinned_portal)
+    for problem in ('classification', 'old_text', 'forbidden_field', 'missing_source',
+                    'invalid_url', 'duplicate_source', 'pending', 'revised_after_approval'):
+        editorial_tests['test_requires_review_on_stale_or_invalid_input'](problem, pinned_portal)
+    baseline_views = editorial_tests['baseline_views'](portal, root)
+    changed = {name for name in views if views[name] != baseline_views[name]}
+    assert changed == editorial_tests['EDITS'].keys()
+    for name in changed:
+        # Use the same public observation order as the real gallery generator.
+        photos = public_photos(baseline_views[name], [e['src'] for e in entries if e['alt'] == name])
+        approved_guide_panels[main.safe_filename(name) + '.html'] = (
+            render_guide(baseline_views[name], photos), render_guide(views[name], photos))
 guide_v7_revision = base_sha == GUIDE_V7_BASE and (repo / 'guide_v7.py').is_file()
 if guide_v7_revision:
     for filename, digest in GUIDE_V7_BLOBS.items():
@@ -69,14 +90,15 @@ for variant, module in [('before', before), ('after', main)]:
     shutil.copytree(root / 'published', out, dirs_exist_ok=True)
     module.OUTPUT_DIR = str(out)
     with contextlib.redirect_stdout(io.StringIO()):
-        grouped = module.generate_gallery(entries, exif, detail_views=views, multi_subject_overlays=overlays)
+        current_views = baseline_views if variant == "before" else views
+        grouped = module.generate_gallery(entries, exif, detail_views=current_views, multi_subject_overlays=overlays)
         generate_season_page(portal, out, repo / 'assets', module.safe_filename)
         generate_records_page(portal, out, repo / 'assets')
         module._write_feature_page(portal, feature['feature_facets'], out, repo / 'assets', module.safe_filename)
         research = generate_research_page(portal, out, repo / 'assets')
         best = generate_best_shot_pages(portal, repo / 'data/best-shots.json', out, repo / 'assets')
         module.generate_index(grouped, exif, observation_records=records, feature_search_available=True,
-                              research_summary=research, best_shot_summary=best, detail_views=views)
+                              research_summary=research, best_shot_summary=best, detail_views=current_views)
         module.generate_new_top(grouped, exif, observation_records=records, feature_search_available=True,
                                 research_summary=research, best_shot_summary=best)
         module.generate_favorite_page(grouped)
@@ -229,7 +251,7 @@ for p in html_files:
                                '27be968fb371d6e7f0a552abe860ec203af04954',
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
                                'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE}
         if base_sha not in css_only_baselines and not guide_v7_revision:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
@@ -272,7 +294,11 @@ for p in html_files:
                 r'<div class="knowledge-note">([^<]*)</div>',
                 approved_food_note_display, normalized
             )
-        # Both before/after generators receive the same freshly built detail
+        if p.name in approved_guide_panels:
+            old_panel, new_panel = approved_guide_panels[p.name]
+            assert normalized.count(old_panel) == 1, p.name
+            normalized = normalized.replace(old_panel, new_panel, 1)
+        # Historical before/after generators receive the same freshly built detail
         # views from the pinned source module. Unlike historical main.py copy
         # edits, knowledge prose already matches on both sides. Any further
         # normalization would hide a real regression or introduce false diffs.
@@ -327,7 +353,7 @@ for p in protected:
     after_bytes = (repo / p).read_bytes()
     if (p in approved_copy_source_blobs and not guide_v7_revision
             and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}):
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can
         # legitimately match the previous revision. The exact Git blob stays pinned.
         expected_blob = (
@@ -386,8 +412,9 @@ r=requests.get('https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js',timeo
 r.raise_for_status();assert len(r.content)>1000
 (root/'vendor/imagesloaded.pkgd.min.js').write_bytes(r.content)
 result = {'base_main':git('rev-parse',base).decode().strip(), 'published':git('rev-parse',published).decode().strip(),
-          'generated_html_count':len(html_files),'identical_html_before_after': not exhibition and not guide_v7_revision,
-          'best_shot_curated_data_identical': True, 'non_best_shot_html_identical': not guide_v7_revision,
+          'generated_html_count':len(html_files),'identical_html_before_after': not exhibition and not guide_v7_revision and not editorial_revision,
+          'best_shot_curated_data_identical': True, 'non_best_shot_html_identical': not guide_v7_revision and not editorial_revision,
+          'independent_editorial_guide_changes': sorted(approved_guide_panels),
           'guide_v7_retained_content_checked': guide_v7_revision, 'old_display_references':remaining,
           'pages_with_new_artwork':len(coverage),'coverage':coverage,'protected_source_files':len(protected),
           'gallery_viewer_rules_added':gallery_viewer_rules_added,
