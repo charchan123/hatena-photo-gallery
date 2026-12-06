@@ -10,6 +10,7 @@ import re
 import shutil
 from urllib.parse import urlparse
 from gallery_dependencies import BEST_SHOT_LIGHTGALLERY_TAGS
+from guide_v7 import capture_label, render_capture_metadata
 
 
 SCHEMA_VERSION = 1
@@ -256,14 +257,19 @@ def _http_url(value):
         return False
 
 
-def _card(entry, hero=False, exhibit_number=1):
+def _card(entry, hero=False, exhibit_number=1, *, observed_locations=None):
     """Render the same curated data as a museum exhibit without changing IDs."""
     esc = lambda value, quote=False: html.escape(str(value), quote=quote)
     src = esc(entry["src"], True)
     name = esc(entry["gallery_name"])
-    captured = date.fromisoformat(entry["capture_date"])
     badge = '<span class="best-shot-badge">🏆 年間ベスト</span>' if entry["is_annual_best"] else ""
-    location = f'<p class="best-shot-meta">場所：{esc(entry["location"])}</p>' if entry["location"] else ""
+    _, day, region, basis = capture_label({
+        "capture": {"date": entry["capture_date"], "location": entry["location"] or (observed_locations or {}).get(entry["observation_id"])},
+        "article": {"title": entry["article_title"]},
+    }, strict_article_region=True)
+    if entry["location"]:
+        basis = "撮影場所：Best Shotの登録情報"
+    capture = render_capture_metadata(day, region, basis, entry["article_url"], show_article_basis=True)
     article = ""
     if _http_url(entry["article_url"]):
         title = esc(format_article_title(entry["article_title"]), True)
@@ -271,8 +277,7 @@ def _card(entry, hero=False, exhibit_number=1):
                    f'target="_top" title="{title}">この日の観察記録を見る</a>')
     classes = "best-shot-card best-shot-card--hero" if hero else "best-shot-card"
     comment = entry["annual_comment"] if hero and entry.get("annual_comment") else entry["comment"]
-    caption = (f"<h4>{name}</h4><p>撮影日：{captured.year}年{captured.month}月{captured.day}日</p>"
-               + location + (f"<p>{esc(comment)}</p>" if comment else "") + badge)
+    caption = f"<h4>{name}</h4>{capture}<p>{esc(comment)}</p>{badge}"
     photo_badge = badge if not hero else ""
     body_badge = badge if hero else ""
     number = f'{"SPECIAL EXHIBIT" if hero else "EXHIBIT"} · NO. {exhibit_number:02d}'
@@ -282,21 +287,21 @@ def _card(entry, hero=False, exhibit_number=1):
   </div>
   <div class="best-shot-card__body">
     <span class="best-shot-exhibit-number">{number}</span>{body_badge}<h3>{name}</h3>
-    <p class="best-shot-meta">撮影日：{captured.year}年{captured.month}月{captured.day}日</p>{location}
+    <div class="best-shot-capture">{capture}</div>
     <p class="best-shot-comment">{esc(comment)}</p>{article}
   </div>
 </article>'''
 
 
-def _year_content(year_model):
+def _year_content(year_model, observed_locations):
     annual = ""
     if year_model["annual_best"]:
         annual = (f'<section class="annual-best"><h2>✦ {year_model["year"]}年 年間ベストショット ✦</h2>'
-                  f'{_card(year_model["annual_best"], hero=True, exhibit_number=1)}</section>')
+                  f'{_card(year_model["annual_best"], hero=True, exhibit_number=1, observed_locations=observed_locations)}</section>')
     months = []
     number = 2 if year_model["annual_best"] else 1
     for month in year_model["months"]:
-        cards = "".join(_card(entry, exhibit_number=number + index)
+        cards = "".join(_card(entry, exhibit_number=number + index, observed_locations=observed_locations)
                         for index, entry in enumerate(month["entries"]))
         number += len(month["entries"])
         months.append(f'<section class="best-shot-month"><h2>{month["month"]}月の展示</h2><div class="best-shot-grid">{cards}</div></section>')
@@ -311,6 +316,7 @@ def _document(title, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <link rel="stylesheet" href="assets/gallery.css">
+<link rel="stylesheet" href="assets/guide-v7.css">
 <link rel="stylesheet" href="assets/best-shots.css">
 {BEST_SHOT_LIGHTGALLERY_TAGS}
 <script src="assets/gallery.js" defer></script>
@@ -338,7 +344,7 @@ def _best_shots_hero(title, description="", back_href="index.html", back_label="
 </header>'''
 
 
-def render_best_shot_page(model):
+def render_best_shot_page(model, *, observed_locations=None):
     """Render the landing page with the latest selected capture year, if any."""
     header = _best_shots_hero(
         "ベストショット",
@@ -352,7 +358,7 @@ def render_best_shot_page(model):
             f'<section class="best-shots-content">'
             f'<header class="best-shots-section-heading"><span class="best-shots-eyebrow">PERMANENT EXHIBITION</span>'
             f'<h2 class="best-shots-year-title">キノコの写真展</h2><p>{latest["year"]}年のベストショット</p></header>'
-            f'{_year_content(latest)}'
+            f'{_year_content(latest, observed_locations)}'
         )
         older = model["years"][1:]
         if older:
@@ -372,7 +378,7 @@ def render_best_shot_page(model):
     )
 
 
-def render_best_shot_year_page(year_model):
+def render_best_shot_year_page(year_model, *, observed_locations=None):
     year = year_model["year"]
     header = _best_shots_hero(
         f"{year}年のベストショット",
@@ -385,7 +391,7 @@ def render_best_shot_year_page(year_model):
         '<section class="best-shots-hub">' + header + '</section>'
         + '<section class="best-shots-content">'
         + f'<header class="best-shots-section-heading"><span class="best-shots-eyebrow">PERMANENT EXHIBITION</span><h2 class="best-shots-year-title">キノコの写真展</h2><p>{year}年のベストショット</p></header>'
-        + _year_content(year_model)
+        + _year_content(year_model, observed_locations)
         + '</section>'
         + '<footer class="best-shots-footer"><a href="best-shots.html">← ベストショット一覧へ戻る</a></footer>'
     )
@@ -395,13 +401,20 @@ def render_best_shot_year_page(year_model):
 def generate_best_shot_pages(portal_data, config_path, output_dir, assets_dir):
     """Generate the landing page and a stable archive page for every selected year."""
     model = build_best_shot_model(load_best_shot_config(config_path), portal_data)
+    selected = {entry["observation_id"] for year in model["years"]
+                for month in year["months"] for entry in month["entries"]}
+    observed_locations = {row["observation_id"]: row["capture"].get("location")
+                          for row in (portal_data.get("observations") or [])
+                          if isinstance(row, dict) and row.get("observation_id") in selected
+                          and isinstance(row.get("capture"), dict)}
     os.makedirs(output_dir, exist_ok=True)
     os.makedirs(os.path.join(output_dir, "assets"), exist_ok=True)
     with open(os.path.join(output_dir, "best-shots.html"), "w", encoding="utf-8") as stream:
-        stream.write(render_best_shot_page(model))
+        stream.write(render_best_shot_page(model, observed_locations=observed_locations))
     for year_model in model["years"]:
         with open(os.path.join(output_dir, f'best-shots-{year_model["year"]}.html'), "w", encoding="utf-8") as stream:
-            stream.write(render_best_shot_year_page(year_model))
+            stream.write(render_best_shot_year_page(year_model, observed_locations=observed_locations))
+    shutil.copy2(os.path.join(assets_dir, "guide-v7.css"), os.path.join(output_dir, "assets", "guide-v7.css"))
     shutil.copy2(os.path.join(assets_dir, "best-shots.css"), os.path.join(output_dir, "assets", "best-shots.css"))
     shutil.copy2(os.path.join(assets_dir, "best-shot-exhibition.js"), os.path.join(output_dir, "assets", "best-shot-exhibition.js"))
     return model

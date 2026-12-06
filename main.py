@@ -19,7 +19,7 @@ from season_ui import generate_season_page, load_fresh_portal_data
 from records_ui import generate_records_page, render_record_cards, render_record_preview_rows
 from update_notices import load_notice_events, render_section_notice
 from detail_ui import build_detail_views, render_detail_sections, poison_spore_attribute
-from guide_v7 import icon as guide_icon, http_url, public_photos, render_guide, render_records, safety, capture_label, region_note
+from guide_v7 import icon as guide_icon, http_url, public_photos, render_guide, render_records, safety, capture_label, render_capture_metadata
 from feature_ui import (_write_feature_page, generate_feature_page, load_feature_facets,
                         load_feature_v2_inputs, validate_feature_facets)
 from feature_overlay import validate_feature_production_state
@@ -443,27 +443,9 @@ def build_caption_html(alt, exif: dict, observation=None):
     if bottom_html:
         html_block += bottom_html
 
-    article = (observation or {}).get("article") or {}
-    url = http_url(article.get("url"))
     if observation:
         _, _, region, basis = capture_label(observation)
-        note = region_note(region, basis)
-        date_part = (f'<span class="exif-capture-item">{guide_icon("calendar")}'
-                     f'{html.escape(date or "撮影日未確認")}</span>')
-        place = f'{guide_icon("pin")}{html.escape(region)}'
-        if url:
-            link_text = place if basis else "観察記録を見る"
-            place = (f'<a class="exif-region-link" href="{html.escape(url, quote=True)}" '
-                     f'target="_blank" rel="noopener noreferrer" title="観察記事を読む" '
-                     f'aria-label="{html.escape(region + "：観察記事を読む", quote=True)}">'
-                     f'{link_text}{guide_icon("external")}</a>')
-            if not basis:
-                place = f'<span class="exif-capture-item">{guide_icon("pin")}撮影場所未確認</span>{place}'
-        divider = '<span class="exif-capture-divider" aria-hidden="true">｜</span>' if date_part else ""
-        html_block += (f'<div class="exif-capture-row">{date_part}{divider}'
-                       f'<span class="exif-capture-item" title="{html.escape(basis, quote=True)}">{place}</span></div>')
-        if note:
-            html_block += f'<div class="exif-region-note">{html.escape(note)}</div>'
+        html_block += render_capture_metadata(date, region, basis, (observation.get("article") or {}).get("url"))
     html_block += "</div>"
 
     return html.escape(html_block, quote=True)

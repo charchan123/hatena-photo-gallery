@@ -121,4 +121,6 @@ def test_generator_logic_outside_asset_delivery_is_identical():
             '8b88582d52670b5253d8e391c270a917c96309a8',
             # User-approved capture caption refinement; exact generator blob only.
             '4be3442e863a2efc4f30c56a30b4bfe0424232ab',
+            # Shared capture metadata HTML for Best Shot and guide captions.
+            '088ea84ae3bca50e62783fb0ffdc03ebf767c499',
         })

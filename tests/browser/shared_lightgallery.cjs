@@ -102,6 +102,26 @@ const mime=f=>({'.html':'text/html','.js':'text/javascript','.css':'text/css','.
   const link=links.last();await link.scrollIntoViewIfNeeded();await p.waitForTimeout(300);const y=await p.evaluate(()=>scrollY);
   const before=await scrollState(p);
   await link.click();const r=await bounds(f),openingY=await p.evaluate(()=>window.__openingPositions.at(-1));check(Number.isFinite(openingY),'authenticated opening observed');fits(r);check(await f.locator('.lg-close').isVisible(),'close visible');check(await f.locator('.lg-thumb-item').count()===hrefs.length,'same photo count');check(await f.locator('.lg-current img.lg-object').getAttribute('src')===hrefs.at(-1),'selected photo matches');
+  if([390,1280].includes(width)){
+   const capture=link.locator('xpath=ancestor::article').locator('.best-shot-capture');
+   const data=await capture.locator('.exif-capture-row').evaluate(e=>({text:e.textContent, color:getComputedStyle(e).color, display:getComputedStyle(e).display}));
+   const caption=f.locator('.lg-sub-html .exif-capture-row');
+   check((await caption.textContent())===data.text,'Best Shot card and LightGallery share capture information');
+   check(data.display==='flex'&&data.color==='rgb(79, 89, 82)','light cards use their own contrast');
+   const box=await caption.evaluate(e=>{
+    const r=e.getBoundingClientRect();
+    const s=getComputedStyle(e);
+    return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:innerWidth,height:innerHeight,
+     wrap:s.flexWrap,icon:getComputedStyle(e.querySelector('svg')).width,color:s.color};
+   });
+   check(box.left>=-1&&box.right<=box.width+1&&box.top>=r.bottom-1&&box.bottom<=box.height+1,'capture row fits and does not overlap the photo');
+   check(box.wrap==='wrap'&&box.icon===(width===390?'12px':'13px')&&box.color==='rgb(212, 212, 212)','viewer uses shared wrapping and icon styles');
+   const source=caption.locator('.exif-region-link');
+   check((await source.getAttribute('target'))==='_blank','location opens original article in a separate tab');
+   const [popup]=await Promise.all([p.waitForEvent('popup'),source.click()]);
+   await popup.close();
+   check(await f.locator('.lg-outer.lg-visible').isVisible(),'opening article leaves the gallery open');
+  }
   const host=await scrollState(p),child=await scrollState(f);
   check(host.overlay&&host.rootOverflow==='hidden'&&host.bodyOverflow==='hidden','open parent popover locks both scroll owners');
   check(host.rootGutter<=1&&child.rootGutter<=1&&host.overlayOverflow==='hidden','no host, iframe or wrapper scrollbar');
@@ -112,6 +132,14 @@ const mime=f=>({'.html':'text/html','.js':'text/javascript','.css':'text/css','.
   check(restored.rootOverflow===before.rootOverflow&&restored.bodyOverflow===before.bodyOverflow&&restored.rootGutter===before.rootGutter&&!restored.overlay,'host scrollbar restored after close');
   check(restored.frameWidth===before.frameWidth&&restored.frameX===before.frameX,'embedded layout restored without horizontal jump');
   await link.click();await bounds(f);await p.keyboard.press('ArrowLeft');await p.waitForTimeout(700);check(await f.locator('.lg-current img.lg-object').getAttribute('src')===hrefs.at(-2),'previous photo');fits(await bounds(f));
+  if([390,1280].includes(width)){
+   const previous=links.nth(hrefs.length-2);
+   const card=previous.locator('xpath=ancestor::article');
+   check((await f.locator('.lg-sub-html .exif-capture-row').textContent())===
+     (await card.locator('.exif-capture-row').textContent()),'changing slides updates capture date and location');
+   check((await f.locator('.lg-sub-html').innerText()).includes(await card.locator('.best-shot-comment').innerText()),
+     'changing slides updates photographer comment');
+  }
   const escapeOpeningY=await p.evaluate(()=>window.__openingPositions.at(-1));await close(f,p,true);check(Math.abs(await p.evaluate(()=>scrollY)-escapeOpeningY)<=1,'Esc restores parent');
   check(JSON.stringify(await f.locator('.best-shot-card').evaluateAll(es=>es.map(e=>e.dataset.selectionId)))===JSON.stringify(ids),'selection/order unchanged');
   const stable=await p.evaluate(()=>({y:scrollY,h:document.documentElement.scrollHeight}));await p.waitForTimeout(800);check(JSON.stringify(await p.evaluate(()=>({y:scrollY,h:document.documentElement.scrollHeight})))===JSON.stringify(stable),'no delayed jump/blank');

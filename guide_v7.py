@@ -41,7 +41,14 @@ def http_url(value):
     return value if parsed.scheme in ("http", "https") and parsed.hostname else ""
 
 
-def capture_label(observation):
+ARTICLE_DATE_RANGE = re.compile(r"^\d{4}年\d{1,2}月\d{1,2}[、，,〜～~–-](?:\d{1,2}月)?\d{1,2}日")
+ARTICLE_AREA = re.compile(
+    r"(?:北海道|東京都|大阪府|京都府|[一-龯々ヶケ]{1,18}(?:市|町|村|郡|県|山|湖|半島|公園))"
+    r"(?:[（(](?:北海道|東京都|大阪府|京都府|[一-龯々ヶケ]{1,8}県)[）)])?"
+)
+
+
+def capture_label(observation, *, strict_article_region=False):
     capture = observation.get("capture") or {}
     article = observation.get("article") or {}
     day = capture.get("date")
@@ -55,11 +62,18 @@ def capture_label(observation):
     else:
         title = article.get("title") or ""
         match = TITLE_DATE.match(title)
+        if strict_article_region:
+            match = match or ARTICLE_DATE_RANGE.match(title)
         region = title[match.end():].strip() if match else ""
         region = re.sub(r"\s*[（(]?(?:前編|後編|中編)[）)]?\s*$", "", region).strip()
         basis = "元記事タイトルに記載の地域（個別の撮影地点は未確認）"
         # A dated essay title is not necessarily a location.
-        if region and re.search(r"都|道|府|県|市|町|村|郡|富士山|山(?:$|[（(])|湖|半島|公園", region):
+        if strict_article_region:
+            # Use the whole region label after the date. A locality mentioned
+            # in a sentence is insufficient to locate an individual photo.
+            parts = re.split(r"[・、,，〜～~→]", region)
+            region = region if all(ARTICLE_AREA.fullmatch(part.strip()) for part in parts) else ""
+        elif region and re.search(r"都|道|府|県|市|町|村|郡|富士山|山(?:$|[（(])|湖|半島|公園", region):
             region = region.strip()
         else:
             region = ""
@@ -75,6 +89,32 @@ def region_note(region, basis):
     if basis.startswith("元記事") and re.search(r"[・&＆、,，/／〜～~→]|(?:市|町|村|郡|県|府|都|道)\s*(?:と|および|及び)\s*", region):
         return "観察記事に記載された地域"
     return ""
+
+
+def render_capture_metadata(day, region, basis, article_url, *, show_article_basis=False):
+    """Render the shared guide and Best Shot capture line."""
+    url = http_url(article_url)
+    note = region_note(region, basis)
+    if show_article_basis and basis.startswith("元記事") and not note:
+        note = "観察記事に記載された地域"
+    date_part = (f'<span class="exif-capture-item">{icon("calendar")}'
+                 f'{escape(day or "撮影日未確認")}</span>')
+    place = f'{icon("pin")}{escape(region)}'
+    if url:
+        link_text = place if basis else "観察記録を見る"
+        place = (f'<a class="exif-region-link" href="{escape(url, quote=True)}" '
+                 f'target="_blank" rel="noopener noreferrer" title="観察記事を読む" '
+                 f'aria-label="{escape(region + "：観察記事を読む", quote=True)}">'
+                 f'{link_text}{icon("external")}</a>')
+        if not basis:
+            place = f'<span class="exif-capture-item">{icon("pin")}撮影場所未確認</span>{place}'
+    divider = '<span class="exif-capture-divider" aria-hidden="true">｜</span>' if date_part else ""
+    row = (f'<div class="exif-capture-row">{date_part}{divider}'
+                   f'<span class="exif-capture-item" title="{escape(basis, quote=True)}">{place}</span></div>')
+    if note:
+        row += f'<div class="exif-region-note">{escape(note)}</div>'
+
+    return row
 
 
 def public_photos(view, registered):
