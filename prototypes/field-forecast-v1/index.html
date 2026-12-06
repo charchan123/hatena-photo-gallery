@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ発生ナビ</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo-data.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="masthead"><div class="container masthead-inner">
+  <span class="brand"><span class="brand-mark" aria-hidden="true"></span>キノコと田舎遊び</span>
+  <span class="demo-label">試作 Ver.1・合成データ</span>
+</div></header>
+<main class="container">
+  <header class="intro">
+    <h1>キノコ発生ナビ</h1>
+    <p>時期と地域を選んで、キノコの観察候補を見てみよう。</p>
+  </header>
+  <section class="controls" aria-label="観察の時期と地域">
+    <div class="selection">
+      <div><p class="mode" id="mode">現在の観察候補</p><h2 id="period"></h2></div>
+      <label class="region">観察地域<select id="region">
+        <option value="all">すべての観察地域</option><option value="0">静岡県</option><option value="1">山梨県</option>
+      </select></label>
+    </div>
+    <div class="timeline">
+      <label for="week" class="sr-only">今日を基準に週を選択</label>
+      <div class="range-labels" aria-hidden="true"><span>過去実績</span><span>今日</span><span>将来候補</span></div>
+      <input id="week" type="range" min="-4" max="4" value="0" step="1">
+      <div class="ticks" aria-hidden="true"><span>−4週</span><span>−2週</span><span>0</span><span>＋2週</span><span>＋4週</span></div>
+    </div>
+    <div class="timeline-actions">
+      <button id="reset" class="pill" type="button">今日に戻る</button>
+      <details id="archive-picker"><summary>日付から過去の1週間を選ぶ</summary>
+        <form id="archive"><label for="archive-date">週の開始日</label><input id="archive-date" type="date" required><button class="pill" type="submit">実績を見る</button></form>
+      </details>
+    </div>
+  </section>
+
+  <section class="results" aria-labelledby="results-heading">
+    <div class="results-header">
+      <div><h2 id="results-heading">観察候補</h2><p id="basis" aria-live="polite"></p></div>
+      <div class="switch" aria-label="表示切り替え"><button data-view="cards" aria-pressed="true">キノコ一覧</button><button data-view="chart" aria-pressed="false">月別グラフ</button></div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <section id="chart" class="chart" hidden aria-labelledby="chart-heading">
+      <h3 id="chart-heading">月別の観察記録</h3><p id="chart-caption"></p>
+      <ol id="bars" class="bars"></ol>
+    </section>
+  </section>
+  <footer class="evidence">
+    <details><summary>データの根拠と見方</summary>
+      <p>一覧・地域・グラフはすべて合成記録で、キノコの形は模式イラストです。図鑑リンクは種の説明を読むための導線です。</p>
+      <p>候補欄は過去の同じ時期を参考にする方法のデモです。観察記録が空でも、不発生とは判断できません。気象と標高は今回の表示に使っていません。</p>
+    </details>
+  </footer>
+</main>
+<template id="card-template">
+  <article class="card">
+    <div class="specimen" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="card-body"><h3></h3><p class="card-stat"></p><a target="_blank" rel="noopener noreferrer">図鑑を見る <span aria-hidden="true">↗</span></a></div>
+  </article>
+</template>
+</body>
+</html>
