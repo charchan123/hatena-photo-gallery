@@ -270,7 +270,7 @@ def test_new_top_observation_notice_is_beside_title_not_on_artwork(monkeypatch, 
     row = soup.select_one(".record-preview-row")
     assert row.select_one("a.record-star-permalink")["href"] == latest["url"] and row.select_one("a.record-star-permalink")["target"] == "_top"
     heading = row.select_one(".record-preview-heading")
-    assert heading.strong.get_text() == latest["title"]
+    assert heading.strong.get_text() == "2026年9月19日　静岡県浜松市<&"
     assert heading.select_one(".update-badge").get_text() == "NEW!"
     assert "静岡県浜松市&lt;&amp;" in page
     assert not BeautifulSoup(render(monkeypatch, tmp_path), "html.parser").select(".update-badge")

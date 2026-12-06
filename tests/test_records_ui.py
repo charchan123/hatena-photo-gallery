@@ -60,7 +60,7 @@ def test_records_page_contract_escape_and_navigation():
     assert 'href="new-top.html"' in page and 'class="back-btn"' in page and 'target="_top"' in page
     assert page.count("update-badge--new") == 2
     assert "NEW!" in page and "現在の図鑑掲載 1枚・1種類" in page
-    assert "2026年9月18日静岡県浜松市&lt;&amp;" in page
+    assert "2026年9月18日　静岡県浜松市&lt;&amp;" in page
     assert "写真の撮影日とは別" in page and "観察日" not in page
 
 

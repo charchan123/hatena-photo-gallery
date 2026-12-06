@@ -97,7 +97,7 @@ def test_capture_dates_use_capture_only_dedup_and_missing_display():
     page = render_research_page(build_research_model(portal(observation(4, "候補?", capture=None,
         title="2026年7月8日浜松市"))))
     assert "撮影日</dt><dd>不明" in page
-    assert "2026年7月8日浜松市" in page  # Article context only.
+    assert "2026年7月8日　浜松市" in page  # Article context only.
 
 
 def test_sorting_capture_then_published_then_stable_identity():

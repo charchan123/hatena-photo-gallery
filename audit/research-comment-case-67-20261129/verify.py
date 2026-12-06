@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -54,12 +55,18 @@ def verify(output, baseline):
     assert generated_manifest == {"version": 1, "registry_sha256": verify_migration(),
                                   "active_ids": new["active_ids"]}
 
-    def cards(raw):
+    def cards(raw, *, expected_title_spacing=False):
         doc = BeautifulSoup(raw.decode("utf-8"), "html.parser")
+        if expected_title_spacing:
+            for node in doc.select('.research-article > :last-child'):
+                title = node.get_text()
+                node.string = re.sub(r'^(\d{4}年\d{1,2}月\d{1,2}日)(?!\d)[ \t\u3000]*(?=\S)', r'\1　', title)
         return {thread["data-research-thread"]: str(thread.find_parent("article"))
                 for thread in doc.select("article [data-research-thread]")}
 
-    before = cards(published("research.html"))
+    # The existing cards remain byte-identical after the one reviewed title edit.
+    v7_titles = git('hash-object', 'research_ui.py').decode().strip() == '68b2001eafcd38aca0d637c063db908e5128a3fd'
+    before = cards(published("research.html"), expected_title_spacing=v7_titles)
     after = cards((output / "research.html").read_bytes())
     expected_delta = {case["id"]} if published_manifest == old_manifest else set()
     assert set(after) - set(before) == expected_delta

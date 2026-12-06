@@ -5,6 +5,8 @@ on:
     paths:
       - 'assets/gallery.js'
       - 'assets/gallery.css'
+      - 'assets/guide-v7.js'
+      - 'guide_v7.py'
       - 'assets/record-stars.*'
       - 'best_shot_ui.py'
       - 'gallery_dependencies.py'
@@ -51,6 +53,7 @@ jobs:
         run: |
           node tests/browser/shared_lightgallery.cjs /tmp/shared-gallery
           node tests/browser/shared_lightgallery_safety.cjs /tmp/shared-gallery
+          node tests/browser/shared_lightgallery_guide.cjs /tmp/shared-gallery
           python tests/browser/comments_integration_protection.py /tmp/shared-gallery/comments-protection.json "${{ github.event.pull_request.base.sha }}"
           python tests/browser/shared_lightgallery_protection.py /tmp/shared-gallery/protection.json "${{ github.event.pull_request.base.sha }}"
       - uses: actions/upload-artifact@v4
@@ -59,6 +62,7 @@ jobs:
           name: shared-gallery-${{ github.event.pull_request.head.sha }}
           path: |
             /tmp/shared-gallery/safety*.json
+            /tmp/shared-gallery/guide-result.json
             /tmp/shared-gallery/protection.json
             /tmp/shared-gallery/comments-protection.json
             /tmp/shared-gallery/result.json

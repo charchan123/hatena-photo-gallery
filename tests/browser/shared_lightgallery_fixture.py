@@ -9,6 +9,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 import best_shot_ui
+from detail_ui import build_detail_views
+import main
 import requests
 
 root = Path(sys.argv[1]).resolve()
@@ -25,6 +27,18 @@ for name in ['gallery.js', 'gallery.css', 'record-stars.js', 'record-stars.css']
     shutil.copy2(repo / 'assets' / name, root / 'after/assets' / name)
 portal = json.loads((root / 'after/portal-data.json').read_text())
 best_shot_ui.generate_best_shot_pages(portal, repo / 'data/best-shots.json', root / 'after', repo / 'assets')
+# Exercise the actual candidate detail renderer separately from the historical
+# pages used for the existing toolbar, favorite and Best Shot regressions.
+views = build_detail_views(portal)
+multi_name = 'ドクツルタケ'
+single_name = next(name for name, view in views.items()
+                   if view.get('knowledge') and len(view['photos']) == 1)
+names = {multi_name, single_name}
+observations = [row for row in portal['observations'] if row['gallery_name'] in names]
+main.OUTPUT_DIR = str(root / 'guide')
+main.generate_gallery([{'alt': row['gallery_name'], 'src': row['src']} for row in observations],
+                      {row['src']: dict((row.get('capture') or {}).get('camera') or {}) for row in observations},
+                      {name: views[name] for name in names})
 (root / 'vendor').mkdir(exist_ok=True)
 for name in ['lightgallery.min.js', 'lightgallery-bundle.min.css', 'lg-zoom.min.js', 'lg-thumbnail.min.js', 'lg-share.min.js', 'lg-autoplay.min.js']:
     shutil.copy2(repo / 'lightgallery' / name, root / 'vendor' / name)
@@ -47,6 +61,8 @@ parent_template = '''<!doctype html><meta charset=utf-8><meta name="viewport" co
     'main': subprocess.check_output(['git', 'rev-parse', 'origin/main'], text=True).strip(),
     'published': subprocess.check_output(['git', 'rev-parse', 'origin/gh-pages'], text=True).strip(),
     'best_shots': len(json.loads((repo / 'data/best-shots.json').read_text())['entries']),
+    'guide_multi': main.safe_filename(multi_name) + '.html',
+    'guide_single': main.safe_filename(single_name) + '.html',
     'published_star_styles_match_candidate': (
         (root / 'historical/assets/record-stars.css').read_bytes() ==
         (repo / 'assets/record-stars.css').read_bytes() and

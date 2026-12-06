@@ -152,11 +152,11 @@ def test_html_is_escaped_location_is_explicit_and_only_http_article_links():
         config([entry(comment="<script>bad</script>", location="<山>")]), portal(row))
     page = best_shot_ui.render_best_shot_page(model)
     assert "<script>bad</script>" not in page and "&lt;script&gt;bad&lt;/script&gt;" in page
-    assert "&lt;b&gt;名&lt;/b&gt;" in page and "場所：&lt;山&gt;" in page
+    assert "&lt;b&gt;名&lt;/b&gt;" in page and "&lt;山&gt;" in page
     assert "この日の観察記録を見る" not in page
     no_location = best_shot_ui.render_best_shot_page(
-        best_shot_ui.build_best_shot_model(config(), portal(observation())))
-    assert "場所：" not in no_location
+        best_shot_ui.build_best_shot_model(config([entry()]), portal(observation())))
+    assert "撮影場所未確認" in no_location
 
 
 def test_best_shot_document_loads_shared_gallery_js_for_visibility_and_iframe_height():
@@ -237,6 +237,7 @@ def test_archive_latest_capture_year_and_all_year_pages(tmp_path):
     config_path = tmp_path / "config.json"
     config_path.write_text(json.dumps(cfg), encoding="utf-8")
     assets = tmp_path / "source-assets"; assets.mkdir()
+    (assets / "guide-v7.css").write_text("body{}", encoding="utf-8")
     (assets / "best-shots.css").write_text("body{}", encoding="utf-8")
     (assets / "best-shot-exhibition.js").write_text("/* fixture */", encoding="utf-8")
     output = tmp_path / "output"
@@ -306,7 +307,9 @@ def test_shared_gallery_dependencies_and_caption_match_native_card():
             assert not caption.select('script, tag')
             assert '<script>unsafe</script>' in caption.get_text()
             assert '山 & 林' in caption.get_text()
-            assert card.select_one('.best-shot-meta').text in caption.get_text()
+            assert card.select_one('.exif-capture-row') == caption.select_one('.exif-capture-row')
+            assert len(caption.select('.exif-capture-row svg')) == 2
+            assert caption.get_text().count('2025年') == 1
             assert 'ISO' not in caption.get_text()
 
 
@@ -326,3 +329,37 @@ def test_best_shot_deferred_local_dependencies_match_existing_vendor_and_leave_g
     assert main.LIGHTGALLERY_TAGS == LIGHTGALLERY_TAGS
     assert 'https://cdn.jsdelivr.net/npm/lightgallery@2.8.3/' in LIGHTGALLERY_TAGS
     assert 'https://' not in BEST_SHOT_LIGHTGALLERY_TAGS
+
+
+@pytest.mark.parametrize(("registered", "observed", "title", "expected", "basis"), [
+    ("手動登録", "観測地点", "2025年9月28日 静岡県浜松市", "手動登録", "Best Shotの登録情報"),
+    (None, "観測地点", "2025年9月28日 静岡県浜松市", "観測地点", "観測データ"),
+    (None, None, "2025年9月27、28日　静岡県浜松市", "静岡県浜松市", "元記事タイトル"),
+    (None, None, "2025年10月20〜25日　静岡県掛川市", "静岡県掛川市", "元記事タイトル"),
+    (None, None, "2025年10月12日　富士山(山梨県)", "富士山(山梨県)", "元記事タイトル"),
+    (None, None, "2025年9月28日 森の小道で見つけたキノコ", "撮影場所未確認", ""),
+    (None, None, "2025年9月28日 静岡県浜松市から届いた便り", "撮影場所未確認", ""),
+])
+def test_capture_location_precedence_and_source_links(registered, observed, title, expected, basis):
+    from copy import deepcopy
+    from bs4 import BeautifulSoup
+
+    url = "https://example.org/entry/1"
+    cfg = config([entry(location=registered)])
+    row = observation(article={"title": title, "url": url})
+    row["capture"]["location"] = observed
+    data = portal(row)
+    previous = deepcopy((cfg, data))
+    model = best_shot_ui.build_best_shot_model(cfg, data)
+    copy = deepcopy(model)
+    page = best_shot_ui.render_best_shot_page(model, observed_locations={row["observation_id"]: observed})
+    soup = BeautifulSoup(page, "html.parser")
+    card = soup.select_one(".best-shot-card")
+    meta = card.select_one(".exif-capture-row")
+    assert expected in meta.get_text()
+    assert basis in meta.select_one("[title]")["title"]
+    link = meta.select_one("a")
+    assert link["href"] == url and link["target"] == "_blank"
+    assert {"noopener", "noreferrer"} <= set(link["rel"])
+    assert card.select_one(".best-shot-article").get_text() == "この日の観察記録を見る"
+    assert (cfg, data) == previous and model == copy

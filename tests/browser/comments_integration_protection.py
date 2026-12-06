@@ -233,11 +233,34 @@ RESEARCH_COMMENT_COPY_BLOBS = {
     'assets/research-comments.js': '6b8130cc33b15cefe613d5d0ec9bf2d032e8caa9',
 }
 
+# Only these exact Ver.7 display source revisions are allowed against this main.
+GUIDE_V7_BASE = '8b9186663857ebf8fbf9bb1224230e6f57629829'
+GUIDE_V7_BLOBS = {
+    'assets/best-shots.css': '862f900dc910b9c423eb0fd2313d888b529f994c',
+    'main.py': '088ea84ae3bca50e62783fb0ffdc03ebf767c499',
+    'best_shot_ui.py': 'a564e471d6d36516b488f21c640018ed7e507a75',
+    'detail_ui.py': '3c15a737490f293e3128231458e1031794f47f26',
+    'records_ui.py': '4fcfa049def756e0bd9da36ab551ac6124228354',
+    'research_ui.py': '68b2001eafcd38aca0d637c063db908e5128a3fd',
+    'assets/gallery.js': '2f002e51825ec53138281024871fb14a854902a9',
+    'guide_v7.py': '5a101097f389b4aec9853a28bd6574748d0ac2c3',
+    'article_title.py': 'fccd8c9443abce28cbdd420c195554f074f34ccd',
+    'assets/guide-v7.js': '91e4e385f02d64456a35c3e88a0c38f194a64660',
+    # 2026-12-06: exact approved caption-only CSS; previous blob c4eabb9f8c3b29498af3c75693e6a1dea01766f4.
+    'assets/guide-v7.css': '85adcde8b8958d1f78142b765844e81922339004',
+}
+
+
 def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
         return
+    if path in GUIDE_V7_BLOBS:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        if hashlib.sha1(blob).hexdigest() == GUIDE_V7_BLOBS[path]:
+            assert git('rev-parse', base).decode().strip() == GUIDE_V7_BASE, path
+            return
     if path in COMMENT67_BLOBS and git('rev-parse', base).decode().strip() == COMMENT67_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
         assert hashlib.sha1(blob).hexdigest() == COMMENT67_BLOBS[path], path
@@ -413,6 +436,12 @@ def collect(base='origin/main'):
         content = (ROOT / path).read_bytes()
         assert_reviewed_source(base, path, content)
         hashes[path] = hashlib.sha256(content).hexdigest()
+    if git('rev-parse', base).decode().strip() == GUIDE_V7_BASE and (ROOT/'guide_v7.py').is_file():
+        for path in set(GUIDE_V7_BLOBS) - set(protected):
+            content = (ROOT / path).read_bytes()
+            blob = b'blob ' + str(len(content)).encode('ascii') + b'\0' + content
+            assert hashlib.sha1(blob).hexdigest() == GUIDE_V7_BLOBS[path], path
+            hashes[path] = hashlib.sha256(content).hexdigest()
     for path in CANDIDATE_NEW - set(protected):
         if (ROOT / path).is_file():
             assert git('rev-parse', base).decode().strip() == CANDIDATE_BASE

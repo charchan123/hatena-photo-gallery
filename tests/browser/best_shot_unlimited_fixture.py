@@ -26,6 +26,11 @@ for filename in ['admin.js', 'admin.css']:
 before = types.ModuleType('before_best_shot')
 before.__file__ = current.__file__
 exec(compile(subprocess.check_output(['git', 'show', f'{BASELINE}:best_shot_ui.py']).decode(), current.__file__, 'exec'), before.__dict__)
+PRIOR = '51ec46edc09e085f2f2e1c0532776681b3212040'
+prior = types.ModuleType('before_capture_display')
+prior.__file__ = current.__file__
+prior_renderer = subprocess.check_output(['git', 'show', f'{PRIOR}:best_shot_ui.py'])
+exec(compile(prior_renderer.decode(), current.__file__, 'exec'), prior.__dict__)
 portal = json.loads(subprocess.check_output(['git', 'show', 'origin/gh-pages:portal-data.json']))
 # The historical renderer permits only 1–3 selections per month. Compare
 # against the same historical configuration, not the admin's newer selections.
@@ -62,7 +67,7 @@ def comparable_before(document):
     return re.sub(r'>\s+<', '><', move_monthly_badges_only(document))
 
 
-def presentation_independent_content(document):
+def presentation_independent_content(document, *, format_legacy_titles=False):
     """Protect every selection, source photo, caption, link and monthly grouping."""
     soup = BeautifulSoup(document, 'html.parser')
     cards = []
@@ -70,13 +75,16 @@ def presentation_independent_content(document):
         photo = card.select_one('a.best-shot-photo')
         image = photo.select_one('img')
         article = card.select_one('a.best-shot-article')
+        title = article.get('title') if article else None
+        if format_legacy_titles and title is not None:
+            title = re.sub(r'^(\d{4}年\d{1,2}月\d{1,2}日)(?!\d)[ \t\u3000]*(?=\S)', r'\1　', title)
         cards.append({
             'selection_id': card['data-selection-id'],
             'photo_href': photo['href'], 'image_src': image['src'],
             'image_alt': image['alt'], 'name': card.select_one('h3').get_text(),
             'meta': [p.get_text() for p in card.select('.best-shot-meta')],
             'comment': card.select_one('.best-shot-comment').get_text(),
-            'article': None if article is None else (article['href'], article.get('title'), article.get_text()),
+            'article': None if article is None else (article['href'], title, article.get_text()),
             'annual_badge': bool(card.select_one('.best-shot-badge')),
         })
     return {
@@ -96,9 +104,11 @@ if exhibition_pin.is_file():
         'best_shot_ui.py', 'assets/best-shots.css',
         'assets/best-shot-exhibition.js', 'previews/best-shot-exhibition-20261121.html'
     }
-    renderer_bytes = Path('best_shot_ui.py').read_bytes()
+    renderer_bytes = prior_renderer
+    # Retain the exact pre-change stylesheet and renderer in the historical audit.
+    assert subprocess.check_output(['git', 'rev-parse', f'{PRIOR}:assets/best-shots.css'], text=True).strip() == '91f9f5f2b249a3b4c230077965556432be808cfd'
     # Verify the 2026-11-21 audit pin against the unchanged pre-copy main.
-    # This PR permits only its approved annual-introduction string edit.
+    # Compare the historical pin and allow only the two named display edits.
     pinned_renderer_bytes = subprocess.check_output(
         ['git', 'show', 'f791217b192c561a16541be2211758b8ec6ab3d0:best_shot_ui.py'])
     pinned_blob = (b'blob ' + str(len(pinned_renderer_bytes)).encode('ascii')
@@ -107,19 +117,94 @@ if exhibition_pin.is_file():
     old_intro = '"その年に選んだ、とっておきの一枚を月ごとに振り返ります。"'.encode('utf-8')
     new_intro = 'f"{year}年に撮影したキノコの中から、ベストショットを月ごとにまとめています。"'.encode('utf-8')
     assert pinned_renderer_bytes.count(old_intro) == 1
-    assert renderer_bytes == pinned_renderer_bytes.replace(old_intro, new_intro, 1)
-    assert presentation_independent_content(before.render_best_shot_page(old_model)) == presentation_independent_content(current.render_best_shot_page(baseline_model))
+    old_import = b'from datetime import date, datetime, timedelta, timezone\n'
+    old_title = b'title = esc(entry["article_title"], True)'
+    assert pinned_renderer_bytes.count(old_import) == pinned_renderer_bytes.count(old_title) == 1
+    expected_renderer = (pinned_renderer_bytes.replace(old_intro, new_intro, 1)
+                         .replace(old_import, old_import + b'from article_title import format_article_title\n', 1)
+                         .replace(old_title, b'title = esc(format_article_title(entry["article_title"]), True)', 1))
+    assert renderer_bytes == expected_renderer
+    assert presentation_independent_content(before.render_best_shot_page(old_model), format_legacy_titles=True) == presentation_independent_content(prior.render_best_shot_page(baseline_model))
     for old, new in zip(old_model['years'], baseline_model['years']):
-        assert presentation_independent_content(before.render_best_shot_year_page(old)) == presentation_independent_content(current.render_best_shot_year_page(new))
+        assert presentation_independent_content(before.render_best_shot_year_page(old), format_legacy_titles=True) == presentation_independent_content(prior.render_best_shot_year_page(new))
 else:
-    assert comparable_before(before.render_best_shot_page(old_model)) == without_shared_gallery_additions(current.render_best_shot_page(baseline_model))
+    assert comparable_before(before.render_best_shot_page(old_model)) == without_shared_gallery_additions(prior.render_best_shot_page(baseline_model))
     for old, new in zip(old_model['years'], baseline_model['years']):
-        assert comparable_before(before.render_best_shot_year_page(old)) == without_shared_gallery_additions(current.render_best_shot_year_page(new))
+        assert comparable_before(before.render_best_shot_year_page(old)) == without_shared_gallery_additions(prior.render_best_shot_year_page(new))
 
 # Independently validate the actual PR configuration with the current code.
 config = json.loads(Path('data/best-shots.json').read_text())
 new_model = current.build_best_shot_model(config, portal)
 assert new_model['entry_count'] == len(config['entries'])
+
+def assert_capture_only(old_document, new_document, expected, seen):
+    old = BeautifulSoup(old_document, 'html.parser')
+    new = BeautifulSoup(new_document, 'html.parser')
+    new.select_one('link[href="assets/guide-v7.css"]').extract()
+    old_cards = old.select('.best-shot-card')
+    new_cards = new.select('.best-shot-card')
+    assert len(old_cards) == len(new_cards)
+    for before_card, after_card in zip(old_cards, new_cards):
+        selection_id = before_card['data-selection-id']
+        assert after_card['data-selection-id'] == selection_id
+        entry = expected[selection_id]
+        seen.add(selection_id)
+        before_gallery = before_card.select_one('.best-shot-photo')
+        after_gallery = after_card.select_one('.best-shot-photo')
+        before_caption = BeautifulSoup(before_gallery['data-sub-html'], 'html.parser')
+        after_caption = BeautifulSoup(after_gallery['data-sub-html'], 'html.parser')
+        rows = before_card.select('.best-shot-meta')
+        capture = after_card.select_one('.best-shot-capture')
+        meta = capture.select_one('.exif-capture-row')
+        assert meta == after_caption.select_one('.exif-capture-row')
+        assert capture.select_one('.exif-region-note') == after_caption.select_one('.exif-region-note')
+        year, month, day = map(int, entry['day'].split('-'))
+        day_text = f'{year}年{month}月{day}日'
+        assert rows[0].get_text() == '撮影日：' + day_text
+        assert meta.select_one('.exif-capture-item').get_text() == day_text
+        assert after_caption.get_text().count(day_text) == 1
+        link = meta.select_one('.exif-region-link')
+        assert link.get_text() == entry['location']
+        assert link['href'] == entry['article_url'] and link['target'] == '_blank'
+        assert len(meta.select('svg')) == 3
+        assert after_card.select_one('.best-shot-article')['href'] == entry['article_url']
+        assert after_card.h3.get_text() == entry['name']
+        if entry['basis'] == 'manual':
+            assert rows[1].get_text() == '場所：' + entry['location']
+            assert 'Best Shotの登録情報' in meta.select_one('.exif-capture-item[title]')['title']
+        else:
+            assert len(rows) == 1
+            assert capture.select_one('.exif-region-note').get_text() == '観察記事に記載された地域'
+        for node in rows:
+            node.extract()
+        for node in before_caption.select('p')[:len(rows)]:
+            node.extract()
+        for node in after_caption.select('.exif-capture-row, .exif-region-note'):
+            node.extract()
+        assert before_caption == after_caption
+        capture.extract()
+        del before_gallery['data-sub-html']
+        del after_gallery['data-sub-html']
+    canonical = lambda doc: re.sub(r'>\s+<', '><', str(doc))
+    assert canonical(old) == canonical(new)
+
+
+receipt = json.loads(Path('audit/guide-ui-v7-20261205/best-shot-capture-receipt.json').read_text(encoding='utf-8'))
+fixed = json.loads(subprocess.check_output(['git', 'show', receipt['published'] + ':portal-data.json']))
+fixed_config = json.loads(subprocess.check_output(['git', 'show', f'{PRIOR}:data/best-shots.json']))
+fixed_before = prior.build_best_shot_model(fixed_config, fixed)
+fixed_after = current.build_best_shot_model(fixed_config, fixed)
+assert fixed_before == fixed_after
+expected = {row['selection_id']: row for row in receipt['entries']}
+assert len(expected) == 17 and sum(row['basis'] == 'article' for row in expected.values()) == 5
+assert {entry['selection_id']: entry['observation_id'] for entry in fixed_config['entries']} == {
+    key: row['observation_id'] for key, row in expected.items()}
+seen = set()
+assert_capture_only(prior.render_best_shot_page(fixed_before), current.render_best_shot_page(fixed_after), expected, seen)
+for old_year, new_year in zip(fixed_before['years'], fixed_after['years']):
+    assert_capture_only(prior.render_best_shot_year_page(old_year),
+                        current.render_best_shot_year_page(new_year), expected, seen)
+assert seen == set(expected)
 
 
 def site(module, name, cfg, observations):

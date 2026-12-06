@@ -17,7 +17,7 @@ import main
 from comments_integration_protection import (
     CANDIDATE_BASE, COMMENT67_BASE, GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
     GUIDE_EXPANSION_BASE, GUIDE_105_FOLLOWUP_BASE, RESEARCH_COMMENT_COPY_BASE,
-    assert_reviewed_source,
+    assert_reviewed_source, GUIDE_V7_BASE, GUIDE_V7_BLOBS,
 )
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
@@ -29,9 +29,10 @@ from lightgallery_css_guard import verify_gallery_css
 root = Path(sys.argv[1]).resolve()
 root.mkdir(parents=True, exist_ok=True)
 base = sys.argv[2] if len(sys.argv) > 2 else 'origin/main'
+published = sys.argv[3] if len(sys.argv) > 3 else 'origin/gh-pages'
 repo = Path(__file__).resolve().parents[2]
 git = lambda *args: subprocess.check_output(['git', *args], cwd=repo)
-with tarfile.open(fileobj=io.BytesIO(git('archive', 'origin/gh-pages'))) as archive:
+with tarfile.open(fileobj=io.BytesIO(git('archive', published))) as archive:
     archive.extractall(root / 'published', filter='data')
 portal = json.loads((root / 'published/portal-data.json').read_text())
 records = build_observation_records(portal)
@@ -58,6 +59,11 @@ before = types.ModuleType('artwork_baseline_main')
 before.__file__ = main.__file__
 sys.modules[before.__name__] = before
 exec(compile(git('show', f'{base}:main.py'), main.__file__, 'exec'), before.__dict__)
+base_sha = git('rev-parse', base).decode().strip()
+guide_v7_revision = base_sha == GUIDE_V7_BASE and (repo / 'guide_v7.py').is_file()
+if guide_v7_revision:
+    for filename, digest in GUIDE_V7_BLOBS.items():
+        assert git('hash-object', filename).decode().strip() == digest, filename
 for variant, module in [('before', before), ('after', main)]:
     out = root / variant
     shutil.copytree(root / 'published', out, dirs_exist_ok=True)
@@ -85,11 +91,32 @@ for variant, module in [('before', before), ('after', main)]:
             if subprocess.run(['git', 'cat-file', '-e', f'{base}:{asset}'], cwd=repo,
                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode:
                 (out / asset).unlink(missing_ok=True)
-# Keep all non-Best-Shot HTML byte-identical. The explicitly approved
-# exhibition changes Best Shot markup and paint, but not curated content.
+# Compare unrelated HTML byte-for-byte and cover intentional layout changes
+# with retained-content checks against the same published inputs.
 html_files = sorted((root / 'after').glob('*.html'))
 assert html_files
 exhibition = (repo / 'audit/best-shot-exhibition-20261121/files.json').is_file()
+
+
+def retained_guide_data(soup):
+    articles = []
+    for item in soup.select('.subject-record-item'):
+        link, title, date = item.select_one('a[href]'), item.select_one('.subject-record-title'), item.select_one('time')
+        articles.append((link['href'] if link else None, title.get_text(), date.get_text()))
+    return {
+        'header': str(soup.select_one('.detail-hero')),
+        'photos': [(a['href'], a['data-exthumbimage'], a.img['src'], a.img.get('alt'),
+                    a.get('data-favorite-eligible'), bool(a.select_one('.thumb-fav')),
+                    bool(a.select_one('.shared-subject-indicator')))
+                   for a in soup.select('.gallery .gallery-item')],
+        'articles': articles,
+        'sources': {a['href'] for a in soup.select('.knowledge-sources a, #guide-view .research a, #guide-view .guide-safety a')},
+        'warning': {p.get_text() for p in soup.select('.knowledge-warning')},
+        'pending': str(soup.select_one('.knowledge-pending')),
+        'footer': str(soup.select_one('footer')),
+    }
+
+
 def retained_best_shot_data(path):
     soup = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')
     cards = []
@@ -162,7 +189,18 @@ approved_page_copy = [
 ]
 for p in html_files:
     baseline = root / 'before' / p.name
-    if exhibition and (p.name == 'best-shots.html' or
+    if guide_v7_revision and p.name in {main.safe_filename(name) + '.html' for name in grouped}:
+        old = BeautifulSoup(baseline.read_text(encoding='utf-8'), 'html.parser')
+        new_guide = BeautifulSoup(p.read_text(encoding='utf-8'), 'html.parser')
+        old_data, new_data = retained_guide_data(old), retained_guide_data(new_guide)
+        for field in old_data:
+            assert old_data[field] == new_data[field], (p.name, field)
+        assert not new_guide.select('.notes-flat'), p.name
+        assert bool(old.select_one('.knowledge-panel')) == bool(new_guide.select_one('#tab-guide')), p.name
+        if new_guide.select_one('[data-food-safety="poisonous_confirmed"]'):
+            assert new_guide.select_one('#guide-view .warning-inline'), p.name
+            assert new_guide.select_one('#gallery-view .warning-inline'), p.name
+    elif exhibition and (p.name == 'best-shots.html' or
                        p.name.startswith('best-shots-') and p.name.endswith('.html')):
         assert retained_best_shot_data(p) == retained_best_shot_data(baseline), p.name
         if p.name.startswith('best-shots-'):
@@ -192,7 +230,7 @@ for p in html_files:
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
                                'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
                                GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}
-        if git('rev-parse', base).decode().strip() not in css_only_baselines:
+        if base_sha not in css_only_baselines and not guide_v7_revision:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
         # Approved 2026-11-23 shared-photo prose is the only main.py HTML
@@ -287,7 +325,7 @@ gallery_viewer_rules_added = False
 for p in protected:
     before_bytes = git('show', f'{base}:{p}')
     after_bytes = (repo / p).read_bytes()
-    if (p in approved_copy_source_blobs
+    if (p in approved_copy_source_blobs and not guide_v7_revision
             and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
                                GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can
@@ -347,8 +385,10 @@ for p in (repo/'lightgallery').rglob('*'):
 r=requests.get('https://unpkg.com/imagesloaded@5/imagesloaded.pkgd.min.js',timeout=30)
 r.raise_for_status();assert len(r.content)>1000
 (root/'vendor/imagesloaded.pkgd.min.js').write_bytes(r.content)
-result = {'base_main':git('rev-parse',base).decode().strip(), 'published':git('rev-parse','origin/gh-pages').decode().strip(),
-          'generated_html_count':len(html_files),'identical_html_before_after': not exhibition, 'best_shot_curated_data_identical': True, 'non_best_shot_html_identical': True,'old_display_references':remaining,
+result = {'base_main':git('rev-parse',base).decode().strip(), 'published':git('rev-parse',published).decode().strip(),
+          'generated_html_count':len(html_files),'identical_html_before_after': not exhibition and not guide_v7_revision,
+          'best_shot_curated_data_identical': True, 'non_best_shot_html_identical': not guide_v7_revision,
+          'guide_v7_retained_content_checked': guide_v7_revision, 'old_display_references':remaining,
           'pages_with_new_artwork':len(coverage),'coverage':coverage,'protected_source_files':len(protected),
           'gallery_viewer_rules_added':gallery_viewer_rules_added,
           'protected_sha256':hashlib.sha256(json.dumps(hashes,sort_keys=True).encode()).hexdigest(),
