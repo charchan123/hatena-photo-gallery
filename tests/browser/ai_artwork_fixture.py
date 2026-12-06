@@ -22,7 +22,7 @@ from comments_integration_protection import (
 )
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
-from guide_v7 import public_photos, render_guide
+from guide_v7 import public_photos, render_guide, safety
 from records_ui import build_observation_records, generate_records_page
 from research_ui import generate_research_page
 from season_ui import generate_season_page
@@ -65,6 +65,7 @@ base_sha = git('rev-parse', base).decode().strip()
 editorial_revision = base_sha in {GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE} and (repo / 'guide_editorial.py').is_file()
 baseline_views = views
 approved_guide_panels = {}
+approved_gallery_sources = {}
 if editorial_revision:
     import runpy
     editorial_group2 = base_sha == GUIDE_EDITORIAL_GROUP2_BASE
@@ -87,6 +88,21 @@ if editorial_revision:
         photos = public_photos(baseline_views[name], [e['src'] for e in entries if e['alt'] == name])
         approved_guide_panels[main.safe_filename(name) + '.html'] = (
             render_guide(baseline_views[name], photos), render_guide(views[name], photos))
+        # Poisonous guides also render the same verified source list in the
+        # observation tab. Permit only the source list change, not warning text,
+        # classification, photos or any other HTML.
+        if editorial_group2 and name in {"ウスタケ", "カエンタケ"}:
+            from copy import deepcopy
+            original = baseline_views[name]
+            candidate = views[name]
+            assert original["food_safety_status"] == candidate["food_safety_status"] == "poisonous_confirmed"
+            source_only = deepcopy(original)
+            source_only["knowledge"]["sources"] = candidate["knowledge"]["sources"]
+            old_safety = safety(original, gallery=True)
+            new_safety = safety(source_only, gallery=True)
+            assert old_safety and old_safety != new_safety
+            assert new_safety == safety(candidate, gallery=True)
+            approved_gallery_sources[main.safe_filename(name) + '.html'] = (old_safety, new_safety)
 guide_v7_revision = base_sha == GUIDE_V7_BASE and (repo / 'guide_v7.py').is_file()
 if guide_v7_revision:
     for filename, digest in GUIDE_V7_BLOBS.items():
@@ -304,6 +320,10 @@ for p in html_files:
             old_panel, new_panel = approved_guide_panels[p.name]
             assert normalized.count(old_panel) == 1, p.name
             normalized = normalized.replace(old_panel, new_panel, 1)
+        if p.name in approved_gallery_sources:
+            old_safety, new_safety = approved_gallery_sources[p.name]
+            assert normalized.count(old_safety) == 1, p.name
+            normalized = normalized.replace(old_safety, new_safety, 1)
         # Historical before/after generators receive the same freshly built detail
         # views from the pinned source module. Unlike historical main.py copy
         # edits, knowledge prose already matches on both sides. Any further
