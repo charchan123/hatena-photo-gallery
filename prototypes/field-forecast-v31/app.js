@@ -1,0 +1,491 @@
+"use strict";
+
+const { DAY, stamp, iso, jst, yearOf, monthOf, eventsFor, period, summarize, calendar } = Forecast;
+const get = id => document.getElementById(id);
+const svg = (tag, attrs) => {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name,value] of Object.entries(attrs)) node.setAttribute(name, value);
+  return node;
+};
+const today = jst();
+const year = yearOf(stamp(today));
+const state = {area:"all", focus:null, offset:0, archive:"", view:"cards", calendarYear:year - 1, calendarPage:0, preview:null, month:null, monthLimit:24, favoriteOnly:false};
+const events = eventsFor(NAV_PROFILES, NAV_SPECIES, year);
+const PREF = {"19":"山梨県", "22":"静岡県"};
+const region = get("region"), slider = get("week"), trendSlider = get("trend-week"), picker = get("archive-date");
+const regionName = id => id === "all" ? "すべての地域" : PREF[id] || NAV_BOUNDARIES.find(row => row.id === id)?.name;
+const WEEK_LIMIT = 6, PAGE_SIZE = 24;
+let calendarCache;
+const favorite = NavFavorites.createStore(() => localStorage,new Set(NAV_SPECIES.map(x=>x.id)));
+const localDemo = location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+const mockPhoto = "https://fixture.invalid/shiitake.jpg";
+let photoIndex = new Map(), auto = new Set(), favoriteIndexes = new Set();
+let bridgeStatus = localDemo ? "確認用の模擬データを使えます。" : "写真のお気に入り連動は同一オリジンで利用できます。";
+const graphSteps = [-4,-3,-2,-1,0,1,2,3,4];
+
+function addOption(node, label, value) {
+  node.add(new Option(label, value));
+}
+addOption(region, "すべての地域", "all");
+for (const code of ["22", "19"]) {
+  addOption(region, PREF[code] + " 全域", code);
+  const group = document.createElement("optgroup");
+  group.label = PREF[code] + "の市町村";
+  for (const item of NAV_BOUNDARIES.filter(r => r.parent === code)) {
+    group.append(new Option(item.name, item.id));
+  }
+  region.append(group);
+}
+get("calendar-region").replaceChildren(...Array.from(region.children, node => node.cloneNode(true)));
+NAV_SPECIES.forEach((kind,i) => addOption(get("species"), kind.name, i));
+for (let y = year; y >= year - 3; y--) addOption(get("calendar-year"), y + "年", y);
+picker.min = (year - 3) + "-01-01";
+picker.max = iso(stamp(today) - DAY);
+picker.value = (year - 1) + "-07-01";
+
+function setWeek(offset) {
+  state.offset = offset;
+  render("week");
+}
+function setArea(area) {
+  state.area = area;
+  render();
+}
+function guideLink(anchor, kind) {
+  anchor.href = "https://charchan123.github.io/hatena-photo-gallery/" + encodeURIComponent(kind.name) + ".html";
+  anchor.setAttribute("aria-label", kind.name + "の図鑑を見る（別タブ）");
+}
+function md(time) {
+  const date = new Date(time);
+  return date.getUTCMonth()+1 + "月" + date.getUTCDate() + "日";
+}
+function periodLabel(frame) {
+  if (frame.end < frame.start) return "過去実績の対象期間外";
+  const startYear = yearOf(frame.start);
+  const endYear = yearOf(frame.end);
+  return startYear+"年"+md(frame.start)+"〜"+(endYear === startYear ? "" : endYear+"年")+md(frame.end);
+}
+function countText(summary, actual) {
+  const count = summary.primary;
+  return !summary.supported ? "資料不足" : actual ? count + "種の観察"
+    : count + "種の候補" + (summary.entries.length > count ? "・参考" + (summary.entries.length - count) + "種" : "");
+}
+
+const areas = new Map();
+for (const row of NAV_BOUNDARIES) {
+  const shape = svg("path", {d:row.path, "fill-rule":"evenodd", role:"button", tabindex:"0", "data-area":row.id});
+  const title = svg("title", {});
+  shape.append(title);
+  shape.addEventListener("click", () => setArea(row.id));
+  shape.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setArea(row.id); }
+  });
+  areas.set(row.id,{shape,title});
+  get("map").append(shape);
+}
+for (const outline of NAV_PREFECTURE_OUTLINES) {
+  get("map").append(svg("path",{d:outline.path,class:"pref-outline","aria-hidden":"true","fill-rule":"evenodd"}));
+}
+for (const [name,x,y] of [["山梨県",275,25],["静岡県",103,226]]) {
+  const label = svg("text",{x,y,class:"pref-name","aria-hidden":"true"});
+  label.textContent = name; get("map").append(label);
+}
+for (const row of NAV_BOUNDARIES.filter(row => row.label)) {
+  const label = svg("text",{x:row.label[0],y:row.label[1],class:"map-label","data-label":row.id,"aria-hidden":"true"});
+  get("map").append(label);
+}
+
+function renderMap(frame, summary) {
+  const historical = frame.mode === "past";
+  get("map-caption").textContent = historical ? "選択週の合成実績・観察された種数" : "選択週の合成候補・複数年の記録がある種数";
+  const amounts = new Map();
+  for (const row of NAV_BOUNDARIES) {
+    const local = summarize(events, frame, row.id, state.focus, allowed());
+    const {shape,title} = areas.get(row.id);
+    const active = row.id === state.area || row.parent === state.area;
+    const tone = !local.supported ? "lack" : local.primary === 0 ? "zero" : local.primary <= 2 ? "low" : "high";
+    shape.setAttribute("class", "map-area " + tone + (active ? " active" : ""));
+    shape.setAttribute("aria-pressed", String(active));
+    const desc = row.name + " " + countText(local, historical);
+    shape.setAttribute("aria-label", desc);
+    title.textContent = desc;
+    amounts.set(row.id, local);
+  }
+  for (const label of get("map").querySelectorAll(".map-label")) {
+    const local = amounts.get(label.dataset.label);
+    label.textContent = regionName(label.dataset.label) + " " + (local.supported ? local.primary : "–");
+  }
+  get("map-selection").textContent = regionName(state.area) + " · " + countText(summary, historical);
+}
+
+// The four views share a species-only renderer. A failed local asset leaves
+// the original illustration in place without changing the dimensions.
+function portrait(kind, specimen = document.createElement("div")) {
+  if (!specimen.classList.contains("specimen")) {
+    specimen.className = "specimen";
+    for (let i = 0; i < 3; i++) specimen.append(document.createElement("i"));
+  }
+  specimen.classList.add(kind.form, kind.tone);
+  specimen.setAttribute("aria-hidden","true");
+  const photo = NAV_REPRESENTATIVE_PHOTOS[kind.id];
+  if (typeof photo !== "string" || !/^representative-photos\/[a-z0-9-]+\.jpg$/.test(photo)) return specimen;
+  const img = document.createElement("img");
+  img.alt = kind.name + "の代表写真";
+  img.className = "representative-photo";
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.addEventListener("load", () => {
+    specimen.classList.add("has-photo");
+    specimen.removeAttribute("aria-hidden");
+  }, {once:true});
+  img.addEventListener("error", () => img.remove(), {once:true});
+  img.src = photo;
+  specimen.append(img);
+  return specimen;
+}
+
+function star(kind) {
+  const button = make("button","");
+  button.type = "button";
+  button.className = "species-star";
+  button.dataset.favorite = kind.id;
+  button.addEventListener("click", event => {
+    event.stopPropagation();
+    favorite.set(kind.id,NavFavorites.active(kind.id,favorite.overrides,auto) ? "exclude" : "include");
+    updateFavorites();
+    if (!button.isConnected) get("favorite-only").focus();
+  });
+  updateStar(button,kind);
+  return button;
+}
+
+function updateStar(button,kind) {
+  const on = NavFavorites.active(kind.id,favorite.overrides,auto);
+  button.textContent = on ? "★" : "☆";
+  button.setAttribute("aria-label",kind.name + "のお気に入り");
+  button.setAttribute("aria-pressed",String(on));
+  button.title = favorite.overrides.has(kind.id) ? "発生ナビで設定" : auto.has(kind.id) ? "写真のお気に入りから連動" : "お気に入り";
+}
+
+const allowed = () => state.favoriteOnly ? favoriteIndexes : null;
+const noFavorites = () => state.favoriteOnly && favoriteIndexes.size === 0;
+function updateFavorites() {
+  auto = localDemo && get("mock-photos").checked
+    ? NavFavorites.automatic(JSON.stringify({[mockPhoto+"?width=500"]:true}), new Map([[mockPhoto,"shiitake"]]))
+    : NavFavorites.automatic(favorite.photos(),photoIndex);
+  favoriteIndexes = new Set(NAV_SPECIES.flatMap((kind,i) =>
+    NavFavorites.active(kind.id,favorite.overrides,auto) ? [i] : []));
+  get("favorite-status").textContent = bridgeStatus +
+    (favorite.persistent ? "" : " 保存できないため、この画面を閉じるまでの設定です。");
+  const select = get("favorite-reset-species"), last = select.value;
+  select.replaceChildren();
+  for (const kind of NAV_SPECIES) {
+    if (favorite.overrides.has(kind.id)) addOption(select, kind.name, kind.id);
+  }
+  if (favorite.overrides.has(last)) select.value = last;
+  select.disabled = get("favorite-reset").disabled = select.options.length === 0;
+  if (state.favoriteOnly) render();
+  for (const button of document.querySelectorAll("[data-favorite]")) {
+    updateStar(button,NAV_SPECIES.find(kind => kind.id === button.dataset.favorite));
+  }
+}
+
+function fillCards(container, frame, summary, limit = Infinity) {
+  const actual = frame.mode === "past" || frame.mode === "month";
+  container.replaceChildren();
+  for (const item of summary.entries.slice(0,limit)) {
+    const kind = NAV_SPECIES[item.i];
+    const card = get("card-template").content.cloneNode(true);
+    const picture = portrait(kind, card.querySelector(".specimen"));
+    picture.parentElement.append(star(kind));
+    card.querySelector("h3").textContent = kind.name;
+    card.querySelector(".card-stat").textContent = frame.mode === "month" ? "観察記録 " + item.count + "件" : item.tier === "actual" ? "観察 " + item.count + "日" :
+      (item.tier === "repeat" ? "複数年 · " + item.years + "年の記録" : "参考 · 1年のみの記録");
+    guideLink(card.querySelector("a"), kind);
+    container.append(card);
+  }
+  if (!summary.entries.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = noFavorites() ? "お気に入りのキノコがまだありません。"
+      : !summary.supported ? (frame.mode === "month" ? "この地域・年・月の資料が不足しています。" : "この地域と週の資料が不足しています。")
+      : actual ? "記録なし · 選択条件に合う観察記録がありません。" : "選択した条件に該当する候補はありません。";
+    container.append(empty);
+  }
+}
+
+function renderCards(frame, summary) {
+  const actual = frame.mode === "past";
+  const desc = regionName(state.area) + " · " + countText(summary, actual) +
+    (state.focus === null ? "" : " · " + NAV_SPECIES[state.focus].name);
+  get("results-heading").textContent = actual ? "観察されたキノコ" : "観察候補";
+  get("basis").textContent = desc;
+  get("map-species-caption").textContent = desc;
+  if (state.view === "cards") fillCards(get("cards"), frame, summary);
+  if (state.view === "map") fillCards(get("map-cards"), frame, summary);
+  if (state.view === "trend") {
+    get("weekly-heading").textContent = actual ? "この週に観察されたキノコ" : "この週に見られそうなキノコ";
+    const total = summary.entries.length;
+    get("weekly-count").textContent = regionName(state.area) + " · 合成記録 · " + countText(summary, actual) +
+      (total > WEEK_LIMIT ? "（カードは上位" + WEEK_LIMIT + "／" + total + "種）" : "");
+    get("show-all").hidden = total === 0;
+    fillCards(get("weekly-cards"), frame, summary, WEEK_LIMIT);
+  }
+}
+
+function renderTrend() {
+  const points = graphSteps.map(offset => {
+    const frame = period(today, offset, state.archive);
+    const out = summarize(events, frame, state.area, state.focus, allowed());
+    return {offset, frame, value:out.supported ? out.primary : null, available:frame.start <= frame.end};
+  });
+  const max = Math.max(2, ...points.map(p => p.value || 0));
+  const x = offset => 35 + (offset + 4) * 53;
+  const y = count => 151 - count * 112 / max;
+  const canvas = svg("svg",{viewBox:"0 0 500 172",role:"img","aria-label":"週別の観察種数と複数年候補種数の推移"});
+  const text = (value, tx, ty, klass) => {
+    const node = svg("text",{x:tx,y:ty,class:klass}); node.textContent = value; canvas.append(node);
+  };
+  for (const mark of [0,max]) {
+    canvas.append(svg("line",{x1:29,x2:468,y1:y(mark),y2:y(mark),class:"grid-line"}));
+    text(mark,8,y(mark)+4,"chart-label");
+  }
+  canvas.append(svg("line",{x1:x(0),x2:x(0),y1:22,y2:151,class:"today-line"}));
+  text(state.archive ? "選択日" : "今日", x(0)-12, 15, "chart-label");
+  canvas.append(svg("line",{x1:x(state.offset),x2:x(state.offset),y1:21,y2:151,class:"week-line"}));
+  points.forEach((p, i) => {
+    const prev = points[i-1], kind = p.frame.mode === "past" ? "past" : "candidate";
+    if (p.value === null) return;
+    if (prev && prev.value !== null && (prev.frame.mode === "past") === (kind === "past")) {
+      canvas.append(svg("line",{x1:x(prev.offset),x2:x(p.offset),y1:y(prev.value),y2:y(p.value),class:"series "+kind}));
+    }
+    canvas.append(svg("circle",{cx:x(p.offset),cy:y(p.value),r:p.offset===state.offset ? 6 : 4,class:"dot "+kind}));
+  });
+  const ticks = points.map(point => {
+    const label = document.createElement("span");
+    label.textContent = (monthOf(point.frame.start)+1) + "/" + new Date(point.frame.start).getUTCDate();
+    label.classList.toggle("selected", point.offset === state.offset);
+    label.classList.toggle("unavailable", !point.available);
+    return label;
+  });
+  get("trend-dates").replaceChildren(...ticks);
+  const selected = points.find(p => p.offset === state.offset);
+  trendSlider.value = state.offset;
+  trendSlider.setAttribute("aria-valuetext", periodLabel(selected.frame) + " · " + (selected.value === null ? "資料不足" : selected.value + "種"));
+  get("trend-selection").textContent = periodLabel(selected.frame) + " · " + (selected.value === null ? "資料不足" : selected.value + "種");
+  get("trend").replaceChildren(canvas);
+}
+
+function make(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+
+function renderPreview(values) {
+  const panel = get("calendar-preview");
+  panel.hidden = state.preview === null;
+  if (!state.preview) return;
+  const {i,month} = state.preview;
+  const kind = NAV_SPECIES[i], row = values[i];
+  get("preview-photo").replaceChildren(portrait(kind),star(kind));
+  get("preview-name").textContent = kind.name;
+  get("preview-scope").textContent = regionName(state.area) + " · " + state.calendarYear + "年" +
+    (month === null ? "" : (month+1) + "月") + " · 合成実績";
+  const selected = month === null ? row : [row[month]];
+  const count = selected.reduce((sum, cell) => sum+cell.count,0);
+  get("preview-record").textContent = !selected.some(cell => cell.known)
+    ? "資料不足 · この期間の地域記録が不足しています。"
+    : count ? "観察記録 " + count + "件" : "記録なし · この種の観察記録がありません。";
+  guideLink(get("preview-link"),kind);
+}
+
+function selectPreview(i, month) {
+  state.preview = {i,month};
+  if (month === null) state.focus = state.focus === i ? null : i;
+  render();
+  get("calendar-preview").focus();
+}
+
+function calendarMovePage(step) {
+  state.calendarPage += step;
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const key = state.area + ":" + state.calendarYear;
+  if (calendarCache?.key !== key) {
+    calendarCache = {key,values:calendar(events,today,state.area,state.calendarYear,NAV_SPECIES.length)};
+  }
+  const values = calendarCache.values;
+  const root = get("calendar"), scrolled = root.scrollLeft;
+  get("calendar-caption").textContent = regionName(state.area) + " · " + state.calendarYear + "年の合成実績";
+  const query = get("search").value.trim().normalize("NFKC");
+  const visible = NAV_SPECIES.map((kind,i) => [kind,i]).filter(([kind,i]) =>
+    kind.name.normalize("NFKC").includes(query) && (!state.favoriteOnly || favoriteIndexes.has(i)));
+  if (state.preview && !visible.some(([,i]) => i === state.preview.i)) state.preview = null;
+  const last = Math.max(0,Math.ceil(visible.length/PAGE_SIZE)-1);
+  state.calendarPage = Math.max(0,Math.min(state.calendarPage,last));
+  const start = state.calendarPage * PAGE_SIZE;
+  const table = document.createElement("table");
+  table.setAttribute("aria-label","キノコ別の月別観察件数");
+  const heading = table.createTHead().insertRow();
+  const first = make("th","代表写真・キノコ");
+  first.scope = "col"; heading.append(first);
+  for (let month=0; month<12; month++) {
+    const th = make("th",""), button = make("button",(month+1)+"月");
+    th.scope = "col"; button.dataset.monthHeader = month+1;
+    button.setAttribute("aria-pressed",String(state.month===month));
+    button.addEventListener("click", () => {
+      state.month=month; state.monthLimit=PAGE_SIZE;
+      renderCalendar();
+      get("month-list").focus();
+    });
+    th.append(button); heading.append(th);
+  }
+  const body = table.createTBody();
+  for (const [kind,i] of visible.slice(start,start+PAGE_SIZE)) {
+    const line = body.insertRow(), header = make("th","");
+    header.scope = "row";
+    const control = make("button","");
+    control.className = "calendar-species";
+    control.setAttribute("aria-label",kind.name);
+    control.append(portrait(kind),make("span",kind.name));
+    control.setAttribute("aria-pressed",String(state.preview?.i === i && state.preview.month === null));
+    control.dataset.calSpecies = i;
+    control.addEventListener("click", () => selectPreview(i,null));
+    const cellHeader = make("div","");
+    cellHeader.className = "calendar-label";
+    cellHeader.append(control,star(kind));
+    header.append(cellHeader);
+    line.append(header);
+    values[i].forEach((cell,month) => {
+      const td = line.insertCell();
+      td.className = !cell.known ? "lack" : cell.count === 0 ? "zero" : cell.count <= 2 ? "low" : "high";
+      const label = kind.name + " " + (month+1) + "月 " + (!cell.known ? "資料不足" : cell.count === 0 ? "記録なし" : cell.count + "件");
+      const button = make("button",cell.known ? (cell.count || "·") : "–");
+      button.dataset.calMonth = month + 1;
+      button.setAttribute("aria-label",label);
+      button.setAttribute("aria-pressed",String(state.preview?.i === i && state.preview.month === month));
+      button.title = label;
+      button.addEventListener("click", () => selectPreview(i,month));
+      td.append(button);
+    });
+  }
+  root.replaceChildren(table);
+  if (!body.rows.length) root.append(make("p",noFavorites()
+    ? "お気に入りのキノコがまだありません。" : "一致するキノコがありません。"));
+  root.scrollLeft = scrolled;
+  get("calendar-paging").hidden = last === 0;
+  get("cal-prev").disabled = state.calendarPage === 0;
+  get("cal-next").disabled = state.calendarPage === last;
+  get("cal-range").textContent = (start + 1) + "〜" + Math.min(start+PAGE_SIZE,visible.length) + "／" + visible.length + "種";
+  renderPreview(values);
+  renderMonth(values,visible);
+}
+
+function renderMonth(values,visible) {
+  const selected = state.month;
+  get("month-list").hidden = selected===null;
+  if (selected===null) return;
+  const results = visible.map(([,i])=>({i,count:values[i][selected].count,tier:"actual"}))
+    .filter(row=>row.count>0).sort((a,b)=>b.count-a.count || a.i-b.i);
+  get("month-heading").textContent = (selected+1)+"月に観察されたキノコ";
+  get("month-scope").textContent = regionName(state.area)+" · "+state.calendarYear+"年 · 合成実績 · "+results.length+"種";
+  get("month-more").hidden = results.length<=state.monthLimit;
+  fillCards(get("month-cards"),{mode:"month"},
+    {entries:results,supported:values.some(row=>row[selected].known)},state.monthLimit);
+}
+
+function render(reason) {
+  const frame = period(today,state.offset,state.archive);
+  const result = summarize(events,frame,state.area,state.focus,allowed());
+  get("mode").textContent = {past:"過去実績",now:"現在の観察候補",future:"将来の観察候補"}[frame.mode];
+  get("period").textContent = periodLabel(frame);
+  get("center-label").textContent = state.archive ? "選択日" : "今日";
+  get("future-label").textContent = state.archive ? "後の週" : "将来候補";
+  region.value = state.area;
+  get("calendar-region").value = state.area;
+  get("species").value = state.focus ?? "";
+  slider.value = state.offset;
+  slider.setAttribute("aria-valuetext",periodLabel(frame));
+  get("calendar-year").value = state.calendarYear;
+  document.querySelector(".dashboard").dataset.view = state.view;
+  get("results").hidden = state.view !== "cards";
+  get("map-pane").hidden = state.view !== "map";
+  get("trend-pane").hidden = state.view !== "trend";
+  document.querySelectorAll(".views [role=tab]").forEach(button => {
+    const selected = button.dataset.view === state.view;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+  if (state.view === "map") renderMap(frame,result);
+  renderCards(frame,result);
+  if (state.view === "trend") {
+    renderTrend();
+    if (reason !== "week") renderCalendar();
+  }
+}
+region.addEventListener("change", () => setArea(region.value));
+get("calendar-region").addEventListener("change", event => setArea(event.target.value));
+slider.addEventListener("input", () => setWeek(Number(slider.value)));
+trendSlider.addEventListener("input", () => setWeek(Number(trendSlider.value)));
+get("species").addEventListener("change", event => { state.focus = event.target.value === "" ? null : Number(event.target.value); render(); });
+get("search").addEventListener("input", () => { state.calendarPage = 0; renderCalendar(); });
+get("cal-prev").addEventListener("click", () => calendarMovePage(-1));
+get("cal-next").addEventListener("click", () => calendarMovePage(1));
+get("show-all").addEventListener("click", () => {
+  get("tab-cards").click();
+  get("tab-cards").focus();
+});
+get("calendar-year").addEventListener("change", event => { state.calendarYear = Number(event.target.value); renderCalendar(); });
+get("reset").addEventListener("click", () => { state.archive = ""; state.offset = 0; render(); });
+get("archive").addEventListener("submit", event => {
+  event.preventDefault(); state.archive = picker.value; state.offset = 0;
+  state.calendarYear = Number(picker.value.slice(0,4)); render();
+});
+const tabs = Array.from(document.querySelectorAll(".views [role=tab]"));
+tabs.forEach((button, i) => {
+  button.addEventListener("click", () => { state.view = button.dataset.view; render(); });
+  button.addEventListener("keydown", event => {
+    const target = {ArrowRight:(i+1)%tabs.length, ArrowLeft:(i+tabs.length-1)%tabs.length, Home:0, End:tabs.length-1}[event.key];
+    if (target === undefined) return;
+    event.preventDefault(); tabs[target].click(); tabs[target].focus();
+  });
+});
+get("month-list").tabIndex = -1;
+get("month-more").addEventListener("click", () => {
+  const prior=state.monthLimit;
+  state.monthLimit+=PAGE_SIZE;
+  renderCalendar();
+  get("month-cards").querySelectorAll("article")[prior]?.querySelector("button")?.focus();
+});
+get("favorite-only").addEventListener("change",event=>{
+  state.favoriteOnly=event.target.checked; state.calendarPage=0; state.monthLimit=PAGE_SIZE; render();
+});
+get("favorite-reset").addEventListener("click",()=> {
+  favorite.set(get("favorite-reset-species").value,null);
+  updateFavorites();
+});
+get("mock-wrap").hidden = !localDemo;
+get("mock-photos").addEventListener("change",updateFavorites);
+function refreshFavorites(){ favorite.refresh(); updateFavorites(); }
+window.addEventListener("storage",event=>{
+  if (event.key===null || event.key===NavFavorites.KEY || event.key===NavFavorites.PHOTO_KEY) refreshFavorites();
+});
+window.addEventListener("pageshow",refreshFavorites);
+window.addEventListener("focus",refreshFavorites);
+refreshFavorites();
+render();
+// Only the fixed public snapshot, with no favorite keys or URLs in the request.
+if (location.origin === new URL(NavFavorites.PORTAL).origin && location.pathname.startsWith("/hatena-photo-gallery/")) {
+  fetch(NavFavorites.PORTAL,{credentials:"omit",redirect:"error",cache:"no-cache"}).then(response=>{
+    if (!response.ok) throw new Error("snapshot");
+    return response.json();
+  }).then(portal=>{
+    photoIndex=NavFavorites.photoIndex(portal,NAV_SPECIES);
+    bridgeStatus=photoIndex.size ? "同じブラウザ領域の写真のお気に入りに連動しています。"
+      : "確実に対応する公開写真を確認できませんでした。";
+    refreshFavorites();
+  }).catch(()=>{bridgeStatus="公開写真との連動を確認できませんでした。"; refreshFavorites();});
+}
