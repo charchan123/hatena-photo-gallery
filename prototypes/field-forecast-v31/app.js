@@ -301,6 +301,8 @@ function renderPreview(values) {
 }
 
 function selectPreview(i, month) {
+  state.month = null;
+  state.monthLimit = PAGE_SIZE;
   state.preview = {i,month};
   if (month === null) state.focus = state.focus === i ? null : i;
   render();
@@ -337,9 +339,15 @@ function renderCalendar() {
     th.scope = "col"; button.dataset.monthHeader = month+1;
     button.setAttribute("aria-pressed",String(state.month===month));
     button.addEventListener("click", () => {
-      state.month=month; state.monthLimit=PAGE_SIZE;
+      state.month = state.month === month ? null : month;
+      state.monthLimit = PAGE_SIZE;
+      state.preview = null;
       renderCalendar();
-      get("month-list").focus();
+      if (state.month === null) {
+        get("calendar").querySelector('[data-month-header="' + (month+1) + '"]').focus();
+      } else {
+        get("month-list").focus();
+      }
     });
     th.append(button); heading.append(th);
   }
@@ -356,7 +364,7 @@ function renderCalendar() {
     control.addEventListener("click", () => selectPreview(i,null));
     const cellHeader = make("div","");
     cellHeader.className = "calendar-label";
-    cellHeader.append(control,star(kind));
+    cellHeader.append(control);
     header.append(cellHeader);
     line.append(header);
     values[i].forEach((cell,month) => {

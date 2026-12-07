@@ -338,7 +338,6 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
   .card,.calendar-preview,.representative-photo,.species-star {transition:none !important;transform:none !important;}
 }
 #calendar .calendar-label {display:flex;align-items:center;gap:2px;}
-#calendar .calendar-label .species-star {min-width:29px;min-height:32px;flex:none;padding:2px;background:#365643;color:white;}
 #calendar thead button {white-space:nowrap;padding:3px;min-height:32px;}
 #calendar thead button[aria-pressed=true] {background:var(--forest);color:white;}
 #calendar .calendar-label .calendar-species {min-width:0;flex:1;}

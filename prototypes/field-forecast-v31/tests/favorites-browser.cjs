@@ -33,7 +33,7 @@ async function local(browser,width){
   await nav("map"); assert.equal(await on("#map-cards"),"true");
   await nav("trend"); assert.equal(await on("#weekly-cards"),"true");
   await q("#search").fill("シイタケ");
-  assert.equal(await on("#calendar"),"true");
+  assert.equal(await q("#calendar .species-star").count(),0);
   const before = await q("#week").inputValue(), target = await q("#species").inputValue();
   for (let month=1;month<=12;month++){
     const item=q('[data-month-header="'+month+'"]');
@@ -42,11 +42,25 @@ async function local(browser,width){
     assert.match(await q("#month-heading").innerText(),new RegExp("^"+month+"月"));
     assert.equal(await q("#week").inputValue(),before);
     assert.equal(await q("#species").inputValue(),target);
+    if(mobile) await item.tap(); else await item.click();
+    assert.equal(await item.getAttribute("aria-pressed"),"false");
+    assert.equal(await q("#month-list").isVisible(),false);
+    assert.equal(await item.evaluate(e=>e===document.activeElement),true);
   }
+  await q('[data-month-header="12"]').click();
   assert.equal(await on("#month-cards"),"true");
+  await q("#calendar .calendar-species").click();
+  assert.equal(await q("#month-list").isVisible(),false);
+  assert.equal(await q('[data-month-header="12"]').getAttribute("aria-pressed"),"false");
+  assert.equal(await on("#calendar-preview"),"true");
+  await q("#species").selectOption(target);
+  await q('[data-month-header="12"]').click();
+  assert.equal(await q("#calendar-preview").isVisible(),false);
   await q('#calendar [data-cal-month="12"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(await on("#calendar-preview"),"true");
+  assert.equal(await q("#month-list").isVisible(),false);
+  await q('[data-month-header="12"]').click();
   await q("#calendar-year").selectOption("2024");
   assert.match(await q("#month-scope").innerText(),/2024年/);
   await q("#calendar-region").selectOption("22");
