@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ発生ナビ｜キノコと田舎遊び（試作 Ver.3）</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="boundaries.js"></script><script defer src="prefecture-outlines.js"></script><script defer src="demo.js"></script>
+<script defer src="representative-photos.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
+</head><body>
+<main class="container blog-preview-shell">
+<div class="blog-preview-hub">
+<header class="intro blog-hero"><a class="blog-back" href="https://charchan123.github.io/hatena-photo-gallery/" target="_blank" rel="noopener noreferrer">← 図鑑へ戻る</a>
+<div class="blog-hero-copy"><h1>キノコ発生ナビ</h1>
+<p>地域と時期を選んで、キノコの発生傾向を見てみましょう。</p></div></header>
+<p class="preview-notice"><strong>試作 Ver.3</strong>｜観察実績・候補・カレンダーはすべて合成データです。現地の発生状況を示しません。</p>
+<section class="controls" aria-label="観察条件">
+<div class="selection">
+  <div><p class="mode" id="mode"></p><h2 id="period"></h2></div>
+  <div class="filters"><label class="region">地域<select id="region"></select></label>
+  <label class="region">対象のキノコ<select id="species"><option value="">全キノコ</option></select></label></div>
+</div>
+<div class="timeline">
+  <label for="week" class="sr-only">基準週からの移動</label>
+  <div class="range-labels" aria-hidden="true"><span>過去実績</span><span id="center-label">今日</span><span id="future-label">将来候補</span></div>
+  <input id="week" type="range" min="-4" max="4" step="1" value="0">
+  <div class="ticks" aria-hidden="true"><span>−4週</span><span>−2週</span><span>0</span><span>＋2週</span><span>＋4週</span></div>
+</div>
+<div class="timeline-actions"><button id="reset" class="pill">今日に戻る</button>
+<details id="archive-picker"><summary>過去の日付を選ぶ</summary>
+<form id="archive"><label for="archive-date">週の開始日</label><input id="archive-date" type="date" required>
+<button class="pill" type="submit">実績を見る</button></form></details></div>
+</section>
+<nav class="views" role="tablist" aria-label="表示切り替え">
+<button id="tab-cards" role="tab" data-view="cards" aria-selected="true" aria-controls="results"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>キノコ一覧</button>
+<button id="tab-map" role="tab" data-view="map" aria-selected="false" aria-controls="map-pane" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地域地図</button>
+<button id="tab-trend" role="tab" data-view="trend" aria-selected="false" aria-controls="trend-pane" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg>発生傾向</button>
+</nav>
+<div class="dashboard" data-view="cards">
+<section id="results" class="pane card-pane" role="tabpanel" aria-labelledby="tab-cards">
+  <header class="section-head"><h2 id="results-heading">観察候補</h2><p id="basis" aria-live="polite"></p></header>
+  <p class="photo-note">写真は種類の参考です。合成記録の地域・週とは結び付いていません。</p>
+  <div id="cards" class="cards"></div>
+</section>
+<section id="map-pane" class="pane map-pane" role="tabpanel" aria-labelledby="tab-map" hidden>
+  <header class="section-head"><h2 id="map-heading">地域地図</h2><p id="map-caption"></p></header>
+  <div class="map-layout"><div class="map-graphic"><div class="map-frame"><svg id="map" viewBox="5 0 395 390" role="group" aria-label="静岡県と山梨県の行政区域">
+    <defs><pattern id="insufficient" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#e8ebe4"/><path d="M0 6L6 0" stroke="#c5cbc1" stroke-width="1"/></pattern></defs>
+  </svg></div>
+  <p id="map-selection" aria-live="polite"></p>
+  <ul class="legend"><li><i class="pref-line"></i>県境・県の外周</li><li><i class="lack"></i>資料不足</li><li><i class="zero"></i>0種</li><li><i class="low"></i>1～2種</li><li><i class="high"></i>3種以上</li></ul>
+  <p class="map-credit">「国土数値情報（行政区域データ N03・2021年）」（国土交通省）をSmartNews加工データ経由で編集。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v3_0.html" target="_blank" rel="noopener noreferrer">出典</a></p></div><section class="map-species-panel info-card" aria-labelledby="map-species-heading">
+<header class="section-head"><h2 id="map-species-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-5 4-9 9-9s9 4 9 9H3ZM9 12v6a3 3 0 0 0 6 0v-6"/></svg><span>この地域のキノコ</span></h2><p id="map-species-caption" aria-live="polite"></p></header>
+<p class="photo-note">写真は種類の参考です。合成記録の地域・週とは結び付いていません。</p><div id="map-cards" class="cards"></div></section></div>
+</section>
+<section id="trend-pane" class="pane trend-pane" role="tabpanel" aria-labelledby="tab-trend" hidden>
+  <section class="info-card weekly-section" aria-labelledby="trend-heading"><header class="section-head"><h2 id="trend-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg><span>週ごとの種数</span></h2><p>実績は実線、候補は破線。選んだ週は地図と一覧にも反映されます。</p></header>
+  <div id="trend"></div>
+  <div class="trend-control"><label for="trend-week" class="sr-only">グラフで表示する週</label><input type="range" id="trend-week" min="-4" max="4" step="1" value="0"><div id="trend-dates" class="trend-dates" aria-hidden="true"></div><p id="trend-selection" aria-live="polite"></p></div>
+  <div class="weekly-species">
+    <div class="weekly-head"><div><h3 id="weekly-heading"></h3><p id="weekly-count"></p></div><button id="show-all" class="pill" type="button">一覧をすべて見る</button></div>
+    <div id="weekly-cards" class="cards"></div>
+  </div></section>
+  <section class="calendar-section info-card" aria-labelledby="calendar-heading">
+    <header class="section-head"><h2 id="calendar-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h1M12 14h1M16 14h1M8 17h1M12 17h1"/></svg><span>キノコ別の年間観察カレンダー</span></h2><p id="calendar-caption"></p></header>
+    <div class="filters calendar-filters"><label class="region">地域<select id="calendar-region"></select></label><label class="region">キノコ名で絞り込む<input id="search" type="search" placeholder="例：シイタケ"></label>
+    <label class="region">観察年<select id="calendar-year"></select></label></div>
+    <p class="calendar-help">キノコ名または月を選ぶと、写真と集計を表示します。</p>
+    <div id="calendar" role="region" aria-label="年間観察カレンダー。横にスクロールできます" tabindex="0"></div>
+    <div id="calendar-paging" hidden><button id="cal-prev" class="pill">前へ</button>
+      <span id="cal-range" aria-live="polite"></span><button id="cal-next" class="pill">次へ</button></div>
+    <ul class="legend"><li><i class="lack"></i>資料不足</li><li><i class="zero"></i>記録なし</li><li><i class="low"></i>1～2件</li><li><i class="high"></i>3件以上</li></ul>
+    <aside id="calendar-preview" class="calendar-preview" aria-labelledby="preview-name" tabindex="-1" hidden>
+      <div id="preview-photo"></div>
+      <div><h3 id="preview-name"></h3><p id="preview-scope"></p><p id="preview-record"></p>
+      <p class="photo-note">代表写真は地域・月とは独立した参考画像です。</p>
+      <a id="preview-link" target="_blank" rel="noopener noreferrer">図鑑を見る ↗</a></div>
+    </aside>
+  </section>
+</section>
+</div>
+</div>
+<footer class="evidence"><details><summary>データの根拠と見方</summary>
+<p>記録・候補はすべて合成です。写真がない種類は模式イラストで表示します。代表写真は地域・時期と独立した種類の参考画像です。地図の色は種数を表します。色を発生量や確率、採集・食用の判断に使わないでください。</p>
+<p>実データで利用を検討する場合も、記事タイトルの地域は個々の撮影地点を示しません。公開前に別途確認します。</p>
+</details></footer>
+</main>
+<template id="card-template"><article class="card">
+<div class="specimen" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="card-body"><h3></h3><p class="card-stat"></p><a target="_blank" rel="noopener noreferrer">図鑑を見る <span aria-hidden="true">↗</span></a></div>
+</article></template>
+</body></html>
