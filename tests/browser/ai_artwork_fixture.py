@@ -18,7 +18,7 @@ from comments_integration_protection import (
     CANDIDATE_BASE, COMMENT67_BASE, GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE,
     GUIDE_EXPANSION_BASE, GUIDE_105_FOLLOWUP_BASE, RESEARCH_COMMENT_COPY_BASE,
     assert_reviewed_source, GUIDE_V7_BASE, GUIDE_V7_BLOBS, GUIDE_EDITORIAL_BASE,
-    GUIDE_EDITORIAL_GROUP2_BASE,
+    GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE,
 )
 from best_shot_ui import generate_best_shot_pages
 from detail_ui import build_detail_views
@@ -62,19 +62,23 @@ before.__file__ = main.__file__
 sys.modules[before.__name__] = before
 exec(compile(git('show', f'{base}:main.py'), main.__file__, 'exec'), before.__dict__)
 base_sha = git('rev-parse', base).decode().strip()
-editorial_revision = base_sha in {GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE} and (repo / 'guide_editorial.py').is_file()
+editorial_revision = base_sha in {GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE} and (repo / 'guide_editorial.py').is_file()
 baseline_views = views
 approved_guide_panels = {}
 approved_gallery_sources = {}
 if editorial_revision:
     import runpy
     editorial_group2 = base_sha == GUIDE_EDITORIAL_GROUP2_BASE
-    editorial_tests = runpy.run_path(str(repo / ('tests/test_guide_editorial_group2.py' if editorial_group2
+    editorial_group3 = base_sha == GUIDE_EDITORIAL_GROUP3_BASE
+    editorial_tests = runpy.run_path(str(repo / ('tests/test_guide_editorial_group3.py' if editorial_group3
+                                                 else 'tests/test_guide_editorial_group2.py' if editorial_group2
                                                  else 'tests/test_guide_editorial.py')))
     pinned_portal = json.loads(git('show', f'{editorial_tests["PUBLISHED"]}:portal-data.json'))
     editorial_tests['test_fixed_published_guide_models_and_html'](root, pinned_portal)
     if editorial_group2:
         editorial_tests['test_group2_ledger_retains_first_release']()
+    if editorial_group3:
+        editorial_tests['test_group3_ledger_retains_previous_releases']()
     original_tests = runpy.run_path(str(repo / 'tests/test_guide_editorial.py'))
     original_tests['test_reader_note_remains_outside_public_approval'](pinned_portal)
     for problem in ('classification', 'old_text', 'forbidden_field', 'missing_source',
@@ -273,7 +277,7 @@ for p in html_files:
                                '27be968fb371d6e7f0a552abe860ec203af04954',
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
                                'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE}
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE}
         if base_sha not in css_only_baselines and not guide_v7_revision:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
@@ -379,7 +383,7 @@ for p in protected:
     after_bytes = (repo / p).read_bytes()
     if (p in approved_copy_source_blobs and not guide_v7_revision
             and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
-                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE}):
+                               GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can
         # legitimately match the previous revision. The exact Git blob stays pinned.
         expected_blob = (

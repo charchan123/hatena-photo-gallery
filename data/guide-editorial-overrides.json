@@ -285,6 +285,160 @@
         "record": "guide-editorial-group2-20261206",
         "revision_sha256": "adccf759586064660c435a6c2ba8380b227891691c4b23392fb20785eff3f2af"
       }
+    },
+    "kutibenitake": {
+      "scientific_name": "Calostoma japonicum",
+      "expected_identity_sha256": "0d24f998916344123e4b61c354e9832871602d81bdb39f90a432f8edea30da1a",
+      "fields": {
+        "資料に記載された発生時期": {
+          "expected": {
+            "label": "資料に記載された発生時期",
+            "value": "夏～秋",
+            "note": null
+          },
+          "value": "夏から秋に発生します。ただし、山口県では1月、2月、4月にも採集・確認された記録があり、冬や春にも見られることがあります。",
+          "sources": [
+            "research-ishikawa-kutibenitake",
+            "yamaguchi-fungi"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "yamaguchi-fungi",
+          "organization": "豊田ホタルの里ミュージアム",
+          "title": "川口泰史（2016）山口県産きのこ類の採集・確認目録 p.97",
+          "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16861.pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group3-20261207",
+        "revision_sha256": "5750ba66afea0510b3062ee7761c11677ada5a8ee8d603ce1893be5b21d8adca"
+      }
+    },
+    "makukinugasatake": {
+      "scientific_name": "Dictyophora duplicata",
+      "expected_identity_sha256": "424635b11e2347f02eb6cde9f0ed0c754017253fdb724a4a151f8b6f081c74dc",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "胞子の散布にハエが関わっています。国内の研究では、胞子を含む粘液を食べたハエの腸から、発芽できる胞子が見つかっています。",
+          "sources": [
+            "tuno-dictyophora-1998"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tuno-dictyophora-1998",
+          "organization": "Ecological Research",
+          "title": "Tuno（1998）Spore dispersal of Dictyophora fungi (Phallaceae) by flies",
+          "url": "https://doi.org/10.1046/j.1440-1703.1998.00241.x"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group3-20261207",
+        "revision_sha256": "e6f0148972a1363916d080614c3e59c62b2ab1e524d0c296eb64946d98d04b08"
+      }
+    },
+    "hiratake": {
+      "scientific_name": "Pleurotus ostreatus (Jacq.) P. Kumm.",
+      "expected_identity_sha256": "9f5d6124452b6bfd02bc9e6f7d85a6164c32b4500ef36edd82a1338e44e8ff2d",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "腐生菌",
+            "note": "同学名に対する農林水産省の記載。"
+          },
+          "value": "腐生菌。培養したヒラタケを使った実験では、傘の間や下の空気が周囲より1～2℃低くなることが確認されています。キノコの表面から水分が蒸発することで空気の流れが生まれ、その流れを利用して胞子を散布します。",
+          "sources": [
+            "taxonomy-display-maff",
+            "dressaire-spore-airflows-2016"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "dressaire-spore-airflows-2016",
+          "organization": "PNAS",
+          "title": "Dressaire et al.（2016）Mushrooms use convectively created airflows to disperse their spores",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group3-20261207",
+        "revision_sha256": "03a872a41a2b3606a5e8b1bc6256c5ff5d39ebd63bc1767a8c16c24e5b7c3274"
+      }
+    },
+    "hokoritake": {
+      "scientific_name": "Lycoperdon perlatum",
+      "expected_identity_sha256": "7dbd8ecef0530e9590b98de1da6d322d618beb0dcde1d881230dd4c08e75d849",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "暗褐色の針でおおわれる、内部は白色後暗褐色の紛状となる。",
+            "note": null
+          },
+          "value": "表面は暗褐色の細かい突起に覆われ、内部は初め白色ですが、成熟すると暗褐色の粉状になります。雨粒や木から落ちるしずくが当たると、上部の小さな穴から胞子が煙のように飛び出します。",
+          "sources": [
+            "research-ishikawa-hokoritake",
+            "gregory-lycoperdon-1949"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "gregory-lycoperdon-1949",
+          "organization": "Transactions of the British Mycological Society",
+          "title": "Gregory（1949）The operation of the puff-ball mechanism of Lycoperdon perlatum by raindrops",
+          "url": "https://doi.org/10.1016/S0007-1536(49)80030-1"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group3-20261207",
+        "revision_sha256": "bfecebf2d8a74658608f5bd11501abd6abc251d6561938063bb880d18e51f474"
+      }
+    },
+    "akamomitake": {
+      "scientific_name": "Lactarius laeticolorus",
+      "expected_identity_sha256": "0148234f6e80db3b7ab0cae16f4fec655dfb74a81b8e2b3fe74fc1bd267d32c4",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "外生菌根菌",
+            "note": "山田（2002）表2・p.7の国内文献記録"
+          },
+          "value": "外生菌根菌。国内の研究では、モミの細い根を菌糸で包み、菌根を形成していることが確認されています。同じ研究では、よく似たアカハツがクロマツの根から見つかっており、関わりのある樹木にも違いが見られます。",
+          "sources": [
+            "taxonomy-display-yamada",
+            "endo-deliciosi-roots-2020"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "endo-deliciosi-roots-2020",
+          "organization": "Mycoscience",
+          "title": "Endo et al.（2020）Characterization of Japanese Lactarius section deliciosi ectomycorrhizae",
+          "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group3-20261207",
+        "revision_sha256": "54d281ccceb08b535150bf740ac34543271af0590537d563b9309fe5e2d4a7e8"
+      }
     }
   }
 }
