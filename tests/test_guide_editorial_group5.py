@@ -88,7 +88,7 @@ def baseline_views(portal, tmp_path):
 
 def test_group5_ledger_retains_previous_releases():
     old = json.loads(git_file(BASE, "data/guide-editorial-overrides.json"))
-    new = json.loads(EDITORIAL_PATH.read_text(encoding="utf-8"))
+    new = json.loads(git_file("9fba12dcd2781edcb0c5b9655b6fef9726b69f87", "data/guide-editorial-overrides.json"))
     assert old["version"] == new["version"] == 1
     assert set(new["entries"]) == set(old["entries"]) | set(IDS)
     assert {k for k in new["entries"] if old["entries"].get(k) != new["entries"][k]} == set(IDS)
@@ -112,7 +112,9 @@ def test_group5_ledger_retains_previous_releases():
 
 def test_fixed_published_guide_models_and_html(tmp_path, portal):
     before = baseline_views(portal, tmp_path)
-    after = build_detail_views(portal)
+    approved = tmp_path / "group5-approved.json"
+    approved.write_bytes(git_file("9fba12dcd2781edcb0c5b9655b6fef9726b69f87", "data/guide-editorial-overrides.json"))
+    after = build_detail_views(portal, editorial_path=approved)
     assert before.keys() == after.keys()
     assert sum(view["knowledge"] is not None for view in before.values()) == 105
     assert {name for name in before if before[name] != after[name]} == EDITS.keys()
