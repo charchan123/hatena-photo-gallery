@@ -730,6 +730,17 @@
           "sources": [
             "research-mhlw-0000143400"
           ]
+        },
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "厚生労働科学研究の報告書では、外生菌根菌として扱われています。",
+          "sources": [
+            "mhlw-research-venenatus"
+          ]
         }
       },
       "additional_sources": [
@@ -738,12 +749,18 @@
           "organization": "国立科学博物館",
           "title": "ドクヤマドリ TNS-F-64232 標本台帳",
           "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=64232"
+        },
+        {
+          "source_id": "mhlw-research-venenatus",
+          "organization": "厚生労働科学研究成果データベース",
+          "title": "令和5年度研究分担報告書 自然毒のリスクプロファイル更新案 ドクヤマドリ p.140",
+          "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202323005A-buntan6.pdf"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group7-20261208",
-        "revision_sha256": "00b81edef1a511509ce0e3f93b0903b2132fa21fdbfcda72c37701ed059abc2d"
+        "record": "guide-editorial-group8-20261208",
+        "revision_sha256": "fb8f430ce22a0544daef1ee8f84e76e2aa5c3f498db0dbbfda0dd612d46062f7"
       }
     },
     "matutake": {
@@ -793,6 +810,18 @@
             "research-ishikawa-kitunetake",
             "shinshu-nishikoma-fungi-2025"
           ]
+        },
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "菌根菌",
+            "note": "九州大学の宮崎演習林でのキツネタケの記載。種内の範囲は資料に従う。"
+          },
+          "value": "菌根菌。大阪市立自然史博物館の図鑑では、マツやナラ、カシなどと共生することが紹介されています。マツの盆栽から発生することもあるそうです。",
+          "sources": [
+            "taxonomy-display-kyushu-matsutake",
+            "omnh-laccaria-laccata"
+          ]
         }
       },
       "additional_sources": [
@@ -801,12 +830,18 @@
           "organization": "信州大学",
           "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
           "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+        },
+        {
+          "source_id": "omnh-laccaria-laccata",
+          "organization": "大阪市立自然史博物館",
+          "title": "キツネタケ",
+          "url": "https://www2.omnh.jp/CGI/Guide/Guide.exe?A_G91=%2A&Q=N%3A10184&S=2"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group7-20261208",
-        "revision_sha256": "77b5689b51347edf32cc7c9260c0c24879f3208346eb118a0c114a7e4013038a"
+        "record": "guide-editorial-group8-20261208",
+        "revision_sha256": "27a877a2add124731789a85a09dee5b0eb624f0275487eb4a7b62be2cd45629d"
       }
     },
     "hatakesimeji": {
@@ -824,6 +859,18 @@
             "research-ishikawa-hatakesimeji",
             "shinshu-nishikoma-fungi-2025"
           ]
+        },
+        "資料に記載された発生時期": {
+          "expected": {
+            "label": "資料に記載された発生時期",
+            "value": "秋",
+            "note": null
+          },
+          "value": "秋に発生します。ただし、岐阜県森林研究所の資料では、梅雨の6月頃にも発生することがあるとされています。",
+          "sources": [
+            "research-ishikawa-hatakesimeji",
+            "ffpri-hatake-manual"
+          ]
         }
       },
       "additional_sources": [
@@ -832,12 +879,78 @@
           "organization": "信州大学",
           "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
           "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+        },
+        {
+          "source_id": "ffpri-hatake-manual",
+          "organization": "森林総合研究所・岐阜県森林研究所",
+          "title": "特用林産物の安定生産技術マニュアル p.147 ハタケシメジ",
+          "url": "https://www.ffpri.go.jp/pubs/various/documents/tokuyou-manual.pdf"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group7-20261208",
-        "revision_sha256": "42c68e7ae4543760df1e203f3ae692877ceb6cccd6c2b08436ea7dcb3b762766"
+        "record": "guide-editorial-group8-20261208",
+        "revision_sha256": "f37d3ee52cbb370325caf2e6718f700c124ac14cdf5d30b32800b8ceeb9f6cd9"
+      }
+    },
+    "amigasatake": {
+      "scientific_name": "Morchella esculenta (L.) Pers.",
+      "expected_identity_sha256": "18cd6dc8081641f0c583fb5f5afffa4fc4c0d781395a07104d84cb2964258b33",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "国内の研究では、広い意味でのアミガサタケを対象に、植物の細い根に菌糸が付着していたことや、分離した菌に木材成分のリグニンを分解する能力があることが報告されています。掲載種の栄養の取り方は未確認です。",
+          "sources": [
+            "msj-morel-broad-62"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "msj-morel-broad-62",
+          "organization": "日本菌学会",
+          "title": "第62回大会 林・鈴木 アミガサタケの栄養様式に関する研究（学会要旨、広義材料）",
+          "url": "https://www.jstage.jst.go.jp/article/msj7abst/62/0/62_90/_pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group8-20261208",
+        "revision_sha256": "9c98ed4084b56e61f8a8565453d4b2ce29578591467baa4cf1612285abe1a824"
+      }
+    },
+    "kiraratake": {
+      "scientific_name": "Coprinus micaceus",
+      "expected_identity_sha256": "a3f65d6c4bce795739eec305458ee9c7643da627e35e96acc19428f3f109bc6a",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "北米の研究では、キララタケの掲載学名で同定された菌が、カバノキの木材を腐朽させることが報告されています。",
+          "sources": [
+            "madhosingh-1962-micaceus"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "madhosingh-1962-micaceus",
+          "organization": "Canadian Plant Disease Survey",
+          "title": "Madhosingh (1962), Canadian Plant Disease Survey 42 pp.155–158, Table 1",
+          "url": "https://phytopath.ca/wp-content/uploads/cpds-archive/vol42/CPDS_Vol_42_No_3_1962.pdf#page=59"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group8-20261208",
+        "revision_sha256": "f2ae5e619df146847d411c62afbd33f289eb332e335b8ca4756e582712d917ce"
       }
     }
   }
