@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-02",
+  "round": 6,
+  "draft_pr": 188,
+  "base_draft_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "previous_checkpoint_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "resume": {
+    "done": "菌株とINSDCを相互確認し、タイプのITSとの一致を確認。",
+    "next": "鳥取大学にTUMH 63126・63279、TUFC 101544、採集コードの原ラベルと改訂履歴を同時照会する。文案はRESUME参照。"
+  },
+  "sources": {
+    "insdc-hydnum-sugawara-377887": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/LC377887.1",
+      "title": "INSDC LC377887.1, SuR20171014-32",
+      "access": "sequence_archive"
+    },
+    "insdc-hydnum-repando-orientale-type": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB906683.1",
+      "title": "INSDC AB906683.1, TUMH60745, type ITS of Hydnum repando-orientale",
+      "access": "sequence_archive"
+    },
+    "niskanen-hydnum-types-2018": {
+      "url": "https://www.alpental.com/psms/ddd/Cantharellales/Hydnum%202018.pdf",
+      "title": "Niskanen et al. (2018), Identifying and naming the currently known diversity of the genus Hydnum, Mycologia 110",
+      "access": "primary_fulltext",
+      "doi": "10.1080/00275514.2018.1477004"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カノシタ",
+      "scientific_source_name": "Hydnum repandum sensu Sugawara et al. (2019); Hydnum repando-orientale",
+      "status": "scope_hold",
+      "resolution": "B",
+      "scope_notes": "菌株来歴とITSはH. repando-orientaleの分類を強く支持します。LC377887.1にTUMH標本番号はなく、配列一致も番号の付替え・重複標本・誤記を区別できません。表1の林冠植生（アカマツ・コナラ）と菌株台帳の生育環境（ブナ属・コナラ属の混交林）も別記載です。標本番号の不一致と掲載写真の種は保留します。",
+      "fields": {
+        "reference_vouchers": {
+          "value": "Sugawaraらの表3はSuR20171014-32S1、TUFC 101544、LC377887を同じ行に記載しています。表1は2017年10月14日鳥取県大山の採集品にTUMH 63126を対応させ、鳥取大学の菌株台帳では同じ採集コード・日付・地域の菌株にTUMH 63279を記載しています。",
+          "source_ids": [
+            "sugawara-hydnum-2019",
+            "tottori-tu101544",
+            "insdc-hydnum-sugawara-377887"
+          ],
+          "source_location": "Sugawara et al. (2019) Tables 1 and 3、TUFC 101544 の来歴・標本情報、LC377887.1 source",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "culture_to_accession_crosswalk"
+        },
+        "type_marker_comparison": {
+          "value": "TUFC 101544の公開配列635塩基全体はLC377887.1の11〜645番と一致します。同登録の25〜750番と正基準標本TUMH 60745由来AB906683.1の1〜726番も一致し、共通726塩基に置換・挿入・欠失はありません。",
+          "source_ids": [
+            "tottori-tu101544",
+            "insdc-hydnum-sugawara-377887",
+            "insdc-hydnum-repando-orientale-type",
+            "niskanen-hydnum-types-2018"
+          ],
+          "source_location": "TUFC 101544 sequence label 101544_its_20181109_AE；INSDC各ORIGIN、原記載 H. repando-orientale Typification。正鎖の末端ギャップを無得点とする半大域比較（一致+2・置換−3・内部ギャップ−5）。座標は1始まり・両端含む。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "culture_its_link_to_holotype"
+        }
+      },
+      "previous_field_revisions": {
+        "reference_vouchers": null,
+        "type_marker_comparison": null
+      },
+      "candidate_id": "guide-review-b1d56d9b1b426c67",
+      "applies_to_revision_sha256": "7d62d5ee031534e7162b325f235555e207425ce6383c33ea19493ce62d293392",
+      "original_scope": "new-from-34",
+      "revision_sha256": "3f435b271716592138dc20678e5a8082f129427d46b67e8e5a7f4f4f6256f5d4"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "pseudohydnum-2022": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325116/",
+      "title": "Phylogeny and Diversity of the Genus Pseudohydnum (Auriculariales, Basidiomycota), 2022",
+      "access": "査読論文本文。旧名義の適用範囲の根拠のみ。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "トビイロノボリリュウタケ",
+      "catalog_key_sha256": "1a0bf22d807c26ceaab25d3d13895abc9889dcca2bbf094b70d60e401bd09cc0",
+      "catalog_item_sha256": "84099846faca9a4f4b8cb19d0b00414bc969dddd6f5fa09f03d2bc9f95b57ff1",
+      "candidate_id": "guide-review-1a0bf22d807c26ce",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "静岡県目録の Gyromitra infula 名義です。目録で併記されたヒグマアミガサタケを含め、地域資料の名義と分類改訂との対応を保留します。",
+      "scientific_source_name": "Gyromitra infula",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Gyromitra infula",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.34（ヒグマアミガサタケを併記）",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "フクロシトネタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.34 科欄",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020"
+      ],
+      "prior_ref": "#160 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-1d172305fde6d5ff6639b1a73b8982415212ff466500e6ae9a8416550e442a93",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565285067217"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "64eac4ccc8c740024883af7e77c0b13b01584fec636d7719a8d92009365a08fe"
+    },
+    {
+      "gallery_name": "ニカワハリタケ",
+      "catalog_key_sha256": "f61ff32e05ce86e866d300517e2d27a5d0fa1a7dc2d101b346ebbd552acf6cce",
+      "catalog_item_sha256": "d2d1f3cba0b275ce43aa976b57267a15a6239c28ada141cd0ab948bdb8f47e52",
+      "candidate_id": "guide-review-f61ff32e05ce86e8",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内の Pseudohydnum gelatinosum 名義です。属の系統研究が示したアジアの種多様性を踏まえ、国外の狭義種の形態・基質・食毒を国内記録へ転用しません。",
+      "scientific_source_name": "Pseudohydnum gelatinosum",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Pseudohydnum gelatinosum",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.957、p.102",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "ニカワハリタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.102",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県では萩市男岳で7月、岩国市寂地山で9月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.102",
+          "evidence_status": "original_checked_20261201"
+        },
+        "taxonomy_note": {
+          "value": "欧州で記載された種と同じ名前で報告されてきた資料には、東アジアの別種が含まれることが示されています。",
+          "source_ids": [
+            "pseudohydnum-2022"
+          ],
+          "source_location": "Introduction、Materials and Methods、Discussion。日本産の種の確定は別。",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "pseudohydnum-2022",
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-ecf864dc930dabf377b85fbb4892be66c3410362dce0cafbe6a5529ff49ac48f",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565285067217"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "family",
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7"
+    },
+    {
+      "gallery_name": "ヌメリスギタケモドキ",
+      "catalog_key_sha256": "dd455997c8f22bc835f53044fbb2ed40f6cd62b34bf44c2f3c10b1e4c6a9b8f9",
+      "catalog_item_sha256": "9bc05526a40110ed1e81ce821a071304ce423ec1e0dbfcecba1918fc7ec57377",
+      "candidate_id": "guide-review-dd455997c8f22bc8",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内資料の Pholiota cerifera 名義です。比較対象となる近縁群の異名関係や、特徴・基質を確認できる標本報告を追加照合します。",
+      "scientific_source_name": "Pholiota cerifera",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Pholiota cerifera",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.671、p.66",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "モエギタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.671 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "スギタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "pp.65–66：Pholiota の属見出し。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の採集・確認記録には、4〜6月と10〜11月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.66",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-cb45735ae6ade03747a429aefa760b590f55b6ac420c8734068929ae77e9ca2c",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565285067217"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "1c7210c600c67fee2d610c45b770d16be942fb4abb2dea58956599de743ff9bc"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "catalog_key_sha256": "62e317a0ef2eae52b505cfb192667791595f5831bd7da76637b924b7e823f3c4",
+      "catalog_item_sha256": "c35cfcd593e5977b0a4127dbff8a8fc8cec4a064d58985a9c2c0dbd4a7a318f7",
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内資料の Clitopilus prunulus 名義です。根端からの検出の有無と生活様式の原典は追加で確認します。",
+      "scientific_source_name": "Clitopilus prunulus",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Clitopilus prunulus",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.359、p.75",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "イッポンシメジ科",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.75",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "ヒカゲウラベニタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.75",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口市には8〜10月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.75",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-a1d2e65e4f1857cfc0d0c5ab1c558d819dc750b7589b071e98469236e98b33b4",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565232628044"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a"
+    },
+    {
+      "gallery_name": "フサクギタケ",
+      "catalog_key_sha256": "102f5445046e60e977dd925409582c64d0a8939fc083235e898409278458cc08",
+      "catalog_item_sha256": "deeabf79ae62eeecef4dd0ff138b739f547e18320d126ad2cceeab9296e5319d",
+      "candidate_id": "guide-review-102f5445046e60e9",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "静岡県目録の Chroogomphus tomentosus 名義です。国内標本と国外の分類範囲、宿主や菌根証拠は別途照合します。",
+      "scientific_source_name": "Chroogomphus tomentosus",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Chroogomphus tomentosus",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.863",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "オウギタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.863 科欄",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-695ae77069231de158e731ff4194851773796421a695b36d5392c36b07238d81",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565275408562"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "bb337aa196407af3054807142092f157d25f1333490b7bd1ca3ad8d9fd5b32a1"
+    }
+  ]
+}

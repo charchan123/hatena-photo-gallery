@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-03",
+  "round": 6,
+  "draft_pr": 188,
+  "base_draft_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "previous_checkpoint_sha": "e55bb62bf2e1c664c950f41a4c6cf11ec36abfcf",
+  "resume": {
+    "done": "正基準標本の参照配列2登録を統合し、地域の比較用子実体と、富士山ツガ属根端の除外例を再現可能に記録。",
+    "next": "OgasawaraのPinus luchuensis系、国内各地の根端調査の未同定Amanita配列と試料対応表を付表から取得する。種名検索の反復を避け、ITS1とITS2を別に照合する。"
+  },
+  "sources": {
+    "insdc-ibotengutake-type-080988": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB080988.1",
+      "title": "INSDC AB080988.1, CBM FB-30969 正基準標本の核rDNA",
+      "access": "sequence_archive"
+    },
+    "insdc-ibotengutake-refseq-119388": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_119388.1",
+      "title": "NCBI RefSeq NR_119388.1, CBM FB-30969",
+      "access": "sequence_archive"
+    },
+    "insdc-fuji-ym2051": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB848400.1",
+      "title": "INSDC AB848400.1, Amanita sp. YM2051, 富士山ツガ属根端",
+      "access": "sequence_archive"
+    },
+    "insdc-kamigamo-yamashita3": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB211056.1",
+      "title": "INSDC AB211056.1, 京都大学上賀茂試験地 Yamashita3",
+      "access": "sequence_archive"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "イボテングタケ",
+      "scientific_source_name": "Amanita ibotengutake",
+      "status": "scope_hold",
+      "resolution": "E",
+      "scope_notes": "2026-12-03のNCBI nucleotide検索は txid188935[Organism] が33件、Amanita[Organism] AND (root[All Fields] OR ectomycorrhizal[All Fields]) AND Japan[All Fields] が42件でした。最長連続一致を比較し上位試料の台帳を読み、由来が明記された候補を半大域比較しました。地名Japanが文献・提出情報にだけ現れる記録もあり、名称未同定の広域メタバーコーディング全体は対象外です。正基準標本と紐付く宿主同定済みの自然根端は今回確認できず、生態欄の追加は保留します。",
+      "fields": {
+        "reference_vouchers": {
+          "value": "正基準標本CBM FB-30969の登録AB080988.1とRefSeq NR_119388.1は全713塩基で一致し、同じ正基準標本由来です。京都大学上賀茂試験地のYamashita3は正鎖で照合した場合に712塩基一致、1置換、Yamashita3側3塩基挿入でした。Yamashita3は子実体側の比較資料です。",
+          "source_ids": [
+            "insdc-ibotengutake-type-080988",
+            "insdc-ibotengutake-refseq-119388",
+            "insdc-kamigamo-yamashita3"
+          ],
+          "source_location": "INSDC FEATURES、ORIGIN。正基準標本とYamashita3は各全長（1–713、1–716）。末端ギャップを無得点とする半大域比較、一致+2・置換−3・内部ギャップ−5、正鎖、曖昧塩基0。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "type_reference_and_basidioma_control"
+        },
+        "root_screen": {
+          "value": "富士山のツガ属根端YM2051は、正基準標本由来配列との比較で多数の相違があり、イボテングタケの菌根証拠に使えません。",
+          "source_ids": [
+            "insdc-ibotengutake-type-080988",
+            "insdc-fuji-ym2051"
+          ],
+          "source_location": "AB080988.1 51–700 対 AB848400.1 1–642、半大域比較で一致479、置換120、参照側にだけある塩基51、根端側にだけある塩基43、曖昧塩基0。端ギャップ無得点、一致+2・置換−3・内部ギャップ−5、正鎖。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "named_root_candidate_excluded"
+        }
+      },
+      "previous_field_revisions": {
+        "reference_vouchers": "b26f343fc491839ede2f11ab2eb3b5ac33093ac8ee69c167f49bf6fa1ae10c15",
+        "root_screen": null
+      },
+      "candidate_id": "guide-review-98280b1d75f55811",
+      "applies_to_revision_sha256": "26114d06519bd75fe7573bbc92fe15a1af4ccdb327cb4e3a23d43d9b1730db7a",
+      "original_scope": "priority65",
+      "revision_sha256": "0db069802891313d66b20b7e1df6bea60fbebc97f14b9d2a2f0ea3d1dc50ce9b"
+    }
+  ]
+}

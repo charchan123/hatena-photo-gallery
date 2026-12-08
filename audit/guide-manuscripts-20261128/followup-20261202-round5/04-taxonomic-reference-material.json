@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "878dfc77d03b70629a49a5b0f51a776ad15a2579",
+  "resume": {
+    "completed": "国内外のタイプ・検討標本を4件照合し、コロンビアの生育環境を追補した。",
+    "next": "食毒専門資料の種単位の記載を横断照合し、情報欄別に集計する。"
+  },
+  "sources": {
+    "skrede-helvella-2017": {
+      "url": "https://repository.naturalis.nl/pub/636691/PERS2017039001009.pdf",
+      "title": "Skrede, Carlsen & Schumacher (2017) A synopsis of the saddle fungi in Europe. Persoonia 39:201–253",
+      "access": "primary_fulltext",
+      "doi": "10.3767/persoonia.2017.39.09"
+    },
+    "malysheva-pseudohydnum-2023": {
+      "url": "https://link.springer.com/article/10.1007/s11557-023-01895-4",
+      "title": "Malysheva et al. (2023) Taxonomy and multigene phylogeny of Pseudohydnum. Mycological Progress",
+      "access": "primary_fulltext",
+      "doi": "10.1007/s11557-023-01895-4"
+    },
+    "cfc-cortinarius-iodes": {
+      "url": "https://colfungi.org/taxon/urn:lsid:indexfungorum.org:names:220464/general-information",
+      "title": "Catalogue of Fungi of Colombia, Cortinarius iodes, Kew data portal",
+      "access": "specialist_secondary"
+    },
+    "bresadola-iconographia-13": {
+      "url": "https://www2.muse.it/bresadola/download/iconographia/Bresadola%2C%20G.%20%281930%29%20-%20Iconographia%20Mycologica.%20Vol.%2013.pdf",
+      "title": "Bresadola (1930) Iconographia Mycologica XIII, tab.636",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ニカワハリタケ",
+      "scientific_source_name": "Pseudohydnum gelatinosum / P. translucens",
+      "fields": {
+        "taxonomy_note": {
+          "value": "多遺伝子と形態の改訂では、P. gelatinosum にスロベニア産の補助タイプを指定し、神戸産タイプの P. translucens を別に扱っています。",
+          "source_ids": [
+            "malysheva-pseudohydnum-2023"
+          ],
+          "source_location": "Taxonomy, P. gelatinosum・P. translucens, Figs.7–8・12, MBT10010098, BPI 0324962",
+          "evidence_status": "primary_fulltext"
+        },
+        "similarity": {
+          "value": "同改訂では東アジアで重なる種の比較に子実体の厚みや表面の色、担子胞子と菌糸の幅を用いています。",
+          "source_ids": [
+            "malysheva-pseudohydnum-2023"
+          ],
+          "source_location": "Taxonomy, P. translucens Remarks, Table 2",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "国内で少なくとも比較すべき複数のタイプ・地域系統があります。台帳の和名を単一狭義種に割り当てる判断は保留です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-f61ff32e05ce86e8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7",
+      "previous_field_revisions": {
+        "taxonomy_note": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7",
+        "similarity": null
+      },
+      "revision_sha256": "9b2718acfffa8a769c62c1bcacbd38325214e6ea1ec08ef4710be9037cdf4856"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "scientific_source_name": "Helvella elastica sensu Skrede et al.",
+      "fields": {
+        "similarity": {
+          "value": "スウェーデン産の補助タイプを用いた改訂では、従来の学名の範囲を狭めています。似た子実体をもつ H. capucina などは多遺伝子解析で区別され、肉眼だけでは判断が難しい場合があります。",
+          "source_ids": [
+            "skrede-helvella-2017"
+          ],
+          "source_location": "p.226, H. elastica Notes, C-F-29130 / H372, Fig.7d",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "千葉県の CBM-FA 12095・12101 等の旧名義を、スウェーデンのタイプ系統に対応づける資料が未確認です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4",
+      "previous_field_revisions": {
+        "similarity": null
+      },
+      "revision_sha256": "316e3d28cfc00f0cbf5463e4ede5ab57b2f810c803884242a7955bc17574b420"
+    },
+    {
+      "gallery_name": "アイカシワギタケ",
+      "scientific_source_name": "Cortinarius cyanites sensu Bresadola",
+      "fields": {
+        "feature_evidence": {
+          "value": "欧州の歴史資料では、肉は初め青みを帯び、裂くと赤みを帯びると記載されています。ひだは青色からシナモン色に変わります。",
+          "source_ids": [
+            "bresadola-iconographia-13"
+          ],
+          "source_location": "Tab.636, Cortinarius cyanites",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "古い欧州の学名適用です。国内和名やタイプ再検討後の種範囲が確認できるまで、特徴・生育環境への適用を保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-eadb3f845edfba0e",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "de3353050085f0e96c4c12002b33e1efaf16548cf2cf0a35010b1593e412f34e",
+      "previous_field_revisions": {
+        "feature_evidence": null
+      },
+      "revision_sha256": "63ab0374e12a55ccabd1e753d1046c73aeec2dbcc35ce7af28b75d086ce3c276"
+    },
+    {
+      "gallery_name": "ヒロヒダタケ",
+      "scientific_source_name": "Megacollybia clitocyboidea",
+      "fields": {
+        "reference_vouchers": {
+          "value": "鳥取県で従来 M. platyphylla とされた標本が、北海道岩見沢のホロタイプに基づく M. clitocyboidea の検討材料として掲載されています。",
+          "source_ids": [
+            "hughes-megacollybia-2007"
+          ],
+          "source_location": "pp.16–20, Megacollybia clitocyboidea, TENN 62231・62232・62233、EN 07-30",
+          "evidence_status": "primary_fulltext"
+        },
+        "similarity": {
+          "value": "改訂では、東アジアの類似種との比較に傘中央の表面とひだの縁の形質を用いています。",
+          "source_ids": [
+            "hughes-megacollybia-2007"
+          ],
+          "source_location": "pp.19–20, Commentary",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "既登録文献を再利用。鳥取・北海道標本での適用です。旧学名の採集情報と写真の範囲、国内材料での分解試験は別の確認事項です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-82e9732b3a3e9ebe",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "89ea159c40be09cf962cc2ae0650787f731b0f71a45d406a7e8ece15ed62c09a",
+      "previous_field_revisions": {
+        "reference_vouchers": null,
+        "similarity": null
+      },
+      "revision_sha256": "24e9e77abb036f7b558ada506a6439a4bf73d53e651c812c8119f52ce682fb5b"
+    },
+    {
+      "gallery_name": "ムラサキアブラシメジ",
+      "scientific_source_name": "Cortinarius iodes",
+      "fields": {
+        "habitat": {
+          "value": "コロンビアの菌類目録では、この学名の菌をナラ類の優占する混交林の地上で記録しています。",
+          "source_ids": [
+            "cfc-cortinarius-iodes"
+          ],
+          "source_location": "Catalogue of Fungi of Colombia, Ecology",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "regional_field_context"
+        }
+      },
+      "scope_notes": "コロンビアの種別資料に限定した記述です。日本産の共生樹種や菌根様式への適用は確認を要します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-7495d1102ec62f63",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "8bba0df5a2c735d616a1141fd9c73b0a3fceaf7c128830c92ead739fcd952663",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "revision_sha256": "5de93c7f08081f0a3bebabe5038f3906452238dbeb78f1be23a310791054bb80"
+    }
+  ]
+}

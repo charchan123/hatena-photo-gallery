@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "mie-rdb-macrocarpa": {
+      "url": "https://www.pref.mie.lg.jp/common/content/000401564.pdf",
+      "title": "三重県レッドデータブック 菌類 オオオニテングタケ",
+      "access": "自治体種別解説本文"
+    },
+    "moiwa-delica": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=719",
+      "title": "藻岩山きのこ観察会 シロハツ",
+      "access": "種別の観察資料"
+    },
+    "sapporo-delica": {
+      "url": "https://s-kinokonokai.sakura.ne.jp/kinoko/common/sirohatu.htm",
+      "title": "札幌近郊のきのこ シロハツ",
+      "access": "種別の観察資料"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "スギカワタケ",
+      "scientific_source_name": "Marasmius sp.",
+      "fields": {
+        "taxonomy_note": {
+          "value": "丹沢の標本一覧は、スギカワタケを青木の仮称として記し、ホウライタケ属の一種に置いています。",
+          "source_ids": [
+            "env-c2005"
+          ],
+          "source_location": "標本番号20050412032〜20050412035、青木TNo292",
+          "evidence_status": "collection_catalog"
+        },
+        "regional_record": {
+          "value": "一覧には落葉広葉樹の自然林と針葉樹人工林の両方に記録があります。",
+          "source_ids": [
+            "env-c2005"
+          ],
+          "source_location": "同表、各標本の林況欄",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "仮称を正式な学名に昇格させず、該当標本の現行分類と掲載写真を確認します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-130dd4833c4fdd49",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "a631345f40285c1a17dc7c045ea63672742cfed64914a80cf224bae9a0a1d83d",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "regional_record": null
+      },
+      "revision_sha256": "6cfc895e9a0bf72b92385437278ac25cbff5c9bc2fed50f6bd1741a0bb8582ec"
+    },
+    {
+      "gallery_name": "オオオニテングタケ",
+      "scientific_source_name": "Amanita macrocarpa",
+      "fields": {
+        "features_evidence": {
+          "value": "三重県資料では、淡い黄褐色から褐色の傘に角錐状の褐色のいぼがあり、ひだはクリーム色で密です。柄の上部には白い膜状のつばがあり、基部はふくらみます。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "三重県RDB、オオオニテングタケの種の概要、PDF 14頁",
+          "evidence_status": "regional_expert_report"
+        },
+        "taxonomy_note": {
+          "value": "三重県の種別資料は、オオオニテングタケの和名に A. macrocarpa を当てています。",
+          "source_ids": [
+            "mie-rdb-macrocarpa"
+          ],
+          "source_location": "学名欄と種の概要",
+          "evidence_status": "regional_expert_report"
+        }
+      },
+      "scope_notes": "県資料の対応です。原記載・タイプと国内証拠標本の比較、掲載写真との対応を確認して学名候補を審査します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-11ed7ef1b539db15",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "7f4b1d6dda4d8c68b3adf40e52e54ee241e2e61112e8c0970175844beac4ac4e",
+      "previous_field_revisions": {
+        "features_evidence": null,
+        "taxonomy_note": null
+      },
+      "revision_sha256": "b3e01f8d4d8e997a284d484aead7a08cc11ef233a0805ce071e4c4bef97108ba"
+    },
+    {
+      "gallery_name": "キノボリイグチ",
+      "scientific_source_name": "Suillus spectabilis",
+      "fields": {
+        "ecology": {
+          "value": "柴田の富士山調査ではカラマツ天然林の外生菌根菌として掲載され、地中に不定形のマット状コロニーが記録されています。",
+          "source_ids": [
+            "shibata2006-table5-1"
+          ],
+          "source_location": "p.29 第5章5.1、p.30 表5-1、天然林2林分",
+          "evidence_status": "full_text",
+          "evidence_kind": "field_mode_and_colony_observation"
+        }
+      },
+      "scope_notes": "今回は以前未取得だった論文本文を確認しました。子実体と地中のコロニーの観察であり、他地域の根端の分子同定に広げません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-acfcbf934ac8f507",
+      "original_scope": "partial2",
+      "applies_to_revision_sha256": "0f47b272f22e2362da4b39a082919398e728f9b3ac8f36abd08d65048a1ff4cf",
+      "previous_field_revisions": {
+        "ecology": "0f47b272f22e2362da4b39a082919398e728f9b3ac8f36abd08d65048a1ff4cf"
+      },
+      "revision_sha256": "c0d3a77b9aa924cacf795355a3b6a25f60db7cbc681a6f6a2504d576c1c418c8"
+    },
+    {
+      "gallery_name": "ウツロベニハナイグチ",
+      "scientific_source_name": "Boletinus asiaticus",
+      "fields": {
+        "ecology": {
+          "value": "柴田の富士山調査ではカラマツ天然林の外生菌根菌に区分され、地中に不定形のマット状コロニーが観察されています。",
+          "source_ids": [
+            "shibata2006-table5-1"
+          ],
+          "source_location": "p.29 第5章5.1、p.30 表5-1、Boletinus asiaticus",
+          "evidence_status": "full_text",
+          "evidence_kind": "field_mode_and_colony_observation"
+        }
+      },
+      "scope_notes": "本文を確認し根拠の範囲を具体化しました。富士山の観察と掲載写真の現在の属名の確認は別です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-9d221e45e5995e49",
+      "original_scope": "partial2",
+      "applies_to_revision_sha256": "c9832073b36b58a128a6588b4b2bd59b5c5dd80413d647978dea5c96b1d6acc7",
+      "previous_field_revisions": {
+        "ecology": "c9832073b36b58a128a6588b4b2bd59b5c5dd80413d647978dea5c96b1d6acc7"
+      },
+      "revision_sha256": "5843ea60b249bf0b39bc69c2aa6ada3b4647c86d39efdbd6eef7c02b61d7b921"
+    },
+    {
+      "gallery_name": "シロハツ",
+      "scientific_source_name": "Russula delica",
+      "fields": {
+        "features": {
+          "value": "国内の観察資料では白い傘が開くと中央がへこみ、地面に接する傘に土や落葉が付くことがあります。柄は太く短い形です。",
+          "source_ids": [
+            "moiwa-delica"
+          ],
+          "source_location": "特徴欄・観察写真",
+          "evidence_status": "expert_observation"
+        },
+        "similarity": {
+          "value": "観察資料は、シロハツモドキとの比較でひだの密度を、アイバシロハツとの比較でひだの色が付く範囲を挙げています。",
+          "source_ids": [
+            "moiwa-delica"
+          ],
+          "source_location": "類似種欄",
+          "evidence_status": "expert_observation"
+        }
+      },
+      "scope_notes": "野外観察の比較です。白いベニタケ類の鑑別に特徴を単独で用いません。食毒資料は表現が異なり、個別の検討が必要です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "資料上の食用記載",
+          "source_ids": [
+            "moiwa-delica"
+          ],
+          "source_location": "食毒欄・解説",
+          "note": "同学名に食用との記載。適用範囲と掲載個体は別審査。",
+          "approval": "human_review_pending"
+        },
+        {
+          "category": "資料間の相違",
+          "source_ids": [
+            "sapporo-delica"
+          ],
+          "source_location": "種の解説",
+          "note": "札幌の資料は一般に食べられないか採集価値が低いと記述。毒性の証明と扱いません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "previous_field_revisions": {
+        "features": null,
+        "similarity": null
+      },
+      "revision_sha256": "fe5b9814931f1aee1f058b1537b414845d141b544d9f74e60dabf315555e7f0f"
+    }
+  ]
+}

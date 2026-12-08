@@ -1,0 +1,172 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "miyamoto-thesis-a31891": {
+      "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/8530/files/A31891.pdf",
+      "title": "宮本裕美子『Distribution patterns and composition of ectomycorrhizal fungi』東京大学博士論文（A31891）",
+      "access": "thesis_fulltext"
+    },
+    "gunma06-fungal-inventory": {
+      "url": "https://www.gmnh.pref.gunma.jp/wp-content/uploads/report06_01.pdf",
+      "title": "群馬県立自然史博物館『自然史調査報告書』第6号 上野村地域学術調査、菌類目録",
+      "access": "survey_fulltext"
+    },
+    "pseudohydnum-n-china-2023": {
+      "url": "https://www.frontiersin.org/journals/cellular-and-infection-microbiology/articles/10.3389/fcimb.2023.1139449/full",
+      "title": "Morphological and phylogenetic evidence reveal three new Pseudohydnum species from North China (2023)",
+      "access": "primary_fulltext",
+      "doi": "10.3389/fcimb.2023.1139449"
+    },
+    "moiwa-amanita-perpasta": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=285",
+      "title": "藻岩山きのこ観察会 オニテングタケ Amanita perpasta",
+      "access": "specialist_secondary"
+    },
+    "yang-doi-amanita-1999": {
+      "url": "https://www.kahaku.go.jp/research/publication/botany/download/25-3/Yang_Doi1999_B25_3_107-130.pdf",
+      "title": "Yang & Doi (1999), A Contribution to the Knowledge of Amanitae (Amanitaceae, Agaricales) in Japan, Bull. Natn. Sci. Mus. Tokyo Ser. B 25:107–130",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アイシメジ",
+      "scientific_source_name": "Tricholoma sejunctum group",
+      "fields": {
+        "ecology_evidence": {
+          "value": "国内の外生菌根調査の配列一覧には、Tricholoma sejunctum に近い2系統が別々に記録されています。",
+          "source_ids": [
+            "miyamoto-thesis-a31891"
+          ],
+          "source_location": "付録 List、Tricholoma Y7（AB848695）と Y3（AB848691）",
+          "evidence_status": "thesis_fulltext",
+          "evidence_kind": "root_lineage_evidence"
+        }
+      },
+      "scope_notes": "付録の同定は sp.1・sp.2 です。国内のアイシメジ候補への適用には参照標本と、各記録が野外根端か実験根端かの照合が必要です。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-410df40a4816a714",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c56d886dc310a148d01032df706a4de9d9e93a6ea457e69f056911becb0aca9d",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "befaf9625ae47a754d7d3201aa57f39843f3b9c202f5090d6d54752aa566b517"
+    },
+    {
+      "gallery_name": "シロウロコツルタケ",
+      "scientific_source_name": "Amanita clarisquamosa",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村では、2011年9月にアカマツと落葉広葉樹のある調査地点の広葉樹林下で採集されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録16、標本 FF1003021",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "9月は上野村の標本の採集月です。林分の樹種から菌根宿主は判断できません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-c87d5efb00829b63",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "d233b61b761d1ea8a7d62d536f646de0e5b7ce02cc286f98e010bea967c89d5d",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "e63ad651416940e17fb945c715cf620be382237d48824f38143d59d81c5e766e"
+    },
+    {
+      "gallery_name": "ニカワハリタケ",
+      "scientific_source_name": "Pseudohydnum gelatinosum sensu lato",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "ニカワハリタケ属の分類論文は、日本から報告された旧分類の白色型・褐色型を挙げ、アジア産の複数種と区別しています。",
+          "source_ids": [
+            "pseudohydnum-n-china-2023"
+          ],
+          "source_location": "Introduction、Taxonomy、引用 Kobayasi (1954)",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "species_complex"
+        }
+      },
+      "scope_notes": "今回の標本群は中国北部です。群馬標本 FF1000092 は別資料の旧同定です。日本産の旧変型の原典と標本を照合するまで適用を保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-f61ff32e05ce86e8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7",
+      "previous_field_revisions": {
+        "taxonomy_comparison": null
+      },
+      "revision_sha256": "e645d40e674385f8da3c3567144025f35e811ea1aab1769085bff683106710c1"
+    },
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "scientific_source_name": "Boletus rhodocarpus",
+      "fields": {
+        "features": {
+          "value": "原記載の著者要旨では、深紅色の大きな子実体と、傘の表面を覆う細かな黒褐色の鱗片が挙げられています。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "Takahashi（2001）p.347 著者要旨、正基準標本の写真1",
+          "evidence_status": "author_abstract"
+        }
+      },
+      "scope_notes": "公開されている要旨と標本写真キャプションの範囲です。原記載本文の寸法、管孔・柄の記載は継続取得対象です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "previous_field_revisions": {
+        "features": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2"
+      },
+      "revision_sha256": "6438bb49101e2f5f1459b5035a60add5558367677e619b4329cee6078135c02d"
+    },
+    {
+      "gallery_name": "オニテングタケ",
+      "scientific_source_name": "Amanita perpasta",
+      "fields": {
+        "season": {
+          "value": "藻岩山きのこ観察会の資料では、夏から秋にかけて発生するとされています。",
+          "source_ids": [
+            "moiwa-amanita-perpasta"
+          ],
+          "source_location": "発生環境欄（夏～秋）",
+          "evidence_status": "specialist_secondary"
+        },
+        "similarity": {
+          "value": "国立科学博物館の分類報告は、Amanita perpasta と Amanita hongoi が近縁であると述べています。",
+          "source_ids": [
+            "yang-doi-amanita-1999"
+          ],
+          "source_location": "種別項目11 A. hongoi、Observations、Bas（1969）p.412への参照",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "生育時期は観察会資料の記載です。近縁種との識別形質は Bas（1969）の比較本文で要確認です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "unknown_in_source",
+          "source_ids": [
+            "moiwa-amanita-perpasta"
+          ],
+          "source_location": "食毒欄",
+          "note": "同じ和名と学名の観察会資料では不明と記載されています。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-2c27630a7f91b026",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "0c53ce8c3a6d392605638f64120abb487d251bb7de9f19b13c273d80076041ef",
+      "previous_field_revisions": {
+        "season": null,
+        "similarity": null
+      },
+      "revision_sha256": "a1e0bfac08891edec44c17c58b095b4085bdbbe34a369f3f8df02e12f8e18641"
+    }
+  ]
+}

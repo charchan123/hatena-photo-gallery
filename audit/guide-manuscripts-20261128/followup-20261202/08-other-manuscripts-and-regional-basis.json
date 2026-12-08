@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "kmc-phylloporus-2023": {
+      "url": "https://kmc-jp.net/wp-content/uploads/2025/02/47%E5%8F%B7.pdf",
+      "title": "関西菌類談話会会報47号（2023年2月）イグチ目の属解説、節27",
+      "access": "specialist_fulltext"
+    },
+    "kahaku-tnsf-57934": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/57934",
+      "title": "国立科学博物館 タマキクラゲ TNS-F-57934",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ヒョウモンウラベニガサ",
+      "scientific_source_name": "Pluteus pantherinus",
+      "fields": {
+        "features": {
+          "value": "傘は黄土色から暗褐色で、不規則な淡色の斑点があります。柄から離れたひだは白色から肉紅色へ変わります。",
+          "source_ids": [
+            "guide-followup-sennintake"
+          ],
+          "source_location": "ヒョウモンウラベニガサ、種の解説1",
+          "evidence_status": "institution_fulltext"
+        },
+        "ecology": {
+          "value": "静岡県のレッドデータブックでは、腐生菌として扱われています。",
+          "source_ids": [
+            "guide-followup-sennintake"
+          ],
+          "source_location": "ヒョウモンウラベニガサ、種の解説1",
+          "evidence_status": "institution_fulltext",
+          "evidence_kind": "species_trophic_classification"
+        },
+        "habitat": {
+          "value": "静岡県の資料では、暖温帯の林で朽ちた広葉樹に発生し、古いシイタケのほだ木にも記録されています。",
+          "source_ids": [
+            "guide-followup-sennintake"
+          ],
+          "source_location": "ヒョウモンウラベニガサ、種の解説3・4",
+          "evidence_status": "institution_fulltext"
+        },
+        "season": {
+          "value": "静岡県の資料には、初夏から秋の発生が記載されています。",
+          "source_ids": [
+            "guide-followup-sennintake"
+          ],
+          "source_location": "ヒョウモンウラベニガサ、種の解説1",
+          "evidence_status": "institution_fulltext"
+        }
+      },
+      "scope_notes": "県レッドデータブックの種別記載。栄養様式は県資料の区分として示します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-255a601e022bdd02",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "b15c0dd094fd89bf248dd4b1b6d7c0c91fd947bf8f28a459b84fad67ec57393b",
+      "previous_field_revisions": {
+        "features": "b15c0dd094fd89bf248dd4b1b6d7c0c91fd947bf8f28a459b84fad67ec57393b",
+        "ecology": null,
+        "habitat": "b15c0dd094fd89bf248dd4b1b6d7c0c91fd947bf8f28a459b84fad67ec57393b",
+        "season": "b15c0dd094fd89bf248dd4b1b6d7c0c91fd947bf8f28a459b84fad67ec57393b"
+      },
+      "revision_sha256": "998cab8fd6568ff314e4ab3247d8a5b8f1694b1a041de149d5526ef14f8abe64"
+    },
+    {
+      "gallery_name": "キヒダタケ",
+      "scientific_source_name": "Phylloporus bellus",
+      "fields": {
+        "genus": {
+          "value": "キヒダタケ属",
+          "source_ids": [
+            "kmc-phylloporus-2023"
+          ],
+          "source_location": "会報47号、節27「Phylloporus」",
+          "evidence_status": "specialist_fulltext"
+        },
+        "taxonomy_note": {
+          "value": "関西菌類談話会の会報では、Phylloporus の和名をキヒダタケ属としています。国内のキヒダタケが Phylloporus bellus と同じ種に当たるかは、同資料では未検証とされています。",
+          "source_ids": [
+            "kmc-phylloporus-2023"
+          ],
+          "source_location": "会報47号、節27「Phylloporus」",
+          "evidence_status": "specialist_fulltext"
+        }
+      },
+      "scope_notes": "採用候補は属和名です。P. bellus の種別情報は国内の掲載写真に適用せず、学名はレビュー待ちとします。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-fabd9ad2151ada0d",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "46daacf8a2910475f2ae2ce635564b782c30ae1c07d25c2c007976f3eec98536",
+      "previous_field_revisions": {
+        "genus": null,
+        "taxonomy_note": null
+      },
+      "revision_sha256": "c138fef4ca6fba94a100ad814f46f7b0dcfddd655e12b3a9fb43b66ce1cb6fe6"
+    },
+    {
+      "gallery_name": "タマキクラゲ",
+      "scientific_source_name": "Exidia uvapassa",
+      "fields": {
+        "habitat": {
+          "value": "筑波実験植物園では、広葉樹に発生した材料が標本に残っています。",
+          "source_ids": [
+            "kahaku-tnsf-57934"
+          ],
+          "source_location": "TNS-F-57934、生育環境",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "substrate_observation"
+        },
+        "regional_record": {
+          "value": "茨城県つくば市の標本は2013年3月28日に採集されています。",
+          "source_ids": [
+            "kahaku-tnsf-57934"
+          ],
+          "source_location": "TNS-F-57934、採集日",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "標本票では広葉樹の樹種や木材の状態までは特定されていません。3月はこの標本の採集月です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-e2a8fc5840a78612",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "53d35ad21fe4cb26d98e332884affffc870eaf8d4ad9e99eb4bb9495a47e6a33",
+      "previous_field_revisions": {
+        "habitat": "53d35ad21fe4cb26d98e332884affffc870eaf8d4ad9e99eb4bb9495a47e6a33",
+        "regional_record": null
+      },
+      "revision_sha256": "8e0e19a915cce9ae4e7f7ac644295c2242f7570704d960e064fe42fdfc319568"
+    }
+  ]
+}

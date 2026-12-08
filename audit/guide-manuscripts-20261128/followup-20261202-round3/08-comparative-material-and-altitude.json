@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "funga-nordica-mycena": {
+      "url": "https://www.mykoweb.com/CAF/PDF/FungaNordica/FungaNordica-Mycena.pdf",
+      "title": "Funga Nordica、Mycena 検索・種別解説、p.386 M. stipata",
+      "access": "specialist_secondary"
+    },
+    "korean-amanita-2013": {
+      "url": "https://doi.org/10.5941/MYCO.2013.41.3.131",
+      "title": "Four Newly Recorded Amanita Species in Korea: Amanita sect. Amanita and sect. Vaginatae, Mycobiology 41:131–141 (2013)",
+      "access": "primary_fulltext",
+      "doi": "10.5941/MYCO.2013.41.3.131"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アクニオイタケ",
+      "scientific_source_name": "Mycena stipata",
+      "fields": {
+        "feature_detail": {
+          "value": "北欧の検索資料では、傘は湿ると粘り気があり、針葉樹の古い幹や切り株に束になって出る例が記載されています。",
+          "source_ids": [
+            "funga-nordica-mycena"
+          ],
+          "source_location": "p.386、M. stipata 種別記載",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "published_key_and_habitat"
+        }
+      },
+      "scope_notes": "北欧の種別資料です。木材由来の国内保存菌株や分解を直接測った試験の確認は継続します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-54701aafe6166775",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "53825d1534b802ec5b34393db49cf3ab99508d99d7ac03f6ffccb7cf843798a6",
+      "previous_field_revisions": {
+        "feature_detail": null
+      },
+      "revision_sha256": "9e7241711709c919870a3c5068c4440c29dd2694e5b069b2990236d4b499539e"
+    },
+    {
+      "gallery_name": "イボテングタケ",
+      "scientific_source_name": "Amanita ibotengutake",
+      "fields": {
+        "reference_vouchers": {
+          "value": "韓国の研究では、鬱陵島で採集した幼菌を、肉眼形態と系統解析を組み合わせてイボテングタケに同定しています。",
+          "source_ids": [
+            "korean-amanita-2013"
+          ],
+          "source_location": "Table 1、Fig. 3C、KA12-1339、Taxonomical remarks",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_with_sequence"
+        }
+      },
+      "scope_notes": "幼菌のため、胞子は報告されていません。根端由来の資料ではなく、菌根宿主は未確認です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-98280b1d75f55811",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "26114d06519bd75fe7573bbc92fe15a1af4ccdb327cb4e3a23d43d9b1730db7a",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "b26f343fc491839ede2f11ab2eb3b5ac33093ac8ee69c167f49bf6fa1ae10c15"
+    },
+    {
+      "gallery_name": "フジウスタケ",
+      "scientific_source_name": "Turbinellus fujisanensis",
+      "fields": {
+        "habitat_detail": {
+          "value": "中央アルプスでは、標高1,383 mのコメツガとカラマツの林の地上に群生した標本があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.43、種別項目126、HYNK365（2024年9月9日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "群馬の標本と併用できる地域例です。根端試料・共生宿主を示す記録は別途探します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-dd3304d0a3b0ad29",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "84d39b147cb803196aec98e052dcc42292fd804f8438686c24c1c78d8c981624",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "c55507a8d274e3bfc5ef3e8636cf5962fe332f1f92e3c9d11418f53dc7588b75"
+    },
+    {
+      "gallery_name": "コゲエノヘラタケ",
+      "scientific_source_name": "Spathularia velutipes",
+      "fields": {
+        "habitat_detail": {
+          "value": "信州大学の西駒演習林調査には、標高1,147 mのカラマツ林の地上で群生した記録があります。",
+          "source_ids": [
+            "shinshu-westkom2025"
+          ],
+          "source_location": "p.44、種別項目130、HYNK110（2024年7月17日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "石川県のブナ帯の記載と並べられる地域例です。森林の構成樹種から宿主を特定しません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f795fa1b05035eb2",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "472a0d177af5a350739d8c9279fa510b5ff26fbef7ba81d47ef56a0bf1c1fad5",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "626478d5a704843799399b2d5af8dfcd004c3e290148f82e3dc9ac1e3aaa52b6"
+    }
+  ]
+}
