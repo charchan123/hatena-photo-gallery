@@ -54,10 +54,11 @@
             "value": "広葉樹倒木、枯枝",
             "note": null
           },
-          "value": "広葉樹の倒木や枯れ枝に発生します。",
+          "value": "広葉樹の倒木や枯れ枝に発生します。埼玉県では、タブノキに生えていた個体の採集記録もあります。",
           "sources": [
             "research-ishikawa-hatinosutake",
-            "tottori-tu32015"
+            "tottori-tu32015",
+            "sotome-neofavolus-2013"
           ]
         }
       },
@@ -77,8 +78,8 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group4-20261208",
-        "revision_sha256": "4562143bf9a641271c0bb3f648e62ee1111fbc321dccb64298dc2ed89e868d8e"
+        "record": "guide-editorial-group7-20261208",
+        "revision_sha256": "a5ac7b998fd8df7012a39f225d68e151e5de483fa7debbd1cacc4996280268e0"
       }
     },
     "kinchawantake": {
@@ -718,6 +719,17 @@
             "research-mhlw-0000143400",
             "tns-f-64232"
           ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "黄褐色でまんじゅう形の大きな傘。下面は淡黄色～黄褐色の管孔。傷で青く変わった後に褐色になり、柄も黄褐色。",
+            "note": null
+          },
+          "value": "黄褐色でまんじゅう形の大きな傘を持ち、傘の直径は8～20cmほどになります。傘の裏には淡黄色から黄褐色の管孔があり、傷がつくと青く変わり、その後褐色になります。柄も黄褐色です。",
+          "sources": [
+            "research-mhlw-0000143400"
+          ]
         }
       },
       "additional_sources": [
@@ -730,8 +742,102 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group6-20261208",
-        "revision_sha256": "32ce23d52e6c95a3c5d1b354d46fcf34d7831332e188dc74af91e4ff2d80de0c"
+        "record": "guide-editorial-group7-20261208",
+        "revision_sha256": "00b81edef1a511509ce0e3f93b0903b2132fa21fdbfcda72c37701ed059abc2d"
+      }
+    },
+    "matutake": {
+      "scientific_name": "Tricholoma matsutake",
+      "expected_identity_sha256": "5a6eb9ee9a12e26ecf82d3e56f106e996ddda7ed90919bf2b9a41b3d45be00ef",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "菌根菌",
+            "note": "農林水産省・九州大学の記載。"
+          },
+          "value": "菌根菌。アカマツなどの根に菌根を形成し、土の中で菌糸や根、土が一体となった「シロ」と呼ばれる塊をつくります。シロは成長につれて輪のような形に広がることがあります。",
+          "sources": [
+            "taxonomy-display-maff",
+            "taxonomy-display-kyushu-matsutake",
+            "env-matsutake-rdb5"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "env-matsutake-rdb5",
+          "organization": "環境省",
+          "title": "第5次レッドデータブック マツタケ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/144.html"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group7-20261208",
+        "revision_sha256": "06e4043f738e3cdfd50846c9514b6651848a79bdf2f699ca72a24a79a425f40f"
+      }
+    },
+    "kitunetake": {
+      "scientific_name": "Laccaria laccata",
+      "expected_identity_sha256": "b01f3b632c929bda5e964a2f9e4a6467bc4ad71222d1eb6cc51336a516546dc2",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林地",
+            "note": null
+          },
+          "value": "林内などに発生します。中央アルプスでは、広葉樹が生える河原や、小石の多い河原の地上で採集された記録もあります。",
+          "sources": [
+            "research-ishikawa-kitunetake",
+            "shinshu-nishikoma-fungi-2025"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "shinshu-nishikoma-fungi-2025",
+          "organization": "信州大学",
+          "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+          "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group7-20261208",
+        "revision_sha256": "77b5689b51347edf32cc7c9260c0c24879f3208346eb118a0c114a7e4013038a"
+      }
+    },
+    "hatakesimeji": {
+      "scientific_name": "Lyophyllum decastes",
+      "expected_identity_sha256": "82951efd1a80f9b3256b6f048aef4b2397b3dbf87c91725f7f9089393be9a17b",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林地、庭園",
+            "note": null
+          },
+          "value": "林内や庭園に発生します。中央アルプスでは、ミズナラ林の地上に群生していた個体が採集されています。",
+          "sources": [
+            "research-ishikawa-hatakesimeji",
+            "shinshu-nishikoma-fungi-2025"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "shinshu-nishikoma-fungi-2025",
+          "organization": "信州大学",
+          "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+          "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group7-20261208",
+        "revision_sha256": "42c68e7ae4543760df1e203f3ae692877ceb6cccd6c2b08436ea7dcb3b762766"
       }
     }
   }
