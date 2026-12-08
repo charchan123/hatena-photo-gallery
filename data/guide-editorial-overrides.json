@@ -204,6 +204,19 @@
             "research-ishikawa-hoteisimeji",
             "shinshu-nishikoma-fungi-2025"
           ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "針葉樹林や広葉樹林の地上に発生します。",
+            "note": null
+          },
+          "value": "針葉樹林や広葉樹林の地上に発生します。中央アルプスでは、カラマツ林の地上で採集された記録があります。また、長野県ではアカマツの落ち葉から分離された菌株も保存されています。",
+          "sources": [
+            "taxonomy-display-hirosaki-hotei",
+            "shinshu-nishikoma-fungi-2025",
+            "nbrc-hotei-104524"
+          ]
         }
       },
       "additional_sources": [
@@ -224,12 +237,18 @@
           "organization": "信州大学",
           "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
           "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+        },
+        {
+          "source_id": "nbrc-hotei-104524",
+          "organization": "NITE",
+          "title": "NBRC 104524 Ampulloclitocybe clavipes（DHS005）菌株目録",
+          "url": "https://www.nite.go.jp/nbrc/catalogue/NBRCCatalogueDetailServlet?CAT=00104524&ID=NBRC&lang=jp"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group5-20261208",
-        "revision_sha256": "d14dede48ee50cc4d8add4737992f3b34aec7d20ede78de708fe43a47381b257"
+        "record": "guide-editorial-group6-20261208",
+        "revision_sha256": "82a624068162940c90f56f73f64adde0d4bef838285ab9f0d5d84bc09ed9a1f6"
       }
     },
     "kaentake": {
@@ -277,13 +296,24 @@
           "sources": [
             "guide-expansion-usumurasakishimeji"
           ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘の淡い紫色は成長に伴って薄くなります。青森の標本では、はっきりした刺激臭が報告されています。",
+            "note": null
+          },
+          "value": "傘の淡い紫色は成長に伴って薄くなります。青森県産の標本では、はっきりした刺激臭が報告されているほか、淡紫色の細いひだが密に並び、成熟すると柄の内部が中空になる例も確認されています。",
+          "sources": [
+            "guide-expansion-usumurasakishimeji"
+          ]
         }
       },
       "additional_sources": [],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group2-20261206",
-        "revision_sha256": "fe9b793e5c8184a11ea1bb79c94996bfb1d788359514aa3c0bddba6410e6b976"
+        "record": "guide-editorial-group6-20261208",
+        "revision_sha256": "be35b413ce2b5e9006c2dfed9cc82edd883102d2de7fba128ce1b2e4a9491c1e"
       }
     },
     "kaninotume": {
@@ -606,6 +636,102 @@
         "status": "approved",
         "record": "guide-editorial-group5-20261208",
         "revision_sha256": "b127cc7c3672afb8336e2ef985ca2f5bd7c4398b8df17d14ceecd90f52b9f9dd"
+      }
+    },
+    "oonoutake": {
+      "scientific_name": "Calvatia boninensis",
+      "expected_identity_sha256": "053a468e99081215d6fbad36d7fbf4e64e6683d7c33f707a0bdc1d59e96a3184",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "未確認",
+            "note": null
+          },
+          "value": "京都府レッドデータブックでは、腐生菌として紹介されています。",
+          "sources": [
+            "guide-expansion-oonoutake"
+          ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "子実体は丸く、成熟すると表面が茶褐色になります。内部は胞子を含む粉状になります。",
+            "note": null
+          },
+          "value": "子実体は丸く、成熟すると表面が茶褐色になり、ひび割れのような粗い毛が現れます。内部は胞子を含む粉状になり、胞子が飛散した後には、コマのような形の基部が残ります。",
+          "sources": [
+            "guide-expansion-oonoutake"
+          ]
+        }
+      },
+      "additional_sources": [],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group6-20261208",
+        "revision_sha256": "a4c8d3ebaab79eb1d184e6909d60879d38629cf762f4198d99aacd725bf45382"
+      }
+    },
+    "benitengutake": {
+      "scientific_name": "Amanita muscaria",
+      "expected_identity_sha256": "a9bc4f90d75a50dd7b630a83d84c03512f4b1d300e04265876590ccde0dbbc92",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "赤い傘に多数のいぼがあるが脱落することもある。ひだと柄は白く、柄上部につば、その下にささくれ状の組織がある。",
+            "note": null
+          },
+          "value": "赤い傘に多数のいぼがありますが、いぼが取れることもあります。ひだと柄は白く、柄の上部にはつばがあり、その下にはささくれ状の組織があります。\n\n傘の表皮を分析した研究では、複数の色素が見つかっています。",
+          "sources": [
+            "research-mhlw-0000142728",
+            "stintzing-muscaria-pigments-2007"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "stintzing-muscaria-pigments-2007",
+          "organization": "Zeitschrift für Naturforschung C",
+          "title": "Stintzing & Schliemann (2007), Pigments of fly agaric (Amanita muscaria)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18274277/"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group6-20261208",
+        "revision_sha256": "fe94e74e4a4b0703e8aba97735d50eee14d7c82d248ef367c4c20ff36985070d"
+      }
+    },
+    "dokuyamadori": {
+      "scientific_name": "Boletus venenatus",
+      "expected_identity_sha256": "5204e9e8c0a822970a5b1249b5bb61dffea9356848528b8d9712f2fe5b6bd3cb",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "亜高山帯の針葉樹林内に発生。",
+            "note": null
+          },
+          "value": "亜高山帯の針葉樹林内に発生します。北海道では、トドマツ林の地上に点々と生えていた個体の採集記録があります。",
+          "sources": [
+            "research-mhlw-0000143400",
+            "tns-f-64232"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tns-f-64232",
+          "organization": "国立科学博物館",
+          "title": "ドクヤマドリ TNS-F-64232 標本台帳",
+          "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=64232"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group6-20261208",
+        "revision_sha256": "32ce23d52e6c95a3c5d1b354d46fcf34d7831332e188dc74af91e4ff2d80de0c"
       }
     }
   }
