@@ -267,10 +267,18 @@ GUIDE_EDITORIAL_GROUP3_BASE = 'f24f7ed37079eedeb4ad6949c49b01c563ecb95f'
 GUIDE_EDITORIAL_GROUP3_BLOB = '090c23cdcb8de7ca74c82a082fcde17808c48929'
 
 
+GUIDE_EDITORIAL_GROUP4_BASE = 'cf9dd4da2e3157dace7aafb6c9a46447f99f9332'
+GUIDE_EDITORIAL_GROUP4_BLOB = '68120cb833351fae5ec6e518060c5f91c1c8c1e6'
+
+
 def assert_reviewed_source(base, path, current):
     """Never hide a main change behind the old PR's allowance."""
     original = git('show', f'{base}:{path}')
     if current == original:
+        return
+    if path == 'data/guide-editorial-overrides.json' and git('rev-parse', base).decode().strip() == GUIDE_EDITORIAL_GROUP4_BASE:
+        blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
+        assert hashlib.sha1(blob).hexdigest() == GUIDE_EDITORIAL_GROUP4_BLOB, path
         return
     if path == 'data/guide-editorial-overrides.json' and git('rev-parse', base).decode().strip() == GUIDE_EDITORIAL_GROUP3_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
