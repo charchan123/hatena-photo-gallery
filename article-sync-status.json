@@ -10,7 +10,7 @@
   "classification_changes": 0,
   "possible_url_changes": 0,
   "url_changes": 0,
-  "last_success_at": "2026-12-08T14:22:46.920275+00:00",
+  "last_success_at": "2026-12-08T15:13:38.069450+00:00",
   "classification_review_count": 486,
   "fetch_error": null,
   "id_compatibility_error": null,
@@ -60,7 +60,7 @@
     "pending": 0,
     "states": {},
     "history_persisted": true,
-    "history_head": "0e66b789563647c76de0b09ee4be237a8ad9ba1b5abb691df560b05241482cba"
+    "history_head": "a2e08980f3fa1ece7751cc9281b2aee880a39ebecb0fc656474b3b5511b67e9a"
   },
   "retirement": {
     "migration_id": "hatena-draft-photo-retirement-2026-10-12",
