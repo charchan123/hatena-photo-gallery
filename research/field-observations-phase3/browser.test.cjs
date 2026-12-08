@@ -49,6 +49,7 @@ async function checkWidth(browser,edition,width) {
     await page.keyboard.press("Enter");
     await loc('#map [data-area="22130"]').evaluate(el=>el.click?.() || el.dispatchEvent(new MouseEvent("click")));
     assert.equal(await loc("#region").inputValue(),"22130");
+    if (width===390 || width===1280) await shot("map");
   }
   await loc("#tab-trend").click();
   await loc("#trend-week").fill("1");
@@ -168,6 +169,21 @@ async function checkDiary() {
     await loc("#import").setInputFiles({name:"changed.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(changed))});
     await waitStatus("取り込めませんでした");
     assert.equal(await page.evaluate(async()=>(await read()).length),backupData.appendLog.length);
+    await loc("#gps-on").check();
+    await loc("#gps-mode").selectOption("ok");
+    await at(120);
+    await loc("#start").click();
+    await page.waitForFunction(() => document.getElementById("gps-result").textContent.includes("取得成功"));
+    assert.equal(await page.evaluate(()=>[...mockEndpoints.values()][0].start.latitude),null);
+    const storage = await page.evaluate(()=>JSON.stringify({...localStorage}));
+    assert.doesNotMatch(storage,/latitude|longitude|accuracyM|private_only|gps/i);
+    await at(110);
+    await page.waitForFunction(()=>document.getElementById("clock-status").textContent.includes("変更"));
+    for (const width of [320,1280]) {
+      await page.setViewportSize({width,height:900});
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if (width===1280) await page.screenshot({path:path.join(shots,"personal-1280-stopwatch.jpg"),quality:86});
+    }
     assert.deepEqual(errors,[]);
   } finally {
     await context.close();

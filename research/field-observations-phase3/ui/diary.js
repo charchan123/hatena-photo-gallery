@@ -28,6 +28,7 @@ let active = null;
 let timerPersisted = true;
 let editing = null;
 let pending = false;
+const actionsInProgress = new Set();
 let gpsGeneration = 0;
 const mockEndpoints = new Map();
 let clockSample;
@@ -89,7 +90,7 @@ function drawClock() {
   get("start").disabled = Boolean(active || editing || pending);
   get("stop").disabled = !running || pending;
   get("discard").hidden = !active;
-  get("save-visit").disabled = Boolean(running);
+  get("save-visit").disabled = Boolean(running) || actionsInProgress.has(get("save-visit"));
   const message = (active?.clockSuspect ? "端末時計の変更が疑われます。日時を確認してください。" :
     running ? "探索中です。画面を離れても、開始時刻から計算します。" :
     active ? "計時を終了しました。観察内容を確認して保存できます。" : "計時を開始できます。") +
@@ -359,12 +360,13 @@ function clockFields(createdAt) {
   return {...common,startedAt,endedAt,seconds,method,precision:"second"};
 }
 async function action(button,work) {
-  if (button.disabled) return;
+  if (button.disabled || actionsInProgress.has(button)) return;
+  actionsInProgress.add(button);
   button.disabled = true;
   tell("");
   try { await work(); }
   catch { tell("保存内容を確認できませんでした。履歴の整合性とブラウザの保存設定を確認してください。"); }
-  finally { button.disabled = false; drawClock(); }
+  finally { actionsInProgress.delete(button); button.disabled = false; drawClock(); }
 }
 form.addEventListener("submit", event => {
   event.preventDefault();

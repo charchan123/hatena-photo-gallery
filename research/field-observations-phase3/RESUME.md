@@ -20,8 +20,18 @@ git show 2cf2d8889a8f160bd62a022e2556938be1379ac2:portal-data.json > "$private/p
 git fetch origin e0107af899f76e0c0a4bd7898879c2f8ea48a9ae
 cd research/field-observations-phase3
 python collect.py "$private"
-# 日次再解析は第2次の公開済み取得手順を使う
-python "$private/research/field-observations-phase2/weather_inputs.py" "$private"
+# 既存の気象取得関数を使い、同じERA5リクエストを再現
+python - "$private" <<'PYWEATHER'
+from pathlib import Path
+from sys import argv
+from collect import setup
+
+private = Path(argv[1])
+setup(private)
+from weather import jobs, record
+for name, query in jobs("archive", "2024-09-01", "2026-11-30", "first"):
+    record(private, name, query)
+PYWEATHER
 python analyze.py "$private" --published e0107af899f76e0c0a4bd7898879c2f8ea48a9ae
 python -m unittest discover -v
 python build_preview.py "$private/review"
@@ -29,3 +39,9 @@ node browser.test.cjs "$private/review" "$private/screenshots"
 ```
 
 ブラウザ検証はPlaywrightとChromium。必要なら環境変数 `PLAYWRIGHT_MODULE`・`CHROMIUM_PATH` でパスを指定。最終版のGitHub ActionsはDraftのチェックを参照します。取得条件の違い、応答の更新、独立資料を利用するときは、新しい集計として識別し過去の数値を上書きしないでください。
+
+## 確認済みのテスト
+
+- 第3次Pythonの6件、第2次の5件、Ver.3.1保護の3件とモデル・お気に入りの10件。
+- 図鑑・編集承認・公開データ・Best ShotのPython 99件、ブログ埋め込み・写真拡大・高さ同期のJavaScript 59件。
+- 新規Chromiumで公開例・個人用の各320/390/768/1280px。オフライン、地図、スライダー、カレンダー、未撮影・☆、ブラウザ終了と再起動の計時復元、日時修正、日付跨ぎ、日誌バックアップ、GPSの成功・拒否・失敗・削除、位置出力の遮断を確認。
