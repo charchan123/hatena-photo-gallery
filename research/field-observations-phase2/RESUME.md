@@ -2,13 +2,13 @@
 
 基準mainは cf9dd4da2e3157dace7aafb6c9a46447f99f9332、観察の固定gh-pagesは 2cf2d8889a8f160bd62a022e2556938be1379ac2、比較コードは #207 d34b446d49305c7204a92dcbcbd806fa581d4ec6。#205と第1次フォルダは未変更。
 
-本フォルダを含むcheckoutで、リポジトリ外にアクセス制御した作業フォルダを準備。Python 3.10以上。標本・観察の明細をコミットせず、個別の確認表は手元だけで使用してください。
+図鑑の事前分布はコードが第1次の固定mainのデータファイルをGitから取得します。本フォルダを含むcheckoutで、リポジトリ外にアクセス制御した作業フォルダを準備。Python 3.10以上。標本・観察の明細をコミットせず、個別の確認表は手元だけで使用してください。
 
 ```sh
 cache="$HOME/kinoko-field-phase2-private"
 umask 077
 mkdir -p "$cache"
-git fetch origin refs/pull/207/head
+git fetch origin refs/pull/207/head cf9dd4da2e3157dace7aafb6c9a46447f99f9332
 git archive d34b446d49305c7204a92dcbcbd806fa581d4ec6 research/field-weather-phase1 | tar -x -C "$cache"
 git fetch origin 2cf2d8889a8f160bd62a022e2556938be1379ac2
 git show 2cf2d8889a8f160bd62a022e2556938be1379ac2:portal-data.json > "$cache/portal.json"

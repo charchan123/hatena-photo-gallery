@@ -8,6 +8,9 @@ from math import exp
 from pathlib import Path
 import re
 from statistics import fmean, median
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
 from external import HOLD, load_inventory, save
 from phase1_import import ROOT,load
@@ -40,7 +43,16 @@ def season_words(text):
 
 
 def guide(portal, phase1, target):
-    views=phase1.guide_information(portal,ROOT)
+    # Keep the literature prior constant when production editorial text changes.
+    sys.path.insert(0,str(ROOT))
+    with TemporaryDirectory(prefix="field2-guide-") as private:
+        directory=Path(private)
+        (directory/"data").mkdir()
+        for name in ("taxonomy-display-ja.json","guide-editorial-overrides.json"):
+            path=f"data/{name}"
+            raw=subprocess.check_output(["git","show",f"{phase1.MAIN}:{path}"],cwd=ROOT)
+            (directory/path).write_bytes(raw)
+        views=phase1.guide_information(portal,directory)
     months={}
     gaps=[]
     for subject in portal["subjects"]:
@@ -290,8 +302,6 @@ def compare(portal,phase,cache,events,external,months):
                 proxy=.25
             elif event.region.startswith("fuji") and prior.region.startswith("fuji"):
                 proxy=.12
-            elif area and prior.region=="shizuoka_pref" and event.region=="shizuoka_pref":
-                proxy=.18
             if proxy:
                 broader[prior.species]+=proxy*together(event.day,prior.day)
         b=Counter(a)
