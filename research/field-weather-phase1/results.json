@@ -1,0 +1,250 @@
+{
+  "main": "cf9dd4da2e3157dace7aafb6c9a46447f99f9332",
+  "gh_pages": "2cf2d8889a8f160bd62a022e2556938be1379ac2",
+  "observations": {
+    "photos": 938,
+    "distinct_observation_ids": 938,
+    "photo_subject_labels": 314,
+    "master_entries": 141,
+    "guide_expansion_entries": 20,
+    "sources": 419,
+    "linked_articles": 91,
+    "identification": {
+      "legacy_review": 395,
+      "confirmed_named_mushroom": 491,
+      "confirmed_mushroom_identity_uncertain": 12,
+      "legacy_undetected": 31,
+      "manual_review_name_conflict": 6,
+      "confirmed_mushroom_candidate_name": 3
+    },
+    "date_quality": {
+      "date_present": 908,
+      "title_date_present": 833,
+      "compared": 805,
+      "date_mismatch": 99,
+      "headline_only": 28,
+      "region_mapped": 643,
+      "identified_master_linked": 477,
+      "eligible_dated_photos": 463,
+      "date_agreed_photos": 362
+    },
+    "capture_sources": {
+      "exif": 908
+    },
+    "species_day_dated": 231,
+    "species_day_article_dated": 234
+  },
+  "verified_events": 173,
+  "verified_days_with_photos": 49,
+  "verified_species": 69,
+  "verified_calendar_years": 3,
+  "species_count_bins": {
+    "1–2": 43,
+    "3–9": 26,
+    "10+": 0
+  },
+  "multi_year_species": 28,
+  "years": {
+    "2024": "<10",
+    "2025": "80–89",
+    "2026": "80–89"
+  },
+  "months": {
+    "1": "<10",
+    "2": "<10",
+    "3": "<10",
+    "4": "10–19",
+    "5": "<10",
+    "6": "10–19",
+    "7": "20–29",
+    "8": "10–19",
+    "9": "50–59",
+    "10": "30–39",
+    "11": "<10",
+    "12": "<10"
+  },
+  "iso_weeks": {
+    "1": "<10",
+    "2": "<10",
+    "3": "<10",
+    "4": "<10",
+    "5": "<10",
+    "6": "<10",
+    "7": "<10",
+    "8": "<10",
+    "9": "<10",
+    "10": "<10",
+    "11": "<10",
+    "12": "<10",
+    "13": "<10",
+    "14": "10–19",
+    "15": "<10",
+    "16": "<10",
+    "17": "<10",
+    "18": "<10",
+    "19": "<10",
+    "20": "<10",
+    "21": "<10",
+    "22": "<10",
+    "23": "<10",
+    "24": "<10",
+    "25": "<10",
+    "26": "<10",
+    "27": "10–19",
+    "28": "<10",
+    "29": "<10",
+    "30": "<10",
+    "31": "<10",
+    "32": "<10",
+    "33": "<10",
+    "34": "<10",
+    "35": "<10",
+    "36": "<10",
+    "37": "20–29",
+    "38": "20–29",
+    "39": "<10",
+    "40": "10–19",
+    "41": "10–19",
+    "42": "<10",
+    "43": "<10",
+    "44": "<10",
+    "45": "<10",
+    "46": "<10",
+    "47": "<10",
+    "48": "<10",
+    "49": "<10",
+    "50": "<10",
+    "51": "<10",
+    "52": "<10",
+    "53": "<10"
+  },
+  "broad_regions": {
+    "fuji_shizuoka": "<10",
+    "fuji_yamanashi": "40–49",
+    "shizuoka_pref": "70–79",
+    "unknown": "40–49",
+    "yamanashi_pref": "<10"
+  },
+  "joined_public": {
+    "events": 77,
+    "city_days": 25,
+    "species": 32,
+    "guilds": {
+      "ectomycorrhizal": "40–49",
+      "saprotrophic_unspecified": "<10",
+      "wood_decay": "<10"
+    },
+    "all_city_days": {
+      "n": 25,
+      "mean_7": {
+        "n": 25,
+        "median": 23.81,
+        "middle_range": [
+          21.54,
+          27.5
+        ]
+      },
+      "rain_7": {
+        "n": 25,
+        "median": 58.2,
+        "middle_range": [
+          27.3,
+          109.4
+        ]
+      },
+      "rain_14": {
+        "n": 25,
+        "median": 120.0,
+        "middle_range": [
+          78.5,
+          219.6
+        ]
+      },
+      "rain_30": {
+        "n": 25,
+        "median": 230.7,
+        "middle_range": [
+          184.6,
+          381.4
+        ]
+      },
+      "days_since_5mm": {
+        "n": 25,
+        "median": 2,
+        "middle_range": [
+          1,
+          5
+        ]
+      }
+    }
+  },
+  "guide_availability": {
+    "cohort_species": 69,
+    "ecology": 43,
+    "season": 69,
+    "habitat": 69
+  },
+  "comparison_2025": {
+    "available_weather_events": 31,
+    "evaluated_events": 0,
+    "evaluated_days": 0,
+    "training_events": 0,
+    "median_candidate_count": null,
+    "season": null,
+    "weather": null
+  },
+  "comparison_2026": {
+    "available_weather_events": 46,
+    "evaluated_events": 38,
+    "evaluated_days": 8,
+    "training_events": 31,
+    "median_candidate_count": 12.0,
+    "season": {
+      "known": 16,
+      "top_5": 7,
+      "top_10": 15,
+      "top_5_fraction": 0.1842,
+      "top_10_fraction": 0.3947,
+      "mrr": 0.1085
+    },
+    "weather": {
+      "known": 16,
+      "top_5": 8,
+      "top_10": 15,
+      "top_5_fraction": 0.2105,
+      "top_10_fraction": 0.3947,
+      "mrr": 0.1072
+    },
+    "top_5_difference_day_bootstrap_95_descriptive": [
+      0.0,
+      0.0909
+    ]
+  },
+  "sensitivity_2026_30d": {
+    "available_weather_events": 46,
+    "evaluated_events": 38,
+    "evaluated_days": 8,
+    "training_events": 31,
+    "median_candidate_count": 12.0,
+    "season": {
+      "known": 16,
+      "top_5": 7,
+      "top_10": 15,
+      "top_5_fraction": 0.1842,
+      "top_10_fraction": 0.3947,
+      "mrr": 0.1085
+    },
+    "weather": {
+      "known": 16,
+      "top_5": 8,
+      "top_10": 15,
+      "top_5_fraction": 0.2105,
+      "top_10_fraction": 0.3947,
+      "mrr": 0.1072
+    },
+    "top_5_difference_day_bootstrap_95_descriptive": [
+      0.0,
+      0.0909
+    ]
+  }
+}

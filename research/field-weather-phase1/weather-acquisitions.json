@@ -1,0 +1,382 @@
+{
+  "timezone": "Asia/Tokyo",
+  "era5": {
+    "hamamatsu": {
+      "from": "2024-09-01",
+      "to": "2026-11-30",
+      "days": 821,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      }
+    },
+    "kakegawa": {
+      "from": "2024-09-01",
+      "to": "2026-11-30",
+      "days": 821,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      }
+    },
+    "shizuoka": {
+      "from": "2024-09-01",
+      "to": "2026-11-30",
+      "days": 821,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      }
+    },
+    "kofu": {
+      "from": "2024-09-01",
+      "to": "2026-11-30",
+      "days": 821,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      }
+    }
+  },
+  "gfs_seamless": {
+    "hamamatsu": {
+      "from": "2026-12-08",
+      "to": "2026-12-21",
+      "days": 14,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      },
+      "overlap_days": 14,
+      "changed_daily_values": 0,
+      "provider_issue_time": null
+    },
+    "kakegawa": {
+      "from": "2026-12-08",
+      "to": "2026-12-21",
+      "days": 14,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      },
+      "overlap_days": 14,
+      "changed_daily_values": 0,
+      "provider_issue_time": null
+    },
+    "shizuoka": {
+      "from": "2026-12-08",
+      "to": "2026-12-21",
+      "days": 14,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      },
+      "overlap_days": 14,
+      "changed_daily_values": 0,
+      "provider_issue_time": null
+    },
+    "kofu": {
+      "from": "2026-12-08",
+      "to": "2026-12-21",
+      "days": 14,
+      "nulls": {
+        "temperature_2m_mean": 0,
+        "temperature_2m_max": 0,
+        "temperature_2m_min": 0,
+        "precipitation_sum": 0
+      },
+      "overlap_days": 14,
+      "changed_daily_values": 0,
+      "provider_issue_time": null
+    }
+  },
+  "jma_week": {
+    "shizuoka": {
+      "issued": "2026-12-08T17:00:00+09:00",
+      "from": "2026-12-09",
+      "to": "2026-12-15",
+      "days": 7,
+      "same_issue_and_values": true,
+      "public_precip_field": "probability_only"
+    },
+    "yamanashi": {
+      "issued": "2026-12-08T17:00:00+09:00",
+      "from": "2026-12-09",
+      "to": "2026-12-15",
+      "days": 7,
+      "same_issue_and_values": true,
+      "public_precip_field": "probability_only"
+    }
+  },
+  "jma_station_september_2025_vs_1991_2020": {
+    "hamamatsu": {
+      "valid_paired_days": 30,
+      "station_mean_normal_diff_c": 2.26,
+      "station_rain_mm": 266.5,
+      "normal_rain_mm": 242.3,
+      "era5_mean_minus_station_c": -0.48,
+      "era5_rain_mm_same_days": 237.3
+    },
+    "shizuoka": {
+      "valid_paired_days": 30,
+      "station_mean_normal_diff_c": 2.5,
+      "station_rain_mm": 407.0,
+      "normal_rain_mm": 283.7,
+      "era5_mean_minus_station_c": -1.86,
+      "era5_rain_mm_same_days": 228.3
+    },
+    "kofu": {
+      "valid_paired_days": 29,
+      "station_mean_normal_diff_c": 2.55,
+      "station_rain_mm": 169.0,
+      "normal_rain_mm": 171.6,
+      "era5_mean_minus_station_c": -5.62,
+      "era5_rain_mm_same_days": 183.3
+    }
+  },
+  "forecast_archives": {
+    "historical": {
+      "from_jst": "2025-09-01T00:00",
+      "to_jst": "2025-09-03T23:00",
+      "hours": 72,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 0
+      }
+    },
+    "previous": {
+      "from_jst": "2025-09-01T00:00",
+      "to_jst": "2025-09-03T23:00",
+      "hours": 72,
+      "nulls": {
+        "temperature_2m_previous_day1": 0,
+        "precipitation_previous_day1": 0
+      }
+    },
+    "single": {
+      "from_jst": "2025-09-01T09:00",
+      "to_jst": "2025-09-08T08:00",
+      "hours": 168,
+      "nulls": {
+        "temperature_2m": 0,
+        "precipitation": 1
+      }
+    }
+  },
+  "acquisitions": [
+    {
+      "name": "archive_hamamatsu",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=era5&start_date=2024-09-01&end_date=2026-11-30",
+      "retrieved_at": "2026-12-08T22:45:50+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:50 GMT",
+      "last_modified": null,
+      "sha256": "50f158a0b2fa5dfae1276b11936f42e17c0233e5bba761c3e0266568f8dd22c7"
+    },
+    {
+      "name": "archive_kakegawa",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.77&longitude=138.01&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=era5&start_date=2024-09-01&end_date=2026-11-30",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "fdc750b5fb7a8b8c14f85dd5772db4f5037db821cd0e18517c1fca6c7a4dbac5"
+    },
+    {
+      "name": "archive_shizuoka",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.98&longitude=138.38&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=era5&start_date=2024-09-01&end_date=2026-11-30",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "5779cbe75ace5b362667994a2e648df5593bcf3166f1943dab8369eb9ef1855b"
+    },
+    {
+      "name": "archive_kofu",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=35.66&longitude=138.57&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=era5&start_date=2024-09-01&end_date=2026-11-30",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "04131e5ec9b540b00196fae5fa83b943920f0eac31233266c894afadfd5a9e4e"
+    },
+    {
+      "name": "forecast_hamamatsu_first",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "14f0415c2f967840f39775566f2546a44d15622693931ea84a9914fa2639fd06"
+    },
+    {
+      "name": "forecast_hamamatsu_second",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "5747bbfd37e1d3475ee9b95b809cdbc93a0c3f550d06fbfb678dd66a8739883b"
+    },
+    {
+      "name": "forecast_kakegawa_first",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.77&longitude=138.01&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "a79a5b8b63b5cac02fa49ee61230379cef325767052862af81297f86a7bfb925"
+    },
+    {
+      "name": "forecast_kakegawa_second",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.77&longitude=138.01&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "4d45608347ba4b235754e756cdeaf9eb690275429982cf917b5af85ce785c15c"
+    },
+    {
+      "name": "forecast_shizuoka_first",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.98&longitude=138.38&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "757c859dba7b7e932312cb17ec0d3427cfd637ce17e7ee10d37eff4e76584c51"
+    },
+    {
+      "name": "forecast_shizuoka_second",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=34.98&longitude=138.38&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "06f191939e948800a71ecf270ba85a6bb6cfef85039e1ca35e8aa0f19b2a78ba"
+    },
+    {
+      "name": "forecast_kofu_first",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=35.66&longitude=138.57&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "6b458999c209aac841bccb42e926ccb9ca88d64e28fadf4b7760db34d807f299"
+    },
+    {
+      "name": "forecast_kofu_second",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=35.66&longitude=138.57&timezone=Asia%2FTokyo&elevation=nan&daily=temperature_2m_mean%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_sum&models=gfs_seamless&forecast_days=14",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "0887c7ca884e837b7458779a2f03eb86f3aed323e3b2f62adf4efd1b1bd62f27"
+    },
+    {
+      "name": "jma_week_shizuoka_first",
+      "url": "https://www.jma.go.jp/bosai/forecast/data/forecast/220000.json",
+      "retrieved_at": "2026-12-08T22:45:50+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": "Tue, 08 Dec 2026 07:40:34 GMT",
+      "sha256": "9dc8339f2daa03db10bd3cb6a466cdfb3b79e26302ccc8e14a5a7aab4d8e9715"
+    },
+    {
+      "name": "jma_week_shizuoka_second",
+      "url": "https://www.jma.go.jp/bosai/forecast/data/forecast/220000.json",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:33 GMT",
+      "last_modified": "Tue, 08 Dec 2026 07:40:34 GMT",
+      "sha256": "9dc8339f2daa03db10bd3cb6a466cdfb3b79e26302ccc8e14a5a7aab4d8e9715"
+    },
+    {
+      "name": "jma_week_yamanashi_first",
+      "url": "https://www.jma.go.jp/bosai/forecast/data/forecast/190000.json",
+      "retrieved_at": "2026-12-08T22:45:50+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": "Tue, 08 Dec 2026 07:40:34 GMT",
+      "sha256": "4af5d6897af2253b394f00d14a2a836e04d36e3bc17980faabf949e2196dc752"
+    },
+    {
+      "name": "jma_week_yamanashi_second",
+      "url": "https://www.jma.go.jp/bosai/forecast/data/forecast/190000.json",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:33 GMT",
+      "last_modified": "Tue, 08 Dec 2026 07:40:34 GMT",
+      "sha256": "4af5d6897af2253b394f00d14a2a836e04d36e3bc17980faabf949e2196dc752"
+    },
+    {
+      "name": "jma_daily_hamamatsu",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=50&block_no=47654&year=2025&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:45:50+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:43:22 GMT",
+      "last_modified": null,
+      "sha256": "3fb5ba4635188390d164eebe755e550e65b46b93ba581257e3757385c775f418"
+    },
+    {
+      "name": "jma_normal_hamamatsu",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=50&block_no=47654&year=&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "ff874b9bfa1ebac9e53e69d4dac53e03da6375977ade7c33ffbc35afe44a56c6"
+    },
+    {
+      "name": "jma_daily_shizuoka",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=50&block_no=47656&year=2025&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:45:50+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:44:51 GMT",
+      "last_modified": null,
+      "sha256": "cd867b1f43c54d7bd03b07a0270da35ec9b85e920c962b46317e61d90b799a3c"
+    },
+    {
+      "name": "jma_normal_shizuoka",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=50&block_no=47656&year=&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "be7810cebbb9a0e3834582e10dbec2882dab99b892c40f3a5525a52b0cead6b7"
+    },
+    {
+      "name": "jma_daily_kofu",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php?prec_no=49&block_no=47638&year=2025&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:45:55+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:44:55 GMT",
+      "last_modified": null,
+      "sha256": "42d0801692adcd874f9ea450040e2d896f2b700ee0acc5326da490a6dc50b8dc"
+    },
+    {
+      "name": "jma_normal_kofu",
+      "url": "https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_d.php?prec_no=49&block_no=47638&year=&month=9&day=&view=",
+      "retrieved_at": "2026-12-08T22:48:32+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:48:32 GMT",
+      "last_modified": null,
+      "sha256": "32435c298511a2d4ed2e5bbf42942453e258f173ed618ff1b050141806ff5a1d"
+    },
+    {
+      "name": "historical_trial",
+      "url": "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&start_date=2025-09-01&end_date=2025-09-03&models=gfs_seamless&hourly=temperature_2m%2Cprecipitation",
+      "retrieved_at": "2026-12-08T22:45:49+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:49 GMT",
+      "last_modified": null,
+      "sha256": "874508dc496586cdc1ab1112ebc43ccd8ed7d6aac386491e3350e1b98c91b67b"
+    },
+    {
+      "name": "previous_trial",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&start_date=2025-09-01&end_date=2025-09-03&models=gfs_seamless&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1",
+      "retrieved_at": "2026-12-08T22:45:51+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:51 GMT",
+      "last_modified": null,
+      "sha256": "fd9612bbbe793369ce0d8f82c2222fd47c4e4015e12d973a2f4b0813082673d9"
+    },
+    {
+      "name": "single_trial",
+      "url": "https://single-runs-api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&models=ecmwf_ifs&run=2025-09-01T00%3A00&hourly=temperature_2m%2Cprecipitation",
+      "retrieved_at": "2026-12-08T22:45:49+09:00",
+      "http_date": "Tue, 08 Dec 2026 13:45:49 GMT",
+      "last_modified": null,
+      "sha256": "adfa2e535ed6c8a0f62f8fb2631a1f7d7d38302f414d36220cec35f56f343e92"
+    }
+  ]
+}

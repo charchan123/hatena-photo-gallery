@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "data_origin": "synthetic_fixture",
+  "generated_at": "2000-01-03T08:00:00+09:00",
+  "knowledge_cutoff": "2000-01-03T08:00:00+09:00",
+  "observation_snapshot": "fixture-only",
+  "weather_snapshot": null,
+  "engine_version": "seasonal-ranking-demo",
+  "period": {"start_jst": "2000-01-03", "end_jst": "2000-01-09", "area": "fixture-region"},
+  "state": "seasonal_reference",
+  "weather_issue_time": null,
+  "weather_valid_until": null,
+  "reason_codes": ["forecast_unavailable"],
+  "candidates": [{"species_id": "fixture-species", "rank": 1, "reason_codes": ["historical_season_matches"]}],
+  "annual_observation_summary": []
+}
