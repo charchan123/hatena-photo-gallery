@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 194,
+  "base_draft_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "previous_checkpoint_sha": "9cb937bcca18c621cc66af2b5e21ebb5fef2fabd",
+  "resume": {
+    "completed": "公開台帳5種に高標高地標本・東アジアの系統比較・ネオタイプを追補。",
+    "next": "ネオタイプの公開参照配列を国内登録標本に照合。標本の再同定までは表示保留。"
+  },
+  "sources": {
+    "vandeputte-lactifluus-thesis-2012": {
+      "url": "https://backoffice.biblio.ugent.be/download/4337107/8632676",
+      "title": "Van de Putte, Taxonomy and phylogeny of Lactifluus volemus sensu lato, Ghent University doctoral thesis, chapter 2",
+      "access": "primary_fulltext"
+    },
+    "amanita-phalloideae-neotype-2022": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9138314/",
+      "title": "Alvarado et al. (2022) Amanita Section Phalloideae Species in the Mediterranean Basin: Destroying Angels Reviewed. J. Fungi 8:501",
+      "access": "primary_fulltext",
+      "doi": "10.3390/jof8050501"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ウスタケ",
+      "scientific_source_name": "Turbinellus floccosus",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林では、標高1,468 mのカラマツ・ダケカンバ・ウラジロモミ林の地上で単生していた標本があります。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.58, No.90, HYNK25472",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林では2025年9月10日に採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.58, No.90, HYNK25472",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "公開の Gomphus floccosus に対応する組合せ名。既存の中央アルプス記録に追加します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "usutake",
+      "published_scientific_name": "Gomphus floccosus",
+      "applies_to_revision_sha256": "8a774f365fbf2c8e0af194cb2c225da537302e20e653c478349c410bbafa24d2",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "d8b261f144aa9f936d5685918743d12fef8b4889723a11173ad33478f0205617"
+    },
+    {
+      "gallery_name": "タマゴタケ",
+      "scientific_source_name": "Amanita caesareoides",
+      "fields": {
+        "reference_vouchers": {
+          "value": "西駒演習林の標高1,670 mのダケカンバ・シラビソ林で、A. caesareoides の標本が2025年7月に採集され、ITS配列も登録されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.49, No.3, HYNK25131/LC912426",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "公開学名 A. hemibapha の範囲を確認するための東アジアの参照標本。現在の写真の来歴には適用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tamagotake",
+      "published_scientific_name": "Amanita hemibapha",
+      "applies_to_revision_sha256": "b8504081cdd7a24c942bd18a039796ced80416b9d796ef6cf65bd46d3e426611",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "4994f3889e676b06c994e023f20062e25c57559e9ca01596b5ac9c8f08243a25"
+    },
+    {
+      "gallery_name": "カキシメジ",
+      "scientific_source_name": "Tricholoma kakishimeji",
+      "fields": {
+        "reference_vouchers": {
+          "value": "西駒演習林の標高1,451 mのミズナラ林で、T. kakishimeji が2025年10月に地上で群生していた記録があります。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.55, No.64, HYNK25643/LC912559",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "公開学名 T. ustale と異なる分類名の証拠標本。ミズナラとの菌根や掲載写真との同一種性は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kakisimeji",
+      "published_scientific_name": "Tricholoma ustale",
+      "applies_to_revision_sha256": "9a1e36531b78577dff41345e5f80e853a627b39d0156713dcf41eed9451f27d5",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "6ba35935b78d379db75927569bfeec007437a1879b040d23296aefddf676a20b"
+    },
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactifluus volemus sensu lato",
+      "fields": {
+        "taxonomy_note": {
+          "value": "日本産3型の既報配列を北タイ産材料と比較した研究では、日本の普通型とビロード型に対応するタイ産材料が見つからず、赤色型の一部系統との対応も支持が低い結果でした。",
+          "source_ids": [
+            "vandeputte-lactifluus-thesis-2012"
+          ],
+          "source_location": "第2章 p.41, Conspecificity with Japanese and Chinese L. volemus sensu lato",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "lsu_comparison"
+        }
+      },
+      "scope_notes": "日本の比較はLSUに限定され、著者は該当系統樹を掲載していません。公開名義を狭義種へ変更する根拠としては保留。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "applies_to_revision_sha256": "9c35f5224adc1f6624c1ec8b3a117c7cce5de6193b5f623052b5faea7337efb4",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "1081664a414e7b943c573a0be6da194847acb4f58c40ffe5bc287c1e7df06bc9"
+    },
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "fields": {
+        "taxonomy_note": {
+          "value": "A. virosa のネオタイプはスウェーデンのトウヒ林で採集された標本です。原著の形態図と標本番号を、西駒演習林や富士山の国内資料を再検討する際の照合先にできます。",
+          "source_ids": [
+            "amanita-phalloideae-neotype-2022"
+          ],
+          "source_location": "§3.2, No.6, Figs. 2D・4D・8, LIP 0402243, MBT 10005510",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "name_bearing_type"
+        }
+      },
+      "scope_notes": "この行ではネオタイプの指定と形態原著を確認しました。日本産標本との直接配列比較と写真への適用は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "b94f6791a74319362a73ac48d3e8276d1c1170f3a912f93a24f7674e5e95649c",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "f1c816b9e747541a6175966e65ed221d349210ac5ef4241f5038b8802eb6a3dc"
+    }
+  ]
+}

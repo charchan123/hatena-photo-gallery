@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "env-odaigahara-calostoma": {
+      "url": "https://kinki.env.go.jp/nature/odaigahara/fieldguide/fungi/fungi_15.html",
+      "title": "環境省 大台ヶ原フィールドガイド クチベニタケ",
+      "access": "institution_secondary"
+    },
+    "hirosaki-dictyophora-duplicata": {
+      "url": "https://www.shirakami-database.jp/mushroom/?p=323",
+      "title": "弘前大学白神自然環境研究センター 白神山地きのこ情報 マクキヌガサタケ",
+      "access": "institution_secondary"
+    },
+    "sapporo-dictyophora-duplicata": {
+      "url": "https://s-kinokonokai.sakura.ne.jp/kinoko/common/makukinugasatake.htm",
+      "title": "札幌近郊のきのこ マクキヌガサタケ、菌網の比較",
+      "access": "specialist_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "クチベニタケ",
+      "scientific_source_name": "Calostoma japonicum",
+      "fields": {
+        "features": {
+          "value": "頭部は小さな卵形で、頂部に朱色で縁どられた星形の開口部があります。",
+          "source_ids": [
+            "env-odaigahara-calostoma"
+          ],
+          "source_location": "環境省・大台ヶ原フィールドガイド、クチベニタケの形態説明",
+          "evidence_status": "institution_secondary"
+        }
+      },
+      "scope_notes": "環境省の地域ガイドの形態解説です。西駒演習林や妙高市の標本に関する別資料と併用できます。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kutibenitake",
+      "published_scientific_name": "Calostoma japonicum",
+      "applies_to_revision_sha256": "5a32eecfba5352da2c7b27888ab496b9c7977e2197e4fa872bfecc23d75e7ba3",
+      "previous_field_revisions": {
+        "features": null
+      },
+      "revision_sha256": "6add98f53a6f9a9b0d9152b231af8aa4262ca0a6375128336abf38d371689b89"
+    },
+    {
+      "gallery_name": "マクキヌガサタケ",
+      "scientific_source_name": "Dictyophora duplicata",
+      "fields": {
+        "features": {
+          "value": "幼菌は白っぽい卵形で、成熟すると裂けて柄が伸びます。白っぽい網は傘の裏から柄の途中まで垂れ、縁はぎざぎざしています。",
+          "source_ids": [
+            "hirosaki-dictyophora-duplicata"
+          ],
+          "source_location": "形などの特徴、菌蕾と成熟時の解説",
+          "evidence_status": "institution_secondary"
+        },
+        "habitat": {
+          "value": "弘前大学の白神山地資料では、針葉樹林や広葉樹林の地上に発生すると記載されています。",
+          "source_ids": [
+            "hirosaki-dictyophora-duplicata"
+          ],
+          "source_location": "発生環境・詳細欄",
+          "evidence_status": "institution_secondary"
+        },
+        "similarity": {
+          "value": "類似するキヌガサタケとの比較では、網の太さ、網目の形、柄のどこまで垂れるかが挙げられています。",
+          "source_ids": [
+            "sapporo-dictyophora-duplicata"
+          ],
+          "source_location": "菌網の比較記述",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "両資料とも Dictyophora duplicata を参照します。よく似た外国産の網を持つ種への転用は避けます。",
+      "status": "display_candidate",
+      "mushroom_master_id": "makukinugasatake",
+      "applies_to_revision_sha256": "dbaab8addecfc57f3330ea9a544e493cc68e9f55d06a8b6d9ce789fa9575f08e",
+      "previous_field_revisions": {
+        "features": null,
+        "habitat": null,
+        "similarity": null
+      },
+      "revision_sha256": "b2f0ae44e840570a97f45a02c01f1f55c7ccabbc3d849c2bc8bcd090e05790dc"
+    },
+    {
+      "gallery_name": "ヒロメノトガリアミガサタケ",
+      "scientific_source_name": "Morchella nipponensis",
+      "fields": {
+        "feature_detail": {
+          "value": "原記載では、柄の基部が傷や成長に伴って橙赤色を帯びることがあると記載されています。",
+          "source_ids": [
+            "mycoscience-nipponensis"
+          ],
+          "source_location": "Taxonomy の識別記載、Fig. 3",
+          "evidence_status": "primary_fulltext"
+        },
+        "season": {
+          "value": "栃木県の標高約1,025 mでは、5月下旬に採集された正基準標本があります。",
+          "source_ids": [
+            "mycoscience-nipponensis"
+          ],
+          "source_location": "Taxonomy、Type、LIP 0902163（2021年5月26日）",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_type_collection_month"
+        }
+      },
+      "scope_notes": "既存の傘と柄の形態候補に追記する根拠です。5月は原記載の栃木の標本の採集月です。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hiromenotogariamigasatake",
+      "published_scientific_name": "Morchella nipponensis",
+      "applies_to_revision_sha256": "821592d2de7163a5c8495ecbd0906e99faeadc27165b327053a3afd7d3b62e60",
+      "previous_field_revisions": {
+        "feature_detail": null,
+        "season": null
+      },
+      "revision_sha256": "ad519324cb8d04a0394e9daa2e0ed6c3ede67ea8711909459b25ff17064cafcd"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-03",
+  "round": 6,
+  "draft_pr": 194,
+  "base_draft_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "previous_checkpoint_sha": "5faf35306ec130d37a9c4a0a01ea8fe69b7a6bb8",
+  "resume": {
+    "done": "旧目録と新目録で2標本の番号・日付を確認し、千葉の再同定比較資料と現行の分類形質を分離。",
+    "next": "CBM-FB 1712・3197・45202・45212の原ラベル、断面・背毛計測、ITSの登録有無を収蔵資料で照合する。"
+  },
+  "sources": {
+    "fukiharu-chiba-basidiomycota-inventory": {
+      "url": "https://www.chiba-muse.or.jp/NATURAL/cms/wp-content/uploads/2024/01/journalsp_02-07fukiharu.pdf",
+      "title": "吹春俊光ほか『千葉県菌類誌 (I) 大型担子菌類相』",
+      "access": "primary_fulltext"
+    },
+    "wu-auricularia-2021": {
+      "url": "https://www.mdpi.com/2309-608X/7/11/933",
+      "title": "Wu et al. (2021), Global Diversity and Updated Phylogeny of Auricularia, J. Fungi 7:933",
+      "access": "primary_fulltext",
+      "doi": "10.3390/jof7110933"
+    },
+    "insdc-chiba-cornea-430171": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/LC373500.1",
+      "title": "INSDC LC373500.1, Auricularia cornea, MAFF 430171",
+      "access": "sequence_archive"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia polytricha sensu Japanese records; A. cornea",
+      "status": "scope_hold",
+      "resolution": "B",
+      "scope_notes": "WuらはA. polytrichaを命名上A. nigricansの異名と整理しています。東アジアの旧A. polytricha名義にはA. corneaの誤用例があります。CBM-FB 1712、3197、45202、45212の照合番号は分類研究の材料表にもLC373500.1の台帳にもありません。同じ千葉県の産地だけでは材料を対応させられず、房総の標本と写真は保留です。",
+      "fields": {
+        "reference_vouchers": {
+          "value": "千葉県の古い目録の風土記資料CBM-FB 1712・3197は房総のむら目録と標本番号・月日が一致します。白水らの分類研究では別に千葉県産A. corneaとしてMAFF 430171と2件のNBRC標本を示しています。",
+          "source_ids": [
+            "fukiharu-chiba-basidiomycota-inventory",
+            "fukiharu-boso-fungi-2022",
+            "auricularia-japan-2018",
+            "insdc-chiba-cornea-430171"
+          ],
+          "source_location": "旧目録 p.126 No.4、房総のむら p.45 No.294、白水らTable 1 p.9、LC373500.1 FEATURES。千葉の材料はMAFF 430171／FMC 734／LC373500、NBRC H-13293／RD 014070／LC373464、NBRC H-13308／RD 014094／LC373468。",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_vouchers_and_reidentified_comparators"
+        },
+        "similarity": {
+          "value": "A. corneaは新鮮な子実体の色に幅があり、分類研究では断面の髄層や背毛を確認しています。近縁種に見えるA. nigricansも髄層があり、背毛の長さは記載範囲が重なるため、写真の色や毛羽立ちだけでの確定は困難です。",
+          "source_ids": [
+            "wu-auricularia-2021",
+            "auricularia-japan-2018"
+          ],
+          "source_location": "Wu et al. §3.2 A. cornea／A. nigricans、Figs 1, 2, 16, 29。A. cornea背毛180–425 μm、A. nigricans 300–600 μm。白水ら Table 1、Figs 2I, 2J, 7。",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "overlapping_morphology_and_phylogeny"
+        }
+      },
+      "previous_field_revisions": {
+        "reference_vouchers": null,
+        "similarity": null
+      },
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "applies_to_revision_sha256": "48d7c1f09f858dcd7effda0051d97bc15457e80ec7bd6c8fd32275731d9d0524",
+      "revision_sha256": "e1a67418bb375ccc836177c94251bab96c93a0cdd437885a805ed0ea4a2fe0a4"
+    }
+  ]
+}

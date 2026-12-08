@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "kmc47-japanese-boletes": {
+      "url": "https://kmc-jp.net/wp-content/uploads/2025/02/47%E5%8F%B7.pdf",
+      "title": "関西菌類談話会会報 No.47（2023）アミアシイグチ属・アカジコウ",
+      "access": "専門会報の本文"
+    },
+    "aomori-lepista-incident-1995": {
+      "url": "https://www.jstage.jst.go.jp/article/jjom/36/3/36_jjom.H06-103/_pdf",
+      "title": "日本菌学会会報36(3) ウスムラサキシメジによる中毒報告",
+      "access": "事例報告と形態記載の本文"
+    },
+    "gunma06-fungal-inventory": {
+      "url": "https://www.gmnh.pref.gunma.jp/wp-content/uploads/report06_01.pdf",
+      "title": "群馬県立自然史博物館 調査報告06 菌類目録",
+      "access": "調査報告本文・標本番号"
+    },
+    "tns-f-42421": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/42421",
+      "title": "国立科学博物館 TNS-F-42421 マクキヌガサタケ",
+      "access": "標本台帳"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アカジコウ",
+      "scientific_source_name": "Boletus speciosus",
+      "fields": {
+        "taxonomy_note": {
+          "value": "関西菌類談話会の技術報告では、日本のアカジコウに米国産 B. speciosus の学名が適用されてきた経緯を整理し、調べた材料は別系統の可能性があるとしています。",
+          "source_ids": [
+            "kmc47-japanese-boletes"
+          ],
+          "source_location": "No.47、アミアシイグチ属の節「アカジコウ」",
+          "evidence_status": "specialist_report",
+          "evidence_kind": "taxonomic_comparison"
+        }
+      },
+      "scope_notes": "報告は命名の確定を示しません。山口県 p.88 の旧名義採集記録を含め、現行の狭義種への対応を確認します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "akajikou",
+      "published_scientific_name": "Boletus speciosus",
+      "revision_sha256": "f4e854f8f4d0277409e41c1686f91a95e77ac991e0fbbbc1af62f51ebc3063f1"
+    },
+    {
+      "gallery_name": "ウスムラサキシメジ",
+      "scientific_source_name": "Lepista graveolens",
+      "fields": {
+        "features": {
+          "value": "青森県産標本では、はじめ淡紫色の傘がしだいに白っぽくなり、細い淡紫色のひだが密に並びます。成熟につれて柄の内側が中空となった例も報告されています。",
+          "source_ids": [
+            "aomori-lepista-incident-1995"
+          ],
+          "source_location": "日本菌学会会報36(3)、形態記載・Fig.3–5・考察",
+          "evidence_status": "full_text"
+        },
+        "similarity": {
+          "value": "比較で扱われたのは、傘の退色、ひだの密度、胞子表面などです。色だけで近縁のムラサキシメジ類を区別することは難しい場合があります。",
+          "source_ids": [
+            "aomori-lepista-incident-1995"
+          ],
+          "source_location": "考察の近縁種比較",
+          "evidence_status": "full_text"
+        }
+      },
+      "scope_notes": "報告された青森県産標本に基づく原稿候補です。中毒事例と掲載写真の同定は別途審査します。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "中毒事例",
+          "source_ids": [
+            "aomori-lepista-incident-1995"
+          ],
+          "source_location": "本文の経過・形態同定・摘要",
+          "note": "青森県の1994年の事例を同論文が形態で同定した記録。写真および他地域の発生に一般化しません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "mushroom_master_id": "usumurasakishimeji",
+      "published_scientific_name": null,
+      "revision_sha256": "cd9f8e8eac771e880e051a69289c04a3f007eb7dbc1f8e92a22d30b46caf71ed"
+    },
+    {
+      "gallery_name": "キホウキタケ",
+      "scientific_source_name": "Ramaria flava",
+      "fields": {
+        "habitat_evidence": {
+          "value": "博物館調査報告にはキホウキタケ名義で、広葉樹林の地上からの採集例があります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "No.153、標本 FF1003772",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "habitat_observation"
+        },
+        "season_evidence": {
+          "value": "同報告の標本は9月採集です。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "No.153、2013-09-19、FF1003772",
+          "evidence_status": "regional_checklist"
+        }
+      },
+      "scope_notes": "広義名と現行分類の対応は未確認です。生育環境と時期はこの標本名義に限定します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kihoukitake",
+      "published_scientific_name": "Ramaria flava",
+      "revision_sha256": "780c92e1220bb95bd978d4fc4fd4bf317320d48535ad3b7934db7a5bce2eab85"
+    },
+    {
+      "gallery_name": "コタマゴテングタケ",
+      "scientific_source_name": "Amanita citrina var. citrina",
+      "fields": {
+        "season_evidence": {
+          "value": "山口県の A. citrina 名義の採集・確認記録には、5月、7〜11月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.48 コタマゴテングタケ種別行",
+          "evidence_status": "regional_checklist"
+        }
+      },
+      "scope_notes": "種名義の記録です。掲載の変種名、国内の近縁種と標本を照合してから発生期や生態を採用します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kotamagotengutake",
+      "published_scientific_name": "Amanita citrina var.citrina",
+      "revision_sha256": "204197ebd4ae74be98da9f758ca15cfabe5dd77ee6ca7bc91bdeb536b24d7fe9"
+    },
+    {
+      "gallery_name": "マクキヌガサタケ",
+      "scientific_source_name": "Dictyophora duplicata",
+      "fields": {
+        "season": {
+          "value": "国立科学博物館には、北海道で9月に採集された標本があります。",
+          "source_ids": [
+            "tns-f-42421"
+          ],
+          "source_location": "標本 TNS-F-42421、採集年月日と都道府県",
+          "evidence_status": "collection_catalog"
+        }
+      },
+      "scope_notes": "同じ掲載学名をもつ個別標本の採集月です。基質は台帳から確認できません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "makukinugasatake",
+      "published_scientific_name": null,
+      "revision_sha256": "dbaab8addecfc57f3330ea9a544e493cc68e9f55d06a8b6d9ce789fa9575f08e"
+    }
+  ]
+}
