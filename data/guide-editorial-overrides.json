@@ -192,6 +192,18 @@
           "sources": [
             "taylor-fungal-isotopes-2003"
           ]
+        },
+        "資料に記載された発生時期": {
+          "expected": {
+            "label": "資料に記載された発生時期",
+            "value": "秋",
+            "note": null
+          },
+          "value": "秋に発生します。ただし、中央アルプスでは7月下旬にも採集された記録があり、夏にも見られることがあります。",
+          "sources": [
+            "research-ishikawa-hoteisimeji",
+            "shinshu-nishikoma-fungi-2025"
+          ]
         }
       },
       "additional_sources": [
@@ -206,12 +218,18 @@
           "organization": "New Phytologist",
           "title": "Taylor et al.（2003）Species level patterns in 13C and 15N abundance of ectomycorrhizal and saprotrophic fungal sporocarps",
           "url": "https://doi.org/10.1046/j.1469-8137.2003.00838.x"
+        },
+        {
+          "source_id": "shinshu-nishikoma-fungi-2025",
+          "organization": "信州大学",
+          "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+          "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group4-20261208",
-        "revision_sha256": "61e5a3e79e13b2b15e121e9e218d8e8a88163e3e7db648ba447c65d57bdcfcc0"
+        "record": "guide-editorial-group5-20261208",
+        "revision_sha256": "d14dede48ee50cc4d8add4737992f3b34aec7d20ede78de708fe43a47381b257"
       }
     },
     "kaentake": {
@@ -294,6 +312,18 @@
             "research-ishikawa-kaninotume",
             "kahaku-linderia-49339"
           ]
+        },
+        "資料に記載された発生時期": {
+          "expected": {
+            "label": "資料に記載された発生時期",
+            "value": "秋",
+            "note": null
+          },
+          "value": "秋に発生します。ただし、山口県では12月にも採集・確認された記録があり、冬にも見られることがあります。",
+          "sources": [
+            "research-ishikawa-kaninotume",
+            "yamaguchi-fungi"
+          ]
         }
       },
       "additional_sources": [
@@ -302,12 +332,18 @@
           "organization": "国立科学博物館",
           "title": "筑波実験植物園きのこ図鑑 カニノツメ TNS-F-49339",
           "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j08&id=1305&p=1"
+        },
+        {
+          "source_id": "yamaguchi-fungi",
+          "organization": "豊田ホタルの里ミュージアム",
+          "title": "川口泰史（2016）山口県産きのこ類の採集・確認目録 p.100",
+          "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16861.pdf"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group2-20261206",
-        "revision_sha256": "adccf759586064660c435a6c2ba8380b227891691c4b23392fb20785eff3f2af"
+        "record": "guide-editorial-group5-20261208",
+        "revision_sha256": "ecd666155923d1c458923a4c9ca1603c53d36e7661dd36e6a03c97acbe759d8d"
       }
     },
     "kutibenitake": {
@@ -325,6 +361,18 @@
             "research-ishikawa-kutibenitake",
             "yamaguchi-fungi"
           ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "林内切通し、裸地、路傍",
+            "note": null
+          },
+          "value": "林内の切り通しや裸地、道端などに発生します。中央アルプスでは、ミズナラ林やミズナラとカラマツが混じる林の地上で採集された記録もあります。",
+          "sources": [
+            "research-ishikawa-kutibenitake",
+            "taxonomy-display-calostoma"
+          ]
         }
       },
       "additional_sources": [
@@ -337,8 +385,8 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group3-20261207",
-        "revision_sha256": "5750ba66afea0510b3062ee7761c11677ada5a8ee8d603ce1893be5b21d8adca"
+        "record": "guide-editorial-group5-20261208",
+        "revision_sha256": "79a19bd0eafbfb97a38f247048f6932fbbdc19b96da42254790219357909090e"
       }
     },
     "makukinugasatake": {
@@ -355,6 +403,17 @@
           "sources": [
             "tuno-dictyophora-1998"
           ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "白い中空の柄が伸び、傘の裏から網目のある幕が柄の途中まで垂れます。",
+            "note": null
+          },
+          "value": "幼いときは白っぽい卵形で、成長すると外皮が裂けて白い中空の柄が伸びます。傘の裏から網目のある幕が柄の途中まで垂れ、幕の縁はぎざぎざしています。",
+          "sources": [
+            "guide-expansion-makukinugasatake"
+          ]
         }
       },
       "additional_sources": [
@@ -367,8 +426,8 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group3-20261207",
-        "revision_sha256": "e6f0148972a1363916d080614c3e59c62b2ab1e524d0c296eb64946d98d04b08"
+        "record": "guide-editorial-group5-20261208",
+        "revision_sha256": "f32daeca0fb97a3aeb258d9d3f9d26fc7782038cf1fbe6375d3017e9d87af45b"
       }
     },
     "hiratake": {
@@ -524,6 +583,29 @@
         "status": "approved",
         "record": "guide-editorial-group4-20261208",
         "revision_sha256": "19b1b86447475ff05add0269134e95db70cb338d78c6417389724aec48b4aec1"
+      }
+    },
+    "hiromenotogariamigasatake": {
+      "scientific_name": "Morchella nipponensis",
+      "expected_identity_sha256": "1052046245e464de176bd8652bf4adeef916b8c9b0b2701a18a8b3ebc68c15e8",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "細長く尖った傘を持ち、主要な網目が比較的少なく、黄色系の傘を示すアミガサタケ属の種。",
+            "note": null
+          },
+          "value": "細長く尖った黄色系の傘を持ち、主な網目が比較的少ないキノコです。柄の根元は、傷がついたり成長したりすると橙赤色を帯びることがあります。",
+          "sources": [
+            "mycoscience-myc590"
+          ]
+        }
+      },
+      "additional_sources": [],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group5-20261208",
+        "revision_sha256": "b127cc7c3672afb8336e2ef985ca2f5bd7c4398b8df17d14ceecd90f52b9f9dd"
       }
     }
   }
