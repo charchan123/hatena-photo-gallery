@@ -1,0 +1,24 @@
+{
+  "species": [
+    {"id":"enokitake","name":"エノキタケ","tone":"amber","form":"cluster","months":[1,2,11,12],"guide":true,"photographed":true,"habitat":"樹木の周辺","disclosure":["identity","season","habitat","guide","photographed"]},
+    {"id":"shiitake","name":"シイタケ","tone":"chestnut","form":"round","months":[3,4,5,10,11,12],"guide":true,"photographed":true,"habitat":"林内","disclosure":["identity","season","habitat","guide","photographed"]},
+    {"id":"hiratake","name":"ヒラタケ","tone":"slate","form":"shelf","months":[1,2,3,10,11,12],"guide":true,"photographed":true,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"tutiguri","name":"ツチグリ","tone":"ochre","form":"star","months":[1,2,7,8,9],"guide":true,"photographed":true,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"kikurage","name":"キクラゲ","tone":"plum","form":"ear","months":[4,5,6,7,8],"guide":true,"photographed":true,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"hokoritake","name":"ホコリタケ","tone":"linen","form":"puff","months":[6,7,8,9,10],"guide":true,"photographed":true,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"demo-new","name":"未掲載の模擬種A","months":[1,7,10,11,12],"guide":false,"photographed":false,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"demo-literature","name":"未掲載の模擬種B","months":[1,6,7,8,11,12],"guide":false,"photographed":false,"disclosure":["identity","season","guide","photographed"]},
+    {"id":"demo-review","name":"未審査の模擬種","months":[8,9,10,11,12],"guide":false,"photographed":false,"disclosure":[]}
+  ],
+  "national": {
+    "normal":["enokitake","shiitake","hiratake","kikurage","hokoritake"],
+    "external":["tutiguri","kikurage","demo-new"],
+    "literature":["demo-literature"]
+  },
+  "personal": {
+    "normal":{"22130":["enokitake","shiitake","hiratake","kikurage"],"22213":["shiitake","hiratake","hokoritake"],"22207":["enokitake","shiitake","tutiguri","hokoritake"],"22100":["shiitake","hiratake","kikurage"],"19201":["shiitake","tutiguri","kikurage"],"19202":["enokitake","tutiguri","hokoritake"],"19212":["hiratake","kikurage","hokoritake"],"19":["tutiguri","hokoritake"],"22":["enokitake","shiitake"]},
+    "external":{"22":["tutiguri","kikurage","demo-new"],"19":["hiratake","demo-new","demo-review"],"22130":["tutiguri","demo-new"],"19201":["hiratake","demo-new"]},
+    "literature":["demo-literature"],
+    "audit_marker":"FAKE-PRIVATE-MUNICIPAL-FIXTURE"
+  }
+}

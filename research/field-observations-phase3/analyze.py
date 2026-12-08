@@ -194,7 +194,7 @@ def main():
                     if day.year == 2025 and province in {"shizuoka", "yamanashi"})
     external.save(cache / "phase3-public.json", {
         "fixed_portal_sha256": PORTAL_SHA, "latest_portal_for_guide_review": args.published,
-        "integration_source": subprocess.check_output(["git", "rev-parse", "refs/snapshots/r3-main"], cwd=ROOT, text=True).strip(),
+        "editorial_base_for_guide_review": "9fba12dcd2781edcb0c5b9655b6fef9726b69f87",
         "external_primary": summarize(raw, rows, copies, primary, phase2),
         "external_guide": summarize(raw, rows, copies, guide, phase2),
         "external_unlisted": summarize(raw, rows, copies, set(UNLISTED), phase2),

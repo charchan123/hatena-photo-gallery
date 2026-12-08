@@ -5,3 +5,27 @@
 ローカル作業ツリー、Gitの到達可能・不能な既存ツリー、リモートの関連ブランチ、保存成果物を照合。第3次のソース・取得キャッシュ・スクリーンショット・ZIPの実体は未回収。途中報告の7,217件、静岡21件、山梨153件、主評価35/38、図鑑未掲載17/18種は再照合対象。第1・2次のコード・固定データ参照とVer.3.1を復元し、欠けた第3次部分から再開する。
 
 精密位置、個別標本・観察・日誌、気象結合表はブランチに載せない。チェックポイントはPRを開かない専用ブランチ。既存ワークフローのpush対象は本番main。
+
+## 再実行
+
+Python 3.10以上。キャッシュをGitツリーの外に作成し、前回の取得キャッシュが残っていれば再利用します。標本キャッシュと観察ファイルは個別データを含むため配布しません。許可された非公開環境の再利用を前提とします。
+
+```sh
+umask 077
+private="$(mktemp -d)"
+git fetch origin refs/pull/207/head refs/pull/209/head 2cf2d8889a8f160bd62a022e2556938be1379ac2 cf9dd4da2e3157dace7aafb6c9a46447f99f9332
+git archive d34b446d49305c7204a92dcbcbd806fa581d4ec6 research/field-weather-phase1 | tar -x -C "$private"
+git archive 519063890eaa6789e8dd075337b8331653a902b8 research/field-observations-phase2 | tar -x -C "$private"
+git show 2cf2d8889a8f160bd62a022e2556938be1379ac2:portal-data.json > "$private/portal.json"
+git fetch origin e0107af899f76e0c0a4bd7898879c2f8ea48a9ae
+cd research/field-observations-phase3
+python collect.py "$private"
+# 日次再解析は第2次の公開済み取得手順を使う
+python "$private/research/field-observations-phase2/weather_inputs.py" "$private"
+python analyze.py "$private" --published e0107af899f76e0c0a4bd7898879c2f8ea48a9ae
+python -m unittest discover -v
+python build_preview.py "$private/review"
+node browser.test.cjs "$private/review" "$private/screenshots"
+```
+
+ブラウザ検証はPlaywrightとChromium。必要なら環境変数 `PLAYWRIGHT_MODULE`・`CHROMIUM_PATH` でパスを指定。最終版のGitHub ActionsはDraftのチェックを参照します。取得条件の違い、応答の更新、独立資料を利用するときは、新しい集計として識別し過去の数値を上書きしないでください。

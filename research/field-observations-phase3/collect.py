@@ -9,12 +9,12 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import re
 import secrets
 import sys
-import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -184,7 +184,7 @@ def main():
                 obj = task.result()
                 external.save(folder / (futures[task] + ".json"), {
                     "query_at_utc": datetime.now(timezone.utc).isoformat(), **obj})
-            except (OSError, ValueError, KeyError) as exc:
+            except (OSError, ValueError, KeyError, IncompleteRead) as exc:
                 print("provider query failed", type(exc).__name__, flush=True)
                 errors += 1
             if idx % 15 == 0 or idx == len(todo):
