@@ -16,6 +16,18 @@
             "research-ishikawa-tamacyoreitake",
             "tottori-tu13749"
           ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘中央はやや窪み鱗片を密布する。下面は垂生する管孔で、柄は中実。地中に菌核を作る。",
+            "note": null
+          },
+          "value": "傘の中央は少しくぼみ、表面には鱗片が密に並びます。傘の裏には柄に沿って下がる管孔があり、柄は中が詰まっています。地上に生えるものでは、地下に直径10～20cmほどの球状の菌核をつくることがあります。",
+          "sources": [
+            "research-ishikawa-tamacyoreitake",
+            "ehime-rdb-tuberaster"
+          ]
         }
       },
       "additional_sources": [
@@ -24,12 +36,18 @@
           "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
           "title": "菌株・採集情報 TUFC 13749／TUMH 63527",
           "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=13749"
+        },
+        {
+          "source_id": "ehime-rdb-tuberaster",
+          "organization": "愛媛県",
+          "title": "愛媛県レッドデータブック2014 タマチョレイタケ",
+          "url": "https://www.pref.ehime.jp/reddatabook2014/detail/13_07_012980_3.html"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group1-20261206",
-        "revision_sha256": "6259be022153ad10dd9f599324de0ab76dd6c805855f2215016eacfbc872ec5c"
+        "record": "guide-editorial-group10-20261209",
+        "revision_sha256": "622cf66927c57ed8284c2bb230e422985dced828b66e5239eb0ecf35a6659095"
       }
     },
     "hatinosutake": {
@@ -1047,6 +1065,18 @@
             "ishikawa-urabenigasa",
             "kpm-iryuda-pluteus-028"
           ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "広葉樹の朽木",
+            "note": null
+          },
+          "value": "広葉樹の朽ち木に発生します。神奈川県の調査では、広葉樹林の倒木に、間隔をあけて生えたり、まとまって生えたりすることが報告されています。",
+          "sources": [
+            "ishikawa-urabenigasa",
+            "kpm-iryuda-pluteus-028"
+          ]
         }
       },
       "additional_sources": [
@@ -1059,8 +1089,86 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group9-20261208",
-        "revision_sha256": "9f90f888c3fadfe0b9501ce053163ea7759de31e176dd0f827a828846d820e6b"
+        "record": "guide-editorial-group10-20261209",
+        "revision_sha256": "60cd68c2234415e52ba9384f4fe7ad1ebadc19b08684e97fc935741eca8f27ab"
+      }
+    },
+    "kiiroiguti": {
+      "scientific_name": "Pulveroboletus ravenelii",
+      "expected_identity_sha256": "dcf76c6252b00440f7806eaf73e8513b62aa65bac90c81485feece6d1277d299",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "針葉樹林や広葉樹林に発生します。",
+            "note": null
+          },
+          "value": "針葉樹林や広葉樹林に発生します。北海道では、トドマツの下の地上で採集された標本もあります。",
+          "sources": [
+            "guide-expansion-kiiroiguti",
+            "tns-f-65272"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "tns-f-65272",
+          "organization": "国立科学博物館",
+          "title": "キイロイグチ TNS-F-65272 標本台帳",
+          "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=65272"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group10-20261209",
+        "revision_sha256": "77e0892f7c6289847992497b9f52d7508af89a0e9c1fd5156a8958853a753927"
+      }
+    },
+    "noutake": {
+      "scientific_name": "Calvatia craniiformis",
+      "expected_identity_sha256": "e2c7072a35fbb0f61eb0a14d95d2089ee607df6d5bbd941c61f29459b8f922ba",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "頭部に微細な粒が密布し不規則なしわができ、内部は白色から黄褐色へ変化する。",
+            "note": null
+          },
+          "value": "頭部には細かな粒が密に並び、不規則なしわができます。内部は初め白く、しだいに黄褐色になります。成熟すると外皮が破れて剥がれ、中の胞子が風で散っていきます。",
+          "sources": [
+            "ishikawa-noutake",
+            "research-ffpri-kinoko064"
+          ]
+        }
+      },
+      "additional_sources": [],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group10-20261209",
+        "revision_sha256": "214821aac95da45fb08311980142edaf4a76da2127f57ac84d27b7c884c4041f"
+      }
+    },
+    "nigakuritake": {
+      "scientific_name": "Hypholoma fasciculare",
+      "expected_identity_sha256": "4baced0a53c1a76dfc078c88a2dc9bea2cc8cd92b0efa496e4f1e0c85d0cd6a2",
+      "fields": {
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "腐生菌",
+            "note": "白色腐朽を起こす菌として報告されています。"
+          },
+          "value": "腐生菌。ニガクリタケによって腐朽が進んだ木材を調べた研究では、多くの細菌が共存していることが確認されています。",
+          "sources": [
+            "taxonomy-display-isme-nigakuritake"
+          ]
+        }
+      },
+      "additional_sources": [],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group10-20261209",
+        "revision_sha256": "52a403ebb65b511cff70e0c9e83a454235e254c3af8d60968c4a895f9e626c8d"
       }
     }
   }
