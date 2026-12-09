@@ -556,6 +556,18 @@
             "taxonomy-display-yamada",
             "endo-deliciosi-roots-2020"
           ]
+        },
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は漏斗状、不規則な環紋有。傘の下面はヒダ、直生～やや垂生、密。柄は中空、浅い窪み有。",
+            "note": null
+          },
+          "value": "傘は漏斗形になり、不規則な環紋があります。ひだは密に並び、柄に沿ってやや下がることがあります。柄の中は空洞で、表面に浅いくぼみがあります。京都府の資料では、ひだに傷をつけると橙色から赤色の乳液が出て、その色は変わらないとされています。",
+          "sources": [
+            "research-ishikawa-akamomitake",
+            "taxonomy-display-kyoto-rdb-laeticolorus"
+          ]
         }
       },
       "additional_sources": [
@@ -568,8 +580,8 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group3-20261207",
-        "revision_sha256": "54d281ccceb08b535150bf740ac34543271af0590537d563b9309fe5e2d4a7e8"
+        "record": "guide-editorial-group11-20261209",
+        "revision_sha256": "ebd859fbfb2ebbd79f8984ee1f4a86ea31cadbe64e4b85b1ef3c3e2455490165"
       }
     },
     "hatutake": {
@@ -1169,6 +1181,137 @@
         "status": "approved",
         "record": "guide-editorial-group10-20261209",
         "revision_sha256": "52a403ebb65b511cff70e0c9e83a454235e254c3af8d60968c4a895f9e626c8d"
+      }
+    },
+    "kikurage": {
+      "scientific_name": "Auricularia heimuer F. Wu, B.K. Cui & Y.C. Dai",
+      "expected_identity_sha256": "92791571d081da8abbff910c5e38dbd9d66aaf3febdec8c15b1e83ef332348df",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "広葉樹の倒木・枯枝",
+            "note": null
+          },
+          "value": "広葉樹の倒木や枯れ枝に発生します。国内の分類研究では、ハウチワカエデの枯れ木やブナの倒木から、掲載学名のキクラゲが確認されています。",
+          "sources": [
+            "ishikawa-kikurage",
+            "shirozu-auricularia-2018"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "shirozu-auricularia-2018",
+          "organization": "日本菌学会",
+          "title": "白水ほか（2018）日本菌学会会報59 pp.7–20 p.12",
+          "url": "https://agriknowledge.affrc.go.jp/RN/2030922601.pdf#page=7"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group11-20261209",
+        "revision_sha256": "b3e210ea79c04ec9a405afcb29af06154d7575f430f501b84f8b956c81685045"
+      }
+    },
+    "ooshirokarakasatake": {
+      "scientific_name": "Chlorophyllum molybdites",
+      "expected_identity_sha256": "f13ebb356763f21fcd4d6eb2c18fee15c1827989f9fb997e6a93c659019e6813",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "有機質の多い林地、草地",
+            "note": null
+          },
+          "value": "有機質の多い林内や草地に発生します。大阪市立自然史博物館の資料では、近畿地方では1980年代以降に急速に広がり、夏には芝生や空き地の草むらでも見られるとされています。",
+          "sources": [
+            "research-ishikawa-oosirokarakasatake",
+            "omnh-chlorophyllum-10560"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "omnh-chlorophyllum-10560",
+          "organization": "大阪市立自然史博物館",
+          "title": "オオシロカラカサタケ",
+          "url": "https://dom.ocm.osaka/database/omnh/10560"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group11-20261209",
+        "revision_sha256": "29774b5b94d3618eec74be2ce4f31979f0286ad984b2fdc3e150fc1c5359353e"
+      }
+    },
+    "usuhiratake": {
+      "scientific_name": "Pleurotus pulmonarius",
+      "expected_identity_sha256": "56bf2a5a04414c3e82213bbce09c0e8d401c8d08410ec051909fd75670be7cce",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "広葉樹枯木、落枝",
+            "note": null
+          },
+          "value": "広葉樹の枯れ木や落ち枝、倒木などに発生します。まとまって生えることも、単独で生えることもあります。",
+          "sources": [
+            "research-ishikawa-usuhiratake",
+            "mie-inoue-pulmonarius-2024"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "mie-inoue-pulmonarius-2024",
+          "organization": "三重県林業研究所",
+          "title": "井上伸（2024）ウスヒラタケの省力生産技術の開発 p.13",
+          "url": "https://www.pref.mie.lg.jp/common/content/001127756.pdf"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group11-20261209",
+        "revision_sha256": "19b72b2428fa4706402d7a56dacc6fd2b3cde465dda97aa3fd812b46a764f1a3"
+      }
+    },
+    "aorouji": {
+      "scientific_name": "Albatrellus caeruleoporus",
+      "expected_identity_sha256": "c9028df0528f6a6df2db90d8a4527a1fa38f2234e6ca6604d615251cd5cfc3f9",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は円形から不正形で波打ち、下面は管孔。柄は中実でやや側生する。",
+            "note": null
+          },
+          "value": "傘は円形に近い不規則な形で、波打つことがあります。傘の裏には管孔があり、柄は中が詰まっていて、傘の中心からずれた位置につきます。三重県の資料では、傘は青緑色や空色で、成長すると色があせて灰褐色になるとされています。",
+          "sources": [
+            "ishikawa-aorouji",
+            "mie-rdb-caeruleoporus-2025",
+            "shizuoka-rdb-caeruleoporus-2020"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "mie-rdb-caeruleoporus-2025",
+          "organization": "三重県",
+          "title": "三重県レッドデータブック2025 アオロウジ p.873",
+          "url": "https://www.pref.mie.lg.jp/common/content/001247290.pdf#page=11"
+        },
+        {
+          "source_id": "shizuoka-rdb-caeruleoporus-2020",
+          "organization": "静岡県",
+          "title": "静岡県レッドデータブック2020 アオロウジ p.415",
+          "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/017/686/2-2_fungi02_rdbshiz2020pla.pdf#page=23"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group11-20261209",
+        "revision_sha256": "159cd2c7a8714400342d971437d36efdc92b646ebb22a3c9ce7538515652a3dc"
       }
     }
   }
