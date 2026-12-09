@@ -569,6 +569,18 @@
             "taxonomy-display-yamada",
             "endo-deliciosi-roots-2020"
           ]
+        },
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "マツ林",
+            "note": null
+          },
+          "value": "マツ林に発生します。京都府の2002年版レッドデータブックでは、庭園のアカマツやクロマツ林でも発生するとされています。",
+          "sources": [
+            "research-ishikawa-hatutake",
+            "kyoto-rdb2002-hatsudake"
+          ]
         }
       },
       "additional_sources": [
@@ -577,12 +589,18 @@
           "organization": "Mycoscience",
           "title": "Endo et al.（2020）Characterization of Japanese Lactarius section deliciosi ectomycorrhizae",
           "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+        },
+        {
+          "source_id": "kyoto-rdb2002-hatsudake",
+          "organization": "京都府",
+          "title": "京都府レッドデータブック2002 ハツタケ",
+          "url": "https://www.pref.kyoto.jp/kankyo/rdb2002/bio/db/fun0047.html"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group4-20261208",
-        "revision_sha256": "59de7f8e39367cc016b804724cfc351bb736a23df6d7c973214fc635a1297757"
+        "record": "guide-editorial-group9-20261208",
+        "revision_sha256": "3addfac84f259b31dc4264f725d469924811bde06a43cdf999097063a5d11522"
       }
     },
     "shiitake": {
@@ -871,6 +889,18 @@
             "research-ishikawa-hatakesimeji",
             "ffpri-hatake-manual"
           ]
+        },
+        "生態": {
+          "expected": {
+            "label": "生態",
+            "value": "腐生菌",
+            "note": "九州大学のハタケシメジの記載。"
+          },
+          "value": "腐生菌。森林総合研究所の資料では、地中の腐植や木材などを分解して生活するとされています。",
+          "sources": [
+            "taxonomy-display-kyushu-hatake",
+            "research-ffpri-kinoko001"
+          ]
         }
       },
       "additional_sources": [
@@ -889,8 +919,8 @@
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group8-20261208",
-        "revision_sha256": "f37d3ee52cbb370325caf2e6718f700c124ac14cdf5d30b32800b8ceeb9f6cd9"
+        "record": "guide-editorial-group9-20261208",
+        "revision_sha256": "fdc7042334cb1b61b34611805a1163fe680aeb34544b2c365ac6d50c3f97eab1"
       }
     },
     "amigasatake": {
@@ -937,6 +967,18 @@
           "sources": [
             "madhosingh-1962-micaceus"
           ]
+        },
+        "資料に記載された発生時期": {
+          "expected": {
+            "label": "資料に記載された発生時期",
+            "value": "夏～秋",
+            "note": null
+          },
+          "value": "夏から秋に発生します。ただし、長野県では5月にもキララタケと暫定的に同定された標本が3件採集されています。",
+          "sources": [
+            "research-ishikawa-kiraratake",
+            "yatsugatake-micaceus-2024"
+          ]
         }
       },
       "additional_sources": [
@@ -945,12 +987,80 @@
           "organization": "Canadian Plant Disease Survey",
           "title": "Madhosingh (1962), Canadian Plant Disease Survey 42 pp.155–158, Table 1",
           "url": "https://phytopath.ca/wp-content/uploads/cpds-archive/vol42/CPDS_Vol_42_No_3_1962.pdf#page=59"
+        },
+        {
+          "source_id": "yatsugatake-micaceus-2024",
+          "organization": "八ヶ岳総合博物館",
+          "title": "紀要第33号 菌類資料No.16 キララタケ",
+          "url": "https://www.city.chino.lg.jp/uploaded/attachment/39035.pdf#page=7"
         }
       ],
       "approval": {
         "status": "approved",
-        "record": "guide-editorial-group8-20261208",
-        "revision_sha256": "f2ae5e619df146847d411c62afbd33f289eb332e335b8ca4756e582712d917ce"
+        "record": "guide-editorial-group9-20261208",
+        "revision_sha256": "752f34ef2512c0bd306d2715c10ede64c7ba2a4c372402259b06ec3cece1cfc7"
+      }
+    },
+    "syougenji": {
+      "scientific_name": "Cortinarius caperatus",
+      "expected_identity_sha256": "c8eb6a69fedd499fe9b390fe738827a370e31120c32b81db44e4eeafb1f3f5a1",
+      "fields": {
+        "生育環境": {
+          "expected": {
+            "label": "生育環境",
+            "value": "針・広葉樹林",
+            "note": null
+          },
+          "value": "針葉樹林や広葉樹林に発生します。京都府の資料では、主にアカマツ林に見られ、腐植の少ない里山にも発生するとされています。",
+          "sources": [
+            "research-ishikawa-syougenji",
+            "kyoto-rdb-caperatus"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "kyoto-rdb-caperatus",
+          "organization": "京都府",
+          "title": "京都府レッドデータブック2015 ショウゲンジ",
+          "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0044.html"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group9-20261208",
+        "revision_sha256": "dbe7b83b367bd10cf74a3913ae071bab8d6127e1657f4de2b314127af7e70c4f"
+      }
+    },
+    "urabenigasa": {
+      "scientific_name": "Pluteus atricapillus",
+      "expected_identity_sha256": "02c35cbc01e569c20d237dc7d1d57e6b70d9a85c203e1d622d832601cc1aea9f",
+      "fields": {
+        "特徴": {
+          "expected": {
+            "label": "特徴",
+            "value": "傘は微細な鱗片で覆われ、ヒダは離生・密で白色から肉色となる。柄は中実。",
+            "note": null
+          },
+          "value": "傘は細かな鱗片で覆われ、ひだは柄から離れて密に並び、白色から肉色になります。柄は中が詰まっています。神奈川県の標本では、傘の中央部に細かな鱗片があり、その周辺には放射状の繊維模様が見られました。",
+          "sources": [
+            "ishikawa-urabenigasa",
+            "kpm-iryuda-pluteus-028"
+          ]
+        }
+      },
+      "additional_sources": [
+        {
+          "source_id": "kpm-iryuda-pluteus-028",
+          "organization": "神奈川県立生命の星・地球博物館",
+          "title": "入生田菌類誌資料第1巻 No.028 ウラベニガサ pp.66–67",
+          "url": "https://nh.kanagawa-museum.jp/assets/icp/contents/1673154636136/simple/MycotaIryuda01_All_20110330web.pdf#page=37"
+        }
+      ],
+      "approval": {
+        "status": "approved",
+        "record": "guide-editorial-group9-20261208",
+        "revision_sha256": "9f90f888c3fadfe0b9501ce053163ea7759de31e176dd0f827a828846d820e6b"
       }
     }
   }
