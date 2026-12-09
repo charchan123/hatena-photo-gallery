@@ -12,6 +12,7 @@ from guide_v7 import render_guide, safety
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "0a66dd0f099b6aa262c9f4ea73e9b5eb7b83e8db"
+RELEASE = "b75b87c6aa5cf4335cd1b486927ac3682cbc982b"
 PUBLISHED = "78fb81656ad8da9f3ab09944afc21391e8402f87"
 EDITS = {
     "タマチョレイタケ": {
@@ -88,7 +89,7 @@ def baseline_views(portal, tmp_path):
 
 def test_group10_ledger_retains_previous_releases():
     old = json.loads(git_file(BASE, "data/guide-editorial-overrides.json"))
-    new = json.loads(EDITORIAL_PATH.read_text(encoding="utf-8"))
+    new = json.loads(git_file(RELEASE, "data/guide-editorial-overrides.json"))
     assert old["version"] == new["version"] == 1
     assert set(new["entries"]) == set(old["entries"]) | set(IDS)
     assert {k for k in new["entries"] if old["entries"].get(k) != new["entries"][k]} == set(IDS)
@@ -112,7 +113,9 @@ def test_group10_ledger_retains_previous_releases():
 
 def test_fixed_published_guide_models_and_html(tmp_path, portal):
     before = baseline_views(portal, tmp_path)
-    after = build_detail_views(portal)
+    released = tmp_path / "group10-released-editorial.json"
+    released.write_bytes(git_file(RELEASE, "data/guide-editorial-overrides.json"))
+    after = build_detail_views(portal, editorial_path=released)
     assert before.keys() == after.keys()
     assert sum(view["knowledge"] is not None for view in before.values()) == 105
     assert {name for name in before if before[name] != after[name]} == EDITS.keys()
