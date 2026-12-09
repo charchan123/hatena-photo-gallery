@@ -1,0 +1,1720 @@
+{
+  "status": "prepared_not_applied",
+  "base_group14_checkpoint": "539f1f01048e494254e9d63ebc1e9c103065e66b",
+  "base_group14_candidate_sha256": "44ba55e0f53720d836b13e22ec8a5088cc5aea19709fabc1cd3aa68e28961c41",
+  "record": "guide-editorial-group15-20261209",
+  "checks": {
+    "previous_approval_hashes_verified": true,
+    "public_subjects_verified": true,
+    "changed_ids": [
+      "matutake",
+      "kuritake",
+      "kiraratake"
+    ],
+    "full_render_and_ci": false
+  },
+  "candidate_ledger": {
+    "version": 1,
+    "entries": {
+      "tamachoreitake": {
+        "scientific_name": "Polyporus tuberaster",
+        "expected_identity_sha256": "7be606bf4b75bcc4580f99176d264eb0ee6e12122dfd577d0f8982dfbe1e2b1c",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林内",
+              "note": null
+            },
+            "value": "林内に発生します。腐朽した木に生えていた記録もあります。",
+            "sources": [
+              "research-ishikawa-tamacyoreitake",
+              "tottori-tu13749"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘中央はやや窪み鱗片を密布する。下面は垂生する管孔で、柄は中実。地中に菌核を作る。",
+              "note": null
+            },
+            "value": "傘の中央は少しくぼみ、表面には鱗片が密に並びます。傘の裏には柄に沿って下がる管孔があり、柄は中が詰まっています。地上に生えるものでは、地下に直径10～20cmほどの球状の菌核をつくることがあります。",
+            "sources": [
+              "research-ishikawa-tamacyoreitake",
+              "ehime-rdb-tuberaster"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tottori-tu13749",
+            "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
+            "title": "菌株・採集情報 TUFC 13749／TUMH 63527",
+            "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=13749"
+          },
+          {
+            "source_id": "ehime-rdb-tuberaster",
+            "organization": "愛媛県",
+            "title": "愛媛県レッドデータブック2014 タマチョレイタケ",
+            "url": "https://www.pref.ehime.jp/reddatabook2014/detail/13_07_012980_3.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group10-20261209",
+          "revision_sha256": "622cf66927c57ed8284c2bb230e422985dced828b66e5239eb0ecf35a6659095"
+        }
+      },
+      "hatinosutake": {
+        "scientific_name": "Polyporus alveolaris",
+        "expected_identity_sha256": "59195fdaa3492c591100215cb2205c8f05b7cf771690cae710f568feeafe31c2",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は半円形～腎臓形、小鱗片密生。傘の下面は管孔、ハチの巣状。柄は短い。",
+              "note": null
+            },
+            "value": "傘は半円形から腎臓形で、小さな鱗片が密生しますが、古くなると鱗片が取れることがあります。傘の裏にはハチの巣のような管孔があり、柄は短いです。",
+            "sources": [
+              "research-ishikawa-hatinosutake",
+              "sotome-neofavolus-2013"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹倒木、枯枝",
+              "note": null
+            },
+            "value": "広葉樹の倒木や枯れ枝に発生します。埼玉県では、タブノキに生えていた個体の採集記録もあります。",
+            "sources": [
+              "research-ishikawa-hatinosutake",
+              "tottori-tu32015",
+              "sotome-neofavolus-2013"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tottori-tu32015",
+            "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
+            "title": "菌株・採集情報 TMIC 32015",
+            "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=32015"
+          },
+          {
+            "source_id": "sotome-neofavolus-2013",
+            "organization": "Fungal Diversity",
+            "title": "Sotome et al.（2013）Taxonomic study of Favolus and Neofavolus gen. nov. segregated from Polyporus, p.250",
+            "url": "https://doi.org/10.1007/s13225-012-0213-6"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group7-20261208",
+          "revision_sha256": "a5ac7b998fd8df7012a39f225d68e151e5de483fa7debbd1cacc4996280268e0"
+        }
+      },
+      "kinchawantake": {
+        "scientific_name": "Aleuria rhenana",
+        "expected_identity_sha256": "f77001457f5006c7d1cbe196a6c66d591a09267520d8ae14c12fbe0a5344f065",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林内の地上に発生します。",
+              "note": null
+            },
+            "value": "林内の地上に発生します。北海道では、トドマツ林の地上に点々と生えていた記録があります。",
+            "sources": [
+              "guide-expansion-hiroshima-cup",
+              "tns-f-66773"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tns-f-66773",
+            "organization": "国立科学博物館",
+            "title": "標本資料 TNS-F-66773",
+            "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=66773"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group1-20261206",
+          "revision_sha256": "c3d0e451093edee09a2ee0018994c9e38257a5e12ddfe3fb6bc3c270e42a39a8"
+        }
+      },
+      "usutake": {
+        "scientific_name": "Gomphus floccosus",
+        "expected_identity_sha256": "5ba58f551a096b3abd42b065b79e6aee5a4e2299f5b1212fd5a5d4688577ce90",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は中央は基部まで窪む。傘の下面はヒダ、垂生、しわ状。柄は赤褐色～黄褐色。",
+              "note": null
+            },
+            "value": "幼いときは角笛のような形をしており、成長すると上部がラッパ状に広がります。内側は黄色から黄褐色で鱗片があり、外側には黄白色の脈のようなしわがあります。",
+            "sources": [
+              "research-ishikawa-usutake",
+              "kyoto-rdb-usutake-2015"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "針葉樹林",
+              "note": null
+            },
+            "value": "針葉樹林に発生します。モミ林の地上で見つかった記録があります。",
+            "sources": [
+              "research-ishikawa-usutake",
+              "kyoto-rdb-usutake-2015"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "外生菌根菌として報告されています。",
+            "sources": [
+              "kyoto-rdb-usutake-2015"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kyoto-rdb-usutake-2015",
+            "organization": "京都府",
+            "title": "京都府レッドデータブック2015 ウスタケ",
+            "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0048.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group2-20261206",
+          "revision_sha256": "f9ed10f0b7b2763b787f6290729f6e9e28281186019e52ddd0758303d85364aa"
+        }
+      },
+      "hoteishimeji": {
+        "scientific_name": "Ampulloclitocybe clavipes",
+        "expected_identity_sha256": "19110fa64a2e5383084879c277b0367687db4b2a1c25914ce81d11a571b7b3fc",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は杯状、放射状繊維紋有。傘の下面はヒダ、垂生、やや疎。柄は中実。",
+              "note": null
+            },
+            "value": "傘の縁は初め内側に巻き、開くと中央が少しくぼみます。傘には放射状の繊維模様があり、白色から淡いクリーム色のひだが柄に沿って下がります。柄は下部が太く、中は詰まっています。",
+            "sources": [
+              "research-ishikawa-hoteisimeji",
+              "mhlw-research-clavipes"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "スウェーデンの森林調査では、地上性の腐生菌として扱われています。キノコに含まれる炭素や窒素を分析し、栄養の取り方を調べる研究も行われています。",
+            "sources": [
+              "taylor-fungal-isotopes-2003"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "秋",
+              "note": null
+            },
+            "value": "秋に発生します。ただし、中央アルプスでは7月下旬にも採集された記録があり、夏にも見られることがあります。",
+            "sources": [
+              "research-ishikawa-hoteisimeji",
+              "shinshu-nishikoma-fungi-2025"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "針葉樹林や広葉樹林の地上に発生します。",
+              "note": null
+            },
+            "value": "針葉樹林や広葉樹林の地上に発生します。中央アルプスでは、カラマツ林の地上で採集された記録があります。また、長野県ではアカマツの落ち葉から分離された菌株も保存されています。",
+            "sources": [
+              "taxonomy-display-hirosaki-hotei",
+              "shinshu-nishikoma-fungi-2025",
+              "nbrc-hotei-104524"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "mhlw-research-clavipes",
+            "organization": "厚生労働科学研究成果データベース",
+            "title": "令和5年度研究分担報告書 自然毒のリスクプロファイル更新案・ホテイシメジ（p.138）",
+            "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202323005A-buntan6.pdf"
+          },
+          {
+            "source_id": "taylor-fungal-isotopes-2003",
+            "organization": "New Phytologist",
+            "title": "Taylor et al.（2003）Species level patterns in 13C and 15N abundance of ectomycorrhizal and saprotrophic fungal sporocarps",
+            "url": "https://doi.org/10.1046/j.1469-8137.2003.00838.x"
+          },
+          {
+            "source_id": "shinshu-nishikoma-fungi-2025",
+            "organization": "信州大学",
+            "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+            "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+          },
+          {
+            "source_id": "nbrc-hotei-104524",
+            "organization": "NITE",
+            "title": "NBRC 104524 Ampulloclitocybe clavipes（DHS005）菌株目録",
+            "url": "https://www.nite.go.jp/nbrc/catalogue/NBRCCatalogueDetailServlet?CAT=00104524&ID=NBRC&lang=jp"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group6-20261208",
+          "revision_sha256": "82a624068162940c90f56f73f64adde0d4bef838285ab9f0d5d84bc09ed9a1f6"
+        }
+      },
+      "kaentake": {
+        "scientific_name": "Podostroma cornu-damae",
+        "expected_identity_sha256": "2fb9dbdf34799dfaf0520dae17c5a4daa4dac2c94119dc1c48a9de09ff9ce53a",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "ブナ、コナラなどの広葉樹林の地上。",
+              "note": null
+            },
+            "value": "ブナやコナラなどの広葉樹林の地上に発生します。ナラ枯れの被害が広がった林で、枯れた木の周囲から見つかった例も報告されています。",
+            "sources": [
+              "mhlw-kaentake",
+              "kanagawa-kaentake-25232"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kanagawa-kaentake-25232",
+            "organization": "神奈川県立生命の星・地球博物館",
+            "title": "学芸員トピックス カエンタケの発生状況（2016年11月3日）",
+            "url": "https://nh.kanagawa-museum.jp/new-arrival/curator-topics/news20161103.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group2-20261206",
+          "revision_sha256": "d66ae53e3e18c6853dc1556a3b80195f90aa3cc821e00d9fe642c1f2bdafed6d"
+        }
+      },
+      "usumurasakishimeji": {
+        "scientific_name": "Lepista graveolens",
+        "expected_identity_sha256": "878b8dec245848d890cd4590df3a01352dde20428f59514a9b8afcb444906f18",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "腐植のある林内の地上に発生します。",
+              "note": null
+            },
+            "value": "腐植のある林内の地上に発生します。青森県では、渓流沿いの雑木林に多数発生していた例が報告されています。",
+            "sources": [
+              "guide-expansion-usumurasakishimeji"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘の淡い紫色は成長に伴って薄くなります。青森の標本では、はっきりした刺激臭が報告されています。",
+              "note": null
+            },
+            "value": "傘の淡い紫色は成長に伴って薄くなります。青森県産の標本では、はっきりした刺激臭が報告されているほか、淡紫色の細いひだが密に並び、成熟すると柄の内部が中空になる例も確認されています。",
+            "sources": [
+              "guide-expansion-usumurasakishimeji"
+            ]
+          }
+        },
+        "additional_sources": [],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group6-20261208",
+          "revision_sha256": "be35b413ce2b5e9006c2dfed9cc82edd883102d2de7fba128ce1b2e4a9491c1e"
+        }
+      },
+      "kaninotume": {
+        "scientific_name": "Linderia bicolumnata",
+        "expected_identity_sha256": "82406437dedc4a5d297461a3f66ab56c26b8de143fbe0790725c9b2f53ccc822",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "2本の腕が頂部で結合する、暗緑色の粘液は糞臭を放つ。",
+              "note": null
+            },
+            "value": "2本の腕が伸び、先端でつながった独特の形をしています。暗緑色の粘液には、糞のようなにおいがあります。",
+            "sources": [
+              "research-ishikawa-kaninotume"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林地、庭園",
+              "note": null
+            },
+            "value": "林内や庭園に発生します。常緑広葉樹林で採集された記録もあります。",
+            "sources": [
+              "research-ishikawa-kaninotume",
+              "kahaku-linderia-49339"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "秋",
+              "note": null
+            },
+            "value": "秋に発生します。ただし、山口県では12月にも採集・確認された記録があり、冬にも見られることがあります。",
+            "sources": [
+              "research-ishikawa-kaninotume",
+              "yamaguchi-fungi"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kahaku-linderia-49339",
+            "organization": "国立科学博物館",
+            "title": "筑波実験植物園きのこ図鑑 カニノツメ TNS-F-49339",
+            "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j08&id=1305&p=1"
+          },
+          {
+            "source_id": "yamaguchi-fungi",
+            "organization": "豊田ホタルの里ミュージアム",
+            "title": "川口泰史（2016）山口県産きのこ類の採集・確認目録 p.100",
+            "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16861.pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group5-20261208",
+          "revision_sha256": "ecd666155923d1c458923a4c9ca1603c53d36e7661dd36e6a03c97acbe759d8d"
+        }
+      },
+      "kutibenitake": {
+        "scientific_name": "Calostoma japonicum",
+        "expected_identity_sha256": "0d24f998916344123e4b61c354e9832871602d81bdb39f90a432f8edea30da1a",
+        "fields": {
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "夏～秋",
+              "note": null
+            },
+            "value": "夏から秋に発生します。ただし、山口県では1月、2月、4月にも採集・確認された記録があり、冬や春にも見られることがあります。",
+            "sources": [
+              "research-ishikawa-kutibenitake",
+              "yamaguchi-fungi"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林内切通し、裸地、路傍",
+              "note": null
+            },
+            "value": "林内の切り通しや裸地、道端などに発生します。中央アルプスでは、ミズナラ林やミズナラとカラマツが混じる林の地上で採集された記録もあります。",
+            "sources": [
+              "research-ishikawa-kutibenitake",
+              "taxonomy-display-calostoma"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "球形で頂部に星形に裂けた孔口がありその縁は鮮紅色である。",
+              "note": null
+            },
+            "value": "頭部は球形から卵形で、先端には星形の小さな開口部があり、その縁が鮮やかな赤色をしています。",
+            "sources": [
+              "research-ishikawa-kutibenitake",
+              "env-odaigahara-calostoma"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "yamaguchi-fungi",
+            "organization": "豊田ホタルの里ミュージアム",
+            "title": "川口泰史（2016）山口県産きのこ類の採集・確認目録 p.97",
+            "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16861.pdf"
+          },
+          {
+            "source_id": "env-odaigahara-calostoma",
+            "organization": "環境省",
+            "title": "大台ヶ原フィールドガイド クチベニタケ",
+            "url": "https://kinki.env.go.jp/nature/odaigahara/fieldguide/fungi/fungi_15.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group14-20261209",
+          "revision_sha256": "7d9985e69a3daa552d5234a82247395f7474613f7ec60ed2af1b311bc6349fd3"
+        }
+      },
+      "makukinugasatake": {
+        "scientific_name": "Dictyophora duplicata",
+        "expected_identity_sha256": "424635b11e2347f02eb6cde9f0ed0c754017253fdb724a4a151f8b6f081c74dc",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "胞子の散布にハエが関わっています。国内の研究では、胞子を含む粘液を食べたハエの腸から、発芽できる胞子が見つかっています。",
+            "sources": [
+              "tuno-dictyophora-1998"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "白い中空の柄が伸び、傘の裏から網目のある幕が柄の途中まで垂れます。",
+              "note": null
+            },
+            "value": "幼いときは白っぽい卵形で、成長すると外皮が裂けて白い中空の柄が伸びます。傘の裏から網目のある幕が柄の途中まで垂れ、幕の縁はぎざぎざしています。",
+            "sources": [
+              "guide-expansion-makukinugasatake"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tuno-dictyophora-1998",
+            "organization": "Ecological Research",
+            "title": "Tuno（1998）Spore dispersal of Dictyophora fungi (Phallaceae) by flies",
+            "url": "https://doi.org/10.1046/j.1440-1703.1998.00241.x"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group5-20261208",
+          "revision_sha256": "f32daeca0fb97a3aeb258d9d3f9d26fc7782038cf1fbe6375d3017e9d87af45b"
+        }
+      },
+      "hiratake": {
+        "scientific_name": "Pleurotus ostreatus (Jacq.) P. Kumm.",
+        "expected_identity_sha256": "9f5d6124452b6bfd02bc9e6f7d85a6164c32b4500ef36edd82a1338e44e8ff2d",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "腐生菌",
+              "note": "同学名に対する農林水産省の記載。"
+            },
+            "value": "腐生菌。培養したヒラタケを使った実験では、傘の間や下の空気が周囲より1～2℃低くなることが確認されています。キノコの表面から水分が蒸発することで空気の流れが生まれ、その流れを利用して胞子を散布します。",
+            "sources": [
+              "taxonomy-display-maff",
+              "dressaire-spore-airflows-2016"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "dressaire-spore-airflows-2016",
+            "organization": "PNAS",
+            "title": "Dressaire et al.（2016）Mushrooms use convectively created airflows to disperse their spores",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group3-20261207",
+          "revision_sha256": "03a872a41a2b3606a5e8b1bc6256c5ff5d39ebd63bc1767a8c16c24e5b7c3274"
+        }
+      },
+      "hokoritake": {
+        "scientific_name": "Lycoperdon perlatum",
+        "expected_identity_sha256": "7dbd8ecef0530e9590b98de1da6d322d618beb0dcde1d881230dd4c08e75d849",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "暗褐色の針でおおわれる、内部は白色後暗褐色の紛状となる。",
+              "note": null
+            },
+            "value": "表面は暗褐色の細かい突起に覆われ、内部は初め白色ですが、成熟すると暗褐色の粉状になります。雨粒や木から落ちるしずくが当たると、上部の小さな穴から胞子が煙のように飛び出します。",
+            "sources": [
+              "research-ishikawa-hokoritake",
+              "gregory-lycoperdon-1949"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "gregory-lycoperdon-1949",
+            "organization": "Transactions of the British Mycological Society",
+            "title": "Gregory（1949）The operation of the puff-ball mechanism of Lycoperdon perlatum by raindrops",
+            "url": "https://doi.org/10.1016/S0007-1536(49)80030-1"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group3-20261207",
+          "revision_sha256": "bfecebf2d8a74658608f5bd11501abd6abc251d6561938063bb880d18e51f474"
+        }
+      },
+      "akamomitake": {
+        "scientific_name": "Lactarius laeticolorus",
+        "expected_identity_sha256": "0148234f6e80db3b7ab0cae16f4fec655dfb74a81b8e2b3fe74fc1bd267d32c4",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "外生菌根菌",
+              "note": "山田（2002）表2・p.7の国内文献記録"
+            },
+            "value": "外生菌根菌。国内の研究では、モミの細い根を菌糸で包み、菌根を形成していることが確認されています。同じ研究では、よく似たアカハツがクロマツの根から見つかっており、関わりのある樹木にも違いが見られます。",
+            "sources": [
+              "taxonomy-display-yamada",
+              "endo-deliciosi-roots-2020"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は漏斗状、不規則な環紋有。傘の下面はヒダ、直生～やや垂生、密。柄は中空、浅い窪み有。",
+              "note": null
+            },
+            "value": "傘は漏斗形になり、不規則な環紋があります。ひだは密に並び、柄に沿ってやや下がることがあります。柄の中は空洞で、表面に浅いくぼみがあります。京都府の資料では、ひだに傷をつけると橙色から赤色の乳液が出て、その色は変わらないとされています。",
+            "sources": [
+              "research-ishikawa-akamomitake",
+              "taxonomy-display-kyoto-rdb-laeticolorus"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "endo-deliciosi-roots-2020",
+            "organization": "Mycoscience",
+            "title": "Endo et al.（2020）Characterization of Japanese Lactarius section deliciosi ectomycorrhizae",
+            "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group11-20261209",
+          "revision_sha256": "ebd859fbfb2ebbd79f8984ee1f4a86ea31cadbe64e4b85b1ef3c3e2455490165"
+        }
+      },
+      "hatutake": {
+        "scientific_name": "Lactarius hatsudake",
+        "expected_identity_sha256": "4b6d612031340962e0a6492d73ecbad80bb724b0cd259af248c89c02f26de72e",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "外生菌根菌",
+              "note": "山田（2002）表2・p.7の国内文献記録"
+            },
+            "value": "外生菌根菌。国内の研究では、クロマツの根に菌根を形成していることが確認されています。根先からは菌糸が束になって伸びており、地上に見えるキノコだけでなく、地下でも樹木と関わりながら暮らしています。",
+            "sources": [
+              "taxonomy-display-yamada",
+              "endo-deliciosi-roots-2020"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "マツ林",
+              "note": null
+            },
+            "value": "マツ林に発生します。京都府の2002年版レッドデータブックでは、庭園のアカマツやクロマツ林でも発生するとされています。",
+            "sources": [
+              "research-ishikawa-hatutake",
+              "kyoto-rdb2002-hatsudake"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "endo-deliciosi-roots-2020",
+            "organization": "Mycoscience",
+            "title": "Endo et al.（2020）Characterization of Japanese Lactarius section deliciosi ectomycorrhizae",
+            "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+          },
+          {
+            "source_id": "kyoto-rdb2002-hatsudake",
+            "organization": "京都府",
+            "title": "京都府レッドデータブック2002 ハツタケ",
+            "url": "https://www.pref.kyoto.jp/kankyo/rdb2002/bio/db/fun0047.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group9-20261208",
+          "revision_sha256": "3addfac84f259b31dc4264f725d469924811bde06a43cdf999097063a5d11522"
+        }
+      },
+      "shiitake": {
+        "scientific_name": "Lentinula edodes",
+        "expected_identity_sha256": "46002cfde21d0f6a3872c932321d4492c31ed78369abb1858f119c8b705025a4",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "腐生菌",
+              "note": "同学名に対する農林水産省の記載。"
+            },
+            "value": "腐生菌。栽培したシイタケを使った実験では、傘の下のすき間が狭くても、胞子が傘の真下だけでなく、その外側まで広がることが確認されています。キノコ自身が生み出す空気の流れが、胞子の散布に役立っています。",
+            "sources": [
+              "taxonomy-display-shiitake-eco",
+              "dressaire-spore-airflows-2016"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "ブナ科の倒木・枯木に発生。",
+              "note": null
+            },
+            "value": "ブナ科の倒木や枯れ木に発生します。農林水産省の資料では、シイ、ミズナラ、クヌギなどの倒木や切り株が挙げられています。",
+            "sources": [
+              "research-ffpri-kinoko003",
+              "taxonomy-display-maff"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "dressaire-spore-airflows-2016",
+            "organization": "PNAS",
+            "title": "Dressaire et al.（2016）Mushrooms use convectively created airflows to disperse their spores",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group14-20261209",
+          "revision_sha256": "a87fa74c9f8c4b3fa832f7a42b66fa6a009fc0f54be8e9c9e1907c53bc55ea27"
+        }
+      },
+      "hiromenotogariamigasatake": {
+        "scientific_name": "Morchella nipponensis",
+        "expected_identity_sha256": "1052046245e464de176bd8652bf4adeef916b8c9b0b2701a18a8b3ebc68c15e8",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "細長く尖った傘を持ち、主要な網目が比較的少なく、黄色系の傘を示すアミガサタケ属の種。",
+              "note": null
+            },
+            "value": "細長く尖った黄色系の傘を持ち、主な網目が比較的少ないキノコです。柄の根元は、傷がついたり成長したりすると橙赤色を帯びることがあります。",
+            "sources": [
+              "mycoscience-myc590"
+            ]
+          }
+        },
+        "additional_sources": [],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group5-20261208",
+          "revision_sha256": "b127cc7c3672afb8336e2ef985ca2f5bd7c4398b8df17d14ceecd90f52b9f9dd"
+        }
+      },
+      "oonoutake": {
+        "scientific_name": "Calvatia boninensis",
+        "expected_identity_sha256": "053a468e99081215d6fbad36d7fbf4e64e6683d7c33f707a0bdc1d59e96a3184",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "京都府レッドデータブックでは、腐生菌として紹介されています。",
+            "sources": [
+              "guide-expansion-oonoutake"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "子実体は丸く、成熟すると表面が茶褐色になります。内部は胞子を含む粉状になります。",
+              "note": null
+            },
+            "value": "子実体は丸く、成熟すると表面が茶褐色になり、ひび割れのような粗い毛が現れます。内部は胞子を含む粉状になり、胞子が飛散した後には、コマのような形の基部が残ります。",
+            "sources": [
+              "guide-expansion-oonoutake"
+            ]
+          }
+        },
+        "additional_sources": [],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group6-20261208",
+          "revision_sha256": "a4c8d3ebaab79eb1d184e6909d60879d38629cf762f4198d99aacd725bf45382"
+        }
+      },
+      "benitengutake": {
+        "scientific_name": "Amanita muscaria",
+        "expected_identity_sha256": "a9bc4f90d75a50dd7b630a83d84c03512f4b1d300e04265876590ccde0dbbc92",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "赤い傘に多数のいぼがあるが脱落することもある。ひだと柄は白く、柄上部につば、その下にささくれ状の組織がある。",
+              "note": null
+            },
+            "value": "赤い傘に多数のいぼがありますが、いぼが取れることもあります。ひだと柄は白く、柄の上部にはつばがあり、その下にはささくれ状の組織があります。\n\n傘の表皮を分析した研究では、複数の色素が見つかっています。",
+            "sources": [
+              "research-mhlw-0000142728",
+              "stintzing-muscaria-pigments-2007"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "stintzing-muscaria-pigments-2007",
+            "organization": "Zeitschrift für Naturforschung C",
+            "title": "Stintzing & Schliemann (2007), Pigments of fly agaric (Amanita muscaria)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/18274277/"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group6-20261208",
+          "revision_sha256": "fe94e74e4a4b0703e8aba97735d50eee14d7c82d248ef367c4c20ff36985070d"
+        }
+      },
+      "dokuyamadori": {
+        "scientific_name": "Boletus venenatus",
+        "expected_identity_sha256": "5204e9e8c0a822970a5b1249b5bb61dffea9356848528b8d9712f2fe5b6bd3cb",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "亜高山帯の針葉樹林内に発生。",
+              "note": null
+            },
+            "value": "亜高山帯の針葉樹林内に発生します。北海道では、トドマツ林の地上に点々と生えていた個体の採集記録があります。",
+            "sources": [
+              "research-mhlw-0000143400",
+              "tns-f-64232"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "黄褐色でまんじゅう形の大きな傘。下面は淡黄色～黄褐色の管孔。傷で青く変わった後に褐色になり、柄も黄褐色。",
+              "note": null
+            },
+            "value": "黄褐色でまんじゅう形の大きな傘を持ち、傘の直径は8～20cmほどになります。傘の裏には淡黄色から黄褐色の管孔があり、傷がつくと青く変わり、その後褐色になります。柄も黄褐色です。",
+            "sources": [
+              "research-mhlw-0000143400"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "厚生労働科学研究の報告書では、外生菌根菌として扱われています。",
+            "sources": [
+              "mhlw-research-venenatus"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tns-f-64232",
+            "organization": "国立科学博物館",
+            "title": "ドクヤマドリ TNS-F-64232 標本台帳",
+            "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=64232"
+          },
+          {
+            "source_id": "mhlw-research-venenatus",
+            "organization": "厚生労働科学研究成果データベース",
+            "title": "令和5年度研究分担報告書 自然毒のリスクプロファイル更新案 ドクヤマドリ p.140",
+            "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202323005A-buntan6.pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group8-20261208",
+          "revision_sha256": "fb8f430ce22a0544daef1ee8f84e76e2aa5c3f498db0dbbfda0dd612d46062f7"
+        }
+      },
+      "matutake": {
+        "scientific_name": "Tricholoma matsutake",
+        "expected_identity_sha256": "5a6eb9ee9a12e26ecf82d3e56f106e996ddda7ed90919bf2b9a41b3d45be00ef",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "菌根菌",
+              "note": "農林水産省・九州大学の記載。"
+            },
+            "value": "菌根菌。アカマツなどの根に菌根を形成し、土の中で菌糸や根、土が一体となった「シロ」と呼ばれる塊をつくります。シロは成長につれて輪のような形に広がることがあります。",
+            "sources": [
+              "taxonomy-display-maff",
+              "taxonomy-display-kyushu-matsutake",
+              "env-matsutake-rdb5"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "秋",
+              "note": null
+            },
+            "value": "秋に発生します。岩手県内陸部のアカマツ林で4年間にわたり行われた研究では、子実体が形成されるときの地下5cmの温度は約15℃と推定されています。ただし、温暖な地域の研究で得られた値より低く、地域による違いもあります。",
+            "sources": [
+              "research-ishikawa-matutake",
+              "narimatsu-sakamoto-2020"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "env-matsutake-rdb5",
+            "organization": "環境省",
+            "title": "第5次レッドデータブック マツタケ",
+            "url": "https://ikilog.biodic.go.jp/rl_rdb/a/144.html"
+          },
+          {
+            "source_id": "narimatsu-sakamoto-2020",
+            "organization": "日本きのこ学会",
+            "title": "成松・坂本（2020）日本きのこ学会誌28:80–83",
+            "url": "https://www.jstage.jst.go.jp/article/msb/28/2/28_80/_article/-char/ja"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group15-20261209",
+          "revision_sha256": "a37feb2b321bc636efe79e90575c444142c431c47d085b6f0769486aac894fed"
+        }
+      },
+      "kitunetake": {
+        "scientific_name": "Laccaria laccata",
+        "expected_identity_sha256": "b01f3b632c929bda5e964a2f9e4a6467bc4ad71222d1eb6cc51336a516546dc2",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林地",
+              "note": null
+            },
+            "value": "林内などに発生します。中央アルプスでは、広葉樹が生える河原や、小石の多い河原の地上で採集された記録もあります。",
+            "sources": [
+              "research-ishikawa-kitunetake",
+              "shinshu-nishikoma-fungi-2025"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "菌根菌",
+              "note": "九州大学の宮崎演習林でのキツネタケの記載。種内の範囲は資料に従う。"
+            },
+            "value": "菌根菌。大阪市立自然史博物館の図鑑では、マツやナラ、カシなどと共生することが紹介されています。マツの盆栽から発生することもあるそうです。",
+            "sources": [
+              "taxonomy-display-kyushu-matsutake",
+              "omnh-laccaria-laccata"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "shinshu-nishikoma-fungi-2025",
+            "organization": "信州大学",
+            "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+            "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+          },
+          {
+            "source_id": "omnh-laccaria-laccata",
+            "organization": "大阪市立自然史博物館",
+            "title": "キツネタケ",
+            "url": "https://www2.omnh.jp/CGI/Guide/Guide.exe?A_G91=%2A&Q=N%3A10184&S=2"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group8-20261208",
+          "revision_sha256": "27a877a2add124731789a85a09dee5b0eb624f0275487eb4a7b62be2cd45629d"
+        }
+      },
+      "hatakesimeji": {
+        "scientific_name": "Lyophyllum decastes",
+        "expected_identity_sha256": "82951efd1a80f9b3256b6f048aef4b2397b3dbf87c91725f7f9089393be9a17b",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "林地、庭園",
+              "note": null
+            },
+            "value": "林内や庭園に発生します。中央アルプスでは、ミズナラ林の地上に群生していた個体が採集されています。",
+            "sources": [
+              "research-ishikawa-hatakesimeji",
+              "shinshu-nishikoma-fungi-2025"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "秋",
+              "note": null
+            },
+            "value": "秋に発生します。ただし、岐阜県森林研究所の資料では、梅雨の6月頃にも発生することがあるとされています。",
+            "sources": [
+              "research-ishikawa-hatakesimeji",
+              "ffpri-hatake-manual"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "腐生菌",
+              "note": "九州大学のハタケシメジの記載。"
+            },
+            "value": "腐生菌。森林総合研究所の資料では、地中の腐植や木材などを分解して生活するとされています。",
+            "sources": [
+              "taxonomy-display-kyushu-hatake",
+              "research-ffpri-kinoko001"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "shinshu-nishikoma-fungi-2025",
+            "organization": "信州大学",
+            "title": "信州大学農学部AFC報告23（2025）信州大学農学部西駒演習林で採取された大型菌類 p.36",
+            "url": "https://soar-ir.repo.nii.ac.jp/record/2002781/files/AFC23-4.pdf"
+          },
+          {
+            "source_id": "ffpri-hatake-manual",
+            "organization": "森林総合研究所・岐阜県森林研究所",
+            "title": "特用林産物の安定生産技術マニュアル p.147 ハタケシメジ",
+            "url": "https://www.ffpri.go.jp/pubs/various/documents/tokuyou-manual.pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group9-20261208",
+          "revision_sha256": "fdc7042334cb1b61b34611805a1163fe680aeb34544b2c365ac6d50c3f97eab1"
+        }
+      },
+      "amigasatake": {
+        "scientific_name": "Morchella esculenta (L.) Pers.",
+        "expected_identity_sha256": "18cd6dc8081641f0c583fb5f5afffa4fc4c0d781395a07104d84cb2964258b33",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "国内の研究では、広い意味でのアミガサタケを対象に、植物の細い根に菌糸が付着していたことや、分離した菌に木材成分のリグニンを分解する能力があることが報告されています。掲載種の栄養の取り方は未確認です。",
+            "sources": [
+              "msj-morel-broad-62"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "msj-morel-broad-62",
+            "organization": "日本菌学会",
+            "title": "第62回大会 林・鈴木 アミガサタケの栄養様式に関する研究（学会要旨、広義材料）",
+            "url": "https://www.jstage.jst.go.jp/article/msj7abst/62/0/62_90/_pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group8-20261208",
+          "revision_sha256": "9c98ed4084b56e61f8a8565453d4b2ce29578591467baa4cf1612285abe1a824"
+        }
+      },
+      "kiraratake": {
+        "scientific_name": "Coprinus micaceus",
+        "expected_identity_sha256": "a3f65d6c4bce795739eec305458ee9c7643da627e35e96acc19428f3f109bc6a",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "未確認",
+              "note": null
+            },
+            "value": "北米の研究では、キララタケの掲載学名で同定された菌が、カバノキの木材を腐朽させることが報告されています。",
+            "sources": [
+              "madhosingh-1962-micaceus"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "夏～秋",
+              "note": null
+            },
+            "value": "夏から秋に発生します。ただし、長野県では5月にもキララタケと暫定的に同定された標本が3件採集されています。",
+            "sources": [
+              "research-ishikawa-kiraratake",
+              "yatsugatake-micaceus-2024"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹倒木、切株",
+              "note": null
+            },
+            "value": "広葉樹の倒木や切り株に発生します。茨城県では、常緑広葉樹林で採集された標本もあります。",
+            "sources": [
+              "research-ishikawa-kiraratake",
+              "kahaku-micaceus-46637"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は雲母状粉散在、条線有。傘の下面はヒダ、離生、密、白色後黒色。柄は中空。",
+              "note": null
+            },
+            "value": "傘には雲母のような粉が散在し、筋模様があります。ひだは柄から離れて密に並び、白色から黒色になります。柄の内部は中空です。長野県でキララタケと暫定的に同定された標本では、成熟すると傘の縁が筋に沿って裂けたり、ひだの一部が溶けて黒くなったりする様子が記載されています。",
+            "sources": [
+              "research-ishikawa-kiraratake",
+              "yatsugatake-micaceus-2024"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "madhosingh-1962-micaceus",
+            "organization": "Canadian Plant Disease Survey",
+            "title": "Madhosingh (1962), Canadian Plant Disease Survey 42 pp.155–158, Table 1",
+            "url": "https://phytopath.ca/wp-content/uploads/cpds-archive/vol42/CPDS_Vol_42_No_3_1962.pdf#page=59"
+          },
+          {
+            "source_id": "yatsugatake-micaceus-2024",
+            "organization": "八ヶ岳総合博物館",
+            "title": "紀要第33号 菌類資料No.16 キララタケ",
+            "url": "https://www.city.chino.lg.jp/uploaded/attachment/39035.pdf#page=7"
+          },
+          {
+            "source_id": "kahaku-micaceus-46637",
+            "organization": "国立科学博物館",
+            "title": "筑波実験植物園きのこ図鑑 キララタケ TNS-F-46637",
+            "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j08&id=337&p=2"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group15-20261209",
+          "revision_sha256": "8ac4bf6022c762f40b0098c8c0e07345a88fe850ce5921e00367f094b244721c"
+        }
+      },
+      "syougenji": {
+        "scientific_name": "Cortinarius caperatus",
+        "expected_identity_sha256": "c8eb6a69fedd499fe9b390fe738827a370e31120c32b81db44e4eeafb1f3f5a1",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "針・広葉樹林",
+              "note": null
+            },
+            "value": "針葉樹林や広葉樹林に発生します。京都府の資料では、主にアカマツ林に見られ、腐植の少ない里山にも発生するとされています。",
+            "sources": [
+              "research-ishikawa-syougenji",
+              "kyoto-rdb-caperatus"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kyoto-rdb-caperatus",
+            "organization": "京都府",
+            "title": "京都府レッドデータブック2015 ショウゲンジ",
+            "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0044.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group9-20261208",
+          "revision_sha256": "dbe7b83b367bd10cf74a3913ae071bab8d6127e1657f4de2b314127af7e70c4f"
+        }
+      },
+      "urabenigasa": {
+        "scientific_name": "Pluteus atricapillus",
+        "expected_identity_sha256": "02c35cbc01e569c20d237dc7d1d57e6b70d9a85c203e1d622d832601cc1aea9f",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は微細な鱗片で覆われ、ヒダは離生・密で白色から肉色となる。柄は中実。",
+              "note": null
+            },
+            "value": "傘は細かな鱗片で覆われ、ひだは柄から離れて密に並び、白色から肉色になります。柄は中が詰まっています。神奈川県の標本では、傘の中央部に細かな鱗片があり、その周辺には放射状の繊維模様が見られました。",
+            "sources": [
+              "ishikawa-urabenigasa",
+              "kpm-iryuda-pluteus-028"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹の朽木",
+              "note": null
+            },
+            "value": "広葉樹の朽ち木に発生します。神奈川県の調査では、広葉樹林の倒木に、間隔をあけて生えたり、まとまって生えたりすることが報告されています。",
+            "sources": [
+              "ishikawa-urabenigasa",
+              "kpm-iryuda-pluteus-028"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kpm-iryuda-pluteus-028",
+            "organization": "神奈川県立生命の星・地球博物館",
+            "title": "入生田菌類誌資料第1巻 No.028 ウラベニガサ pp.66–67",
+            "url": "https://nh.kanagawa-museum.jp/assets/icp/contents/1673154636136/simple/MycotaIryuda01_All_20110330web.pdf#page=37"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group10-20261209",
+          "revision_sha256": "60cd68c2234415e52ba9384f4fe7ad1ebadc19b08684e97fc935741eca8f27ab"
+        }
+      },
+      "kiiroiguti": {
+        "scientific_name": "Pulveroboletus ravenelii",
+        "expected_identity_sha256": "dcf76c6252b00440f7806eaf73e8513b62aa65bac90c81485feece6d1277d299",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "針葉樹林や広葉樹林に発生します。",
+              "note": null
+            },
+            "value": "針葉樹林や広葉樹林に発生します。北海道では、トドマツの下の地上で採集された標本もあります。",
+            "sources": [
+              "guide-expansion-kiiroiguti",
+              "tns-f-65272"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tns-f-65272",
+            "organization": "国立科学博物館",
+            "title": "キイロイグチ TNS-F-65272 標本台帳",
+            "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=65272"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group10-20261209",
+          "revision_sha256": "77e0892f7c6289847992497b9f52d7508af89a0e9c1fd5156a8958853a753927"
+        }
+      },
+      "noutake": {
+        "scientific_name": "Calvatia craniiformis",
+        "expected_identity_sha256": "e2c7072a35fbb0f61eb0a14d95d2089ee607df6d5bbd941c61f29459b8f922ba",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "頭部に微細な粒が密布し不規則なしわができ、内部は白色から黄褐色へ変化する。",
+              "note": null
+            },
+            "value": "頭部には細かな粒が密に並び、不規則なしわができます。内部は初め白く、しだいに黄褐色になります。成熟すると外皮が破れて剥がれ、中の胞子が風で散っていきます。",
+            "sources": [
+              "ishikawa-noutake",
+              "research-ffpri-kinoko064"
+            ]
+          }
+        },
+        "additional_sources": [],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group10-20261209",
+          "revision_sha256": "214821aac95da45fb08311980142edaf4a76da2127f57ac84d27b7c884c4041f"
+        }
+      },
+      "nigakuritake": {
+        "scientific_name": "Hypholoma fasciculare",
+        "expected_identity_sha256": "4baced0a53c1a76dfc078c88a2dc9bea2cc8cd92b0efa496e4f1e0c85d0cd6a2",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "腐生菌",
+              "note": "白色腐朽を起こす菌として報告されています。"
+            },
+            "value": "腐生菌。ニガクリタケによって腐朽が進んだ木材を調べた研究では、多くの細菌が共存していることが確認されています。",
+            "sources": [
+              "taxonomy-display-isme-nigakuritake"
+            ]
+          }
+        },
+        "additional_sources": [],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group10-20261209",
+          "revision_sha256": "52a403ebb65b511cff70e0c9e83a454235e254c3af8d60968c4a895f9e626c8d"
+        }
+      },
+      "kikurage": {
+        "scientific_name": "Auricularia heimuer F. Wu, B.K. Cui & Y.C. Dai",
+        "expected_identity_sha256": "92791571d081da8abbff910c5e38dbd9d66aaf3febdec8c15b1e83ef332348df",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹の倒木・枯枝",
+              "note": null
+            },
+            "value": "広葉樹の倒木や枯れ枝に発生します。国内の分類研究では、ハウチワカエデの枯れ木やブナの倒木から、掲載学名のキクラゲが確認されています。",
+            "sources": [
+              "ishikawa-kikurage",
+              "shirozu-auricularia-2018"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "ゼラチン質で、背面に細かな毛を持つ。",
+              "note": null
+            },
+            "value": "ゼラチン質で、背面には細かな毛があります。国内の分類研究では、耳形から杯形で、縁が波打ち、背面がビロード状の子実体が記載されています。",
+            "sources": [
+              "ishikawa-kikurage",
+              "shirozu-auricularia-2018"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "shirozu-auricularia-2018",
+            "organization": "日本菌学会",
+            "title": "白水ほか（2018）日本菌学会会報59 pp.7–20 p.12",
+            "url": "https://agriknowledge.affrc.go.jp/RN/2030922601.pdf#page=7"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group13-20261209",
+          "revision_sha256": "c3d6d1dc2036fe7af1f55ee67f299b0e906f71aabc1b8ddd27a83717c3814819"
+        }
+      },
+      "ooshirokarakasatake": {
+        "scientific_name": "Chlorophyllum molybdites",
+        "expected_identity_sha256": "f13ebb356763f21fcd4d6eb2c18fee15c1827989f9fb997e6a93c659019e6813",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "有機質の多い林地、草地",
+              "note": null
+            },
+            "value": "有機質の多い林内や草地に発生します。大阪市立自然史博物館の資料では、近畿地方では1980年代以降に急速に広がり、夏には芝生や空き地の草むらでも見られるとされています。",
+            "sources": [
+              "research-ishikawa-oosirokarakasatake",
+              "omnh-chlorophyllum-10560"
+            ]
+          },
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "夏～秋",
+              "note": null
+            },
+            "value": "夏から秋に発生します。ただし、森林総合研究所や東京都の資料では、春から秋に発生するとされています。",
+            "sources": [
+              "research-ishikawa-oosirokarakasatake",
+              "taxonomy-display-ffpri-chloro",
+              "tokyo-chlorophyllum"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "omnh-chlorophyllum-10560",
+            "organization": "大阪市立自然史博物館",
+            "title": "オオシロカラカサタケ",
+            "url": "https://dom.ocm.osaka/database/omnh/10560"
+          },
+          {
+            "source_id": "tokyo-chlorophyllum",
+            "organization": "東京都保健医療局",
+            "title": "オオシロカラカサタケ",
+            "url": "https://www.hokeniryo1.metro.tokyo.lg.jp/shokuhin/kinoko/ooshiro.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group12-20261209",
+          "revision_sha256": "ea5c292c1a943b510926caee6d4764cfa9044706f22b528ee206f2205189f9c8"
+        }
+      },
+      "usuhiratake": {
+        "scientific_name": "Pleurotus pulmonarius",
+        "expected_identity_sha256": "56bf2a5a04414c3e82213bbce09c0e8d401c8d08410ec051909fd75670be7cce",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹枯木、落枝",
+              "note": null
+            },
+            "value": "広葉樹の枯れ木や落ち枝、倒木などに発生します。まとまって生えることも、単独で生えることもあります。",
+            "sources": [
+              "research-ishikawa-usuhiratake",
+              "mie-inoue-pulmonarius-2024"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "mie-inoue-pulmonarius-2024",
+            "organization": "三重県林業研究所",
+            "title": "井上伸（2024）ウスヒラタケの省力生産技術の開発 p.13",
+            "url": "https://www.pref.mie.lg.jp/common/content/001127756.pdf"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group11-20261209",
+          "revision_sha256": "19b72b2428fa4706402d7a56dacc6fd2b3cde465dda97aa3fd812b46a764f1a3"
+        }
+      },
+      "aorouji": {
+        "scientific_name": "Albatrellus caeruleoporus",
+        "expected_identity_sha256": "c9028df0528f6a6df2db90d8a4527a1fa38f2234e6ca6604d615251cd5cfc3f9",
+        "fields": {
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は円形から不正形で波打ち、下面は管孔。柄は中実でやや側生する。",
+              "note": null
+            },
+            "value": "傘は円形に近い不規則な形で、波打つことがあります。傘の裏には管孔があり、柄は中が詰まっていて、傘の中心からずれた位置につきます。三重県の資料では、傘は青緑色や空色で、成長すると色があせて灰褐色になるとされています。",
+            "sources": [
+              "ishikawa-aorouji",
+              "mie-rdb-caeruleoporus-2025",
+              "shizuoka-rdb-caeruleoporus-2020"
+            ]
+          },
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "外生菌根菌",
+              "note": "掲載学名を用いた国内資料では外生菌根菌とされています。"
+            },
+            "value": "外生菌根菌。静岡県の資料では、やせた土に生育するアカマツと菌根共生しているとされています。マツ枯れによる共生相手の減少や、落ち葉が厚く積もることによる土壌環境の変化が、生育環境の悪化につながると指摘されています。",
+            "sources": [
+              "taxonomy-display-yamada",
+              "shizuoka-rdb-caeruleoporus-2020"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "mie-rdb-caeruleoporus-2025",
+            "organization": "三重県",
+            "title": "三重県レッドデータブック2025 アオロウジ p.873",
+            "url": "https://www.pref.mie.lg.jp/common/content/001247290.pdf#page=11"
+          },
+          {
+            "source_id": "shizuoka-rdb-caeruleoporus-2020",
+            "organization": "静岡県",
+            "title": "静岡県レッドデータブック2020 アオロウジ p.415",
+            "url": "https://www.pref.shizuoka.jp/_res/projects/default_project/_page_/001/017/686/2-2_fungi02_rdbshiz2020pla.pdf#page=23"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group12-20261209",
+          "revision_sha256": "a6607f62122b60fd9ce380519b6ab837f1d7604b3db7b3f83d4f8ae30e243e29"
+        }
+      },
+      "yamadoritakemodoki": {
+        "scientific_name": "Boletus reticulatus",
+        "expected_identity_sha256": "9e9f4b58ff3caf48bf4c5b4c8fa2c3d0a2a3bd5894c1590719d90b7f346e236d",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "外生菌根菌",
+              "note": "山田（2002）表2・p.6の国内文献記録"
+            },
+            "value": "外生菌根菌。国内の研究では、アカガシ、アラカシ、ウラジロガシの苗にヤマドリタケモドキの胞子を接種すると、菌根が形成され、苗の成長が促進されることが確認されています。",
+            "sources": [
+              "taxonomy-display-yamada",
+              "kayama-boletus-2020",
+              "ffpri-boletus-seedlings-2020"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は湿時粘性有。傘の下面は管孔、直生～離生。柄は中実、網目模様有。",
+              "note": null
+            },
+            "value": "傘は湿ると粘り気があり、裏側には管孔があります。柄は中が詰まっていて、網目模様があります。環境省の資料では、よく似たヤマドリタケとの違いとして、柄全体に網目があることや、幼い傘の表面に短く細い毛があることが挙げられています。",
+            "sources": [
+              "research-ishikawa-yamadoritakemodoki",
+              "env-boletus-edulis-rdb5"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kayama-boletus-2020",
+            "organization": "Forests",
+            "title": "Kayama (2020) Forests 11:870",
+            "url": "https://doi.org/10.3390/f11080870"
+          },
+          {
+            "source_id": "ffpri-boletus-seedlings-2020",
+            "organization": "森林総合研究所",
+            "title": "ヤマドリタケモドキとブナ科樹木の苗の成長に関する研究（2020）",
+            "url": "https://www.ffpri.go.jp/research/saizensen/2020/20201016-01.html"
+          },
+          {
+            "source_id": "env-boletus-edulis-rdb5",
+            "organization": "環境省",
+            "title": "第5次レッドデータブック ヤマドリタケ（形態・比較記載）",
+            "url": "https://ikilog.biodic.go.jp/rl_rdb/a/130.html"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group13-20261209",
+          "revision_sha256": "a0be412a8d5d45830947cf5b2e08fd02bace63f8e5c42c61a4e7d6b6e69ed3b7"
+        }
+      },
+      "kuritake": {
+        "scientific_name": "Hypholoma sublateritium",
+        "expected_identity_sha256": "91859129378d6e831072a7a718ffa9139df4edf1352294420b392ec083d95b25",
+        "fields": {
+          "資料に記載された発生時期": {
+            "expected": {
+              "label": "資料に記載された発生時期",
+              "value": "晩秋",
+              "note": null
+            },
+            "value": "晩秋に発生します。ただし、長野県では9月中旬にも採集された標本があります。",
+            "sources": [
+              "research-ishikawa-kuritake",
+              "taxonomy-display-if-hypholoma",
+              "tns-f-85272"
+            ]
+          },
+          "特徴": {
+            "expected": {
+              "label": "特徴",
+              "value": "傘は幼時周縁に白色被膜を付着。傘の下面はヒダ、直生～湾生、やや密、黄白色後紫褐色。柄は中実～髄状、もろい。",
+              "note": null
+            },
+            "value": "幼い傘の縁には白い被膜がつきます。ひだは柄に直生または湾生し、やや密に並び、黄白色から紫褐色に変わります。柄の内部は中実から髄状で、もろいです。長野県産の標本では、幼い傘の中央が赤褐色、周辺が黄土色で、縁に残る白い鱗片は取れやすいと報告されています。",
+            "sources": [
+              "research-ishikawa-kuritake",
+              "chino-hypholoma-ak2140"
+            ]
+          },
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹切株、倒木",
+              "note": null
+            },
+            "value": "広葉樹の切り株や倒木に発生します。長野県では、ミズナラの根元に束になって生えていた標本も記録されています。",
+            "sources": [
+              "research-ishikawa-kuritake",
+              "chino-hypholoma-ak2140"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tns-f-85272",
+            "organization": "国立科学博物館",
+            "title": "クリタケ TNS-F-85272 標本台帳",
+            "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=85272"
+          },
+          {
+            "source_id": "chino-hypholoma-ak2140",
+            "organization": "茅野市八ヶ岳総合博物館",
+            "title": "菌類資料 No.7 クリタケ p.16 AK-2140",
+            "url": "https://www.city.chino.lg.jp/uploaded/attachment/14201.pdf#page=1"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group15-20261209",
+          "revision_sha256": "535cd36c292cc68f0e66d07bf087615e3d6c23803ac8f6737a968a580f831181"
+        }
+      },
+      "matsuouji": {
+        "scientific_name": "Neolentinus lepideus",
+        "expected_identity_sha256": "a6f47a4ffea1161a65241b956f53252b2c61d66e22baf56acc5e9d6668d7c7d3",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "針葉樹の倒木",
+              "note": null
+            },
+            "value": "針葉樹の倒木に発生します。また、茨城県では切り株から採集された標本もあります。",
+            "sources": [
+              "research-ishikawa-matuouji",
+              "tns-f-77070"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tns-f-77070",
+            "organization": "国立科学博物館",
+            "title": "マツオウジ TNS-F-77070 標本台帳",
+            "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=77070"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group12-20261209",
+          "revision_sha256": "fd731e5021585d053ca09e62d8d1916d9e11278353a7ccd44260bebca46fe98e"
+        }
+      },
+      "amitake": {
+        "scientific_name": "Suillus bovinus",
+        "expected_identity_sha256": "17c6053051000b196a126f6417a035107f635ab9a026bc147b859c6827058599",
+        "fields": {
+          "生態": {
+            "expected": {
+              "label": "生態",
+              "value": "菌根菌",
+              "note": "山田（2002）の菌根性きのこ類の表に同和名・同学名。"
+            },
+            "value": "菌根菌。海外の研究では、アミタケと Gomphidius roseus という別のキノコが、ヨーロッパアカマツの同じ菌根に関わっている例が確認されています。",
+            "sources": [
+              "taxonomy-display-yamada",
+              "olsson-three-way-2000"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "olsson-three-way-2000",
+            "organization": "Mycological Research",
+            "title": "Olsson et al. (2000) Mycological Research 104:1372–1378",
+            "url": "https://www.cambridge.org/core/journals/mycological-research/article/abs/molecular-and-anatomical-evidence-for-a-threeway-association-between-pinus-sylvestris-and-the-ectomycorrhizal-fungi-suillus-bovinus-and-gomphidius-roseus/EA0B2B7E4F6F283AF1931F282C41FA98"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group13-20261209",
+          "revision_sha256": "1ba18468cb7525077b0cf7be1931ca54d57ec34c78ba4296ffedd8c92b7547c9"
+        }
+      },
+      "yanagimatsutake": {
+        "scientific_name": "Cyclocybe cylindracea (DC.) Vizzini & Angelini",
+        "expected_identity_sha256": "3177eec788f6df26bf78af752ea2f68d9f53fde9c08607a2765465683ecf22fb",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "広葉樹の枯木や腐朽部。農林水産省はポプラなどの街路樹での発生も記載。",
+              "note": null
+            },
+            "value": "広葉樹の枯れ木や腐朽した部分に発生します。ポプラなどの街路樹での発生も報告されています。千葉県では、タブノキの枯れた幹から採集された記録もあります。",
+            "sources": [
+              "research-gap-maff-kinoko2016",
+              "tufc-100519-cyclocybe"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "tufc-100519-cyclocybe",
+            "organization": "鳥取大学菌類きのこ遺伝資源研究センター",
+            "title": "TUFC 100519 ヤナギマツタケ 菌株台帳",
+            "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=100519"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group13-20261209",
+          "revision_sha256": "7306ff18d2a53246eea54b4e709e7fa14bb811f93a768ffe8faada554a53dda8"
+        }
+      },
+      "kurohatu": {
+        "scientific_name": "Russula nigricans",
+        "expected_identity_sha256": "c6935df3a33f60cc6738e85829e872ae77894fa70bbfa0d1bfc0eb2cff7ba9d8",
+        "fields": {
+          "生育環境": {
+            "expected": {
+              "label": "生育環境",
+              "value": "ブナ科、マツ科樹木",
+              "note": null
+            },
+            "value": "ブナ科やマツ科の樹木がある環境に発生します。茨城県では、暖温帯の落葉広葉樹林でクロハツとして採集された標本もあります。",
+            "sources": [
+              "research-ishikawa-kurohatu",
+              "kahaku-nigricans-47329"
+            ]
+          }
+        },
+        "additional_sources": [
+          {
+            "source_id": "kahaku-nigricans-47329",
+            "organization": "国立科学博物館",
+            "title": "筑波実験植物園きのこ図鑑 クロハツ TNS-F-47329",
+            "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=j05&id=620&p=7&s=sci"
+          }
+        ],
+        "approval": {
+          "status": "approved",
+          "record": "guide-editorial-group14-20261209",
+          "revision_sha256": "31d31d68c132989cacad2ac9645cc7d6a1a56662d748d424c50aa99fd938282c"
+        }
+      }
+    }
+  },
+  "held": [
+    {
+      "id": "kotubutake",
+      "label": "生態",
+      "approved_value": "外生菌根菌。滋賀県のアカマツ林で4年間にわたり行われた調査では、コツブタケとして記録された子実体の数や分布が年によって大きく変化し、前年と同じ場所の近くに翌年も発生する例は少なかったと報告されています。",
+      "source": "https://nara-edu.repo.nii.ac.jp/record/11969/files/NEE14_1-9.pdf#page=7",
+      "reason": "原著の英語要旨と本文索引（結果3-1、3-2）で2003–2006年33・95・50・26個、年次分布の差と前年との重なりが少ない記述を再確認。PDFページ画像取得不可、分類範囲の最終確認待ち。Index Fungorum 303705で綴りの対応は確認。原稿承認は維持、保留欄は台帳に追加しない。"
+    },
+    {
+      "id": "maitake",
+      "label": "生育環境",
+      "approved_value": "広葉樹の根元に発生します。農林水産省の資料では、ミズナラやコナラなどが発生する樹木として挙げられています。",
+      "source": "https://www.maff.go.jp/j/pr/aff/2110/spe1_02.html",
+      "reason": "公開105種対象外。新規図鑑候補として別管理。"
+    },
+    {
+      "id": "bunasimeji",
+      "label": "生育環境",
+      "approved_value": "ブナなどの広葉樹の倒木に発生します。農林水産省の資料では、トチノキの倒木にも発生するとされています。",
+      "source": "https://www.maff.go.jp/j/pr/aff/2110/spe1_02.html",
+      "reason": "公開105種対象外。新規図鑑候補として別管理。"
+    }
+  ]
+}
