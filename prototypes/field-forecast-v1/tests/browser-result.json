@@ -1,0 +1,25 @@
+{
+  "engine": "151.0.7922.34",
+  "checks": [
+    {
+      "width": 320,
+      "mobileEmulation": true,
+      "result": "pass"
+    },
+    {
+      "width": 390,
+      "mobileEmulation": true,
+      "result": "pass"
+    },
+    {
+      "width": 768,
+      "mobileEmulation": false,
+      "result": "pass"
+    },
+    {
+      "width": 1280,
+      "mobileEmulation": false,
+      "result": "pass"
+    }
+  ]
+}
