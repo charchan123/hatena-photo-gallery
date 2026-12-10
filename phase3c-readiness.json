@@ -20,25 +20,25 @@
     "legacy_src_only_count": 426,
     "candidate_src_only_count": 65,
     "same_src_name_change_count": 21,
-    "blocked_review_unique_labels": 224,
+    "blocked_review_unique_labels": 225,
     "candidate_vs_legacy_ratio": 0.5850574712643678,
     "taxonomy_mushroom_share_of_shadow": 0.5151821862348178
   },
   "blocked_review_labels": [
     {
       "detected_label": "不明",
-      "image_count": 30,
-      "article_count": 16,
+      "image_count": 24,
+      "article_count": 15,
       "classification_reason": "taxonomy_unmatched",
       "sample_srcs": [
-        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122220931.jpg",
-        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122221208.jpg",
-        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122222106.jpg"
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20260926/20260926222348.jpg",
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20260926/20260926222342.jpg",
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20260622/20260622030002.jpg"
       ],
       "sample_articles": [
-        "articles/article_1.html",
         "articles/article_14.html",
-        "articles/article_20.html"
+        "articles/article_20.html",
+        "articles/article_27.html"
       ]
     },
     {
@@ -55,6 +55,20 @@
         "articles/article_10.html",
         "articles/article_59.html",
         "articles/article_60.html"
+      ]
+    },
+    {
+      "detected_label": "シラシメジ",
+      "image_count": 6,
+      "article_count": 1,
+      "classification_reason": "taxonomy_unmatched",
+      "sample_srcs": [
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122220931.jpg",
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122221208.jpg",
+        "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261122/20261122222106.jpg"
+      ],
+      "sample_articles": [
+        "articles/article_1.html"
       ]
     },
     {
