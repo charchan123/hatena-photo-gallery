@@ -1,0 +1,447 @@
+{
+  "ecology_gaps_cohort": [
+    "amigasatake",
+    "aragekikurage",
+    "asinagaiguti",
+    "benihanaiguti",
+    "chaamigasatake",
+    "dokutsurutake",
+    "dokuyamadori",
+    "hiromenotogariamigasatake",
+    "hoteishimeji",
+    "kaentake",
+    "kiamiashiiguchi",
+    "kihoukitake",
+    "kiirosuppontake",
+    "kikubanaiguchi",
+    "kinchawantake",
+    "kinigaiguchi",
+    "oonoutake",
+    "tamachoreitake",
+    "tamagotake",
+    "tengutakedamasi",
+    "tititake",
+    "togariamigasatake",
+    "urabenigasa",
+    "uraguronigaiguchi",
+    "usumurasakishimeji",
+    "yashaiguchi"
+  ],
+  "era5_sha256": {
+    "archive_hamamatsu": "2cb721ac894201a00cea9dc56d15159a4180ec70cd2aac6621e1a54ae80da471",
+    "archive_kakegawa": "7ea2b28c0f39059a6bc49081455c99f37a7b283b1a8a421bd27b8726739affcd",
+    "archive_kofu": "b466594e3e6e7c6b81029d8defb0ae6fcdbe0cd9c2b19896d9dc4b4cafba9b78",
+    "archive_shizuoka": "4996695294a464a3240f2ced7dcd8ee0344d00cb143eec2d621188bd5e43e0a2"
+  },
+  "external_extension_105": {
+    "counts": {
+      "accepted_via_synonym": 1122,
+      "associated_taxa_field": 34,
+      "conflicting_specimen_tokens": 0,
+      "dedup_adjacent": 1197,
+      "dedup_japan_other": 2090,
+      "dedup_shizuoka": 18,
+      "dedup_yamanashi": 141,
+      "habitat_present": 0,
+      "returned": 3928,
+      "substrate_tag_available": 0,
+      "total_matches_queries": 3928,
+      "truncated_queries": 0,
+      "vouchers_after_identity_dedup": 3446,
+      "wild_explicit": 0
+    },
+    "decades": {
+      "1970": 242,
+      "1980": 405,
+      "1990": 497,
+      "2000": 1054,
+      "2010": 1246,
+      "2020": 2
+    },
+    "filters": {
+      "flagged": 55,
+      "no_exact_day": 73,
+      "no_prefecture": 283,
+      "taxon_scope": 71,
+      "usable": 3446
+    },
+    "providers": {
+      "KPM": 658,
+      "TNS": 2788
+    },
+    "query_interval_utc": [
+      "2026-12-08T14:25:41.242704+00:00",
+      "2026-12-08T14:31:09.726399+00:00"
+    ],
+    "screen": {
+      "exact_name": 60,
+      "exact_synonym": 19,
+      "held_scope": 21,
+      "unverified_name": 5
+    },
+    "species_and_collection_days": 2911,
+    "species_per_region": {
+      "adjacent": "70–79",
+      "japan_other": "70–79",
+      "shizuoka": "10–19",
+      "yamanashi": "40–49"
+    },
+    "species_with_usable_records": 76
+  },
+  "external_primary": {
+    "counts": {
+      "accepted_via_synonym": 474,
+      "associated_taxa_field": 19,
+      "conflicting_specimen_tokens": 0,
+      "dedup_adjacent": 550,
+      "dedup_japan_other": 1049,
+      "dedup_shizuoka": 8,
+      "dedup_yamanashi": 84,
+      "habitat_present": 0,
+      "returned": 1913,
+      "substrate_tag_available": 0,
+      "total_matches_queries": 1913,
+      "truncated_queries": 0,
+      "vouchers_after_identity_dedup": 1691,
+      "wild_explicit": 0
+    },
+    "decades": {
+      "1970": 122,
+      "1980": 170,
+      "1990": 264,
+      "2000": 535,
+      "2010": 599,
+      "2020": 1
+    },
+    "filters": {
+      "flagged": 9,
+      "no_exact_day": 28,
+      "no_prefecture": 131,
+      "taxon_scope": 54,
+      "usable": 1691
+    },
+    "providers": {
+      "KPM": 314,
+      "TNS": 1377
+    },
+    "query_interval_utc": [
+      "2026-12-08T14:25:41.242704+00:00",
+      "2026-12-08T14:31:09.725898+00:00"
+    ],
+    "screen": {
+      "exact_name": 38,
+      "exact_synonym": 13,
+      "held_scope": 15,
+      "unverified_name": 3
+    },
+    "species_and_collection_days": 1477,
+    "species_per_region": {
+      "adjacent": "40–49",
+      "japan_other": "40–49",
+      "shizuoka": "<10",
+      "yamanashi": "20–29"
+    },
+    "species_with_usable_records": 49
+  },
+  "forecast_inputs": {
+    "hamamatsu": {
+      "complete_daily_windows": 364,
+      "from_jst": "2025-12-01",
+      "http_date": "Tue, 08 Dec 2026 14:23:28 GMT",
+      "last_modified": null,
+      "name": "previous_eval_hamamatsu",
+      "raw_hours": 8760,
+      "retrieved_at": "2026-12-08T23:23:28+09:00",
+      "sha256": "8dfcead9e3a04daa23aaa82d56b3af643bd9f6154bf95d973f865c4bedada2a8",
+      "through_jst": "2026-11-30",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=34.71&longitude=137.73&timezone=Asia%2FTokyo&elevation=nan&start_date=2025-12-01&end_date=2026-11-30&models=gfs_seamless&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1"
+    },
+    "kakegawa": {
+      "complete_daily_windows": 364,
+      "from_jst": "2025-12-01",
+      "http_date": "Tue, 08 Dec 2026 14:23:28 GMT",
+      "last_modified": null,
+      "name": "previous_eval_kakegawa",
+      "raw_hours": 8760,
+      "retrieved_at": "2026-12-08T23:23:28+09:00",
+      "sha256": "fd41312ebbaa4e77162ac57e032f33a8ed69df88d1822ffc7bf389235e80b871",
+      "through_jst": "2026-11-30",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=34.77&longitude=138.01&timezone=Asia%2FTokyo&elevation=nan&start_date=2025-12-01&end_date=2026-11-30&models=gfs_seamless&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1"
+    },
+    "shizuoka": {
+      "complete_daily_windows": 364,
+      "from_jst": "2025-12-01",
+      "http_date": "Tue, 08 Dec 2026 14:23:28 GMT",
+      "last_modified": null,
+      "name": "previous_eval_shizuoka",
+      "raw_hours": 8760,
+      "retrieved_at": "2026-12-08T23:23:29+09:00",
+      "sha256": "398f1d853ff55af48402a4fb80c2be89a9cf1e9561d390454e2c3826aa6a44d0",
+      "through_jst": "2026-11-30",
+      "url": "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=34.98&longitude=138.38&timezone=Asia%2FTokyo&elevation=nan&start_date=2025-12-01&end_date=2026-11-30&models=gfs_seamless&hourly=temperature_2m_previous_day1%2Cprecipitation_previous_day1"
+    }
+  },
+  "models": {
+    "all_2026": {
+      "days": 21,
+      "events": 83,
+      "models": {
+        "A": {
+          "coverage": 0.20482,
+          "covered": 17,
+          "median_candidates": 8,
+          "mrr": 0.05571,
+          "no_candidate_events": 37,
+          "top_10": 16,
+          "top_5": 8
+        },
+        "B": {
+          "coverage": 0.45783,
+          "covered": 38,
+          "median_candidates": 19,
+          "mrr": 0.11278,
+          "no_candidate_events": 16,
+          "top_10": 25,
+          "top_5": 15
+        },
+        "C": {
+          "coverage": 0.87952,
+          "covered": 73,
+          "median_candidates": 55,
+          "mrr": 0.13603,
+          "no_candidate_events": 0,
+          "top_10": 26,
+          "top_5": 19
+        },
+        "D": {
+          "coverage": 0.92771,
+          "covered": 77,
+          "median_candidates": 88,
+          "mrr": 0.14184,
+          "no_candidate_events": 0,
+          "top_10": 29,
+          "top_5": 20
+        },
+        "E": {
+          "coverage": 0.87952,
+          "covered": 73,
+          "median_candidates": 55,
+          "mrr": 0.13631,
+          "no_candidate_events": 0,
+          "top_10": 26,
+          "top_5": 19
+        }
+      }
+    },
+    "forecast_matched": {
+      "days": 8,
+      "events": 38,
+      "models": {
+        "C": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 55.0,
+          "mrr": 0.12275,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        },
+        "E_fixed_lead": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 55.0,
+          "mrr": 0.12335,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        },
+        "E_realized": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 55.0,
+          "mrr": 0.12335,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        }
+      }
+    },
+    "phase1_fixed": {
+      "days": 8,
+      "events": 38,
+      "models": {
+        "A": {
+          "coverage": 0.42105,
+          "covered": 16,
+          "median_candidates": 12.0,
+          "mrr": 0.10853,
+          "no_candidate_events": 0,
+          "top_10": 15,
+          "top_5": 7
+        },
+        "B": {
+          "coverage": 0.57895,
+          "covered": 22,
+          "median_candidates": 19.0,
+          "mrr": 0.14483,
+          "no_candidate_events": 0,
+          "top_10": 13,
+          "top_5": 8
+        },
+        "C": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 55.0,
+          "mrr": 0.12275,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        },
+        "D": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 89.0,
+          "mrr": 0.1233,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        },
+        "E": {
+          "coverage": 0.92105,
+          "covered": 35,
+          "median_candidates": 55.0,
+          "mrr": 0.12335,
+          "no_candidate_events": 0,
+          "top_10": 12,
+          "top_5": 7
+        }
+      }
+    },
+    "previously_outside": {
+      "days": 13,
+      "events": 45,
+      "models": {
+        "A": {
+          "coverage": 0.02222,
+          "covered": 1,
+          "median_candidates": 0,
+          "mrr": 0.01111,
+          "no_candidate_events": 37,
+          "top_10": 1,
+          "top_5": 1
+        },
+        "B": {
+          "coverage": 0.35556,
+          "covered": 16,
+          "median_candidates": 18,
+          "mrr": 0.08572,
+          "no_candidate_events": 16,
+          "top_10": 12,
+          "top_5": 7
+        },
+        "C": {
+          "coverage": 0.84444,
+          "covered": 38,
+          "median_candidates": 55,
+          "mrr": 0.14724,
+          "no_candidate_events": 0,
+          "top_10": 14,
+          "top_5": 12
+        },
+        "D": {
+          "coverage": 0.93333,
+          "covered": 42,
+          "median_candidates": 83,
+          "mrr": 0.15749,
+          "no_candidate_events": 0,
+          "top_10": 17,
+          "top_5": 13
+        },
+        "E": {
+          "coverage": 0.84444,
+          "covered": 38,
+          "median_candidates": 55,
+          "mrr": 0.14724,
+          "no_candidate_events": 0,
+          "top_10": 14,
+          "top_5": 12
+        }
+      }
+    },
+    "region_unknown": {
+      "days": 6,
+      "events": 16,
+      "models": {
+        "A": {
+          "coverage": 0.0,
+          "covered": 0,
+          "median_candidates": 0.0,
+          "mrr": 0.0,
+          "no_candidate_events": 16,
+          "top_10": 0,
+          "top_5": 0
+        },
+        "B": {
+          "coverage": 0.0,
+          "covered": 0,
+          "median_candidates": 0.0,
+          "mrr": 0.0,
+          "no_candidate_events": 16,
+          "top_10": 0,
+          "top_5": 0
+        },
+        "C": {
+          "coverage": 0.625,
+          "covered": 10,
+          "median_candidates": 49.0,
+          "mrr": 0.14673,
+          "no_candidate_events": 0,
+          "top_10": 4,
+          "top_5": 4
+        },
+        "D": {
+          "coverage": 0.875,
+          "covered": 14,
+          "median_candidates": 66.0,
+          "mrr": 0.17074,
+          "no_candidate_events": 0,
+          "top_10": 7,
+          "top_5": 5
+        },
+        "E": {
+          "coverage": 0.625,
+          "covered": 10,
+          "median_candidates": 49.0,
+          "mrr": 0.14673,
+          "no_candidate_events": 0,
+          "top_10": 4,
+          "top_5": 4
+        }
+      }
+    }
+  },
+  "published_season_parsed": 83,
+  "review": {
+    "date_conflict": {
+      "linked_master_photos": 46,
+      "photos": 99,
+      "photos_prechecked": 35,
+      "photos_with_city_proxy": 15,
+      "possible_new_species_day_pairs_upper_bound": 34
+    },
+    "legacy_review": {
+      "linked_master_photos": 75,
+      "photos": 395,
+      "photos_prechecked": 59,
+      "photos_with_city_proxy": 24,
+      "possible_new_species_day_pairs_upper_bound": 53
+    },
+    "legacy_undetected": {
+      "linked_master_photos": 5,
+      "photos": 31,
+      "photos_prechecked": 1,
+      "photos_with_city_proxy": 1,
+      "possible_new_species_day_pairs_upper_bound": 1
+    }
+  }
+}

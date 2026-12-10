@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>キノコ探索日誌 | 発生ナビ</title>
+<style>
+:root{color-scheme:light;--ink:#20372e;--green:#2e5a47;--soft:#e7eee6;--line:#b8c9bc}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:#263c31;color:#fff;padding:34px 20px 30px}header div,main{max-width:960px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.4rem)}h2{font-size:1.25rem}header p{color:#e0ebe2}
+main{padding:20px 14px 38px}.demo{background:var(--soft);padding:10px 14px;border-radius:8px;margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:1.25fr 1fr;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+form, .entries{display:grid;gap:.75rem}.field{display:grid;gap:.2rem;min-width:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input:not([type=checkbox]),select,button,summary{min-height:44px;font:inherit}input:not([type=checkbox]),select{width:100%;min-width:0;border:1px solid #7d9185;border-radius:7px;padding:6px 8px;background:white;color:var(--ink)}
+button{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:6px 12px;font-weight:650;cursor:pointer}
+button.secondary{background:white;color:var(--green)}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #9d5b26;outline-offset:2px}
+details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;padding-block:8px}label{font-weight:550}
+.help,.stamp{font-size:.88rem;color:#44594c}.entries article{border-top:1px solid var(--line);padding-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.entries ol{margin:4px 0;padding-left:1.4rem}#status{margin:10px 0}
+@media(max-width:680px){.grid{grid-template-columns:1fr}header{padding-block:22px}.panel{padding:13px}}
+@media(max-width:350px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div><h1>キノコ探索日誌</h1><p>観察した日を残し、出かける前に保存した候補と照合します。</p></div></header>
+<main>
+<p class="demo">合成データの試作品です。入力内容はこのブラウザに保存されます。試すときは架空の記録を使ってください。</p>
+<div class="grid">
+<section class="panel" aria-labelledby="entry-h"><h2 id="entry-h">探索を記録</h2>
+<form id="visit">
+<div class="split"><label class="field">探索日<input required name="date" type="date"></label>
+<label class="field">地域<select name="area"><option value="shizuoka">静岡県</option><option value="yamanashi">山梨県</option><option value="other">その他の広域</option></select></label></div>
+<div class="split"><label class="field">探索時間（分）<input required name="minutes" type="number" min="1" max="720" inputmode="numeric" placeholder="30"></label>
+<label class="field">探索結果<select name="result"><option value="observed">観察あり</option><option value="few">少数を観察</option><option value="none_seen">観察なし</option><option value="unrecorded">記録なし</option></select></label></div>
+<label><input type="checkbox" name="photo"> 写真を撮った</label>
+<details><summary>生育環境・確認した種類（任意）</summary>
+<label class="field">生育環境<select name="habitat"><option value="">未記入</option><option>林内</option><option>草地</option><option>倒木付近</option></select></label>
+<fieldset><legend>試作用の種類</legend><label><input type="checkbox" name="species" value="demo_01"> 模擬種A</label>
+<label><input type="checkbox" name="species" value="demo_02"> 模擬種B</label><label><input type="checkbox" name="species" value="demo_03"> 模擬種C</label></fieldset></details>
+<button id="save-visit">探索を保存</button>
+</form></section>
+<section class="panel" aria-labelledby="snapshot-h"><h2 id="snapshot-h">候補の保存と答え合わせ</h2>
+<p class="help">フォームの地域と日付で模擬候補を保存します。探索の記録より前に保存された候補だけを照合に使います。</p>
+<div class="actions"><button id="forecast" class="secondary">模擬候補を保存</button><button id="export" class="secondary">JSONを書き出す</button></div>
+<p id="status" role="status"></p>
+<p class="help">候補と一致した観察を表示します。観察できなかった場合も、発生しなかったことを意味しません。</p>
+<div class="entries" id="entries" aria-label="保存済みの履歴"></div></section>
+</div>
+</main>
+<script>
+"use strict";
+const key="kinoko_diary_synthetic_v1", form=document.getElementById("visit");
+const entries=document.getElementById("entries"), statusLine=document.getElementById("status");
+const areaNames={shizuoka:"静岡県",yamanashi:"山梨県",other:"その他の広域"};
+const labels={demo_01:"模擬種A",demo_02:"模擬種B",demo_03:"模擬種C"};
+const resultNames={observed:"観察あり",few:"少数を観察",none_seen:"観察なし",unrecorded:"記録なし"};
+const jstDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
+form.elements.date.value=jstDate.format(new Date());
+const tell=text=>statusLine.textContent=text;
+function node(tag,value){const e=document.createElement(tag);e.textContent=value;return e;}
+async function digest(value){
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(value)));
+  return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function read(){
+  const rows=JSON.parse(localStorage.getItem(key)||"[]");
+  if(!Array.isArray(rows))throw Error("structure");
+  let previous=null;
+  for(const [index,row] of rows.entries()){
+    if(row.ordinal!==index+1 || row.previous!==previous || row.hash!==await digest({
+      ordinal:row.ordinal,previous:row.previous,kind:row.kind,payload:row.payload
+    }))throw Error("integrity");
+    previous=row.hash;
+  }
+  return rows;
+}
+async function append(kind,payload){
+  async function write(){
+    const rows=await read();
+    const record={ordinal:rows.length+1,previous:rows.at(-1)?.hash??null,kind,payload};
+    rows.push({...record,hash:await digest(record)});
+    localStorage.setItem(key,JSON.stringify(rows));
+    return rows;
+  }
+  return navigator.locks ? navigator.locks.request(key,write) : write();
+}
+function matchFor(rows,visit){
+  return rows.findLast(r=>r.ordinal<visit.ordinal && r.kind==="forecast" &&
+    r.payload.area===visit.payload.area && r.payload.date===visit.payload.date &&
+    r.payload.createdAt<visit.payload.createdAt && jstDate.format(new Date(r.payload.createdAt))<=visit.payload.date);
+}
+function draw(rows){
+  entries.replaceChildren();
+  if(!rows.length){entries.append(node("p","保存した記録はありません。"));return;}
+  for(const row of rows.slice().reverse()){
+    const box=node("article",""),p=row.payload;
+    box.append(node("h3",p.date+" ・ "+areaNames[p.area]));
+    if(row.kind==="forecast"){
+      box.append(node("p","模擬候補 ・ "+p.model));
+      const list=node("ol","");
+      for(const candidate of p.candidates)list.append(node("li",labels[candidate.species]));
+      box.append(list);
+    }else{
+      box.append(node("p",resultNames[p.result]+" ・ "+p.minutes+"分 ・ "+(p.photo?"撮影あり":"撮影なし")));
+      const prior=matchFor(rows,row);
+      if(prior){
+        const matched=prior.payload.candidates.filter(c=>p.species.includes(c.species));
+        box.append(node("p",matched.length?"候補と一致　"+matched.map(c=>labels[c.species]+"（"+c.rank+"位）").join("、"):
+          "確認した種類との一致記録なし"));
+      }else box.append(node("p","探索前の候補記録なし"));
+    }
+    box.append(node("time",new Date(p.createdAt).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})));
+    entries.append(box);
+  }
+}
+function selected(){
+  const {date,area}=form.elements;
+  return date.reportValidity()?{date:date.value,area:area.value,createdAt:new Date().toISOString()}:null;
+}
+async function action(button,operation){
+  button.disabled=true;
+  try{await operation();}
+  catch{tell("保存内容を確認できませんでした。ブラウザの保存設定や履歴の状態を確認してください。");}
+  finally{button.disabled=false;}
+}
+document.getElementById("forecast").addEventListener("click",event=>action(event.currentTarget,async()=>{
+  const base=selected();if(!base)return;
+  if(base.date<jstDate.format(new Date())){tell("候補を保存するには今日以降の日付を選んでください。");return;}
+  const order=base.area==="yamanashi"?["demo_02","demo_03","demo_01"]:["demo_01","demo_02","demo_03"];
+  draw(await append("forecast",{...base,model:"seasonal-fixture-v1",dataVersion:"synthetic-v1",
+    candidates:order.map((species,i)=>({species,rank:i+1,reason:"synthetic_season"}))}));
+  tell("模擬候補を保存しました。");
+}));
+form.addEventListener("submit",event=>{
+  event.preventDefault();
+  action(document.getElementById("save-visit"),async()=>{
+    const data=new FormData(form),base=selected();if(!base)return;
+    if(["none_seen","unrecorded"].includes(data.get("result"))&&data.getAll("species").length){
+      tell("観察なし・未記録の場合は種類の選択を外してください。");return;
+    }
+    draw(await append("visit",{...base,minutes:Number(data.get("minutes")),photo:data.has("photo"),
+      result:data.get("result"),habitat:data.get("habitat")||null,species:data.getAll("species")}));
+    tell("探索を保存しました。");
+  });
+});
+document.getElementById("export").addEventListener("click",event=>action(event.currentTarget,async()=>{
+  const rows=await read();
+  const file=new Blob([JSON.stringify({schema:1,origin:"synthetic_fixture",appendLog:rows},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(file),a=document.createElement("a");
+  a.href=url;a.download="kinoko-diary-demo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}));
+window.addEventListener("storage",e=>{if(e.key===key)read().then(draw).catch(()=>tell("履歴の整合性を確認できませんでした。"));});
+read().then(draw).catch(()=>tell("履歴の整合性を確認できませんでした。"));
+</script>
+</body>
+</html>
