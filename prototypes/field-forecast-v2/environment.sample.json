@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "scope": "schema_example_only",
+  "environment": {
+    "elevation_band": null,
+    "temperature_c": null,
+    "precipitation_mm": null,
+    "weather_condition": null,
+    "days_since_rain": null,
+    "humidity_percent": null,
+    "growing_degree_days": null,
+    "data_source": null,
+    "data_quality": null,
+    "publication_status": "withheld"
+  }
+}

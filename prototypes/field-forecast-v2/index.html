@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ発生ナビ Ver.2</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="boundaries.js"></script><script defer src="demo.js"></script>
+<script defer src="model.js"></script><script defer src="app.js"></script>
+</head><body>
+<header class="masthead"><div class="container masthead-inner">
+<span class="brand"><span class="brand-mark" aria-hidden="true"></span>キノコと田舎遊び</span>
+<span class="demo-label">試作 Ver.2・合成記録</span>
+</div></header>
+<main class="container">
+<header class="intro"><h1>キノコ発生ナビ</h1>
+<p>地域と週を選ぶと、地図・キノコ一覧・発生傾向が連動します。</p></header>
+<section class="controls" aria-label="観察条件">
+<div class="selection">
+  <div><p class="mode" id="mode"></p><h2 id="period"></h2></div>
+  <div class="filters"><label class="region">地域<select id="region"></select></label>
+  <label class="region">対象のキノコ<select id="species"><option value="">全キノコ</option></select></label></div>
+</div>
+<div class="timeline">
+  <label for="week" class="sr-only">基準週からの移動</label>
+  <div class="range-labels" aria-hidden="true"><span>過去実績</span><span id="center-label">今日</span><span id="future-label">将来候補</span></div>
+  <input id="week" type="range" min="-4" max="4" step="1" value="0">
+  <div class="ticks" aria-hidden="true"><span>−4週</span><span>−2週</span><span>0</span><span>＋2週</span><span>＋4週</span></div>
+</div>
+<div class="timeline-actions"><button id="reset" class="pill">今日に戻る</button>
+<details id="archive-picker"><summary>過去の日付を選ぶ</summary>
+<form id="archive"><label for="archive-date">週の開始日</label><input id="archive-date" type="date" required>
+<button class="pill" type="submit">実績を見る</button></form></details></div>
+</section>
+<nav class="views switch" aria-label="表示切り替え">
+<button data-view="cards" aria-pressed="true">キノコ一覧</button><button data-view="map" aria-pressed="false">地域地図</button><button data-view="trend" aria-pressed="false">発生傾向</button>
+</nav>
+<div class="dashboard" data-view="cards">
+<section id="results" class="pane card-pane" aria-labelledby="results-heading">
+  <header class="section-head"><h2 id="results-heading">観察候補</h2><p id="basis" aria-live="polite"></p></header>
+  <div id="cards" class="cards"></div>
+</section>
+<section id="map-pane" class="pane map-pane" aria-labelledby="map-heading">
+  <header class="section-head"><h2 id="map-heading">地域地図</h2><p id="map-caption"></p></header>
+  <div class="map-frame"><svg id="map" viewBox="0 0 500 390" role="group" aria-label="静岡県と山梨県の行政区域">
+    <defs><pattern id="insufficient" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#e8ebe4"/><path d="M0 6L6 0" stroke="#c5cbc1" stroke-width="1"/></pattern></defs>
+  </svg></div>
+  <p id="map-selection" aria-live="polite"></p>
+  <ul class="legend"><li><i class="lack"></i>資料不足</li><li><i class="zero"></i>0種</li><li><i class="low"></i>1～2種</li><li><i class="high"></i>3種以上</li></ul>
+  <p class="map-credit">「国土数値情報（行政区域データ N03・2021年）」（国土交通省）をSmartNews加工データ経由で編集。<a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N03-v3_0.html" target="_blank" rel="noopener noreferrer">出典</a></p>
+</section>
+<section id="trend-pane" class="pane trend-pane" aria-labelledby="trend-heading" hidden>
+  <header class="section-head"><h2 id="trend-heading">週ごとの種数</h2><p>実績は実線、候補は破線。選んだ週は地図と一覧にも反映されます。</p></header>
+  <div id="trend"></div>
+  <div class="calendar-section">
+    <header class="section-head"><h2>キノコ別の年間観察カレンダー</h2><p id="calendar-caption"></p></header>
+    <div class="filters"><label class="region">キノコ名で絞り込む<input id="search" type="search" placeholder="例：シイタケ"></label>
+    <label class="region">観察年<select id="calendar-year"></select></label></div>
+    <div id="calendar"></div>
+    <ul class="legend"><li><i class="lack"></i>資料不足</li><li><i class="zero"></i>記録なし</li><li><i class="low"></i>1～2件</li><li><i class="high"></i>3件以上</li></ul>
+  </div>
+</section>
+</div>
+<footer class="evidence"><details><summary>データの根拠と見方</summary>
+<p>記録・候補はすべて合成で、絵は模式イラストです。地図の色は種数を表します。色を発生量や確率、採集・食用の判断に使わないでください。</p>
+<p>実データで利用を検討する場合も、記事タイトルの地域は個々の撮影地点を示しません。公開前に別途確認します。</p>
+</details></footer>
+</main>
+<template id="card-template"><article class="card">
+<div class="specimen" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="card-body"><h3></h3><p class="card-stat"></p><a target="_blank" rel="noopener noreferrer">図鑑を見る <span aria-hidden="true">↗</span></a></div>
+</article></template>
+</body></html>
