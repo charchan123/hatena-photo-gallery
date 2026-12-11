@@ -7,17 +7,17 @@
   "new_images": 0,
   "deleted_images": 0,
   "updated_articles": 0,
-  "classification_changes": 6,
+  "classification_changes": 0,
   "possible_url_changes": 0,
   "url_changes": 0,
-  "last_success_at": "2026-12-10T13:50:30.061571+00:00",
+  "last_success_at": "2026-12-11T14:22:53.467646+00:00",
   "classification_review_count": 486,
   "fetch_error": null,
   "id_compatibility_error": null,
   "fetch_audit": {
     "pages_completed": 12,
-    "entries_received": 114,
-    "drafts_excluded": 2,
+    "entries_received": 115,
+    "drafts_excluded": 3,
     "published_articles": 112,
     "html_articles": 112,
     "pagination_complete": true,
@@ -60,7 +60,7 @@
     "pending": 0,
     "states": {},
     "history_persisted": true,
-    "history_head": "7ac9559ace46eaa6c5475a3a0bc41ab049482b35d68041f6980f123f625086e1"
+    "history_head": "20a9a903bb8d5a528e9df095760bbfccb3ef210f333339aa99062db92b90fc36"
   },
   "retirement": {
     "migration_id": "hatena-draft-photo-retirement-2026-10-12",

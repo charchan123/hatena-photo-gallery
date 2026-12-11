@@ -1,7 +1,7 @@
 {
   "payload": {
     "version": 1,
-    "last_success_at": "2026-12-10T13:50:30.061571+00:00",
+    "last_success_at": "2026-12-11T14:22:53.467646+00:00",
     "articles": {
       "a232fbe92c9c730206908cf61359bbc9c3719d7f935e6f742661b2e3b41e40bb": {
         "updated_hash": "9e5c992d54ac9ef0e5e89c323b7a7deca5ede357b1d08415b5bb2ce4110120ed",
@@ -8565,7 +8565,7 @@
         "article_url_hash": "f1471e35ea6be58d844ff49ac663903337393c8fb60cbae5f4dd890e3e880bf6"
       }
     },
-    "portal_sha256": "ee6b3fb821ac2fc1372a42ba2b1f83bc8f84f11125663b4cc6a2bfac3a08ca83",
+    "portal_sha256": "73eb9f35ca9478b23e15f7a7fd5804229ac79dabbc73d0b91df318d134889042",
     "retirement": {
       "migration_id": "hatena-draft-photo-retirement-2026-10-12",
       "manifest_sha256": "4e081702d97bb62b0a05de33f02244e3af8376082e31a77fd03feda3b1d0a36c",
@@ -9316,7 +9316,7 @@
         "sha256": "1767879599368ac0d6795cc38c38b3c4c19c591c5c66a4094afb367ba2474ce3"
       }
     ],
-    "deletion_history_head": "7ac9559ace46eaa6c5475a3a0bc41ab049482b35d68041f6980f123f625086e1"
+    "deletion_history_head": "20a9a903bb8d5a528e9df095760bbfccb3ef210f333339aa99062db92b90fc36"
   },
-  "sha256": "6fa9951b4921c46cc32a40a58c1ed6c78c1d0f7580f997fe9c6139d039abefca"
+  "sha256": "e9d4fa0029dd58f06d64566f80ffbe35e197bb2a22b353dbf560922934e538f1"
 }
