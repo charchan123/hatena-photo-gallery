@@ -2,7 +2,7 @@
 (function (root) {
   "use strict";
   const PHOTO_KEY = "lg_favorites";
-  const KEY = "kinoko_field_favorites_v1";
+  const KEY = root.NAV_DATA?.source==="real" ? "kinoko_field_live_favorites_v1" : "kinoko_field_favorites_v1";
   const PORTAL = "https://charchan123.github.io/hatena-photo-gallery/portal-data.json";
   function object(raw) {
     try {

@@ -144,12 +144,20 @@ def snapshot(cache,pages,at,detail):
         item["hasVouchers"]=key in vouchers
     for k in research-vouchers.keys():
         catalog.pop(k,None)
+    # Never republish dated case examples or local place names in the text of the cards.
+    for item in catalog.values():
+        for field in ("habitat","season","ecology"):
+            if re.search(r"\d+月\d+日|\d+年|市|郡|町|村|標高|https?://",item.get(field,"")):
+                item[field]="詳細は図鑑でご確認ください"
     counts,forecast=aggregate(cutoff,events,vouchers,literature,research,detail)
+    # Aggregated specimen periods only, within the archive control range.
+    counts["national"]={k:v for k,v in counts["national"].items() if len(v)>=3}
     data=dict(edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
               asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
               species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast)
     data["version"]=sha256(encode(data).encode()).hexdigest()
-    data["outlines"]=OUTLINES
+    if detail:
+        data["outlines"]=OUTLINES
     totals=dict(photos=len(doc["observations"]),quality=dict(quality),events=len(events),
                 eventSpecies=len({e[0] for e in events}),days=len({e[1] for e in events}),pictured=len(taken),
                 city=sum(bool(e[3]) for e in events),unassigned=sum(e[2] in ("unknown","conflict") for e in events),
@@ -175,6 +183,9 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
         shutil.move(legacy,site/"legacy")
         for unused in ("publication.html","publication.js"):
             (site/unused).unlink()
+        if not detail:
+            for filename,var in [("boundaries.js","NAV_BOUNDARIES"),("prefecture-outlines.js","NAV_PREFECTURE_OUTLINES")]:
+                (site/filename).write_bytes(("globalThis."+var+" = [];\n").encode())
         (site/"demo.js").write_text("globalThis.NAV_DATA = "+encode(data)+";\n",encoding="utf-8")
         shutil.copyfile(HERE/"ui/live.js",site/"live.js")
         shutil.copyfile(HERE/"SOURCES.md",site/"SOURCES.md")
@@ -216,7 +227,7 @@ def adapt(html,data):
     html=re.sub(r'<p class="preview-notice">.*?</p>',
         f'<p class="preview-notice"><strong>Ver.5.0 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
     html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
-        '<p>ブログは同じ種・同日を1件とします。探索の偏りがあるため、未記録でも発生していないとは限りません。'
+        '<p>ブログは同じ種・同日を1件とします。標本は3種以上ある週・月だけを表示します。探索の偏りがあるため、未記録でも発生していないとは限りません。'
         '過去は基準日に揃えた7日区切り。基準週以降は季節の近さで全候補を並べるため、種数が同じでも順位が変わります。'
         '図鑑の出典は各図鑑ページで確認できます。外部資料は国内9標本コレクション（1970～2025年、種・日・広域で集約）。'
         '出典・利用条件は同梱の SOURCES.md を参照してください。未撮影は採用可能な撮影記録がない状態です。'

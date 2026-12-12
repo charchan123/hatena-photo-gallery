@@ -78,7 +78,7 @@ get("calendar-region").replaceChildren(...Array.from(region.children, node => no
 // REGIONAL-END
 NAV_SPECIES.forEach((kind,i) => addOption(get("species"), kind.name, i));
 for (let y = year; y >= (live ? 1970 : year - 3); y--) addOption(get("calendar-year"), y + "年", y);
-picker.min = (year - 3) + "-01-01";
+picker.min = (live ? 1970 : year - 3) + "-01-01";
 picker.max = iso(stamp(today) - DAY);
 picker.value = (year - 1) + "-07-01";
 
@@ -557,7 +557,8 @@ function render(reason) {
       (historical ? "全国の標本集計です。選択地域での観察を示しません。" :
       "ブログ候補を除いた国内標本・図鑑の参考順位です。末尾は未掲載の研究用候補です。市町村での実績を示しません。") :
       (historical ? "撮影日と記事の観察日が一致した記録です。" : "過去の観察時期に近い順です。順位は発生確率を示しません。");
-    if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と少数の観察集計は省略しています。";
+    if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と3種未満の週・月のブログ実績は省略しています。";
+    else if (!live.coverage(state.area)) get("lane-help").textContent+=" この地域の候補は資料不足です。";
   }
   diaryTarget(frame);
   // PERSONAL-END
@@ -592,7 +593,13 @@ function render(reason) {
 region?.addEventListener("change", () => setArea(region.value));
 get("calendar-region")?.addEventListener("change", event => setArea(event.target.value));
 get("lane").addEventListener("change", event => {
-  state.lane = event.target.value; state.calendarPage = 0; state.preview = null; render();
+  state.lane = event.target.value; state.calendarPage = 0; state.preview = null;
+  if (live && !state.archive) {
+    const bins=NAV_DATA.counts[isReference()?"national":state.area] || {};
+    const years=Object.keys(bins).filter(key=>!key.startsWith("w")).map(key=>Number(key.slice(0,4)));
+    if (years.length && !years.includes(state.calendarYear)) state.calendarYear=Math.max(...years);
+  }
+  render();
 });
 get("photo-status").addEventListener("change", event => {
   state.photoStatus = event.target.value; state.calendarPage = 0; render();

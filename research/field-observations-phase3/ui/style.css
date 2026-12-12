@@ -390,3 +390,5 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 .live-guide summary { color:#295d45; cursor:pointer; font-weight:600; }
 .live-guide p { margin:.4rem 0; }
 #local-portal {display:block;max-width:100%;margin-block:8px;}
+.specimen.unavailable-photo::after { display:none; }
+.card a[hidden] { display:none; }

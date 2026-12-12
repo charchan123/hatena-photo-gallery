@@ -33,7 +33,7 @@ globalThis.LiveFeed = (() => {
   function handoff(params) {
     if(params.get("version")!==data.version) return null;
     const scope=params.get("scope"),date=params.get("date"),t=Date.parse(date);
-    if(!coverage(scope)||!Number.isFinite(t)||offset(t)>4||offset(t)<-220) return null;
+    if(!coverage(scope)||!Number.isFinite(t)||offset(t)>4||offset(t)<-3000 || (t>=base && t!==anchor(t))) return null;
     const frame={start:t,mode:t<base?"past":"candidate"};
     const candidates=[];
     for(const ref of [false,true]){
