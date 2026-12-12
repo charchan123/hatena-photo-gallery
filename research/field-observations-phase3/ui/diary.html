@@ -36,6 +36,13 @@ a{color:inherit}
 .entry-fields select{max-width:18rem}.entry-fields [type=checkbox]{width:20px;height:20px;vertical-align:middle}
 dialog{width:min(94vw,620px);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
 dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
+
+.state-options{display:flex;gap:5px;flex-wrap:wrap;min-width:0}.state-options button{background:#fff;color:var(--green);flex:1 1 auto}
+.state-options button[aria-pressed="true"]{background:var(--green);color:white;box-shadow:inset 0 0 0 2px #fff}
+.entry-fields.extra{border:1px solid var(--line);border-radius:10px;padding:10px}
+.entry-fields.extra button{justify-self:start}.entry-fields legend{font-size:.92rem;font-weight:700}
+.needs-review,#save-status[data-outcome="failure"]{color:#8c251b;font-weight:700}
+#save-status:not(:empty){padding:6px 0}
 </style>
 </head>
 <body>
@@ -43,7 +50,11 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <main>
 <p class="demo">合成データの試作品です。入力内容はこのブラウザに保存されます。試すときは架空の記録を使ってください。</p>
 <div class="grid">
-<section class="panel" aria-labelledby="entry-h"><h2 id="entry-h">探索を記録</h2>
+<section class="panel" aria-labelledby="entry-h"><h2 id="entry-h">新しい探索記録</h2>
+<p id="edit-target" class="help" aria-live="polite"></p>
+<div class="actions"><button id="cancel-edit" type="button" class="secondary" hidden>編集を終了して新規作成に戻る</button>
+<button id="resume-edit" type="button" class="secondary" hidden>編集下書きを再開</button></div>
+<p id="draft-status" class="help" role="status">入力途中の下書きはまだありません。</p>
 <div class="timer" aria-labelledby="elapsed-label">
 <p id="elapsed-label">経過時間</p><output class="time-display" id="elapsed" aria-labelledby="elapsed-label" aria-live="off">00:00:00</output>
 <div class="timer-buttons"><button id="start" type="button">探索開始</button><button id="stop" type="button" class="secondary" disabled>探索終了</button></div>
@@ -76,12 +87,19 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <div id="candidate-entries"></div>
 <button id="add-found" type="button" class="secondary">＋ 候補以外のキノコを追加</button>
 </section>
-<button id="save-visit">内容を確認して探索を保存</button><button id="cancel-edit" type="button" class="secondary" hidden>修正を取り消す</button>
+<button id="save-visit">内容を確認して探索を保存</button>
+<p id="save-status" role="status" aria-live="polite"></p>
+<section id="save-receipt" class="timer" aria-labelledby="receipt-title" hidden>
+<h3 id="receipt-title">保存済みの探索記録</h3><p id="receipt-data"></p><div id="receipt-actions" class="actions"></div>
+</section>
 </form></section>
 <section class="panel" aria-labelledby="snapshot-h"><h2 id="snapshot-h">候補の保存と答え合わせ</h2>
 <p class="help">フォームの地域と日付で模擬候補を保存します。自動計測の探索開始より前に保存した、その探索日の候補だけを事前予測として評価します。</p>
 <div class="actions"><button id="forecast" class="secondary">模擬候補を保存</button><button id="export" class="secondary">JSONを書き出す</button></div>
 <label class="field history-tools">バックアップを取り込む<input id="import" type="file" accept=".json,application/json"></label>
+<div class="actions"><button type="button" id="export-draft" class="secondary">入力途中の下書きを書き出す</button></div>
+<label class="field">下書きを取り込む<input id="import-draft" type="file" accept=".json,application/json"></label>
+<p class="help">日誌の履歴と下書きは別ファイルです。どちらも個人用です。</p>
 <p id="status" role="status"></p>
 <p class="help">候補と一致した観察を表示します。観察なしの記録は探索の履歴に残ります。端末時刻とSHA-256は第三者の時刻証明や電子署名とは異なります。</p>
 <div class="entries" id="entries" aria-label="保存済みの履歴"></div></section>

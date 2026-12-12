@@ -1,7 +1,11 @@
 "use strict";
 
-const DRAFT = "kinoko_diary_v41_draft";
-const stateLabels = {unchecked:"未確認",searched:"未発見（探した）",found:"発見済み"};
+const LEGACY_DRAFT = "kinoko_diary_v41_draft";
+const DRAFT = "kinoko_diary_v42_new";
+const EDIT_DRAFT = "kinoko_diary_v42_edit";
+let submission = null;
+let pendingReviews = new Set();
+const stateLabels = {unchecked:"未確認",searched:"未発見",found:"発見"};
 const sourceLabels = {blog:"ブログの観察記録",external:"外部標本の参考",literature:"文献の参考"};
 let linkedForecast = null;
 let savedForecast = null;
@@ -11,6 +15,7 @@ let draftTouched=false;
 
 function validLinkedForecast(p,base) {
   return keysAre(p,[...base,"model","dataVersion","scope","candidates"]) && p.dataVersion==="synthetic-v41" &&
+    ["seasonal-fixture-v41","retrospective-fixture-v42"].includes(p.model) &&
     /^(all|\d{2}|\d{5})$/.test(p.scope) && Array.isArray(p.candidates) && p.candidates.length <= roster.size &&
     new Set(p.candidates.map(row=>row?.species)).size===p.candidates.length &&
     p.candidates.every((row,index) => keysAre(row,["species","lane","rank","source"]) && roster.has(row.species) &&
@@ -26,9 +31,15 @@ function validReviewRows(rows) {
       row.id===null && typeof row.name==="string" && row.name.length<=60 && row.source===null && row.state==="found")) &&
     new Set(rows.filter(row=>row.id).map(row=>row.id)).size===rows.filter(row=>row.id).length;
 }
+function conflictingRows(details, observed) {
+  return (details?.rows ?? []).filter(row=>row.id && (row.state==="found")!==observed.includes(row.id));
+}
 function validDiaryDetails(details, observed) {
-  return keysAre(details,["forecast","rows"]) && (details.forecast===null || stringID(details.forecast)) &&
-    validReviewRows(details.rows) && details.rows.every(row=>row.id ? (row.state==="found")===observed.includes(row.id) : row.name.trim().length>0);
+  const modern=holds(details || {},"submission");
+  return keysAre(details,["forecast","rows",...(modern ? ["submission"] : [])]) &&
+    (!modern || validID(details.submission)) && (details.forecast===null || stringID(details.forecast)) &&
+    validReviewRows(details.rows) && details.rows.every(row=>row.id || row.name.trim()) &&
+    (!modern || !conflictingRows(details,observed).length);
 }
 function fromNavigation() {
   try {
@@ -42,7 +53,7 @@ function fromNavigation() {
       return {species,source,lane,rank:++tallies[lane]};
     });
     const area=scope.startsWith("19") ? "yamanashi" : scope.startsWith("22") ? "shizuoka" : "other";
-    const item={date,area,scope,model:"seasonal-fixture-v41",dataVersion:"synthetic-v41",candidates};
+    const item={date,area,scope,model:incoming.get("retrospective")==="yes" ? "retrospective-fixture-v42" : "seasonal-fixture-v41",dataVersion:"synthetic-v41",candidates};
     return validLinkedForecast(item,["date","area"]) ? item : null;
   } catch { return null; }
 }
@@ -53,51 +64,107 @@ function draftFields() {
   return Object.fromEntries(["date","area","startTime","endDate","endTime","minutes","viewed","result","habitat"]
     .map(key=>[key,fields[key].value]));
 }
+function draftSnapshot() {
+  return {fields:draftFields(),photo:fields.photo.checked,legacy:new FormData(form).getAll("species"),
+    linkedForecast,savedForecast,reviewRows,touched:draftTouched,editing:editing?.hash??null,
+    submission,pending:[...pendingReviews]};
+}
+function readDraft(key) {
+  try { return JSON.parse(localStorage.getItem(key)); }
+  catch { return null; }
+}
 function persistDiaryDraft() {
   try {
-    localStorage.setItem(DRAFT,JSON.stringify({fields:draftFields(),photo:fields.photo.checked,legacy:new FormData(form).getAll("species"),
-      linkedForecast,savedForecast,reviewRows,touched:draftTouched,editing:editing?.hash??null}));
-  } catch { get("linked-scope").textContent="このブラウザでは日誌の下書きを保存できません。"; }
+    localStorage.setItem(editing ? EDIT_DRAFT : DRAFT,JSON.stringify(draftSnapshot()));
+    get("draft-status").textContent=(editing ? "編集の下書き" : "新規の下書き")+"をこの端末に保存しました。";
+    return true;
+  } catch (error) {
+    get("draft-status").textContent="下書きを端末に保存できません。"+storageMessage(error)+" この画面で書き出せます。";
+    return false;
+  }
+}
+function draftHasWork(draft) {
+  return Boolean(draft && (draft.touched || draft.savedForecast || draft.submission ||
+    draft.reviewRows?.some(row=>row.memo || !row.id || row.state!=="unchecked")));
+}
+function applyDraft(draft) {
+  draftTouched=draft.touched===true;
+  linkedForecast=draft.linkedForecast && validLinkedForecast(draft.linkedForecast,["date","area"]) ? draft.linkedForecast : null;
+  savedForecast=stringID(draft.savedForecast) ? draft.savedForecast : null;
+  submission=validID(draft.submission) ? draft.submission : null;
+  pendingReviews=new Set(Array.isArray(draft.pending) ? draft.pending.filter(id=>roster.has(id)) : []);
+  for (const key of Object.keys(draftFields())) {
+    const old=draft.fields?.[key];
+    if (typeof old==="string") fields[key].value=old;
+  }
+  fields.photo.checked=draft.photo===true;
+  for (const control of fields.species) control.checked=Array.isArray(draft.legacy)&&draft.legacy.includes(control.value);
+  reviewRows=validReviewRows(draft.reviewRows) ? draft.reviewRows : rowsFor(linkedForecast?.candidates ?? []);
+}
+function applyNavigation(incoming) {
+  linkedForecast=incoming;
+  fields.date.value=incoming.date;
+  fields.area.value=incoming.area;
+  reviewRows=rowsFor(incoming.candidates);
 }
 function initializeDiary(log) {
-  let draft;
-  try { draft=JSON.parse(localStorage.getItem(DRAFT)); } catch {}
-  const incoming=fromNavigation();
-  const draftHasWork=draft && (active || draft.savedForecast || draft.editing || draft.touched ||
-    draft.reviewRows?.some(row=>row.memo || !row.id || row.state!=="unchecked"));
-  if (draft && (!incoming || draftHasWork || JSON.stringify(incoming)===JSON.stringify(draft.linkedForecast))) {
-    draftTouched=draft.touched===true;
-    linkedForecast=draft.linkedForecast && validLinkedForecast(draft.linkedForecast,["date","area"]) ? draft.linkedForecast : null;
-    savedForecast=log.some(row=>row.kind==="forecast" && row.hash===draft.savedForecast) ? draft.savedForecast : null;
-    const revision = log.find(row=>row.kind==="visit" && row.hash===draft.editing);
-    if (revision && !active && !log.some(row=>row.payload.replaces===revision.hash)) edit(revision);
-    for (const key of Object.keys(draftFields())) {
-      const old=draft.fields?.[key];
-      if (typeof old==="string") fields[key].value=old;
-    }
-    fields.photo.checked=draft.photo===true;
-    for (const control of fields.species) control.checked=Array.isArray(draft.legacy)&&draft.legacy.includes(control.value);
-    reviewRows=validReviewRows(draft.reviewRows) ? draft.reviewRows : rowsFor(linkedForecast?.candidates ?? []);
-  } else if (incoming) {
-    linkedForecast=incoming;
-    fields.date.value=incoming.date;
-    fields.area.value=incoming.area;
-    reviewRows=rowsFor(incoming.candidates);
+  const legacy=readDraft(LEGACY_DRAFT);
+  if (legacy) {
+    const key=legacy.editing ? EDIT_DRAFT : DRAFT;
+    try {
+      if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(legacy));
+      localStorage.removeItem(LEGACY_DRAFT);
+    } catch {}
   }
+  const incoming=fromNavigation();
+  const migrated=readDraft(DRAFT) ?? (legacy && !legacy.editing ? legacy : null);
+  const completed=migrated?.submission && log.some(row=>row.kind==="visit" && row.payload.details?.submission===migrated.submission);
+  if (migrated && !completed && (!incoming || active || draftHasWork(migrated) ||
+      JSON.stringify(incoming)===JSON.stringify(migrated.linkedForecast))) {
+    applyDraft(migrated);
+    get("draft-status").textContent="この端末に保存した新規の下書きを復元しました。";
+  } else if (incoming) applyNavigation(incoming);
+  if (completed) clearStoredDraft(DRAFT);
   renderReview();
+  updateDiaryMode();
 }
 function reviewDetails() {
-  return {forecast:savedForecast,rows:reviewRows.filter(row=>row.id || row.name.trim()).map(row=>({...row}))};
+  return {forecast:savedForecast,rows:reviewRows.filter(row=>row.id || row.name.trim()).map(row=>({...row})),submission};
+}
+function clearStoredDraft(key) {
+  try { localStorage.removeItem(key); } catch {}
 }
 function clearReview() {
-  linkedForecast=null; savedForecast=null; reviewRows=[]; draftTouched=false;
-  try { localStorage.removeItem(DRAFT); } catch {}
+  linkedForecast=null; savedForecast=null; reviewRows=[]; draftTouched=false; submission=null; pendingReviews.clear();
   renderReview();
 }
+function updateDiaryMode() {
+  get("entry-h").textContent=editing ? "保存済み記録を編集中" : "新しい探索記録";
+  get("edit-target").textContent=editing ? editing.payload.date+" ・ "+areas[editing.payload.area]+" の記録" : "";
+  get("cancel-edit").hidden=!editing;
+  get("resume-edit").hidden=Boolean(editing || active || !readDraft(EDIT_DRAFT)?.editing);
+}
+function returnToNewDraft() {
+  resetForm();
+  initializeDiary([]);
+}
+get("resume-edit").addEventListener("click",()=>action(get("resume-edit"),async()=>{
+  const draft=readDraft(EDIT_DRAFT);
+  const rows=await read();
+  const prior=rows.find(row=>row.kind==="visit" && row.hash===draft?.editing);
+  if (!prior || rows.some(row=>row.payload.replaces===prior.hash)) {
+    tell("編集対象が見つからないか、すでに修正されています。履歴を確認してください。"); return;
+  }
+  if (!edit(prior,true)) return;
+  applyDraft(draft);
+  if (!Array.isArray(draft.pending)) pendingReviews=new Set(conflictingRows(prior.payload.details,prior.payload.species).map(row=>row.id));
+  renderReview();
+}));
 function restoreReview(payload) {
   linkedForecast=null;
   savedForecast=payload.details?.forecast ?? null;
   reviewRows=(payload.details?.rows ?? []).map(row=>({...row}));
+  pendingReviews=new Set(conflictingRows(payload.details,payload.species).map(row=>row.id));
   renderReview();
 }
 function labelled(title,input) {
@@ -111,7 +178,7 @@ function renderReview() {
   container.replaceChildren();
   get("legacy-species").hidden=Boolean(linkedForecast || reviewRows.some(row=>row.id));
   get("linked-scope").textContent=linkedForecast
-    ? linkedForecast.date+"の週の合成候補。撮影・観察の実績として扱いません。"
+    ? linkedForecast.date+"の週の試験用データ。"+(linkedForecast.model==="retrospective-fixture-v42" ? "事後入力用。事前予測の評価対象外です。" : "実際の観察記録には集計されません。")
     : "単独で開くと架空の種で試せます。発生ナビから開くと選択週の合成候補を引き継ぎます。";
   for (const row of reviewRows) {
     const wrapper=node("fieldset",""); wrapper.className="entry-fields";
@@ -134,27 +201,42 @@ function renderReview() {
       } else heading.append(photo);
       heading.append(document.createTextNode(kind.name));
       wrapper.append(heading,node("small",sourceLabels[row.source]+(kind.photographed===false ? "・未撮影" : "")));
-      const found=node("input",""); found.type="checkbox"; found.checked=row.state==="found";
-      const label=node("label",""); label.append(found,document.createTextNode(" 発見した"));
-      const select=node("select","");
-      for (const [value,name] of Object.entries(stateLabels)) select.add(new Option(name,value));
-      select.value=row.state;
-      found.addEventListener("change",()=>{ row.state=found.checked ? "found" : "unchecked"; select.value=row.state; persistDiaryDraft(); });
-      select.addEventListener("change",()=>{ row.state=select.value; found.checked=row.state==="found"; persistDiaryDraft(); });
-      wrapper.append(label,labelled("確認結果",select));
+      const controls=node("div",""); controls.className="state-options";
+      controls.setAttribute("role","group"); controls.setAttribute("aria-label",kind.name+"の確認結果");
+      const warning=node("p","旧版の記録に食い違いがあります。状態を確認してください。");
+      warning.className="needs-review";warning.hidden=!pendingReviews.has(row.id);
+      for (const [value,label] of Object.entries(stateLabels)) {
+        const button=node("button",label); button.type="button"; button.dataset.state=value;
+        button.setAttribute("aria-pressed",String(!pendingReviews.has(row.id) && row.state===value));
+        button.addEventListener("click",()=>{
+          row.state=value; pendingReviews.delete(row.id); warning.hidden=true;
+          for (const item of controls.children) item.setAttribute("aria-pressed",String(item===button));
+          persistDiaryDraft();
+        });
+        controls.append(button);
+      }
+      wrapper.append(controls,warning);
     } else {
+      wrapper.classList.add("extra");
+      wrapper.append(node("legend","候補外のキノコ "+(reviewRows.filter(item=>!item.id).indexOf(row)+1)));
       const name=node("input",""); name.type="text"; name.maxLength=60; name.value=row.name;
       name.addEventListener("input",()=>{row.name=name.value;persistDiaryDraft();});
       const known=node("input",""); known.type="checkbox"; known.checked=row.identified;
       known.addEventListener("change",()=>{row.identified=known.checked;persistDiaryDraft();});
       const label=node("label",""); label.append(known,document.createTextNode(" 名前を確認した（個人メモ）"));
-      const remove=node("button","この入力欄を削除"); remove.type="button"; remove.className="secondary";
-      remove.addEventListener("click",()=>{ reviewRows=reviewRows.filter(item=>item!==row);renderReview();persistDiaryDraft(); });
-      wrapper.append(labelled("候補外の発見（仮名可）",name),label,remove);
+      wrapper.append(labelled("候補外の発見（仮名可）",name),label);
     }
     const memo=node("input",""); memo.type="text"; memo.maxLength=200; memo.value=row.memo;
     memo.addEventListener("input",()=>{row.memo=memo.value;persistDiaryDraft();});
     wrapper.append(labelled("一言メモ（任意）",memo));
+    if (!row.id) {
+      const remove=node("button","このキノコを削除"); remove.type="button"; remove.className="secondary";
+      remove.addEventListener("click",()=>{
+        if ((row.name.trim() || row.memo.trim()) && !confirm("このキノコの名前とメモを削除しますか？")) return;
+        reviewRows=reviewRows.filter(item=>item!==row);renderReview();persistDiaryDraft();
+      });
+      wrapper.append(remove);
+    }
     container.append(wrapper);
   }
 }
@@ -169,9 +251,7 @@ get("reload-candidates").addEventListener("click",()=>{
   const incoming=fromNavigation();
   if (!incoming || active || editing || !confirm("開き直した週の候補で、未保存の入力欄を作り直しますか？")) return;
   resetForm();
-  linkedForecast=incoming;
-  fields.date.value=incoming.date; fields.area.value=incoming.area;
-  reviewRows=rowsFor(incoming.candidates);
+  applyNavigation(incoming);
   renderReview();persistDiaryDraft();
 });
 
@@ -203,6 +283,7 @@ function blogText(p, includeMemos) {
   return output.join("\n");
 }
 function openBlog(payload) {
+  if (conflictingRows(payload.details,payload.species).length) { tell("旧版の確認結果に食い違いがあります。修正してから開いてください。"); return; }
   blogPayload=payload;
   get("copy-memos").checked=false;
   get("copy-status").textContent="";
@@ -218,4 +299,75 @@ get("copy-blog").addEventListener("click",async()=>{
     catch { area.focus(); area.select(); if (!document.execCommand("copy")) throw Error("copy"); }
     get("copy-status").textContent="確認したテキストをコピーしました。";
   } catch { area.focus();area.select();get("copy-status").textContent="選択したテキストを手動でコピーしてください。"; }
+});
+
+function showReceipt(row) {
+  const p=row.payload, entries=p.details?.rows ?? [];
+  const found=p.species.length + new Set(entries.filter(r=>!r.id && r.identified).map(r=>r.name.trim())).size;
+  const missing=entries.filter(r=>r.state==="searched").length, memos=entries.filter(r=>r.memo.trim()).length;
+  const seconds=p.seconds;
+  get("receipt-data").textContent=p.date+" ・ "+areas[p.area]+" ・ "+(p.method==="estimate"?"約":"")+Math.floor(seconds/60)+"分"+seconds%60+
+    "秒 ・ 発見 "+found+"種 ・ 未発見 "+missing+"種 ・ メモ "+memos+"件";
+  const group=get("receipt-actions"); group.replaceChildren();
+  for (const [title,run] of [
+    ["保存した記録を確認・修正する",()=>edit(row)],
+    ["ブログ執筆用の記録を開く",()=>openBlog(p)],
+    ["新しい探索記録を作成する",()=>{get("save-receipt").hidden=true;fields.date.focus();}]
+  ]) {
+    const button=node("button",title); button.type="button"; button.className="secondary";
+    button.addEventListener("click",run); group.append(button);
+  }
+  const back=node("a","発生ナビへ戻る"); back.href="index.html";back.className="return-button";group.append(back);
+  get("save-receipt").hidden=false;
+}
+function validDraftFile(draft) {
+  return keysAre(draft,["fields","photo","legacy","linkedForecast","savedForecast","reviewRows","touched","editing","submission","pending"]) &&
+    keysAre(draft.fields,Object.keys(draftFields())) &&
+    Object.values(draft.fields).every(value=>typeof value==="string" && value.length<=40) &&
+    typeof draft.photo==="boolean" && typeof draft.touched==="boolean" && validReviewRows(draft.reviewRows) &&
+    (draft.linkedForecast===null || (isoDate(draft.linkedForecast.date) && holds(areas,draft.linkedForecast.area) &&
+      validLinkedForecast(draft.linkedForecast,["date","area"]))) &&
+    (draft.savedForecast===null || stringID(draft.savedForecast)) && (draft.editing===null || stringID(draft.editing)) &&
+    (draft.submission===null || validID(draft.submission)) && Array.isArray(draft.pending) &&
+    draft.pending.length<=roster.size && draft.pending.every(id=>roster.has(id)) &&
+    Array.isArray(draft.legacy) && draft.legacy.length<=3 && draft.legacy.every(id=>["demo_01","demo_02","demo_03"].includes(id));
+}
+get("export-draft").addEventListener("click",()=>action(get("export-draft"),async()=>{
+  const draft=draftSnapshot();
+  const unsigned={schema:"kinoko-diary-draft-4.2",draft};
+  const blob=new Blob([JSON.stringify({...unsigned,hash:await digest(unsigned)},null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-draft-v4.2-"+now().replaceAll(":","-")+".json"}).click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}));
+get("import-draft").addEventListener("change",async event=>{
+  const input=event.currentTarget, file=input.files[0];
+  if (!file) return;
+  try {
+    if (active || editing) { tell("下書きを復元する前に、計時または編集中の入力を終了してください。"); return; }
+    if (file.size>500000) throw Error("log structure");
+    const envelope=JSON.parse(await file.text());
+    if (!keysAre(envelope,["schema","draft","hash"]) || envelope.schema!=="kinoko-diary-draft-4.2" ||
+        !validDraftFile(envelope.draft) || envelope.hash!==await digest({schema:envelope.schema,draft:envelope.draft})) throw Error("log checksum");
+    const draft=envelope.draft;
+    const log=await read();
+    if (draft.savedForecast && !log.some(row=>row.kind==="forecast" && row.hash===draft.savedForecast)) {
+      tell("関連する候補が見つかりません。日誌の履歴バックアップを先に復元してください。"); return;
+    }
+    if (draft.submission && log.some(row=>row.kind==="visit" && row.payload.details?.submission===draft.submission)) {
+      tell("この下書きの探索記録はすでに保存済みです。履歴を確認してください。"); return;
+    }
+    if (draft.editing && (!log.some(row=>row.kind==="visit" && row.hash===draft.editing) ||
+        log.some(row=>row.payload.replaces===draft.editing))) {
+      tell("編集下書きに対応する履歴が見つかりません。"); return;
+    }
+    const key=draft.editing ? EDIT_DRAFT : DRAFT;
+    if ((readDraft(key) || (!draft.editing && draftHasWork(draftSnapshot()))) &&
+        !confirm("既存の下書きをこのファイルの内容で置き換えますか？")) return;
+    localStorage.setItem(key,JSON.stringify(draft));
+    if (!draft.editing) { applyDraft(draft); renderReview(); }
+    updateDiaryMode();
+    get("draft-status").textContent="下書きをバックアップから復元しました。";
+  } catch (error) { tell("下書きを復元できませんでした。"+storageMessage(error)); }
+  finally { input.value=""; }
 });

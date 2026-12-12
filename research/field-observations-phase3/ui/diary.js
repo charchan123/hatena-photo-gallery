@@ -93,6 +93,7 @@ function drawClock() {
   get("stop").disabled = !running || pending;
   get("discard").hidden = !active;
   get("save-visit").disabled = Boolean(running) || actionsInProgress.has(get("save-visit"));
+  get("resume-edit").disabled=Boolean(active);
   const message = (active?.clockSuspect ? "端末時計の変更が疑われます。日時を確認してください。" :
     running ? "探索中です。画面を離れても、開始時刻から計算します。" :
     active ? "計時を終了しました。観察内容を確認して保存できます。" : "計時を開始できます。") +
@@ -199,7 +200,7 @@ function validPayload(kind,payload) {
   const common = () => timestamp(payload.createdAt) && isoDate(payload.date) &&
     holds(areas,payload.area);
   if (kind === "forecast") {
-    if (payload?.model === "seasonal-fixture-v41") return common() && validLinkedForecast(payload,base);
+    if (["seasonal-fixture-v41","retrospective-fixture-v42"].includes(payload?.model)) return common() && validLinkedForecast(payload,base);
     return keysAre(payload,[...base,"model","dataVersion","candidates"]) && common() &&
       payload.model === "seasonal-fixture-v4" && payload.dataVersion === "synthetic-v4" &&
       Array.isArray(payload.candidates) && payload.candidates.length === 3 &&
@@ -210,10 +211,11 @@ function validPayload(kind,payload) {
   }
   return kind === "visit" && keysAre(payload,[...base,"timeZone","seconds","method","precision","sessionId","originalClock",
     "startedAt","endedAt","replaces","viewed","result","photo","habitat","species",...(holds(payload || {},"details") ? ["details"] : [])]) && common() &&
-    (!holds(payload,"details") || validDiaryDetails(payload.details,payload.species)) &&
+
     payload.timeZone === "Asia/Tokyo" && (payload.replaces === null || stringID(payload.replaces)) &&
     [null,"yes","no"].includes(payload.viewed) && holds(outcomes,payload.result) && typeof payload.photo === "boolean" &&
     [null,"林内","草地","倒木付近"].includes(payload.habitat) && Array.isArray(payload.species) &&
+    (!holds(payload,"details") || validDiaryDetails(payload.details,payload.species)) &&
     new Set(payload.species).size === payload.species.length && payload.species.every(key => holds(species,key)) &&
     (!["none_seen","unrecorded"].includes(payload.result) || payload.species.length === 0) && validClock(payload);
 }
@@ -225,13 +227,16 @@ async function digest(value) {
 async function checked(rows) {
   if (!Array.isArray(rows) || rows.length > 5000) throw Error("log structure");
   let previous = null;
-  const forecasts = new Set(), visits = new Map(), revisions = new Set(), sessions = new Set();
+  const forecasts = new Set(), visits = new Map(), revisions = new Set(), sessions = new Set(), submissions = new Set();
   for (const [n,row] of rows.entries()) {
     if (!keysAre(row,["ordinal","previous","kind","payload","hash"]) || row.ordinal !== n+1 ||
         row.previous !== previous || !validPayload(row.kind,row.payload)) throw Error("log structure");
     const {hash,...unsigned} = row;
     if (hash !== await digest(unsigned)) throw Error("log checksum");
     if (row.kind === "visit") {
+      const token=row.payload.details?.submission;
+      if (token && submissions.has(token)) throw Error("duplicate visit");
+      if (token) submissions.add(token);
       if (row.payload.details?.forecast && !forecasts.has(row.payload.details.forecast)) throw Error("unknown forecast");
       const {replaces,sessionId,originalClock,method} = row.payload;
       if (replaces) {
@@ -254,19 +259,28 @@ async function read() {
 async function append(kind,payload) {
   return lock(async () => {
     const rows = await read();
+    const committed=payload.details?.submission && rows.find(row=>row.payload.details?.submission===payload.details.submission);
+    if (committed) {
+      const {createdAt:oldTime,...oldContent}=committed.payload;
+      const {createdAt:newTime,...newContent}=payload;
+      if (JSON.stringify(oldContent)!==JSON.stringify(newContent)) throw Error("already recorded with earlier values");
+      return rows;
+    }
     const row = {ordinal:rows.length+1,previous:rows.at(-1)?.hash??null,kind,payload};
     rows.push({...row,hash:await digest(row)});
     await checked(rows);
-    localStorage.setItem(KEY,JSON.stringify(rows));
+    const encoded=JSON.stringify(rows);
+    localStorage.setItem(KEY,encoded);
+    if (localStorage.getItem(KEY)!==encoded) throw Error("write verification");
     return rows;
   });
 }
 function matchFor(rows,visit) {
   const p = visit.payload;
-  if (p.method !== "automatic") return undefined;
+  if (p.method !== "automatic" || conflictingRows(p.details,p.species).length) return undefined;
   return rows.findLast(r => r.ordinal < visit.ordinal && r.kind === "forecast" && r.payload.area === p.area &&
-    r.payload.date === p.date && r.payload.createdAt < p.startedAt &&
-    (r.payload.model !== "seasonal-fixture-v41" || r.hash === p.details?.forecast));
+    r.payload.date === p.date && r.payload.createdAt < p.startedAt && r.payload.model !== "retrospective-fixture-v42" &&
+    (p.details?.forecast ? r.hash === p.details.forecast : r.payload.model === "seasonal-fixture-v4"));
 }
 function draw(rows) {
   const container = get("entries");
@@ -277,7 +291,7 @@ function draw(rows) {
     const section = node("article",""), p = row.payload;
     section.append(node("h3",p.date+" ・ "+areas[p.area]));
     if (row.kind === "forecast") {
-      section.append(node("p","模擬候補 ・ "+p.model));
+      section.append(node("p",p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補"));
       for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
         section.append(node("p",label));
         const list = node("ol","");
@@ -287,6 +301,7 @@ function draw(rows) {
     } else {
       section.append(node("p",outcomes[p.result]+" ・ "+Math.round(p.seconds/60)+"分 ・ "+(p.photo?"撮影あり":"撮影なし")));
       section.append(node("p",{automatic:"自動計測",manual:"手入力",estimate:"概算",corrected:"計測または記録を修正"}[p.method]));
+      if (conflictingRows(p.details,p.species).length) section.append(node("p","要確認：旧版の確認結果に食い違いがあります。"));
       const old = superseded.has(row.hash);
       if (old) section.append(node("p","修正前の履歴"));
       const prior = old ? undefined : matchFor(rows,row);
@@ -312,9 +327,17 @@ function draw(rows) {
     container.append(section);
   }
 }
-function edit(row) {
+function edit(row,resuming=false) {
   if (active) { tell("計時中または未保存の探索を先に保存してください。"); return; }
+  if (actionsInProgress.has(get("save-visit")) || editing) return false;
+  if (!editing) {
+    if (!persistDiaryDraft()) return false;
+    const prior=readDraft(EDIT_DRAFT);
+    if (!resuming && prior?.editing && !confirm("既存の編集下書きを置き換えますか？ 新規の下書きは保持されます。")) return false;
+  }
+  submission=null;
   editing = row;
+  get("save-receipt").hidden=true;
   const p = row.payload;
   fields.date.value = p.date;
   fields.area.value = p.area;
@@ -331,19 +354,26 @@ function edit(row) {
   get("cancel-edit").hidden = false;
   drawClock();
   restoreReview(p);
-  persistDiaryDraft();
+  if (!resuming) persistDiaryDraft();
+  updateDiaryMode();
   fields.date.focus();
+  return true;
 }
 function resetForm() {
   editing = null;
   form.reset();
   clearReview();
   dateFields();
-  get("cancel-edit").hidden = true;
+  updateDiaryMode();
   get("clock-edit").open = false;
   drawClock();
 }
-get("cancel-edit").addEventListener("click",resetForm);
+get("cancel-edit").addEventListener("click",()=>{
+  if (actionsInProgress.has(get("save-visit"))) return;
+  if (draftTouched && !confirm("今回の編集を取り消し、新規の下書きに戻りますか？")) return;
+  clearStoredDraft(EDIT_DRAFT);
+  returnToNewDraft();
+});
 function manualISO(date, time) {
   if (!isoDate(date) || !/^\d{2}:\d{2}(?::\d{2})?$/.test(time)) return null;
   const stamp = Date.parse(date+"T"+time+"+09:00");
@@ -375,45 +405,73 @@ function clockFields(createdAt) {
     originalClock || editing ? "corrected" : "manual";
   return {...common,startedAt,endedAt,seconds,method,precision:"second"};
 }
+function storageMessage(error) {
+  if (error?.name==="QuotaExceededError") return "ブラウザの保存容量が不足しています。";
+  if (error?.name==="SecurityError" || error?.name==="NotAllowedError") return "ブラウザが保存領域へのアクセスを拒否しました。";
+  if (error?.message==="already recorded with earlier values") return "前回入力した内容で保存済みです。履歴から確認・修正できます。";
+  if (error?.message==="write verification") return "書き込んだ内容を読み戻して確認できませんでした。";
+  if (error instanceof SyntaxError || /log |revision|forecast|duplicate/.test(error?.message ?? "")) return "記録の形式・ハッシュ・修正順に問題があります。履歴を確認してください。";
+  return "ブラウザの保存設定と残り容量を確認してください。";
+}
+function saveNotice(message,outcome) {
+  const status=get("save-status");
+  status.textContent=message;status.dataset.outcome=outcome;
+  tell(message);
+}
 async function action(button,work) {
   if (button.disabled || actionsInProgress.has(button)) return;
   actionsInProgress.add(button);
   button.disabled = true;
+  if (button.id==="save-visit") form.inert=true;
   tell("");
   try { await work(); }
-  catch { tell("保存内容を確認できませんでした。履歴の整合性とブラウザの保存設定を確認してください。"); }
-  finally { actionsInProgress.delete(button); button.disabled = false; drawClock(); }
+  catch (error) {
+    const message=storageMessage(error);
+    if (button.id==="save-visit") saveNotice("保存を確認できませんでした。"+message+" 入力と計時は画面に残しています。","failure");
+    else tell(message);
+  }
+  finally { actionsInProgress.delete(button); button.disabled = false; if (button.id==="save-visit") form.inert=false; drawClock(); }
 }
 form.addEventListener("submit", event => {
   event.preventDefault();
   action(get("save-visit"),async () => {
     if (active && !active.end) return;
+    get("save-receipt").hidden=true;
+    const invalid=message=>saveNotice(message,"failure");
+    if (pendingReviews.size) { invalid("食い違いのある旧記録の確認結果を選んでください。"); return; }
     const data = new FormData(form), createdAt = now();
     const clock = clockFields(createdAt);
-    if (!clock) { tell("正しい開始・終了日時、または概算時間を入力してください。"); return; }
+    if (!clock) { invalid("正しい開始・終了日時、または概算時間を入力してください。"); return; }
     if (reviewRows.some(row=>!row.id && !row.name.trim() && row.memo.trim())) {
-      tell("候補外のメモを保存するには名前か仮名を入力してください。"); return;
+      invalid("候補外のメモを保存するには名前か仮名を入力してください。"); return;
     }
+    if (!submission) submission=crypto.randomUUID();
+    persistDiaryDraft();
     const details = reviewDetails();
     const observed = [...new Set([...data.getAll("species"),...details.rows
       .filter(r=>r.id && r.state==="found").map(r=>r.id)])];
     if (["none_seen","unrecorded"].includes(data.get("result")) &&
         (observed.length || details.rows.some(row=>row.state==="found"))) {
-      tell("発見した記録があります。探索結果を確認してください。"); return;
+      invalid("発見した記録があります。探索結果を確認してください。"); return;
     }
     const rows = await append("visit",{
       date:fields.date.value,area:fields.area.value,createdAt,...clock,
       viewed:data.get("viewed") || null,result:data.get("result"),photo:data.has("photo"),
       habitat:data.get("habitat") || null,species:observed,details});
+    const saved=rows.find(row=>row.payload.details?.submission===submission);
+    if (!saved) throw Error("write verification");
     if (active) writeActive(null);
-    resetForm();
+    clearStoredDraft(editing ? EDIT_DRAFT : DRAFT);
+    if (editing) returnToNewDraft(); else resetForm();
     draw(rows);
-    tell("探索を保存しました。");
+    showReceipt(saved);
+    saveNotice("探索を保存しました。","success");
   });
 });
 get("forecast").addEventListener("click",event => action(event.currentTarget,async () => {
   const date = fields.date.value, createdAt = now(), area = fields.area.value;
-  if (!isoDate(date) || date < dayText(createdAt)) {
+  if (editing) { tell("編集を終了してから、新規の候補を保存してください。"); return; }
+  if (!isoDate(date) || (!linkedForecast && date < dayText(createdAt))) {
     tell("候補を保存するには今日以降の日付を選んでください。"); return;
   }
   if (linkedForecast) {
@@ -421,11 +479,13 @@ get("forecast").addEventListener("click",event => action(event.currentTarget,asy
     if (date!==linkedForecast.date || area!==linkedForecast.area) {
       tell("候補の日付・地域が変わりました。発生ナビで選び直してください。"); return;
     }
-    const rows=await append("forecast",{...linkedForecast,createdAt});
+    const logged=linkedForecast.date<dayText(createdAt)
+      ? {...linkedForecast,model:"retrospective-fixture-v42"} : linkedForecast;
+    const rows=await append("forecast",{...logged,createdAt});
     savedForecast=rows.at(-1).hash;
     persistDiaryDraft();
     draw(rows);
-    tell("発生ナビの模擬候補を保存しました。");
+    tell(logged.model==="retrospective-fixture-v42" ? "事後入力用の候補を保存しました。事前予測の評価には使いません。" : "発生ナビの模擬候補を保存しました。");
     return;
   }
   const normal = area==="yamanashi" ? ["demo_02","demo_01"] : ["demo_01","demo_02"];
@@ -438,7 +498,7 @@ get("export").addEventListener("click", event => action(event.currentTarget,asyn
   const rows = await read();
   const blob = new Blob([JSON.stringify({schema:4,origin:"synthetic_fixture",appendLog:rows},null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v4.json"});
+  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v4.2-"+new Date().toISOString().replaceAll(":","-")+".json"});
   a.click();
   setTimeout(() => URL.revokeObjectURL(url),2000);
 }));
@@ -483,4 +543,4 @@ window.addEventListener("DOMContentLoaded", () => read().then(rows => {
   }
   initializeDiary(rows);
   draw(rows);
-}).catch(() => tell("履歴の整合性を確認できませんでした。")));
+}).catch(error=>{ initializeDiary([]);tell(storageMessage(error)); }));
