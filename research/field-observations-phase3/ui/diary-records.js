@@ -1,0 +1,158 @@
+"use strict";
+
+// Display only. Never mutate the stored, hashed payload or infer taxonomy from a name.
+function visitCounts(p) {
+  const rows=p.details?.rows ?? [];
+  const normalize=name=>name.normalize("NFKC").trim();
+  const disputed=new Set(conflictingRows(p.details,p.species).map(r=>r.id));
+  const found=new Set(p.species.filter(id=>!disputed.has(id)).map(id=>normalize(species[id])));
+  const missed=new Set();
+  let unknown=0, memos=0;
+  for (const r of rows) {
+    if (r.memo.trim()) memos++;
+    if (disputed.has(r.id)) continue;
+    if (r.state==="searched") missed.add(normalize(species[r.id]));
+    if (!r.id && r.state==="found") {
+      if (r.identified) found.add(normalize(r.name));
+      else unknown++;
+    }
+  }
+  for (const name of found) missed.delete(name);
+  return {found:found.size,missing:missed.size,unknown,memos};
+}
+function durationLabel(p) {
+  const min=Math.floor(p.seconds/60),sec=p.seconds%60;
+  return (p.method==="estimate" ? "約" : "")+(min>=60 ? Math.floor(min/60)+"時間" : "")+
+    min%60+"分"+(sec ? sec+"秒" : "");
+}
+function recordSummary(container,p,heading="p") {
+  const {found,missing,unknown,memos}=visitCounts(p);
+  const date=node(heading,new Intl.DateTimeFormat("ja-JP",{dateStyle:"long",timeZone:"Asia/Tokyo"})
+    .format(new Date(p.date+"T12:00:00+09:00")));
+  date.className="record-date";
+  const meta=node("p",areas[p.area]+"　·　探索時間 "+durationLabel(p));
+  meta.className="record-meta";
+  const stats=node("div",""); stats.className="record-stats";
+  for (const [label,count,unit] of [["発見",found,"種"],["未発見",missing,"種"],["未同定",unknown,"件"],["メモ",memos,"件"]]) {
+    const item=node("div",label+" ");
+    const number=node("strong",String(count));
+    number.append(node("small",unit)); item.append(number); stats.append(item);
+  }
+  container.replaceChildren(date,meta,stats);
+}
+function recordActions(group,row,compact=false) {
+  group.replaceChildren();
+  function add(label,callback) {
+    const button=node("button",label);
+    button.type="button"; button.className="secondary";
+    button.addEventListener("click",()=>{
+      if (get("saved-dialog").open) get("saved-dialog").close();
+      callback();
+    });
+    group.append(button);
+  }
+  add(compact?"確認・修正":"記録を確認・修正",()=>edit(row));
+  add(compact?"ブログ執筆用":"ブログ執筆用の記録",()=>openBlog(row.payload));
+  if (!compact) {
+    add("新しい探索記録",()=>{
+      get("save-receipt").hidden=true;
+      fields.date.focus({preventScroll:true});
+      get("entry-h").scrollIntoView({block:"start"});
+    });
+    const link=node("a","発生ナビへ戻る");link.href="index.html";group.append(link);
+  }
+}
+function showReceipt(row) {
+  recordSummary(get("receipt-data"),row.payload);
+  recordActions(get("receipt-actions"),row);
+  get("save-receipt").hidden=false;
+  recordSummary(get("saved-data"),row.payload);
+  recordActions(get("saved-actions"),row);
+  const dialog=get("saved-dialog");
+  dialog.showModal();
+  dialog.scrollTop=0;
+}
+get("close-saved").addEventListener("click",()=>get("saved-dialog").close());
+get("saved-dialog").addEventListener("close",()=>{
+  if (document.activeElement===document.body && !get("save-receipt").hidden && !get("blog-dialog").open) {
+    get("receipt-title").tabIndex=-1;
+    get("receipt-title").focus();
+  }
+});
+
+let historyLog=[], historyGroups, historyTab="visit", limit=5;
+function draw(rows,tab="visit") {
+  historyLog=rows;
+  const superseded=new Set(rows.map(r=>r.payload.replaces).filter(Boolean));
+  historyGroups={visit:[],revision:[],forecast:[]};
+  for (const row of rows) {
+    const key=row.kind==="forecast" ? "forecast" : superseded.has(row.hash) ? "revision" : "visit";
+    historyGroups[key].push(row);
+  }
+  for (const group of Object.values(historyGroups)) group.reverse();
+  switchHistory(tab);
+}
+function switchHistory(tab) {
+  historyTab=tab;limit=5;
+  for (const b of document.querySelectorAll("[data-list]")) b.setAttribute("aria-pressed",String(b.dataset.list===tab));
+  renderHistory();
+}
+function renderHistory() {
+  const group=historyGroups[historyTab];
+  const container=get("entries");
+  container.replaceChildren();
+  if (!group.length) container.append(node("p",{visit:"保存した探索記録はありません。",forecast:"保存した予測候補はありません。",revision:"修正前の記録はありません。"}[historyTab]));
+  for (const row of group.slice(0,limit)) {
+    const section=node("article",""),p=row.payload;
+    const detail=text=>{const line=node("p",text);line.className="detail";section.append(line);};
+    if (row.kind==="forecast") {
+      section.append(node("h3",p.date+" ・ "+areas[p.area]));
+      detail(p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補");
+      for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
+        const items=p.candidates.filter(c=>c.lane===lane);
+        if (!items.length) continue;
+        const list=node("ol","");
+        for (const c of items) list.append(node("li",species[c.species]));
+        section.append(node("strong",label),list);
+      }
+    } else {
+      const old=historyTab==="revision";
+      recordSummary(section,p,"h3");
+      const method={automatic:"自動計測",manual:"手入力",estimate:"概算",corrected:"計測または記録を修正"}[p.method];
+      detail([outcomes[p.result],p.photo?"撮影あり":"撮影なし",method].join(" ・ "));
+      if (conflictingRows(p.details,p.species).length) detail("要確認：旧版の確認結果に食い違いがあります。該当種の集計は保留です。");
+      if (old) {
+        detail("修正前の履歴（集計対象外）");
+        const info=node("details","");
+        info.append(node("summary","修正前の内容を見る"));
+        const text=node("p",blogText(p,true)); text.style.whiteSpace="pre-wrap";info.append(text);section.append(info);
+      } else {
+        const prior=matchFor(historyLog,row);
+        if (prior && p.species.length) {
+          for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
+            const hits=prior.payload.candidates.filter(c=>c.lane===lane && p.species.includes(c.species));
+            detail(label+"："+(hits.map(c=>species[c.species]+"（"+c.rank+"位）").join("、") || "記録との一致なし"));
+          }
+        } else if (prior) detail("評価対象となる種の観察なし");
+        else detail(p.method==="automatic" ? "探索前に保存した候補なし" : "日時の確実性により事前予測評価の対象外");
+      }
+    }
+    const stamp=node("time","保存 "+new Date(p.createdAt).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}));
+    stamp.dateTime=p.createdAt;section.append(stamp);
+    if (historyTab==="visit") {
+      const group=node("div","");group.className="record-actions compact";
+      recordActions(group,row,true);section.append(group);
+    }
+    container.append(section);
+  }
+  get("history-count").textContent="全"+group.length+"件中 "+Math.min(limit,group.length)+"件を表示";
+  get("show-more").hidden=limit>=group.length;
+}
+for (const b of document.querySelectorAll("[data-list]")) b.addEventListener("click",()=>switchHistory(b.dataset.list));
+get("show-more").addEventListener("click",()=>{
+  const first=limit;
+  limit+=5;
+  renderHistory();
+  const card=get("entries").children[first];
+  if (card) {card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:"start"});}
+});

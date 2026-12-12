@@ -73,13 +73,21 @@ function readDraft(key) {
   try { return JSON.parse(localStorage.getItem(key)); }
   catch { return null; }
 }
+function draftStatus(state,extra="") {
+  const label=get("draft-status");
+  label.dataset.state=state;
+  label.textContent=({empty:"未入力",saved:"下書き保存済み",error:"下書きを保存できませんでした。"}[state])+extra;
+}
 function persistDiaryDraft() {
   try {
-    localStorage.setItem(editing ? EDIT_DRAFT : DRAFT,JSON.stringify(draftSnapshot()));
-    get("draft-status").textContent=(editing ? "編集の下書き" : "新規の下書き")+"をこの端末に保存しました。";
+    const key=editing ? EDIT_DRAFT : DRAFT;
+    const draft=draftSnapshot(),encoded=JSON.stringify(draft);
+    localStorage.setItem(key,encoded);
+    if (localStorage.getItem(key)!==encoded) throw Error("write verification");
+    draftStatus(editing || active || draftHasWork(draft) ? "saved" : "empty");
     return true;
   } catch (error) {
-    get("draft-status").textContent="下書きを端末に保存できません。"+storageMessage(error)+" この画面で書き出せます。";
+    draftStatus("error",storageMessage(error)+" バックアップ管理から書き出せます。");
     return false;
   }
 }
@@ -122,7 +130,7 @@ function initializeDiary(log) {
   if (migrated && !completed && (!incoming || active || draftHasWork(migrated) ||
       JSON.stringify(incoming)===JSON.stringify(migrated.linkedForecast))) {
     applyDraft(migrated);
-    get("draft-status").textContent="この端末に保存した新規の下書きを復元しました。";
+    draftStatus(active || draftHasWork(migrated) ? "saved" : "empty");
   } else if (incoming) applyNavigation(incoming);
   if (completed) clearStoredDraft(DRAFT);
   renderReview();
@@ -141,7 +149,7 @@ function clearReview() {
 function updateDiaryMode() {
   get("entry-h").textContent=editing ? "保存済み記録を編集中" : "新しい探索記録";
   get("edit-target").textContent=editing ? editing.payload.date+" ・ "+areas[editing.payload.area]+" の記録" : "";
-  get("cancel-edit").hidden=!editing;
+  for (const id of ["cancel-edit","cancel-bottom","cancel-help"]) get(id).hidden=!editing;
   get("resume-edit").hidden=Boolean(editing || active || !readDraft(EDIT_DRAFT)?.editing);
 }
 function returnToNewDraft() {
@@ -157,6 +165,7 @@ get("resume-edit").addEventListener("click",()=>action(get("resume-edit"),async(
   }
   if (!edit(prior,true)) return;
   applyDraft(draft);
+  draftStatus("saved");
   if (!Array.isArray(draft.pending)) pendingReviews=new Set(conflictingRows(prior.payload.details,prior.payload.species).map(row=>row.id));
   renderReview();
 }));
@@ -261,13 +270,11 @@ function blogText(p, includeMemos) {
   const old=p.species.filter(id=>!represented.has(id)).map(id=>({id,state:"found",identified:true}));
   const items=[...rows,...old];
   const date=new Intl.DateTimeFormat("ja-JP",{dateStyle:"long",timeZone:"Asia/Tokyo"}).format(new Date(p.date+"T12:00:00+09:00"));
-  const minutes=Math.floor(p.seconds/60), seconds=p.seconds%60;
-  const output=[date+(p.area==="other" ? "" : "　"+areas[p.area]),
-    "探索時間　"+(p.method==="estimate" ? "約" : "")+(minutes>=60 ? Math.floor(minutes/60)+"時間" : "")+minutes%60+"分"+(seconds ? seconds+"秒" : "")];
+  const output=[date+(p.area==="other" ? "" : "　"+areas[p.area]),"探索時間　"+durationLabel(p)];
   if (p.startedAt) output.push("開始　"+dayText(p.startedAt)+" "+formatTime.format(new Date(p.startedAt)),
     "終了　"+dayText(p.endedAt)+" "+formatTime.format(new Date(p.endedAt)));
-  const confirmed=items.filter(row=>row.state==="found" && (row.id || row.identified));
-  output.push("発見種数　"+new Set(confirmed.map(row=>row.id ?? row.name.trim())).size+"種");
+  const {found,unknown}=visitCounts(p);
+  output.push("発見種数　"+found+"種"+(unknown ? "（別途、未同定"+unknown+"件）" : ""));
   for (const [title,test] of [
     ["発見したキノコ",r=>r.id && r.state==="found"],
     ["未発見のキノコ",r=>r.state==="searched"],
@@ -301,25 +308,6 @@ get("copy-blog").addEventListener("click",async()=>{
   } catch { area.focus();area.select();get("copy-status").textContent="選択したテキストを手動でコピーしてください。"; }
 });
 
-function showReceipt(row) {
-  const p=row.payload, entries=p.details?.rows ?? [];
-  const found=p.species.length + new Set(entries.filter(r=>!r.id && r.identified).map(r=>r.name.trim())).size;
-  const missing=entries.filter(r=>r.state==="searched").length, memos=entries.filter(r=>r.memo.trim()).length;
-  const seconds=p.seconds;
-  get("receipt-data").textContent=p.date+" ・ "+areas[p.area]+" ・ "+(p.method==="estimate"?"約":"")+Math.floor(seconds/60)+"分"+seconds%60+
-    "秒 ・ 発見 "+found+"種 ・ 未発見 "+missing+"種 ・ メモ "+memos+"件";
-  const group=get("receipt-actions"); group.replaceChildren();
-  for (const [title,run] of [
-    ["保存した記録を確認・修正する",()=>edit(row)],
-    ["ブログ執筆用の記録を開く",()=>openBlog(p)],
-    ["新しい探索記録を作成する",()=>{get("save-receipt").hidden=true;fields.date.focus();}]
-  ]) {
-    const button=node("button",title); button.type="button"; button.className="secondary";
-    button.addEventListener("click",run); group.append(button);
-  }
-  const back=node("a","発生ナビへ戻る"); back.href="index.html";back.className="return-button";group.append(back);
-  get("save-receipt").hidden=false;
-}
 function validDraftFile(draft) {
   return keysAre(draft,["fields","photo","legacy","linkedForecast","savedForecast","reviewRows","touched","editing","submission","pending"]) &&
     keysAre(draft.fields,Object.keys(draftFields())) &&
@@ -337,7 +325,7 @@ get("export-draft").addEventListener("click",()=>action(get("export-draft"),asyn
   const unsigned={schema:"kinoko-diary-draft-4.2",draft};
   const blob=new Blob([JSON.stringify({...unsigned,hash:await digest(unsigned)},null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
-  Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-draft-v4.2-"+now().replaceAll(":","-")+".json"}).click();
+  Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-draft-v4.3-"+now().replaceAll(":","-")+".json"}).click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }));
 get("import-draft").addEventListener("change",async event=>{
@@ -364,10 +352,12 @@ get("import-draft").addEventListener("change",async event=>{
     const key=draft.editing ? EDIT_DRAFT : DRAFT;
     if ((readDraft(key) || (!draft.editing && draftHasWork(draftSnapshot()))) &&
         !confirm("既存の下書きをこのファイルの内容で置き換えますか？")) return;
-    localStorage.setItem(key,JSON.stringify(draft));
-    if (!draft.editing) { applyDraft(draft); renderReview(); }
+    const encoded=JSON.stringify(draft);
+    localStorage.setItem(key,encoded);
+    if (localStorage.getItem(key)!==encoded) throw Error("write verification");
+    if (!draft.editing) { applyDraft(draft); renderReview(); draftStatus("saved","（バックアップから復元）"); }
     updateDiaryMode();
-    get("draft-status").textContent="下書きをバックアップから復元しました。";
+    tell("下書きをバックアップから復元しました。");
   } catch (error) { tell("下書きを復元できませんでした。"+storageMessage(error)); }
   finally { input.value=""; }
 });

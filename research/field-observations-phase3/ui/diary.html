@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>キノコ探索日誌 | 発生ナビ</title>
+<title>キノコ探索日誌 Ver.4.3 | 発生ナビ</title>
 <style>
 :root{color-scheme:light;--ink:#20372e;--green:#2e5a47;--soft:#e7eee6;--line:#b8c9bc}
 *{box-sizing:border-box}body{margin:0;background:#f4f6f1;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
@@ -43,6 +43,61 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 .entry-fields.extra button{justify-self:start}.entry-fields legend{font-size:.92rem;font-weight:700}
 .needs-review,#save-status[data-outcome="failure"]{color:#8c251b;font-weight:700}
 #save-status:not(:empty){padding:6px 0}
+[hidden]{display:none!important}
+.grid,.split,form,.entries,.record-card,.record-actions{min-width:0;grid-template-columns:minmax(0,1fr)}
+.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.panel,dialog{container-type:inline-size;overflow-wrap:anywhere}
+.draft-box{border-left:3px solid #6b9277;padding:6px 10px;background:#f5f8f3}
+#draft-status{font-size:.94rem;font-weight:700;color:var(--green)}
+#draft-status[data-state=error]{color:#952d20}
+#save-status[data-outcome=failure]{padding:10px;background:#fff3ed;border-left:4px solid #ad4129}
+.save-group,.record-actions,.history-switch{display:grid;gap:10px;grid-auto-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr))}
+.save-group:has([hidden]){grid-template-columns:1fr}
+.save-group button,.record-actions>*,.history-switch button,#close-saved{
+  display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 5px;margin:0;
+  text-decoration:none;font-size:.94rem;font-weight:650;line-height:1.4;border-radius:9px}
+.record-actions a{background:var(--green);color:#fff;border:1px solid var(--green)}
+.record-actions{margin-top:14px}
+.history-switch{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px;border-bottom:2px solid var(--green)}
+.history-switch button{background:var(--soft);border-color:transparent;color:var(--green);border-radius:9px 9px 0 0;font-size:.9rem;padding-inline:1px}
+.history-switch [aria-pressed=true]{color:white;background:var(--green)}
+.history h2,#receipt-title{margin-bottom:8px}
+#history-count{margin:8px 0}
+#backups{border-block:1px solid var(--line);margin:10px 0;color:var(--green)}
+#backups summary{font-weight:650}
+#backups button,#show-more,#forecast{width:100%}
+#backups button,#show-more{margin-top:12px}
+#backups label{margin-block:8px}
+.record-card,.entries article{border:1px solid #c9d9cc;border-radius:13px;padding:14px;background:#fff}
+#save-receipt{background:#f5f9f4;border-color:#8aad93}
+#receipt-title{font-size:.9rem;color:var(--green)}
+.record-date{font-size:1.18rem;font-weight:750;letter-spacing:.02em}
+.record-meta{font-size:.94rem;color:#415b4b}
+.record-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0 4px}
+.record-stats div{text-align:center;background:#edf4ec;border-radius:9px;padding:6px 0;font-size:.81rem;color:#385240}
+.record-stats strong{display:block;font-size:1.25rem;line-height:1.35;color:#17452e;font-variant-numeric:tabular-nums}
+.record-stats small{font-size:.77rem;margin-left:2px;font-weight:500}
+.entries .detail{color:#455e50;font-size:.84rem;margin-top:6px}
+.entries time{display:block;color:#50675a;font-size:.8rem;margin-top:8px}
+.entries details{margin-top:10px}
+#saved-dialog{width:min(94vw,488px);max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;
+  padding:clamp(14px,4vw,24px);border:0;border-radius:18px;box-shadow:0 16px 60px #112d2033}
+#saved-dialog::backdrop{background:rgba(15,34,26,.6)}
+html:has(dialog[open]){overflow:hidden}
+.saved-heading{text-align:center;border-bottom:1px solid #d8e2d7;padding-bottom:14px;margin-bottom:14px}
+.saved-heading svg{display:block;margin:0 auto 10px}
+#saved-title{outline:0;color:#204d38;font-size:clamp(1.15rem,4vw,1.4rem)}
+#close-saved{margin-top:10px;width:100%;border-color:transparent;background:#eff3ee}
+@media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:350px){.split{grid-template-columns:1fr}}
+@container(max-width:355px){
+  .record-actions:not(.compact){grid-template-columns:1fr}
+  .record-card,.entries article{padding:10px}
+  .record-actions>*,.save-group button,.history-switch button{font-size:.86rem}
+  .record-stats div{font-size:.76rem}
+}
+@media(hover:hover){button.secondary:hover{background:#edf4ec}.record-actions a:hover{background:#204332}}
 </style>
 </head>
 <body>
@@ -52,9 +107,11 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <div class="grid">
 <section class="panel" aria-labelledby="entry-h"><h2 id="entry-h">新しい探索記録</h2>
 <p id="edit-target" class="help" aria-live="polite"></p>
-<div class="actions"><button id="cancel-edit" type="button" class="secondary" hidden>編集を終了して新規作成に戻る</button>
+<div class="actions"><button id="cancel-edit" type="button" class="secondary" hidden>編集を取り消して新規作成に戻る</button>
 <button id="resume-edit" type="button" class="secondary" hidden>編集下書きを再開</button></div>
-<p id="draft-status" class="help" role="status">入力途中の下書きはまだありません。</p>
+<div class="draft-box">
+<p id="draft-status" role="status">未入力</p>
+<p class="help">入力途中の内容は、このブラウザに自動保存されます。クラウドには同期しません。探索履歴に残すには「探索を保存」を押してください。</p></div>
 <div class="timer" aria-labelledby="elapsed-label">
 <p id="elapsed-label">経過時間</p><output class="time-display" id="elapsed" aria-labelledby="elapsed-label" aria-live="off">00:00:00</output>
 <div class="timer-buttons"><button id="start" type="button">探索開始</button><button id="stop" type="button" class="secondary" disabled>探索終了</button></div>
@@ -87,22 +144,37 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <div id="candidate-entries"></div>
 <button id="add-found" type="button" class="secondary">＋ 候補以外のキノコを追加</button>
 </section>
-<button id="save-visit">内容を確認して探索を保存</button>
+<div class="save-group">
+<button id="save-visit">探索を保存</button>
+<button id="cancel-bottom" type="button" class="secondary" hidden>編集を取り消す</button>
+</div>
+<p id="cancel-help" class="help" hidden>取り消すと今回の編集内容を破棄し、新規の下書きに戻ります。保存済みの記録は変わりません。</p>
 <p id="save-status" role="status" aria-live="polite"></p>
-<section id="save-receipt" class="timer" aria-labelledby="receipt-title" hidden>
-<h3 id="receipt-title">保存済みの探索記録</h3><p id="receipt-data"></p><div id="receipt-actions" class="actions"></div>
+<section id="save-receipt" class="record-card" aria-labelledby="receipt-title" hidden>
+<h3 id="receipt-title">保存済みの探索記録</h3><div id="receipt-data"></div><div id="receipt-actions" class="record-actions"></div>
 </section>
 </form></section>
-<section class="panel" aria-labelledby="snapshot-h"><h2 id="snapshot-h">候補の保存と答え合わせ</h2>
+<section class="panel history" aria-labelledby="snapshot-h"><h2 id="snapshot-h">探索履歴と答え合わせ</h2>
 <p class="help">フォームの地域と日付で模擬候補を保存します。自動計測の探索開始より前に保存した、その探索日の候補だけを事前予測として評価します。</p>
-<div class="actions"><button id="forecast" class="secondary">模擬候補を保存</button><button id="export" class="secondary">JSONを書き出す</button></div>
-<label class="field history-tools">バックアップを取り込む<input id="import" type="file" accept=".json,application/json"></label>
-<div class="actions"><button type="button" id="export-draft" class="secondary">入力途中の下書きを書き出す</button></div>
+<div class="actions"><button id="forecast" class="secondary">模擬候補を保存</button></div>
+<details id="backups">
+<summary>バックアップ管理</summary>
+<p class="help">履歴と下書きは別々の個人用ファイルです。復元は履歴を先に取り込んでください。</p>
+<button id="export" class="secondary">探索履歴を書き出す（JSON）</button>
+<label class="field">履歴を取り込む<input id="import" type="file" accept=".json,application/json"></label>
+<button type="button" id="export-draft" class="secondary">下書きを書き出す（JSON）</button>
 <label class="field">下書きを取り込む<input id="import-draft" type="file" accept=".json,application/json"></label>
-<p class="help">日誌の履歴と下書きは別ファイルです。どちらも個人用です。</p>
+</details>
 <p id="status" role="status"></p>
 <p class="help">候補と一致した観察を表示します。観察なしの記録は探索の履歴に残ります。端末時刻とSHA-256は第三者の時刻証明や電子署名とは異なります。</p>
-<div class="entries" id="entries" aria-label="保存済みの履歴"></div></section>
+<div class="history-switch" role="group" aria-label="表示する履歴">
+<button data-list="visit" aria-pressed="true">探索記録</button>
+<button data-list="forecast" aria-pressed="false">予測候補</button>
+<button data-list="revision" aria-pressed="false">修正履歴</button>
+</div>
+<p id="history-count" class="help" role="status"></p>
+<div class="entries" id="entries" aria-label="保存済みの履歴"></div>
+<button id="show-more" class="secondary" hidden>過去の記録をさらに表示</button></section>
 </div>
 <section class="panel history-tools" aria-labelledby="gps-heading">
 <h2 id="gps-heading">開始・終了時の位置取得（模擬）</h2>
@@ -113,6 +185,13 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <button id="gps-delete" type="button" class="secondary">模擬位置の記録を削除</button>
 </section>
 <p class="history-tools"><a class="return-button" href="index.html">← 発生ナビへ戻る</a></p>
+<dialog id="saved-dialog" aria-labelledby="saved-title">
+<div class="saved-heading"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#276345"/><path d="m12 22 7 7 13-14" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/></svg>
+<h2 id="saved-title" tabindex="-1" autofocus>探索記録を保存しました</h2></div>
+<div id="saved-data"></div>
+<div id="saved-actions" class="record-actions"></div>
+<button id="close-saved" class="secondary">閉じる</button>
+</dialog>
 <dialog id="blog-dialog" aria-labelledby="blog-title"><h2 id="blog-title">ブログ執筆用の記録</h2>
 <p class="help">下書きの内容を確認してください。メモは初期状態では省いています。地域や時刻を含め、コピー前に編集できます。</p>
 <label><input type="checkbox" id="copy-memos"> 名前の手入力・メモを含める</label>
@@ -125,5 +204,6 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 <script src="representative-photos.js"></script>
 <script src="diary.js"></script>
 <script src="diary-observations.js"></script>
+<script src="diary-records.js"></script>
 </body>
 </html>

@@ -283,51 +283,6 @@ function matchFor(rows,visit) {
     r.payload.date === p.date && r.payload.createdAt < p.startedAt && r.payload.model !== "retrospective-fixture-v42" &&
     (p.details?.forecast ? r.hash === p.details.forecast : r.payload.model === "seasonal-fixture-v4"));
 }
-function draw(rows) {
-  const container = get("entries");
-  container.replaceChildren();
-  if (!rows.length) container.append(node("p","保存した記録はありません。"));
-  const superseded = new Set(rows.map(row => row.payload.replaces));
-  for (const row of rows.slice().reverse()) {
-    const section = node("article",""), p = row.payload;
-    section.append(node("h3",p.date+" ・ "+areas[p.area]));
-    if (row.kind === "forecast") {
-      section.append(node("p",p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補"));
-      for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
-        section.append(node("p",label));
-        const list = node("ol","");
-        for (const c of p.candidates.filter(item => item.lane===lane)) list.append(node("li",species[c.species]));
-        section.append(list);
-      }
-    } else {
-      section.append(node("p",outcomes[p.result]+" ・ "+Math.round(p.seconds/60)+"分 ・ "+(p.photo?"撮影あり":"撮影なし")));
-      section.append(node("p",{automatic:"自動計測",manual:"手入力",estimate:"概算",corrected:"計測または記録を修正"}[p.method]));
-      if (conflictingRows(p.details,p.species).length) section.append(node("p","要確認：旧版の確認結果に食い違いがあります。"));
-      const old = superseded.has(row.hash);
-      if (old) section.append(node("p","修正前の履歴"));
-      const prior = old ? undefined : matchFor(rows,row);
-      if (prior && p.species.length > 0) {
-        for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
-          const hits = prior.payload.candidates.filter(c => c.lane === lane && p.species.includes(c.species));
-          section.append(node("p",label + "：" + (hits.map(c=>species[c.species]+"（"+c.rank+"位）").join("、") || "記録との一致なし")));
-        }
-      } else if (prior) section.append(node("p","評価対象となる種の観察なし"));
-      else if (!old) section.append(node("p",p.method==="automatic" ? "探索前に保存した候補なし" : "日時の確実性により事前予測評価の対象外"));
-      if (!old) {
-        const button = node("button","この記録を修正");
-        button.type = "button";
-        button.className = "secondary";
-        button.addEventListener("click", () => edit(row));
-        const blog = node("button","ブログ執筆用の記録を開く");
-        blog.type = "button"; blog.className = "secondary";
-        blog.addEventListener("click",()=>openBlog(p));
-        section.append(button,document.createTextNode(" "),blog);
-      }
-    }
-    section.append(node("time",new Date(p.createdAt).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})));
-    container.append(section);
-  }
-}
 function edit(row,resuming=false) {
   if (active) { tell("計時中または未保存の探索を先に保存してください。"); return; }
   if (actionsInProgress.has(get("save-visit")) || editing) return false;
@@ -338,6 +293,8 @@ function edit(row,resuming=false) {
   }
   submission=null;
   editing = row;
+  draftTouched=false;
+  get("save-status").textContent="";
   get("save-receipt").hidden=true;
   const p = row.payload;
   fields.date.value = p.date;
@@ -367,15 +324,20 @@ function resetForm() {
   dateFields();
   updateDiaryMode();
   get("clock-edit").open = false;
-  get("draft-status").textContent="入力途中の下書きはまだありません。";
+  draftStatus("empty");
   drawClock();
 }
-get("cancel-edit").addEventListener("click",()=>{
+function cancelEdit(){
   if (actionsInProgress.has(get("save-visit"))) return;
-  if (draftTouched && !confirm("今回の編集を取り消し、新規の下書きに戻りますか？")) return;
+  if (!editing || !confirm("今回の編集内容を破棄し、新規の下書きに戻りますか？ 保存済みの記録は変わりません。")) return;
   clearStoredDraft(EDIT_DRAFT);
   returnToNewDraft();
-});
+  get("save-status").textContent="";
+  get("entry-h").scrollIntoView();
+  fields.date.focus({preventScroll:true});
+}
+get("cancel-edit").addEventListener("click",cancelEdit);
+get("cancel-bottom").addEventListener("click",cancelEdit);
 function manualISO(date, time) {
   if (!isoDate(date) || !/^\d{2}:\d{2}(?::\d{2})?$/.test(time)) return null;
   const stamp = Date.parse(date+"T"+time+"+09:00");
@@ -418,6 +380,10 @@ function storageMessage(error) {
 function saveNotice(message,outcome) {
   const status=get("save-status");
   status.textContent=message;status.dataset.outcome=outcome;
+  if (outcome==="failure") {
+    status.textContent+=" 内容と保存設定を確認し、もう一度「探索を保存」を押してください。";
+    status.scrollIntoView({block:"nearest"});
+  }
   tell(message);
 }
 async function action(button,work) {
@@ -487,21 +453,21 @@ get("forecast").addEventListener("click",event => action(event.currentTarget,asy
     const rows=await append("forecast",{...logged,createdAt});
     savedForecast=rows.at(-1).hash;
     persistDiaryDraft();
-    draw(rows);
+    draw(rows,"forecast");
     tell(logged.model==="retrospective-fixture-v42" ? "事後入力用の候補を保存しました。事前予測の評価には使いません。" : "発生ナビの模擬候補を保存しました。");
     return;
   }
   const normal = area==="yamanashi" ? ["demo_02","demo_01"] : ["demo_01","demo_02"];
   const candidates = [...normal.map((key,i) => ({species:key,lane:"normal",rank:i+1})),
     {species:"demo_03",lane:"reference",rank:1}];
-  draw(await append("forecast",{date,area,createdAt,model:"seasonal-fixture-v4",dataVersion:"synthetic-v4",candidates}));
+  draw(await append("forecast",{date,area,createdAt,model:"seasonal-fixture-v4",dataVersion:"synthetic-v4",candidates}),"forecast");
   tell("模擬候補を保存しました。");
 }));
 get("export").addEventListener("click", event => action(event.currentTarget,async () => {
   const rows = await read();
   const blob = new Blob([JSON.stringify({schema:4,origin:"synthetic_fixture",appendLog:rows},null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v4.2-"+new Date().toISOString().replaceAll(":","-")+".json"});
+  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v4.3-"+new Date().toISOString().replaceAll(":","-")+".json"});
   a.click();
   setTimeout(() => URL.revokeObjectURL(url),2000);
 }));
