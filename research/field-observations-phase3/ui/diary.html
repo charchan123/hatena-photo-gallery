@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file:; img-src 'self' file:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <title>キノコ探索日誌 | 発生ナビ</title>
 <style>
 :root{color-scheme:light;--ink:#20372e;--green:#2e5a47;--soft:#e7eee6;--line:#b8c9bc}
@@ -28,10 +28,18 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{cursor:pointer;
 .timer .help{margin-block:5px}#clock-edit{margin-top:12px}.clock-fields{display:grid;gap:8px;margin-bottom:10px}
 #prediction-viewed{margin-block:5px}.history-tools{margin-top:12px}.entries article:focus-within{border-color:var(--green)}
 a{color:inherit}
+
+.return-button{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:8px;background:#fff;color:var(--green);border:1px solid var(--green);font-weight:700;text-decoration:none;margin-bottom:8px}
+.entry-fields{display:grid;gap:8px;border:0;border-top:1px solid var(--line);padding:10px 0;margin:7px 0;min-width:0}
+.entry-heading{display:flex;align-items:center;gap:10px;font-weight:650;overflow-wrap:anywhere}
+.entry-heading img,.no-photo{width:52px;height:46px;border-radius:6px;object-fit:cover;background:var(--soft);display:inline-grid;place-items:center;font-size:.7rem;flex-shrink:0}
+.entry-fields select{max-width:18rem}.entry-fields [type=checkbox]{width:20px;height:20px;vertical-align:middle}
+dialog{width:min(94vw,620px);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 </style>
 </head>
 <body>
-<header><div><a href="index.html">← 発生ナビへ戻る</a><h1>キノコ探索日誌</h1><p>観察した日を残し、出かける前に保存した候補と照合します。</p></div></header>
+<header><div><a class="return-button" href="index.html">← 発生ナビへ戻る</a><h1>キノコ探索日誌</h1><p>観察した日を残し、出かける前に保存した候補と照合します。</p></div></header>
 <main>
 <p class="demo">合成データの試作品です。入力内容はこのブラウザに保存されます。試すときは架空の記録を使ってください。</p>
 <div class="grid">
@@ -59,8 +67,14 @@ a{color:inherit}
 <label class="field">候補を見てから探索しましたか<select name="viewed" id="prediction-viewed"><option value="">未記入</option><option value="yes">はい</option><option value="no">いいえ</option></select></label>
 <details><summary>生育環境・確認した種類（任意）</summary>
 <label class="field">生育環境<select name="habitat"><option value="">未記入</option><option>林内</option><option>草地</option><option>倒木付近</option></select></label>
-<fieldset><legend>試作用の種類</legend><label><input type="checkbox" name="species" value="demo_01"> 模擬種A</label>
+<fieldset id="legacy-species"><legend>単独で日誌を開いた場合の模擬種</legend><label><input type="checkbox" name="species" value="demo_01"> 模擬種A</label>
 <label><input type="checkbox" name="species" value="demo_02"> 模擬種B</label><label><input type="checkbox" name="species" value="demo_03"> 未撮影の模擬種C</label></fieldset></details>
+<section aria-labelledby="species-heading">
+<h2 id="species-heading">キノコごとの記録</h2>
+<p class="help" id="linked-scope"></p>
+<div id="candidate-entries"></div>
+<button id="add-found" type="button" class="secondary">＋ 候補以外のキノコを追加</button>
+</section>
 <button id="save-visit">内容を確認して探索を保存</button><button id="cancel-edit" type="button" class="secondary" hidden>修正を取り消す</button>
 </form></section>
 <section class="panel" aria-labelledby="snapshot-h"><h2 id="snapshot-h">候補の保存と答え合わせ</h2>
@@ -79,7 +93,18 @@ a{color:inherit}
 <p id="gps-result" class="help" role="status">模擬位置の取得はOFFです。</p>
 <button id="gps-delete" type="button" class="secondary">模擬位置の記録を削除</button>
 </section>
+<p class="history-tools"><a class="return-button" href="index.html">← 発生ナビへ戻る</a></p>
+<dialog id="blog-dialog" aria-labelledby="blog-title"><h2 id="blog-title">ブログ執筆用の記録</h2>
+<p class="help">下書きの内容を確認してください。メモは初期状態では省いています。地域や時刻を含め、コピー前に編集できます。</p>
+<label><input type="checkbox" id="copy-memos"> 名前の手入力・メモを含める</label>
+<label class="field">コピーするテキスト<textarea id="blog-copy-text" rows="12"></textarea></label>
+<p id="copy-status" role="status"></p>
+<div class="actions"><button type="button" id="copy-blog">ブログ執筆用にコピー</button><button type="button" id="close-blog" class="secondary">閉じる</button></div>
+</dialog>
 </main>
+<script src="demo.js"></script>
+<script src="representative-photos.js"></script>
 <script src="diary.js"></script>
+<script src="diary-observations.js"></script>
 </body>
 </html>

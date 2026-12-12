@@ -6,7 +6,9 @@ const get = id => document.getElementById(id);
 const form = get("visit");
 const fields = form.elements;
 const areas = {shizuoka:"静岡県",yamanashi:"山梨県",other:"その他の広域"};
-const species = {demo_01:"模擬種A",demo_02:"模擬種B",demo_03:"未撮影の模擬種C"};
+const roster = new Map(NAV_DATA.species.map(kind => [kind.id,kind]));
+const species = {demo_01:"模擬種A",demo_02:"模擬種B",demo_03:"未撮影の模擬種C",
+  ...Object.fromEntries([...roster].map(([id,kind])=>[id,kind.name]))};
 const outcomes = {observed:"観察あり",few:"少数を観察",none_seen:"観察なし",unrecorded:"記録なし"};
 const jst = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
 const formatTime = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
@@ -143,6 +145,7 @@ get("start").addEventListener("click", () => timerAction(() => {
   writeActive({id,start,end:null,lastSeen:start,clockSuspect:false});
   clockSample = undefined;
   dateFields();
+  persistDiaryDraft();
   requestMock(id,"start");
 }));
 get("stop").addEventListener("click", () => timerAction(() => {
@@ -152,6 +155,7 @@ get("stop").addEventListener("click", () => timerAction(() => {
   writeActive({...active,end,clockSuspect:active.clockSuspect || end < active.start});
   clockSample = undefined;
   dateFields();
+  persistDiaryDraft();
   requestMock(active.id,"end");
 }));
 get("discard").addEventListener("click", () => {
@@ -160,6 +164,7 @@ get("discard").addEventListener("click", () => {
     mockEndpoints.delete(active.id);
     writeActive(null);
     dateFields();
+    persistDiaryDraft();
   });
 });
 setInterval(drawClock,250);
@@ -194,6 +199,7 @@ function validPayload(kind,payload) {
   const common = () => timestamp(payload.createdAt) && isoDate(payload.date) &&
     holds(areas,payload.area);
   if (kind === "forecast") {
+    if (payload?.model === "seasonal-fixture-v41") return common() && validLinkedForecast(payload,base);
     return keysAre(payload,[...base,"model","dataVersion","candidates"]) && common() &&
       payload.model === "seasonal-fixture-v4" && payload.dataVersion === "synthetic-v4" &&
       Array.isArray(payload.candidates) && payload.candidates.length === 3 &&
@@ -203,7 +209,8 @@ function validPayload(kind,payload) {
       payload.candidates.every(row => ["normal","reference"].includes(row?.lane));
   }
   return kind === "visit" && keysAre(payload,[...base,"timeZone","seconds","method","precision","sessionId","originalClock",
-    "startedAt","endedAt","replaces","viewed","result","photo","habitat","species"]) && common() &&
+    "startedAt","endedAt","replaces","viewed","result","photo","habitat","species",...(holds(payload || {},"details") ? ["details"] : [])]) && common() &&
+    (!holds(payload,"details") || validDiaryDetails(payload.details,payload.species)) &&
     payload.timeZone === "Asia/Tokyo" && (payload.replaces === null || stringID(payload.replaces)) &&
     [null,"yes","no"].includes(payload.viewed) && holds(outcomes,payload.result) && typeof payload.photo === "boolean" &&
     [null,"林内","草地","倒木付近"].includes(payload.habitat) && Array.isArray(payload.species) &&
@@ -218,13 +225,14 @@ async function digest(value) {
 async function checked(rows) {
   if (!Array.isArray(rows) || rows.length > 5000) throw Error("log structure");
   let previous = null;
-  const visits = new Map(), revisions = new Set(), sessions = new Set();
+  const forecasts = new Set(), visits = new Map(), revisions = new Set(), sessions = new Set();
   for (const [n,row] of rows.entries()) {
     if (!keysAre(row,["ordinal","previous","kind","payload","hash"]) || row.ordinal !== n+1 ||
         row.previous !== previous || !validPayload(row.kind,row.payload)) throw Error("log structure");
     const {hash,...unsigned} = row;
     if (hash !== await digest(unsigned)) throw Error("log checksum");
     if (row.kind === "visit") {
+      if (row.payload.details?.forecast && !forecasts.has(row.payload.details.forecast)) throw Error("unknown forecast");
       const {replaces,sessionId,originalClock,method} = row.payload;
       if (replaces) {
         const prior = visits.get(replaces);
@@ -235,6 +243,7 @@ async function checked(rows) {
       if (sessionId) sessions.add(sessionId);
       visits.set(hash,row.payload);
     }
+    if (row.kind === "forecast") forecasts.add(hash);
     previous = hash;
   }
   return rows;
@@ -256,7 +265,8 @@ function matchFor(rows,visit) {
   const p = visit.payload;
   if (p.method !== "automatic") return undefined;
   return rows.findLast(r => r.ordinal < visit.ordinal && r.kind === "forecast" && r.payload.area === p.area &&
-    r.payload.date === p.date && r.payload.createdAt < p.startedAt);
+    r.payload.date === p.date && r.payload.createdAt < p.startedAt &&
+    (r.payload.model !== "seasonal-fixture-v41" || r.hash === p.details?.forecast));
 }
 function draw(rows) {
   const container = get("entries");
@@ -292,7 +302,10 @@ function draw(rows) {
         button.type = "button";
         button.className = "secondary";
         button.addEventListener("click", () => edit(row));
-        section.append(button);
+        const blog = node("button","ブログ執筆用の記録を開く");
+        blog.type = "button"; blog.className = "secondary";
+        blog.addEventListener("click",()=>openBlog(p));
+        section.append(button,document.createTextNode(" "),blog);
       }
     }
     section.append(node("time",new Date(p.createdAt).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})));
@@ -317,11 +330,14 @@ function edit(row) {
   get("clock-edit").open = true;
   get("cancel-edit").hidden = false;
   drawClock();
+  restoreReview(p);
+  persistDiaryDraft();
   fields.date.focus();
 }
 function resetForm() {
   editing = null;
   form.reset();
+  clearReview();
   dateFields();
   get("cancel-edit").hidden = true;
   get("clock-edit").open = false;
@@ -375,14 +391,16 @@ form.addEventListener("submit", event => {
     const data = new FormData(form), createdAt = now();
     const clock = clockFields(createdAt);
     if (!clock) { tell("正しい開始・終了日時、または概算時間を入力してください。"); return; }
-    const observed = data.getAll("species");
+    const details = reviewDetails();
+    const observed = [...new Set([...data.getAll("species"),...details.rows
+      .filter(r=>r.id && r.state==="found").map(r=>r.id)])];
     if (["none_seen","unrecorded"].includes(data.get("result")) && observed.length) {
       tell("観察なし・未記録の場合は種類の選択を外してください。"); return;
     }
     const rows = await append("visit",{
       date:fields.date.value,area:fields.area.value,createdAt,...clock,
       viewed:data.get("viewed") || null,result:data.get("result"),photo:data.has("photo"),
-      habitat:data.get("habitat") || null,species:observed});
+      habitat:data.get("habitat") || null,species:observed,details});
     if (active) writeActive(null);
     resetForm();
     draw(rows);
@@ -393,6 +411,18 @@ get("forecast").addEventListener("click",event => action(event.currentTarget,asy
   const date = fields.date.value, createdAt = now(), area = fields.area.value;
   if (!isoDate(date) || date < dayText(createdAt)) {
     tell("候補を保存するには今日以降の日付を選んでください。"); return;
+  }
+  if (linkedForecast) {
+    if (active) { tell("計時開始前の候補を保持しています。"); return; }
+    if (date!==linkedForecast.date || area!==linkedForecast.area) {
+      tell("候補の日付・地域が変わりました。発生ナビで選び直してください。"); return;
+    }
+    const rows=await append("forecast",{...linkedForecast,createdAt});
+    savedForecast=rows.at(-1).hash;
+    persistDiaryDraft();
+    draw(rows);
+    tell("発生ナビの模擬候補を保存しました。");
+    return;
   }
   const normal = area==="yamanashi" ? ["demo_02","demo_01"] : ["demo_01","demo_02"];
   const candidates = [...normal.map((key,i) => ({species:key,lane:"normal",rank:i+1})),
@@ -442,10 +472,11 @@ window.addEventListener("pageshow",drawClock);
 active = readActive();
 dateFields();
 drawClock();
-read().then(rows => {
+window.addEventListener("DOMContentLoaded", () => read().then(rows => {
   if (active && rows.some(row => row.kind==="visit" && row.payload.sessionId===active.id)) {
     writeActive(null);
     resetForm();
   }
+  initializeDiary(rows);
   draw(rows);
-}).catch(() => tell("履歴の整合性を確認できませんでした。"));
+}).catch(() => tell("履歴の整合性を確認できませんでした。")));

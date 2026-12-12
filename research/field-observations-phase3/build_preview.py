@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 UI = HERE / "ui"
 SHARED = ("style.css", "model.js", "favorites.js", "representative-photos.js",
           "assets/ai-mushroom-guide-20261102.webp")
-PERSONAL = ("boundaries.js", "prefecture-outlines.js", "diary.html", "diary.js")
+PERSONAL = ("boundaries.js", "prefecture-outlines.js", "diary.html", "diary.js", "diary-observations.js")
 PRIVATE_SECTION = re.compile(r"(?:// PERSONAL-BEGIN\b.*?// PERSONAL-END\b|<!-- PERSONAL-BEGIN -->.*?<!-- PERSONAL-END -->)", re.S)
 
 

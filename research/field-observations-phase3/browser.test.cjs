@@ -25,7 +25,7 @@ async function checkWidth(browser,edition,width) {
   assert.equal(await loc("#tab-map").count(),Number(edition==="personal"));
   assert.equal(await loc("#region").count(),Number(edition==="personal"));
   if (width===390 || width===1280) await shot("list");
-  await loc("#lane").selectOption("unseen");
+  await loc("#lane").selectOption("reference");
   await loc("#photo-status").selectOption("no");
   assert.ok(await loc("#cards .unavailable-photo").count() > 0);
   assert.equal(await loc("#cards a:visible").count(),0);
@@ -37,7 +37,8 @@ async function checkWidth(browser,edition,width) {
   assert.equal(await cardCount.count(),1);
   await loc("#favorite-only").uncheck();
   await page.reload();
-  await loc("#lane").selectOption("unseen");
+  await loc("#photo-status").selectOption("no");
+  await loc("#lane").selectOption("reference");
   assert.equal(await page.getByRole("button",{name:label}).first().getAttribute("aria-pressed"),"true");
   await loc("#lane").selectOption("normal");
   await loc("#favorite-settings summary").click();
