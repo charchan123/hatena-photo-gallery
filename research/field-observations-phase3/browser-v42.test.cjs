@@ -102,6 +102,7 @@ async function regress(browser,width) {
   await l('[name="date"]').fill("2026-12-01");
   page.once("dialog",d=>d.dismiss());
   await l("#import-draft").setInputFiles({name:"draft.json",mimeType:"application/json",buffer:contents});
+  await page.waitForFunction(()=>document.querySelector("#import-draft").value==="");
   assert.equal(await l('[name="date"]').inputValue(),"2026-12-01");
   page.once("dialog",d=>d.accept());
   await l("#import-draft").setInputFiles({name:"draft.json",mimeType:"application/json",buffer:contents});
@@ -110,6 +111,59 @@ async function regress(browser,width) {
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await l("#entry-h").scrollIntoViewIfNeeded();
   await page.screenshot({path:path.join(shots,"v42-diary-"+width+".jpg")});
+  await page.evaluate(async payload=>{
+    const row={ordinal:1,previous:null,kind:"visit",payload:{...payload,species:["shiitake"],details:{
+      forecast:null,rows:[{id:"shiitake",name:null,memo:"旧版",state:"searched",source:"blog",identified:true}]
+    }}};
+    localStorage.setItem(KEY,JSON.stringify([{...row,hash:await digest(row)}]));
+    localStorage.removeItem(DRAFT);
+  },basePayload);
+  await page.goto(url(build,"diary.html"));
+  await wait("#entries","食い違い");
+  await l("#entries").getByRole("button",{name:"この記録を修正"}).click();
+  await l(".needs-review").first().waitFor();
+  await l("#save-visit").click();
+  await wait("#save-status","確認結果を選んで");
+  await l(".entry-fields [data-state=unchecked]").click();
+  await l("#save-visit").click();
+  await wait("#save-status","探索を保存");
+  assert.deepEqual(await page.evaluate(async()=>(await read()).at(-1).payload.species),[]);
+  await page.goto(url(build,"index.html"));
+  await l("#tab-map").click();
+  const geometry=await page.evaluate(()=>[...document.querySelectorAll("[data-area]")].map(el=>[el.dataset.area,el.getAttribute("d")]).sort((a,b)=>a[1].length-b[1].length));
+  for (const [id,d] of [geometry[0],geometry.at(-1),geometry.find(r=>r[0]==="19201")]) {
+    await l("#region").selectOption(id);
+    const outline=l(".map-selection-outline");
+    assert.equal(await outline.getAttribute("d"),d);
+    assert.deepEqual(await outline.evaluate(el=>{
+      const style=getComputedStyle(el);
+      return [style.fill,style.strokeWidth,style.vectorEffect,
+        Boolean(el.compareDocumentPosition(el.parentNode.querySelector(".map-label")) & Node.DOCUMENT_POSITION_FOLLOWING)];
+    }),["none","3.8px","non-scaling-stroke",true]);
+  }
+  await l("#region").selectOption("22130");
+  await l(".map-graphic").screenshot({path:path.join(shots,"v42-map-"+width+".jpg")});
+  await l("#diary-link").click();
+  await l("#entry-h").waitFor();
+  await l("#start").click();
+  await page.clock.setFixedTime(new Date(+date+8000));
+  await l("#stop").click();
+  const timer=await page.evaluate(()=>JSON.parse(localStorage.getItem(ACTIVE)));
+  await page.evaluate(()=>{
+    window.oldSet=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){
+      if (k===KEY) throw new DOMException("simulated","QuotaExceededError");
+      return window.oldSet.call(this,k,v);
+    };
+  });
+  await l("#save-visit").click();
+  await wait("#save-status","容量");
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem(ACTIVE))),timer);
+  assert.equal(await l("#elapsed").textContent(),"00:00:08");
+  await page.evaluate(()=>{Storage.prototype.setItem=window.oldSet;});
+  await l("#save-visit").click();
+  await wait("#save-status","探索を保存");
+  assert.equal(await page.evaluate(()=>localStorage.getItem(ACTIVE)),null);
   assert.deepEqual(errors,[]);
   await c.close();
 }

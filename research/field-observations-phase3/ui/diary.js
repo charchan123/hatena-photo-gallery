@@ -432,6 +432,7 @@ async function action(button,work) {
   }
   finally { actionsInProgress.delete(button); button.disabled = false; if (button.id==="save-visit") form.inert=false; drawClock(); }
 }
+form.addEventListener("invalid",event=>saveNotice(event.target.validationMessage,"failure"),true);
 form.addEventListener("submit", event => {
   event.preventDefault();
   action(get("save-visit"),async () => {
