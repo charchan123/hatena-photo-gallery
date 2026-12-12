@@ -378,3 +378,8 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 @media (prefers-reduced-motion: reduce) { .map-selection-outline.pulse { animation: none; } }
 #map-selection strong { color: #8e2723; }
 .diary-link .pill { display: inline-flex; align-items: center; min-height: 44px; }
+
+.publication { max-width: 760px; padding: 18px 14px; }
+.publication fieldset { border: 1px solid #b8c9bc; border-radius: 9px; margin-block: 12px; padding: 12px; }
+.publication label { display: block; padding: 6px; }
+.species-rule { border-top: 1px solid #e3ebe3; padding-block: 8px; }

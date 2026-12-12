@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>キノコ発生ナビ｜キノコと田舎遊び（試作 Ver.4.1）</title>
 <link rel="stylesheet" href="style.css">
-<!-- PERSONAL-BEGIN --><script defer src="boundaries.js"></script><script defer src="prefecture-outlines.js"></script><!-- PERSONAL-END --><script defer src="demo.js"></script>
+<!-- REGIONAL-BEGIN --><script defer src="boundaries.js"></script><script defer src="prefecture-outlines.js"></script><!-- REGIONAL-END --><script defer src="demo.js"></script>
 <script defer src="representative-photos.js"></script><script defer src="favorites.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
 </head><body>
 <main class="container blog-preview-shell">
@@ -17,7 +17,7 @@
 <section class="controls" aria-label="観察条件">
 <div class="selection">
   <div><p class="mode" id="mode"></p><h2 id="period"></h2></div>
-  <div class="filters"><!-- PERSONAL-BEGIN --><label class="region">地域<select id="region"></select></label><!-- PERSONAL-END -->
+  <div class="filters"><!-- REGIONAL-BEGIN --><label class="region">地域<select id="region"></select></label><!-- REGIONAL-END -->
   <label class="region">対象のキノコ<select id="species"><option value="">全キノコ</option></select></label></div>
 </div>
 <div class="filters candidate-filters">
@@ -25,7 +25,7 @@
 <label class="region">ブログでの撮影記録<select id="photo-status"><option value="">すべて</option><option value="yes">撮影済み</option><option value="no">未撮影</option></select></label>
 </div>
 <p id="lane-help" class="photo-note" aria-live="polite"></p>
-<!-- PERSONAL-BEGIN --><p class="diary-link"><a id="diary-link" class="pill" href="diary.html">探索日誌・ストップウォッチ</a></p><!-- PERSONAL-END -->
+<!-- PERSONAL-BEGIN --><p class="diary-link"><a id="diary-link" class="pill" href="diary.html">探索日誌・ストップウォッチ</a> <a class="pill" href="publication.html">公開範囲の設定（試作）</a></p><!-- PERSONAL-END -->
 <div class="favorites-controls">
 <label class="favorite-filter"><input id="favorite-only" type="checkbox"> ★ お気に入りのみ</label>
 <details id="favorite-settings"><summary>お気に入りの設定</summary>
@@ -48,7 +48,7 @@
 </section>
 <nav class="views" role="tablist" aria-label="表示切り替え">
 <button id="tab-cards" role="tab" data-view="cards" aria-selected="true" aria-controls="results"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>キノコ一覧</button>
-<!-- PERSONAL-BEGIN --><button id="tab-map" role="tab" data-view="map" aria-selected="false" aria-controls="map-pane" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地域地図</button><!-- PERSONAL-END -->
+<!-- MAP-BEGIN --><button id="tab-map" role="tab" data-view="map" aria-selected="false" aria-controls="map-pane" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>地域地図</button><!-- MAP-END -->
 <button id="tab-trend" role="tab" data-view="trend" aria-selected="false" aria-controls="trend-pane" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg>発生傾向</button>
 </nav>
 <div class="dashboard" data-view="cards">
@@ -57,7 +57,7 @@
   <p class="photo-note">写真は種類の参考です。合成記録の地域・週とは結び付いていません。</p>
   <div id="cards" class="cards"></div>
 </section>
-<!-- PERSONAL-BEGIN --><section id="map-pane" class="pane map-pane" role="tabpanel" aria-labelledby="tab-map" hidden>
+<!-- MAP-BEGIN --><section id="map-pane" class="pane map-pane" role="tabpanel" aria-labelledby="tab-map" hidden>
   <header class="section-head"><h2 id="map-heading">地域地図</h2><p id="map-caption"></p></header>
   <div class="map-layout"><div class="map-graphic"><div class="map-frame"><svg id="map" viewBox="5 0 395 390" role="group" aria-label="静岡県と山梨県の行政区域">
     <defs><pattern id="insufficient" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#e8ebe4"/><path d="M0 6L6 0" stroke="#c5cbc1" stroke-width="1"/></pattern></defs>
@@ -68,7 +68,7 @@
 <header class="section-head"><h2 id="map-species-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c0-5 4-9 9-9s9 4 9 9H3ZM9 12v6a3 3 0 0 0 6 0v-6"/></svg><span>この地域のキノコ</span></h2><p id="map-species-caption" aria-live="polite"></p></header>
 <p class="photo-note">写真は種類の参考です。合成記録の地域・週とは結び付いていません。</p><div id="map-cards" class="cards"></div></section></div>
 </section>
-<!-- PERSONAL-END -->
+<!-- MAP-END -->
 <section id="trend-pane" class="pane trend-pane" role="tabpanel" aria-labelledby="tab-trend" hidden>
   <section class="info-card weekly-section" aria-labelledby="trend-heading"><header class="section-head"><h2 id="trend-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg><span>週ごとの種数</span></h2><p>実績は実線、候補は破線。選んだ週は一覧にも反映されます。</p></header>
   <div id="trend"></div>
@@ -79,7 +79,7 @@
   </div></section>
   <section class="calendar-section info-card" aria-labelledby="calendar-heading">
     <header class="section-head"><h2 id="calendar-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h1M12 14h1M16 14h1M8 17h1M12 17h1"/></svg><span>キノコ別の年間観察カレンダー</span></h2><p id="calendar-caption"></p></header>
-    <div class="filters calendar-filters"><!-- PERSONAL-BEGIN --><label class="region">地域<select id="calendar-region"></select></label><!-- PERSONAL-END --><label class="region">キノコ名で絞り込む<input id="search" type="search" placeholder="例：シイタケ"></label>
+    <div class="filters calendar-filters"><!-- REGIONAL-BEGIN --><label class="region">地域<select id="calendar-region"></select></label><!-- REGIONAL-END --><label class="region">キノコ名で絞り込む<input id="search" type="search" placeholder="例：シイタケ"></label>
     <label class="region">観察年<select id="calendar-year"></select></label></div>
     <p class="calendar-help">月見出しを選ぶと月別写真一覧を表示し、もう一度押すと閉じます。キノコ名・写真または個別の月セルを選ぶと、個別の写真と集計を表示します。</p>
     <div id="calendar" role="region" aria-label="年間観察カレンダー。横にスクロールできます" tabindex="0"></div>
@@ -102,7 +102,7 @@
 </div>
 </div>
 <footer class="evidence"><details><summary>データの根拠と見方</summary>
-<p>記録・候補はすべて合成です。既掲載種には模式イラストを使い、未掲載の模擬種は写真なしで表示します。代表写真は地域・時期と独立した種類の参考画像です。<!-- PERSONAL-BEGIN -->地図の色は合成の種数を表します。<!-- PERSONAL-END -->候補は発生確率や食用の判断に使えません。</p>
+<p>記録・候補はすべて合成です。未掲載の模擬種は写真なしで表示します。既掲載種は確認版に応じて代表写真または模式イラストを表示します。代表写真は地域・時期と独立した種類の参考画像です。<!-- MAP-BEGIN -->地図の色は合成の種数を表します。<!-- MAP-END -->候補は発生確率や食用の判断に使えません。</p>
 <p>実データで利用を検討する場合も、記事タイトルの地域は個々の撮影地点を示しません。公開前に別途確認します。</p>
 </details></footer>
 </main>

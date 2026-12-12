@@ -7,6 +7,7 @@ let linkedForecast = null;
 let savedForecast = null;
 let reviewRows = [];
 let blogPayload;
+let draftTouched=false;
 
 function validLinkedForecast(p,base) {
   return keysAre(p,[...base,"model","dataVersion","scope","candidates"]) && p.dataVersion==="synthetic-v41" &&
@@ -55,16 +56,17 @@ function draftFields() {
 function persistDiaryDraft() {
   try {
     localStorage.setItem(DRAFT,JSON.stringify({fields:draftFields(),photo:fields.photo.checked,legacy:new FormData(form).getAll("species"),
-      linkedForecast,savedForecast,reviewRows,editing:editing?.hash??null}));
+      linkedForecast,savedForecast,reviewRows,touched:draftTouched,editing:editing?.hash??null}));
   } catch { get("linked-scope").textContent="このブラウザでは日誌の下書きを保存できません。"; }
 }
 function initializeDiary(log) {
   let draft;
   try { draft=JSON.parse(localStorage.getItem(DRAFT)); } catch {}
   const incoming=fromNavigation();
-  const draftHasWork=draft && (active || draft.savedForecast || draft.editing ||
+  const draftHasWork=draft && (active || draft.savedForecast || draft.editing || draft.touched ||
     draft.reviewRows?.some(row=>row.memo || !row.id || row.state!=="unchecked"));
-  if (draft && (!incoming || draftHasWork)) {
+  if (draft && (!incoming || draftHasWork || JSON.stringify(incoming)===JSON.stringify(draft.linkedForecast))) {
+    draftTouched=draft.touched===true;
     linkedForecast=draft.linkedForecast && validLinkedForecast(draft.linkedForecast,["date","area"]) ? draft.linkedForecast : null;
     savedForecast=log.some(row=>row.kind==="forecast" && row.hash===draft.savedForecast) ? draft.savedForecast : null;
     const revision = log.find(row=>row.kind==="visit" && row.hash===draft.editing);
@@ -88,7 +90,7 @@ function reviewDetails() {
   return {forecast:savedForecast,rows:reviewRows.filter(row=>row.id || row.name.trim()).map(row=>({...row}))};
 }
 function clearReview() {
-  linkedForecast=null; savedForecast=null; reviewRows=[];
+  linkedForecast=null; savedForecast=null; reviewRows=[]; draftTouched=false;
   try { localStorage.removeItem(DRAFT); } catch {}
   renderReview();
 }
@@ -104,6 +106,7 @@ function labelled(title,input) {
   return label;
 }
 function renderReview() {
+  get("reload-candidates").hidden=!fromNavigation() || Boolean(active) || Boolean(editing);
   const container=get("candidate-entries");
   container.replaceChildren();
   get("legacy-species").hidden=Boolean(linkedForecast || reviewRows.some(row=>row.id));
@@ -161,7 +164,16 @@ get("add-found").addEventListener("click",()=>{
   renderReview(); persistDiaryDraft();
   get("candidate-entries").lastElementChild.querySelector("input").focus();
 });
-form.addEventListener("input",persistDiaryDraft);
+form.addEventListener("input",()=>{draftTouched=true;persistDiaryDraft();});
+get("reload-candidates").addEventListener("click",()=>{
+  const incoming=fromNavigation();
+  if (!incoming || active || editing || !confirm("開き直した週の候補で、未保存の入力欄を作り直しますか？")) return;
+  resetForm();
+  linkedForecast=incoming;
+  fields.date.value=incoming.date; fields.area.value=incoming.area;
+  reviewRows=rowsFor(incoming.candidates);
+  renderReview();persistDiaryDraft();
+});
 
 function blogText(p, includeMemos) {
   const rows=p.details?.rows ?? [];
@@ -174,7 +186,8 @@ function blogText(p, includeMemos) {
     "探索時間　"+(p.method==="estimate" ? "約" : "")+(minutes>=60 ? Math.floor(minutes/60)+"時間" : "")+minutes%60+"分"+(seconds ? seconds+"秒" : "")];
   if (p.startedAt) output.push("開始　"+dayText(p.startedAt)+" "+formatTime.format(new Date(p.startedAt)),
     "終了　"+dayText(p.endedAt)+" "+formatTime.format(new Date(p.endedAt)));
-  output.push("発見記録　"+items.filter(row=>row.state==="found").length+"件");
+  const confirmed=items.filter(row=>row.state==="found" && (row.id || row.identified));
+  output.push("発見種数　"+new Set(confirmed.map(row=>row.id ?? row.name.trim())).size+"種");
   for (const [title,test] of [
     ["発見したキノコ",r=>r.id && r.state==="found"],
     ["未発見のキノコ",r=>r.state==="searched"],

@@ -1,0 +1,10 @@
+{
+  "prefecture": false,
+  "municipality": false,
+  "municipal_map": false,
+  "representative_photos": false,
+  "capture_metadata": false,
+  "diary": false,
+  "effort_statistics": false,
+  "species": {}
+}

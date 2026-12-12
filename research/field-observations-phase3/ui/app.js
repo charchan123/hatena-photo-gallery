@@ -40,10 +40,10 @@ function laneSummary(frame, area, focus, chosen) {
   return {entries:ordered,supported:result.supported || ordered.length > 0,primary:ordered.length};
 }
 let areaName = () => "全国の参考例";
-// PERSONAL-BEGIN
+// REGIONAL-BEGIN
 const PREF = {"19":"山梨県", "22":"静岡県"};
 areaName = id => id === "all" ? "すべての地域" : PREF[id] || NAV_BOUNDARIES.find(row => row.id === id)?.name;
-// PERSONAL-END
+// REGIONAL-END
 const region = get("region"), slider = get("week"), trendSlider = get("trend-week"), picker = get("archive-date");
 const regionName = id => areaName(id);
 const WEEK_LIMIT = 6, PAGE_SIZE = 24;
@@ -59,19 +59,19 @@ const graphSteps = [-4,-3,-2,-1,0,1,2,3,4];
 function addOption(node, label, value) {
   node.add(new Option(label, value));
 }
-// PERSONAL-BEGIN
+// REGIONAL-BEGIN
 addOption(region, "すべての地域", "all");
 for (const code of ["22", "19"]) {
-  addOption(region, PREF[code] + " 全域", code);
+  if (NAV_DATA.edition==="personal" || NAV_DATA.prefecture) addOption(region, PREF[code] + " 全域", code);
   const group = document.createElement("optgroup");
   group.label = PREF[code] + "の市町村";
   for (const item of NAV_BOUNDARIES.filter(r => r.parent === code)) {
     group.append(new Option(item.name, item.id));
   }
-  region.append(group);
+  if (group.children.length) region.append(group);
 }
 get("calendar-region").replaceChildren(...Array.from(region.children, node => node.cloneNode(true)));
-// PERSONAL-END
+// REGIONAL-END
 NAV_SPECIES.forEach((kind,i) => addOption(get("species"), kind.name, i));
 for (let y = year; y >= year - 3; y--) addOption(get("calendar-year"), y + "年", y);
 picker.min = (year - 3) + "-01-01";
@@ -110,7 +110,8 @@ function countText(summary, actual) {
 }
 
 let drawMap = () => {};
-// PERSONAL-BEGIN
+// REGIONAL-BEGIN
+if (get("map")) {
 const areas = new Map();
 for (const row of NAV_BOUNDARIES) {
   const shape = svg("path", {d:row.path, "fill-rule":"evenodd", role:"button", tabindex:"0", "data-area":row.id});
@@ -169,9 +170,10 @@ drawMap = (frame, summary) => {
     label.textContent = regionName(label.dataset.label) + " " + (local.supported ? local.primary : "–");
   }
   get("map-selection").replaceChildren(make("strong",regionName(state.area)),document.createTextNode(" · "+countText(summary,historical)));
+};
 }
 
-// PERSONAL-END
+// REGIONAL-END
 
 // The four views share a species-only renderer. A failed local asset leaves
 // the original illustration in place without changing the dimensions.
