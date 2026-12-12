@@ -17,8 +17,7 @@ const referenceEvents = eventsFor(NAV_DATA.external, NAV_SPECIES, year);
 const isReference = () => state.lane !== "normal";
 const evidenceLabel = () => isReference() ? "外部標本の採集暦（合成）" : "ブログ観察の暦（合成）";
 function eligible(kind) {
-  return (state.lane !== "unseen" || kind.photographed === false) &&
-    (!state.photoStatus || kind.photographed === (state.photoStatus === "yes"));
+  return !state.photoStatus || kind.photographed === (state.photoStatus === "yes");
 }
 function laneSummary(frame, area, focus, chosen) {
   const filtered = new Set(NAV_SPECIES.flatMap((kind,i) => eligible(kind) && (!chosen || chosen.has(i)) ? [i] : []));
@@ -26,7 +25,7 @@ function laneSummary(frame, area, focus, chosen) {
   const own = baseSummary(events,frame,area);
   const existing = new Set(own.entries.map(row => row.i));
   const result = baseSummary(referenceEvents,frame,area,focus,filtered);
-  const ordered = result.entries.filter(row => state.lane === "unseen" || !existing.has(row.i))
+  const ordered = result.entries.filter(row => !existing.has(row.i))
     .map(row => ({...row,source:"external"}));
   if (frame.mode !== "past") {
     const available = new Set(ordered.map(row => row.i));
@@ -136,7 +135,20 @@ for (const row of NAV_BOUNDARIES.filter(row => row.label)) {
   get("map").append(label);
 }
 
+const selectionOutline = svg("path", {class:"map-selection-outline","aria-hidden":"true"});
+get("map").append(selectionOutline);
+let highlighted;
 drawMap = (frame, summary) => {
+  if (highlighted !== state.area) {
+    highlighted = state.area;
+    const path = areas.get(highlighted)?.shape.getAttribute("d");
+    selectionOutline.classList.remove("pulse");
+    selectionOutline.setAttribute("d",path || "");
+    if (path) {
+      selectionOutline.getBoundingClientRect();
+      selectionOutline.classList.add("pulse");
+    }
+  }
   const historical = frame.mode === "past";
   get("map-caption").textContent = isReference() ? "選択週の外部資料（合成）" : historical ? "選択週の合成実績・観察された種数" : "選択週の合成候補・複数年の記録がある種数";
   const amounts = new Map();
@@ -156,7 +168,7 @@ drawMap = (frame, summary) => {
     const local = amounts.get(label.dataset.label);
     label.textContent = regionName(label.dataset.label) + " " + (local.supported ? local.primary : "–");
   }
-  get("map-selection").textContent = regionName(state.area) + " · " + countText(summary, historical);
+  get("map-selection").replaceChildren(make("strong",regionName(state.area)),document.createTextNode(" · "+countText(summary,historical)));
 }
 
 // PERSONAL-END
@@ -462,12 +474,54 @@ function renderMonth(values,visible) {
     {entries:results,supported:values.some(row=>row[selected].known)},state.monthLimit);
 }
 
+// PERSONAL-BEGIN
+const navKey = "kinoko_v41_navigation";
+function restoreNavigation() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(navKey));
+    if (!saved) return;
+    for (const key of ["area","focus","offset","archive","view","calendarYear","calendarPage","preview","month","monthLimit","favoriteOnly","lane","photoStatus"]) {
+      if (Object.hasOwn(saved,key)) state[key] = saved[key];
+    }
+    get("lane").value=state.lane;
+    get("photo-status").value=state.photoStatus;
+    get("favorite-only").checked=state.favoriteOnly;
+    get("search").value=saved.search || "";
+  } catch {}
+}
+function diaryTarget(frame) {
+  const link=get("diary-link");
+  if (!link) return;
+  try { sessionStorage.setItem(navKey,JSON.stringify({...state,search:get("search").value})); } catch {}
+  if (frame.mode === "past") { link.href="diary.html"; return; }
+  const base=baseSummary(events,frame,state.area);
+  const included=new Set(base.entries.map(row=>row.i));
+  const references=baseSummary(referenceEvents,frame,state.area).entries.filter(row=>!included.has(row.i));
+  const refIDs=new Set(references.map(row=>row.i));
+  const season=monthOf(frame.start)+1;
+  const candidates=[
+    ...base.entries.map(row=>({species:NAV_SPECIES[row.i].id,source:"blog"})),
+    ...references.map(row=>({species:NAV_SPECIES[row.i].id,source:"external"})),
+    ...NAV_DATA.literature.filter(i=>!included.has(i)&&!refIDs.has(i)&&NAV_SPECIES[i].months.includes(season))
+      .map(i=>({species:NAV_SPECIES[i].id,source:"literature"}))
+  ];
+  const params=new URLSearchParams({date:iso(frame.start),scope:state.area,candidates:JSON.stringify(candidates)});
+  link.href="diary.html#"+params;
+}
+restoreNavigation();
+// PERSONAL-END
 function render(reason) {
   const frame = period(today,state.offset,state.archive);
   const result = laneSummary(frame,state.area,state.focus,allowed());
+  get("lane-help").textContent = isReference()
+    ? "外部標本や文献をもとにした参考枠です。撮影の有無は別の欄で選べます。"
+    : "ブログの観察記録をもとにした枠です。この試作では合成記録を使います。";
+  // PERSONAL-BEGIN
+  diaryTarget(frame);
+  // PERSONAL-END
   const mode = {past:"過去実績",now:"現在の観察候補",future:"将来の観察候補"}[frame.mode];
   get("mode").textContent = isReference()
-    ? (frame.mode === "past" ? "外部標本の採集記録" : state.lane === "unseen" ? "未撮影種の参考候補" : "外部資料の参考候補") : mode;
+    ? (frame.mode === "past" ? "外部標本の採集記録" : "外部資料の参考候補") : mode;
   get("period").textContent = periodLabel(frame);
   get("center-label").textContent = state.archive ? "選択日" : "今日";
   get("future-label").textContent = state.archive ? "後の週" : "将来候補";
@@ -504,7 +558,7 @@ get("photo-status").addEventListener("change", event => {
 slider.addEventListener("input", () => setWeek(Number(slider.value)));
 trendSlider.addEventListener("input", () => setWeek(Number(trendSlider.value)));
 get("species").addEventListener("change", event => { state.focus = event.target.value === "" ? null : Number(event.target.value); render(); });
-get("search").addEventListener("input", () => { state.calendarPage = 0; renderCalendar(); });
+get("search").addEventListener("input", () => { state.calendarPage = 0; render(); });
 get("cal-prev").addEventListener("click", () => calendarMovePage(-1));
 get("cal-next").addEventListener("click", () => calendarMovePage(1));
 get("show-all").addEventListener("click", () => {

@@ -364,3 +364,17 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
   font-size: .9rem;
 }
 .calendar-label .unavailable-photo { font-size: .65rem; }
+
+.map-selection-outline {
+  fill: #dc3d3b22;
+  stroke: #af2724;
+  stroke-width: 3.8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.map-selection-outline.pulse { animation: selection-pulse 2s ease-in-out 3; }
+@keyframes selection-pulse { 50% { opacity: .58; } }
+@media (prefers-reduced-motion: reduce) { .map-selection-outline.pulse { animation: none; } }
+#map-selection strong { color: #8e2723; }
+.diary-link .pill { display: inline-flex; align-items: center; min-height: 44px; }
