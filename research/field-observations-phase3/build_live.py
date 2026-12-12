@@ -88,7 +88,10 @@ def snapshot(cache,pages,at,detail):
     if sha256(fixed).hexdigest()!=PORTAL_SHA:
         raise ValueError("Unexpected fixed source")
     old,prior=catalogs(json.loads(fixed))
-    doc=json.loads(git("show",pages+":portal-data.json"))
+    if datetime.fromisoformat(git("log","-1","--format=%cI",pages).decode().strip())>at:
+        raise ValueError("Build date predates the deployment")
+    source=git("show",pages+":portal-data.json")
+    doc=json.loads(source)
     if not doc["production"]["cutover_active"] or doc["version"]!=1:
         raise ValueError("Invalid portal")
     master,guide=catalogs(doc)
@@ -135,11 +138,15 @@ def snapshot(cache,pages,at,detail):
                 units.add((day,row["province"]))
         if units:
             vouchers[k]=sorted(units)
+    event_keys={e[0] for e in events}
+    for key,item in catalog.items():
+        item["hasEvents"]=key in event_keys
+        item["hasVouchers"]=key in vouchers
     for k in research-vouchers.keys():
         catalog.pop(k,None)
     counts,forecast=aggregate(cutoff,events,vouchers,literature,research,detail)
     data=dict(edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
-              asOf=str(cutoff),pages=pages,main=main[1],cache=CACHE,detail=detail,
+              asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
               species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast)
     data["version"]=sha256(encode(data).encode()).hexdigest()
     data["outlines"]=OUTLINES
@@ -190,6 +197,10 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
         if previous:
             old=json.loads(private(previous).read_bytes())["totals"]
             report["changed"]=[k for k in sorted(totals.keys()|old.keys()) if totals.get(k)!=old.get(k)]
+            old_file=previous.parent/"demo.js"
+            if old_file.exists():
+                prior=json.loads(old_file.read_text(encoding="utf-8").split(" = ",1)[1].strip().removesuffix(";"))
+                report["changeFlags"]={k:prior.get(k)!=data[k] for k in ("species","counts","forecast","pages","cache")}
         (site/"build.json").write_text(encode(report)+"\n",encoding="utf-8")
         shutil.move(site,output)
     print(encode(report))
@@ -197,9 +208,11 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
 
 def adapt(html,data):
     scope="市域集計あり・端末内限定" if data["detail"] else "持ち出し用・地域内訳なし"
-    html=html.replace("Ver.4.3","Ver.5.0")
+    html=html.replace("Ver.4.3","Ver.5.0").replace("その他の広域","全地域・その他")
+    html=html.replace("</style>", "#candidate-entries{max-height:65vh;overflow:auto;padding:0 5px} .entries li{overflow-wrap:anywhere}</style>")
+    html=html.replace('<p id="favorite-status"', '<label class="photo-note">写真の★を照合する場合のみ、この版の portal-data.json を選択（端末内のみ）<input id="local-portal" type="file" accept=".json"></label><p id="favorite-status"')
     html=html.replace('<script defer src="app.js">','<script defer src="live.js"></script><script defer src="app.js">')
-    html=html.replace('<script src="diary.js">','<script src="live.js"></script><script src="diary.js">')
+    html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="live.js"></script><script src="diary.js">')
     html=re.sub(r'<p class="preview-notice">.*?</p>',
         f'<p class="preview-notice"><strong>Ver.5.0 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
     html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
@@ -214,6 +227,8 @@ def adapt(html,data):
                       '<a class="pill" href="legacy/diary.html">旧版の合成履歴</a>')
     html=re.sub(r'<p class="demo">.*?</p>',
         '<p class="demo">実資料版・個人用。旧版の試験履歴とは別にこのブラウザに保存します。自動収録・外部送信はありません。</p>',html)
+    if not data["detail"]:
+        html=html.replace('<a class="pill" href="legacy/diary.html">','<a class="pill" href="legacy/index.html">地図の操作例（合成）</a> <a class="pill" href="legacy/diary.html">')
     return html.replace("フォームの地域と日付で模擬候補を保存します。","発生ナビから引き継いだ週の順位を固定します。").replace("模擬候補を保存","この週の候補を保存")
 
 

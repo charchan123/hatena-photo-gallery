@@ -49,8 +49,9 @@ class Phase3Protection(unittest.TestCase):
     def test_actual_gps_has_no_api_call_in_diary(self):
         source = (HERE/"ui/diary.js").read_text()
         self.assertNotRegex(source,r"navigator\.geolocation|getCurrentPosition\(|watchPosition\(|fetch\(")
-        keys = re.findall(r'^const (?:KEY|ACTIVE) = "([\w]+)"',source,re.M)
-        self.assertEqual(keys,["kinoko_diary_v4_log","kinoko_diary_v4_running"])
+        keys = re.findall(r'^const (?:KEY|ACTIVE) = real\?"([\w]+)":"([\w]+)";$',source,re.M)
+        self.assertEqual(keys,[("kinoko_real_v5_log","kinoko_diary_v4_log"),
+                               ("kinoko_real_v5_running","kinoko_diary_v4_running")])
 
     def test_group_scope_does_not_join_public_observations(self):
         summary = json.loads((HERE/"results.json").read_text())

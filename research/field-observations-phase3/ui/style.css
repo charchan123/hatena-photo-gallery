@@ -386,3 +386,7 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 
 .map-label.selected-map-label { fill: #8e2723; font-weight: 800; }
 #map-selection strong { font-size: 1.1rem; }
+.live-guide { font-size:.87rem; line-height:1.65; margin:.4rem 0; overflow-wrap:anywhere; }
+.live-guide summary { color:#295d45; cursor:pointer; font-weight:600; }
+.live-guide p { margin:.4rem 0; }
+#local-portal {display:block;max-width:100%;margin-block:8px;}

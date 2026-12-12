@@ -9,18 +9,22 @@ const svg = (tag, attrs) => {
   for (const [name,value] of Object.entries(attrs)) node.setAttribute(name, value);
   return node;
 };
-const today = jst();
+const live = globalThis.LiveFeed;
+const today = live ? NAV_DATA.asOf : jst();
+const baseLabel = live ? "基準日" : "今日";
+const selectedArea = () => live && isReference() ? "国内資料" : regionName(state.area);
 const year = yearOf(stamp(today));
 const state = {area:"all", focus:null, offset:0, archive:"", view:"cards", calendarYear:year - 1, calendarPage:0, preview:null, month:null, monthLimit:24, favoriteOnly:false, lane:"normal", photoStatus:""};
-const events = eventsFor(NAV_DATA.normal, NAV_SPECIES, year);
-const referenceEvents = eventsFor(NAV_DATA.external, NAV_SPECIES, year);
+const events = live ? [] : eventsFor(NAV_DATA.normal, NAV_SPECIES, year);
+const referenceEvents = live ? [] : eventsFor(NAV_DATA.external, NAV_SPECIES, year);
 const isReference = () => state.lane !== "normal";
-const evidenceLabel = () => isReference() ? "外部標本の採集暦（合成）" : "ブログ観察の暦（合成）";
+const evidenceLabel = () => live ? (isReference()?"全国の標本・地域指定なし":"ブログの観察記録") : isReference() ? "外部標本の採集暦（合成）" : "ブログ観察の暦（合成）";
 function eligible(kind) {
   return !state.photoStatus || kind.photographed === (state.photoStatus === "yes");
 }
 function laneSummary(frame, area, focus, chosen) {
   const filtered = new Set(NAV_SPECIES.flatMap((kind,i) => eligible(kind) && (!chosen || chosen.has(i)) ? [i] : []));
+  if (live) return live.summary(frame,area,isReference(),focus,filtered);
   if (!isReference()) return baseSummary(events,frame,area,focus,filtered);
   const own = baseSummary(events,frame,area);
   const existing = new Set(own.entries.map(row => row.i));
@@ -49,11 +53,11 @@ const regionName = id => areaName(id);
 const WEEK_LIMIT = 6, PAGE_SIZE = 24;
 let calendarCache;
 const favorite = NavFavorites.createStore(() => localStorage,new Set(NAV_SPECIES.map(x=>x.id)));
-const localDemo = location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
+const localDemo = !live && (location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname));
 const mockPhoto = "https://fixture.invalid/shiitake.jpg";
-const photoIndex = new Map([[mockPhoto,"shiitake"]]);
+let photoIndex = live ? new Map() : new Map([[mockPhoto,"shiitake"]]);
 let auto = new Set(), favoriteIndexes = new Set();
-let bridgeStatus = localDemo ? "確認用の模擬データを使えます。" : "写真のお気に入り連動は同一オリジンで利用できます。";
+let bridgeStatus = live ? "この端末で種ごとに保存します。別サイトの写真のお気に入りは参照できません。" : localDemo ? "確認用の模擬データを使えます。" : "写真のお気に入り連動は同一オリジンで利用できます。";
 const graphSteps = [-4,-3,-2,-1,0,1,2,3,4];
 
 function addOption(node, label, value) {
@@ -73,7 +77,7 @@ for (const code of ["22", "19"]) {
 get("calendar-region").replaceChildren(...Array.from(region.children, node => node.cloneNode(true)));
 // REGIONAL-END
 NAV_SPECIES.forEach((kind,i) => addOption(get("species"), kind.name, i));
-for (let y = year; y >= year - 3; y--) addOption(get("calendar-year"), y + "年", y);
+for (let y = year; y >= (live ? 1970 : year - 3); y--) addOption(get("calendar-year"), y + "年", y);
 picker.min = (year - 3) + "-01-01";
 picker.max = iso(stamp(today) - DAY);
 picker.value = (year - 1) + "-07-01";
@@ -104,6 +108,7 @@ function periodLabel(frame) {
 }
 function countText(summary, actual) {
   const count = summary.primary;
+  if(live && !summary.supported) return "資料不足";
   if (isReference()) return !summary.supported ? "資料不足" : count + (actual ? "種の採集記録" : "種の参考候補");
   return !summary.supported ? "資料不足" : actual ? count + "種の観察"
     : count + "種の候補" + (summary.entries.length > count ? "・参考" + (summary.entries.length - count) + "種" : "");
@@ -111,7 +116,7 @@ function countText(summary, actual) {
 
 let drawMap = () => {};
 // REGIONAL-BEGIN
-if (get("map")) {
+if (get("map") && (!live || NAV_DATA.detail)) {
 const areas = new Map();
 for (const row of NAV_BOUNDARIES) {
   const shape = svg("path", {d:row.path, "fill-rule":"evenodd", role:"button", tabindex:"0", "data-area":row.id});
@@ -152,9 +157,11 @@ drawMap = (frame, summary) => {
   }
   const historical = frame.mode === "past";
   get("map-caption").textContent = isReference() ? "選択週の外部資料（合成）" : historical ? "選択週の合成実績・観察された種数" : "選択週の合成候補・複数年の記録がある種数";
+  if (live) get("map-caption").textContent = !NAV_DATA.detail ? "個人確認ZIPでは地域別の内訳を省いています。" :
+    isReference() ? "外部資料は市町村に割り当てません。" : historical ? "記事の地域別・観察種数" : "市域・県域からの候補種数（観察実績とは異なります）";
   const amounts = new Map();
   for (const row of NAV_BOUNDARIES) {
-    const local = laneSummary(frame, row.id, state.focus, allowed());
+    const local = live && isReference() ? {supported:false,primary:0} : laneSummary(frame, row.id, state.focus, allowed());
     const {shape,title} = areas.get(row.id);
     const active = row.id === state.area || row.parent === state.area;
     const tone = !local.supported ? "lack" : local.primary === 0 ? "zero" : local.primary <= 2 ? "low" : "high";
@@ -170,7 +177,7 @@ drawMap = (frame, summary) => {
     label.classList.toggle("selected-map-label",label.dataset.label===state.area);
     label.textContent = regionName(label.dataset.label) + " " + (local.supported ? local.primary : "–");
   }
-  get("map-selection").replaceChildren(make("strong",regionName(state.area)),document.createTextNode(" · "+countText(summary,historical)));
+  get("map-selection").replaceChildren(make("strong",selectedArea()),document.createTextNode(" · "+countText(summary,historical)));
 };
 }
 
@@ -183,12 +190,12 @@ function portrait(kind, specimen = document.createElement("div")) {
     specimen.className = "specimen";
     for (let i = 0; i < 3; i++) specimen.append(document.createElement("i"));
   }
-  specimen.classList.add(kind.form, kind.tone);
+  if (!live) specimen.classList.add(kind.form, kind.tone);
   specimen.setAttribute("aria-hidden","true");
-  if (!kind.guide) {
+  if (!kind.guide || (live && !NAV_REPRESENTATIVE_PHOTOS[kind.id])) {
     specimen.replaceChildren();
     specimen.classList.add("unavailable-photo");
-    specimen.textContent = "写真なし";
+    specimen.textContent = live && kind.guide ? "写真は図鑑へ" : "写真なし";
     specimen.removeAttribute("aria-hidden");
     return specimen;
   }
@@ -203,7 +210,7 @@ function portrait(kind, specimen = document.createElement("div")) {
     specimen.classList.add("has-photo");
     specimen.removeAttribute("aria-hidden");
   }, {once:true});
-  img.addEventListener("error", () => img.remove(), {once:true});
+  img.addEventListener("error", () => { img.remove(); if(live){specimen.replaceChildren("写真なし");specimen.classList.add("unavailable-photo");}}, {once:true});
   img.src = photo;
   specimen.append(img);
   return specimen;
@@ -264,11 +271,12 @@ function fillCards(container, frame, summary, limit = Infinity) {
     const picture = portrait(kind, card.querySelector(".specimen"));
     picture.parentElement.append(star(kind));
     card.querySelector("h3").textContent = kind.name;
-    card.querySelector(".card-stat").textContent = item.source === "literature" ? "文献参考（模擬） · 観察記録なし"
+    if (live) live.card(card,kind,item);
+    else card.querySelector(".card-stat").textContent = item.source === "literature" ? "文献参考（模擬） · 観察記録なし"
       : item.source === "external" ? "外部標本（模擬） · " + item.count + "日 / " + (item.years ?? 1) + "年"
       : frame.mode === "month" ? "観察記録 " + item.count + "件" : item.tier === "actual" ? "観察 " + item.count + "日" :
       (item.tier === "repeat" ? "複数年 · " + item.years + "年の記録" : "参考 · 1年のみの記録");
-    if (kind.habitat && !actual) {
+    if (!live && kind.habitat && !actual) {
       const evidence = make("p",kind.habitat + " · 生育環境の表示例");
       evidence.className = "card-stat";
       card.querySelector(".card-body").append(evidence);
@@ -288,7 +296,7 @@ function fillCards(container, frame, summary, limit = Infinity) {
 
 function renderCards(frame, summary) {
   const actual = frame.mode === "past";
-  const desc = regionName(state.area) + " · " + countText(summary, actual) +
+  const desc = selectedArea() + " · " + countText(summary, actual) +
     (state.focus === null ? "" : " · " + NAV_SPECIES[state.focus].name);
   get("results-heading").textContent = isReference() ? (actual ? "外部標本の採集記録" : "参考候補") : actual ? "観察されたキノコ" : "観察候補";
   get("basis").textContent = desc;
@@ -298,7 +306,7 @@ function renderCards(frame, summary) {
   if (state.view === "trend") {
     get("weekly-heading").textContent = isReference() ? "この週の外部資料" : actual ? "この週に観察されたキノコ" : "この週に見られそうなキノコ";
     const total = summary.entries.length;
-    get("weekly-count").textContent = regionName(state.area) + " · 合成記録 · " + countText(summary, actual) +
+    get("weekly-count").textContent = selectedArea() + (live?" · ":" · 合成記録 · ") + countText(summary, actual) +
       (total > WEEK_LIMIT ? "（カードは上位" + WEEK_LIMIT + "／" + total + "種）" : "");
     get("show-all").hidden = total === 0;
     fillCards(get("weekly-cards"), frame, summary, WEEK_LIMIT);
@@ -323,7 +331,7 @@ function renderTrend() {
     text(mark,8,y(mark)+4,"chart-label");
   }
   canvas.append(svg("line",{x1:x(0),x2:x(0),y1:22,y2:151,class:"today-line"}));
-  text(state.archive ? "選択日" : "今日", x(0)-12, 15, "chart-label");
+  text(state.archive ? "選択日" : baseLabel, x(0)-12, 15, "chart-label");
   canvas.append(svg("line",{x1:x(state.offset),x2:x(state.offset),y1:21,y2:151,class:"week-line"}));
   points.forEach((p, i) => {
     const prev = points[i-1], kind = p.frame.mode === "past" ? "past" : "candidate";
@@ -362,7 +370,7 @@ function renderPreview(values) {
   const kind = NAV_SPECIES[i], row = values[i];
   get("preview-photo").replaceChildren(portrait(kind),star(kind));
   get("preview-name").textContent = kind.name;
-  get("preview-scope").textContent = regionName(state.area) + " · " + state.calendarYear + "年" +
+  get("preview-scope").textContent = selectedArea() + " · " + state.calendarYear + "年" +
     (month === null ? "" : (month+1) + "月") + " · " + evidenceLabel();
   const selected = month === null ? row : [row[month]];
   const count = selected.reduce((sum, cell) => sum+cell.count,0);
@@ -389,11 +397,11 @@ function calendarMovePage(step) {
 function renderCalendar() {
   const key = state.lane + ":" + state.area + ":" + state.calendarYear;
   if (calendarCache?.key !== key) {
-    calendarCache = {key,values:calendar(isReference() ? referenceEvents : events,today,state.area,state.calendarYear,NAV_SPECIES.length)};
+    calendarCache = {key,values:live ? live.calendar(isReference(),state.area,state.calendarYear) : calendar(isReference() ? referenceEvents : events,today,state.area,state.calendarYear,NAV_SPECIES.length)};
   }
   const values = calendarCache.values;
   const root = get("calendar"), scrolled = root.scrollLeft;
-  get("calendar-caption").textContent = regionName(state.area) + " · " + state.calendarYear + "年 · " + evidenceLabel();
+  get("calendar-caption").textContent = selectedArea() + " · " + state.calendarYear + "年 · " + evidenceLabel();
   const query = get("search").value.trim().normalize("NFKC");
   const visible = NAV_SPECIES.map((kind,i) => [kind,i]).filter(([kind,i]) =>
     eligible(kind) && kind.name.normalize("NFKC").includes(query) && (!state.favoriteOnly || favoriteIndexes.has(i)));
@@ -471,14 +479,14 @@ function renderMonth(values,visible) {
   const results = visible.map(([,i])=>({i,count:values[i][selected].count,tier:"actual",source:isReference() ? "external" : "blog"}))
     .filter(row=>row.count>0).sort((a,b)=>b.count-a.count || a.i-b.i);
   get("month-heading").textContent = (selected+1)+(isReference() ? "月に採集記録のあるキノコ" : "月に観察されたキノコ");
-  get("month-scope").textContent = regionName(state.area)+" · "+state.calendarYear+"年 · "+evidenceLabel()+" · "+results.length+"種";
+  get("month-scope").textContent = selectedArea()+" · "+state.calendarYear+"年 · "+evidenceLabel()+" · "+results.length+"種";
   get("month-more").hidden = results.length<=state.monthLimit;
   fillCards(get("month-cards"),{mode:"month"},
     {entries:results,supported:values.some(row=>row[selected].known)},state.monthLimit);
 }
 
 // PERSONAL-BEGIN
-const navKey = "kinoko_v41_navigation";
+const navKey = live ? "kinoko_v5_navigation_"+NAV_DATA.version : "kinoko_v41_navigation";
 function restoreNavigation() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(navKey));
@@ -489,14 +497,35 @@ function restoreNavigation() {
     get("lane").value=state.lane;
     get("photo-status").value=state.photoStatus;
     get("favorite-only").checked=state.favoriteOnly;
+    if(saved.picked) state.picked=picker.value=saved.picked;
     get("search").value=saved.search || "";
   } catch {}
 }
+if(live) get("local-portal").addEventListener("change",async event=>{
+  const file=event.target.files[0];
+  photoIndex=new Map();
+  try {
+    if(!file || file.size>30000000) throw Error();
+    const bytes=await file.arrayBuffer();
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+    if(digest!==NAV_DATA.portalHash) throw Error();
+    photoIndex=NavFavorites.photoIndex(JSON.parse(new TextDecoder().decode(bytes)),NAV_SPECIES);
+    bridgeStatus="照合しました。同じ保存領域にある写真の★だけを引き継ぎます。";
+  } catch {bridgeStatus="版が一致しないか、読み取れません。写真の★は引き継ぎません。";}
+  event.target.value="";
+  updateFavorites();
+});
 function diaryTarget(frame) {
   const link=get("diary-link");
   if (!link) return;
-  try { sessionStorage.setItem(navKey,JSON.stringify({...state,search:get("search").value})); } catch {}
+  try { sessionStorage.setItem(navKey,JSON.stringify({...state,picked:state.picked,search:get("search").value})); } catch {}
 
+  if (live) {
+    const date=state.archive && !state.offset ? state.picked : iso(frame.start);
+    const args=new URLSearchParams({scope:state.area,date,version:NAV_DATA.version});
+    link.href=frame.start<=frame.end ? "diary.html#"+args : "diary.html";
+    return;
+  }
   const base=baseSummary(events,frame,state.area);
   const included=new Set(base.entries.map(row=>row.i));
   const references=baseSummary(referenceEvents,frame,state.area).entries.filter(row=>!included.has(row.i));
@@ -522,13 +551,21 @@ function render(reason) {
     : frame.mode === "past" ? "選択した地域・時期にブログで観察されたキノコを表示します。"
       : "このブログの過去の観察記録をもとに、選択した地域・時期の発生候補を表示します。";
   // PERSONAL-BEGIN
+  if (live) {
+    const historical=frame.mode==="past";
+    get("lane-help").textContent=isReference() ?
+      (historical ? "全国の標本集計です。選択地域での観察を示しません。" :
+      "ブログ候補を除いた国内標本・図鑑の参考順位です。末尾は未掲載の研究用候補です。市町村での実績を示しません。") :
+      (historical ? "撮影日と記事の観察日が一致した記録です。" : "過去の観察時期に近い順です。順位は発生確率を示しません。");
+    if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と少数の観察集計は省略しています。";
+  }
   diaryTarget(frame);
   // PERSONAL-END
-  const mode = {past:"過去実績",now:"現在の観察候補",future:"将来の観察候補"}[frame.mode];
+  const mode = {past:"過去実績",now:live?"基準週の観察候補":"現在の観察候補",future:"将来の観察候補"}[frame.mode];
   get("mode").textContent = isReference()
     ? (frame.mode === "past" ? "外部標本の採集記録" : "外部資料の参考候補") : mode;
   get("period").textContent = periodLabel(frame);
-  get("center-label").textContent = state.archive ? "選択日" : "今日";
+  get("center-label").textContent = state.archive ? "選択日" : baseLabel;
   get("future-label").textContent = state.archive ? "後の週" : "将来候補";
   if (region) region.value = state.area;
   if (get("calendar-region")) get("calendar-region").value = state.area;
@@ -573,7 +610,7 @@ get("show-all").addEventListener("click", () => {
 get("calendar-year").addEventListener("change", event => { state.calendarYear = Number(event.target.value); renderCalendar(); });
 get("reset").addEventListener("click", () => { state.archive = ""; state.offset = 0; render(); });
 get("archive").addEventListener("submit", event => {
-  event.preventDefault(); state.archive = picker.value; state.offset = 0;
+  event.preventDefault(); state.picked=picker.value; state.archive = live ? iso(live.anchor(stamp(picker.value))) : picker.value; state.offset = 0;
   state.calendarYear = Number(picker.value.slice(0,4)); render();
 });
 const tabs = Array.from(document.querySelectorAll(".views [role=tab]"));
@@ -599,6 +636,13 @@ get("favorite-reset").addEventListener("click",()=> {
   favorite.set(get("favorite-reset-species").value,null);
   updateFavorites();
 });
+if(live && !NAV_DATA.detail) {
+  for (const menu of [region,get("calendar-region")]) {
+    menu.replaceChildren(new Option("全地域の合計","all")); menu.disabled=true;
+  }
+  tabs.splice(tabs.indexOf(get("tab-map")),1);get("tab-map").remove();
+  get("map-pane").remove();
+}
 get("mock-wrap").hidden = !localDemo;
 get("mock-photos").addEventListener("change",updateFavorites);
 function refreshFavorites(){ favorite.refresh(); updateFavorites(); }

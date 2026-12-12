@@ -103,6 +103,11 @@ function draw(rows,tab="visit") {
 }
 function switchHistory(tab) {
   historyTab=tab;limit=5;
+  get("history-help").textContent={
+    visit:"探索結果や発見したキノコ、探索時間、メモを確認できます。",
+    forecast:"保存した候補です。探索結果との答え合わせに使います。",
+    revision:"探索記録を修正する前の内容を確認できます。"
+  }[tab];
   get("entries").scrollTop=0;
   for (const b of document.querySelectorAll("[data-list]")) b.setAttribute("aria-pressed",String(b.dataset.list===tab));
   renderHistory();
@@ -117,12 +122,13 @@ function renderHistory() {
     const detail=text=>{const line=node("p",text);line.className="detail";section.append(line);};
     if (row.kind==="forecast") {
       section.append(node("h3",p.date+" ・ "+areas[p.area]));
-      detail(p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補");
+      if(real) detail((p.retrospective?"事後入力・評価対象外":"実資料の候補")+" · "+p.model+" · "+p.dataVersion.slice(0,10)+" · 保存 "+dayText(p.createdAt)+" "+formatTime.format(new Date(p.createdAt)));
+      else detail(p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補");
       for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
         const items=p.candidates.filter(c=>c.lane===lane);
         if (!items.length) continue;
         const list=node("ol","");
-        for (const c of items) list.append(node("li",species[c.species]));
+        for (const c of items) list.append(node("li",real?c.name+" · "+sourceLabels[c.source]:species[c.species]));
         section.append(node("strong",label),list);
       }
     } else {

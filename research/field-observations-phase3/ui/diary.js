@@ -1,13 +1,17 @@
 "use strict";
 
-const KEY = "kinoko_diary_v4_log";
-const ACTIVE = "kinoko_diary_v4_running";
+const real = NAV_DATA.source==="real";
+const journalOrigin=real?"personal_v5":"synthetic_fixture";
+const journalVersion=real?"5.0":"4.3";
+const draftSchema=real?"kinoko-diary-real-5.0":"kinoko-diary-draft-4.2";
+const KEY = real?"kinoko_real_v5_log":"kinoko_diary_v4_log";
+const ACTIVE = real?"kinoko_real_v5_running":"kinoko_diary_v4_running";
 const get = id => document.getElementById(id);
 const form = get("visit");
 const fields = form.elements;
-const areas = {shizuoka:"静岡県",yamanashi:"山梨県",other:"その他の広域"};
+const areas = {shizuoka:"静岡県",yamanashi:"山梨県",other:real?"全地域・その他":"その他の広域"};
 const roster = new Map(NAV_DATA.species.map(kind => [kind.id,kind]));
-const species = {demo_01:"模擬種A",demo_02:"模擬種B",demo_03:"未撮影の模擬種C",
+const species = {...(real?{}:{demo_01:"模擬種A",demo_02:"模擬種B",demo_03:"未撮影の模擬種C"}),
   ...Object.fromEntries([...roster].map(([id,kind])=>[id,kind.name]))};
 const outcomes = {observed:"観察あり",few:"少数を観察",none_seen:"観察なし",unrecorded:"記録なし"};
 const jst = new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"});
@@ -201,6 +205,7 @@ function validPayload(kind,payload) {
   const common = () => timestamp(payload.createdAt) && isoDate(payload.date) &&
     holds(areas,payload.area);
   if (kind === "forecast") {
+    if (real) return common() && validLinkedForecast(payload,base);
     if (["seasonal-fixture-v41","retrospective-fixture-v42"].includes(payload?.model)) return common() && validLinkedForecast(payload,base);
     return keysAre(payload,[...base,"model","dataVersion","candidates"]) && common() &&
       payload.model === "seasonal-fixture-v4" && payload.dataVersion === "synthetic-v4" &&
@@ -280,7 +285,9 @@ function matchFor(rows,visit) {
   const p = visit.payload;
   if (p.method !== "automatic" || conflictingRows(p.details,p.species).length) return undefined;
   return rows.findLast(r => r.ordinal < visit.ordinal && r.kind === "forecast" && r.payload.area === p.area &&
-    r.payload.date === p.date && r.payload.createdAt < p.startedAt && r.payload.model !== "retrospective-fixture-v42" &&
+    (real ? (!r.payload.retrospective && Date.parse(r.payload.generatedAt)<=Date.parse(r.payload.createdAt)
+      && p.date>=r.payload.date && Date.parse(p.date)-Date.parse(r.payload.date)<604800000) : r.payload.date===p.date)
+    && r.payload.createdAt < p.startedAt && r.payload.model !== "retrospective-fixture-v42" &&
     (p.details?.forecast ? r.hash === p.details.forecast : r.payload.model === "seasonal-fixture-v4"));
 }
 function edit(row,resuming=false) {
@@ -447,6 +454,7 @@ form.addEventListener("submit", event => {
 get("forecast").addEventListener("click",event => action(event.currentTarget,async () => {
   const date = fields.date.value, createdAt = now(), area = fields.area.value;
   if (editing) { tell("編集を終了してから、新規の候補を保存してください。"); return; }
+  if (real && !linkedForecast) { tell("発生ナビで資料のある週を選んでください。"); return; }
   if (!isoDate(date) || (!linkedForecast && date < dayText(createdAt))) {
     tell("候補を保存するには今日以降の日付を選んでください。"); return;
   }
@@ -455,13 +463,14 @@ get("forecast").addEventListener("click",event => action(event.currentTarget,asy
     if (date!==linkedForecast.date || area!==linkedForecast.area) {
       tell("候補の日付・地域が変わりました。発生ナビで選び直してください。"); return;
     }
-    const logged=linkedForecast.date<dayText(createdAt)
+    const logged=real ? {...linkedForecast,retrospective:linkedForecast.retrospective ||
+      Date.parse(linkedForecast.date)+604800000<=Date.parse(dayText(createdAt))} : linkedForecast.date<dayText(createdAt)
       ? {...linkedForecast,model:"retrospective-fixture-v42"} : linkedForecast;
     const rows=await append("forecast",{...logged,createdAt});
     savedForecast=rows.at(-1).hash;
     persistDiaryDraft();
     draw(rows,"forecast");
-    tell(logged.model==="retrospective-fixture-v42" ? "事後入力用の候補を保存しました。事前予測の評価には使いません。" : "発生ナビの模擬候補を保存しました。");
+    tell(logged.retrospective || logged.model==="retrospective-fixture-v42" ? "事後入力用の候補を保存しました。事前予測の評価には使いません。" : real?"発生ナビの候補と順位を保存しました。":"発生ナビの模擬候補を保存しました。");
     return;
   }
   const normal = area==="yamanashi" ? ["demo_02","demo_01"] : ["demo_01","demo_02"];
@@ -472,9 +481,9 @@ get("forecast").addEventListener("click",event => action(event.currentTarget,asy
 }));
 get("export").addEventListener("click", event => action(event.currentTarget,async () => {
   const rows = await read();
-  const blob = new Blob([JSON.stringify({schema:4,origin:"synthetic_fixture",appendLog:rows},null,2)],{type:"application/json"});
+  const blob = new Blob([JSON.stringify({schema:4,origin:journalOrigin,appendLog:rows},null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v4.3-"+new Date().toISOString().replaceAll(":","-")+".json"});
+  const a = Object.assign(document.createElement("a"),{href:url,download:"kinoko-diary-v"+journalVersion+"-"+new Date().toISOString().replaceAll(":","-")+".json"});
   a.click();
   setTimeout(() => URL.revokeObjectURL(url),2000);
 }));
@@ -485,7 +494,7 @@ get("import").addEventListener("change",async event => {
   try {
     if (file.size > 5_000_000) throw Error("large file");
     const data = JSON.parse(await file.text());
-    if (!keysAre(data,["schema","origin","appendLog"]) || data.schema !== 4 || data.origin !== "synthetic_fixture") throw Error("format");
+    if (!keysAre(data,["schema","origin","appendLog"]) || data.schema !== 4 || data.origin !== journalOrigin) throw Error("format");
     const incoming = await checked(data.appendLog);
     await lock(async () => {
       const current = await read();
