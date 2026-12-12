@@ -1,0 +1,257 @@
+"""Offline private snapshot. Reads deployed Git blobs and a locked, local Phase 3 cache."""
+import argparse
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from hashlib import sha256
+from html import unescape
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+from analyze import load_observations
+from collect import HERE, ROOT, DATASETS, PORTAL_SHA, UNLISTED
+from build_preview import generate, OUTLINES
+from live_model import inventory, aggregate, season_words, HOLD, civil
+
+PAGES = "c3ab91e28de627120eddaeaec46116559ed16b28"
+FIXED = "2cf2d8889a8f160bd62a022e2556938be1379ac2"
+CACHE = "2d6dcd420ba2a350ebeab1fd77aa95f08435ad3f85923671951cfc5e18d23b9e"
+PHOTO = {
+    "enokitake":"78e402f237161dfa40f269b0bda97a76d16858c6b6ea8acdd4d21e88caf1f412",
+    "hiratake":"19cf9f2a8a6dc0185c1c1421df5f88cacb22556f1efd0ee408c99771c2d00fe9",
+    "kikurage":"ef196e9be498de39a9dc696023b802a0fda8772ca0a358959700f2727fe7e705",
+    "shiitake":"713ee68b9c13c2407b14394f45a879505e91fab009590e9cf44e4b7ad5b9e393",
+}
+
+
+def git(*args):
+    return subprocess.check_output(["git",*args],cwd=ROOT)
+
+
+def private(path):
+    absolute=path.resolve()
+    if any((p/".git").exists() for p in (absolute,*absolute.parents)) or absolute.is_relative_to(ROOT):
+        raise ValueError("Keep private inputs and outputs outside Git")
+    return absolute
+
+
+def encode(value):
+    return json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+
+
+def catalogs(doc):
+    masters = {r["mushroom_id"]:r for k in ("guide_expansion","mushroom_master")
+               for r in doc["reference_data"][k]["entries"]}
+    guides = {}
+    for subject in doc["subjects"]:
+        if not subject.get("knowledge_available"):
+            continue
+        k = subject["mushroom_master_id"]
+        name = subject["gallery_name"]
+        if not re.fullmatch("[a-z0-9_-]+",k) or k in guides or masters[k]["canonical_name_ja"]!=name or "/" in name:
+            raise ValueError("Guide mapping changed")
+        guides[k]=name
+    return masters,guides
+
+
+def published(pages, name):
+    # Only bounded, already-rendered guide fields. Never output the source page, photo or article URLs.
+    html=git("show",pages+":"+name+".html").decode()
+    facts=dict(re.findall(r'(生態|生育環境|発生時期)</dt><dd class="fact-value">([^<]*)',html))
+    refs=re.search(r'出典を見る</span>.*?<ul>(.*?)</ul>',html,re.S)
+    scientific=re.search(r'<dd class="value scientific">([^<]+)',html)
+    if not facts or not scientific:
+        raise ValueError("Unknown public guide markup")
+    return dict(scientific=unescape(scientific[1]).strip(),sources=refs[1].count("<li") if refs else 0,
+                **{field:unescape(facts.get(label,"")).strip() for label,field in
+                   [("生態","ecology"),("生育環境","habitat"),("発生時期","season")]})
+
+
+def identity(master):
+    return (master.get("canonical_name_ja"),(master.get("scientific_name") or {}).get("value"))
+
+
+def snapshot(cache,pages,at,detail):
+    if not re.fullmatch("[0-9a-f]{40}",pages) or not at.tzinfo:
+        raise ValueError("Expected pinned pages SHA and timezone")
+    git("merge-base","--is-ancestor",pages,"origin/gh-pages")
+    deployment=git("log","-1","--format=%s",pages).decode().strip()
+    main=re.search(r"hatena-photo-gallery@([a-f0-9]{40})",deployment)
+    if not main:
+        raise ValueError("Unrecognized deploy")
+    git("merge-base","--is-ancestor",main[1],"origin/main")
+    cutoff=at.astimezone(timezone(timedelta(hours=9))).date()
+    fixed=git("show",FIXED+":portal-data.json")
+    if sha256(fixed).hexdigest()!=PORTAL_SHA:
+        raise ValueError("Unexpected fixed source")
+    old,prior=catalogs(json.loads(fixed))
+    if datetime.fromisoformat(git("log","-1","--format=%cI",pages).decode().strip())>at:
+        raise ValueError("Build date predates the deployment")
+    source=git("show",pages+":portal-data.json")
+    doc=json.loads(source)
+    if not doc["production"]["cutover_active"] or doc["version"]!=1:
+        raise ValueError("Invalid portal")
+    master,guide=catalogs(doc)
+    events,taken,quality=inventory(doc,guide,cutoff)
+    keys=set(prior)|set(UNLISTED)
+    if sha256(b"".join((cache/"gbif-v3"/(k+".json")).read_bytes() for k in sorted(keys))).hexdigest()!=CACHE:
+        raise ValueError("Expected the original Phase 3 cache")
+    _,rows,_=load_observations(cache,keys)
+    subjects={s.get("mushroom_master_id") for s in doc["subjects"]}
+    research=set(UNLISTED)-subjects
+    catalog={}
+    literature={}
+    eligible=set()
+    for k in sorted(guide.keys()|research):
+        if k not in master:
+            continue
+        name,latin=identity(master[k])
+        aligned=k in old and identity(old[k])==(name,latin) and bool(latin)
+        if k in guide:
+            fields=published(pages,name)
+            aligned=aligned and latin==fields["scientific"]
+            months=season_words(fields["season"])
+            if aligned and fields["sources"] and k not in HOLD and months:
+                literature[k]=months
+        elif aligned:
+            fields={"scientific":latin}
+        else:
+            continue
+        if aligned:
+            eligible.add(k)
+        catalog[k]=dict(id=k,name=name,guide=k in guide,photographed=k in taken,**fields)
+    vouchers={}
+    audit=Counter()
+    for k in sorted(eligible):
+        units=set()
+        for row in rows[k]:
+            if row["agency"] not in DATASETS:
+                continue
+            day=civil(row["stamp"])
+            if not day:
+                audit["month_only_unused"]+=1
+            elif day<cutoff and 1970<=day.year<=2025:
+                audit["guide_days" if k in guide else "research_days"]+=1
+                units.add((day,row["province"]))
+        if units:
+            vouchers[k]=sorted(units)
+    event_keys={e[0] for e in events}
+    for key,item in catalog.items():
+        item["hasEvents"]=key in event_keys
+        item["hasVouchers"]=key in vouchers
+    for k in research-vouchers.keys():
+        catalog.pop(k,None)
+    # Never republish dated case examples or local place names in the text of the cards.
+    for item in catalog.values():
+        for field in ("habitat","season","ecology"):
+            if re.search(r"\d+月\d+日|\d+年|市|郡|町|村|標高|https?://",item.get(field,"")):
+                item[field]="詳細は図鑑でご確認ください"
+    counts,forecast=aggregate(cutoff,events,vouchers,literature,research,detail)
+    # Aggregated specimen periods only, within the archive control range.
+    counts["national"]={k:v for k,v in counts["national"].items() if len(v)>=3}
+    data=dict(edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
+              asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
+              species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast)
+    data["version"]=sha256(encode(data).encode()).hexdigest()
+    if detail:
+        data["outlines"]=OUTLINES
+    totals=dict(photos=len(doc["observations"]),quality=dict(quality),events=len(events),
+                eventSpecies=len({e[0] for e in events}),days=len({e[1] for e in events}),pictured=len(taken),
+                city=sum(bool(e[3]) for e in events),unassigned=sum(e[2] in ("unknown","conflict") for e in events),
+                guides=len(guide),external=len(vouchers.keys()&guide.keys()),research=len(vouchers.keys()&research),
+                literature=len(literature),**audit,
+                **{field:sum(bool(catalog[k][field]) and catalog[k][field]!="未確認" for k in guide)
+                   for field in ("ecology","season","habitat","sources")})
+    return data,totals
+
+
+def build(output,cache,photo_dir,pages,at,detail,previous=None):
+    output,cache=private(output),private(cache)
+    if output.exists():
+        raise ValueError("Use a new output directory")
+    data,totals=snapshot(cache,pages,at,detail)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        temp=Path(tmp)/"build"
+        generate(temp)
+        site=temp/"personal"
+        # A separate copy for opening synthetic test backups, never read by real mode.
+        legacy=Path(tmp)/"legacy"
+        shutil.copytree(site,legacy)
+        shutil.move(legacy,site/"legacy")
+        for unused in ("publication.html","publication.js"):
+            (site/unused).unlink()
+        if not detail:
+            for filename,var in [("boundaries.js","NAV_BOUNDARIES"),("prefecture-outlines.js","NAV_PREFECTURE_OUTLINES")]:
+                (site/filename).write_bytes(("globalThis."+var+" = [];\n").encode())
+        (site/"demo.js").write_text("globalThis.NAV_DATA = "+encode(data)+";\n",encoding="utf-8")
+        shutil.copyfile(HERE/"ui/live.js",site/"live.js")
+        shutil.copyfile(HERE/"SOURCES.md",site/"SOURCES.md")
+        for name in ("index.html","diary.html"):
+            html=(site/name).read_text(encoding="utf-8")
+            (site/name).write_text(adapt(html,data),encoding="utf-8")
+        photos={}
+        if photo_dir:
+            for k,digest in PHOTO.items():
+                raw=(private(photo_dir)/(k+".jpg")).read_bytes()
+                if sha256(raw).hexdigest()!=digest or b"Exif" in raw or b"http://ns.adobe.com" in raw:
+                    raise ValueError("Unverified representative image")
+                if not any(r["id"]==k and r["guide"] and r["photographed"] for r in data["species"]):
+                    continue
+                photos[k]="representative-photos/"+k+".jpg"
+                (site/photos[k]).parent.mkdir(exist_ok=True)
+                (site/photos[k]).write_bytes(raw)
+            (site/"representative-photos.js").write_text("globalThis.NAV_REPRESENTATIVE_PHOTOS = "+encode(photos)+";\n",encoding="utf-8")
+        report=dict(version=data["version"],pages=pages,main=data["main"],totals=totals,photos=len(photos))
+        if previous:
+            old=json.loads(private(previous).read_bytes())["totals"]
+            report["changed"]=[k for k in sorted(totals.keys()|old.keys()) if totals.get(k)!=old.get(k)]
+            old_file=previous.parent/"demo.js"
+            if old_file.exists():
+                prior=json.loads(old_file.read_text(encoding="utf-8").split(" = ",1)[1].strip().removesuffix(";"))
+                report["changeFlags"]={k:prior.get(k)!=data[k] for k in ("species","counts","forecast","pages","cache")}
+        (site/"build.json").write_text(encode(report)+"\n",encoding="utf-8")
+        shutil.move(site,output)
+    print(encode(report))
+
+
+def adapt(html,data):
+    scope="市域集計あり・端末内限定" if data["detail"] else "持ち出し用・地域内訳なし"
+    html=html.replace("Ver.4.3","Ver.5.0").replace("その他の広域","全地域・その他")
+    html=html.replace("</style>", "#candidate-entries{max-height:65vh;overflow:auto;padding:0 5px} .entries li{overflow-wrap:anywhere}</style>")
+    html=html.replace('<p id="favorite-status"', '<label class="photo-note">写真の★を照合する場合のみ、この版の portal-data.json を選択（端末内のみ）<input id="local-portal" type="file" accept=".json"></label><p id="favorite-status"')
+    html=html.replace('<script defer src="app.js">','<script defer src="live.js"></script><script defer src="app.js">')
+    html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="live.js"></script><script src="diary.js">')
+    html=re.sub(r'<p class="preview-notice">.*?</p>',
+        f'<p class="preview-notice"><strong>Ver.5.0 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
+    html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
+        '<p>ブログは同じ種・同日を1件とします。標本は3種以上ある週・月だけを表示します。探索の偏りがあるため、未記録でも発生していないとは限りません。'
+        '過去は基準日に揃えた7日区切り。基準週以降は季節の近さで全候補を並べるため、種数が同じでも順位が変わります。'
+        '図鑑の出典は各図鑑ページで確認できます。外部資料は国内9標本コレクション（1970～2025年、種・日・広域で集約）。'
+        '出典・利用条件は同梱の SOURCES.md を参照してください。未撮影は採用可能な撮影記録がない状態です。'
+        '発生確率や食用の判断には使えません。</p>',html)
+    html=html.replace("合成記録の地域・週","選択した地域・週").replace("実データで利用を検討する場合も、","")
+    html=html.replace("今日に戻る","基準週に戻る").replace("週の開始日","週に含まれる日")
+    html=html.replace('<a class="pill" href="publication.html">公開範囲の設定（試作）</a>',
+                      '<a class="pill" href="legacy/diary.html">旧版の合成履歴</a>')
+    html=re.sub(r'<p class="demo">.*?</p>',
+        '<p class="demo">実資料版・個人用。旧版の試験履歴とは別にこのブラウザに保存します。自動収録・外部送信はありません。</p>',html)
+    if not data["detail"]:
+        html=html.replace('<a class="pill" href="legacy/diary.html">','<a class="pill" href="legacy/index.html">地図の操作例（合成）</a> <a class="pill" href="legacy/diary.html">')
+    return html.replace("フォームの地域と日付で模擬候補を保存します。","発生ナビから引き継いだ週の順位を固定します。").replace("模擬候補を保存","この週の候補を保存")
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("output",type=Path)
+    cli.add_argument("cache",type=Path)
+    cli.add_argument("--photos",type=Path)
+    cli.add_argument("--pages",default=PAGES)
+    cli.add_argument("--at",type=datetime.fromisoformat,default=datetime.now(timezone(timedelta(hours=9))).replace(microsecond=0))
+    cli.add_argument("--local-detail",action="store_true")
+    cli.add_argument("--previous",type=Path)
+    a=cli.parse_args()
+    if not a.at.tzinfo: cli.error("Use ISO time with time zone")
+    build(a.output,a.cache,a.photos,a.pages,a.at.astimezone(timezone(timedelta(hours=9))),a.local_detail,a.previous)
