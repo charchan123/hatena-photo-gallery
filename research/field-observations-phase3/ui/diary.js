@@ -391,11 +391,15 @@ form.addEventListener("submit", event => {
     const data = new FormData(form), createdAt = now();
     const clock = clockFields(createdAt);
     if (!clock) { tell("正しい開始・終了日時、または概算時間を入力してください。"); return; }
+    if (reviewRows.some(row=>!row.id && !row.name.trim() && row.memo.trim())) {
+      tell("候補外のメモを保存するには名前か仮名を入力してください。"); return;
+    }
     const details = reviewDetails();
     const observed = [...new Set([...data.getAll("species"),...details.rows
       .filter(r=>r.id && r.state==="found").map(r=>r.id)])];
-    if (["none_seen","unrecorded"].includes(data.get("result")) && observed.length) {
-      tell("観察なし・未記録の場合は種類の選択を外してください。"); return;
+    if (["none_seen","unrecorded"].includes(data.get("result")) &&
+        (observed.length || details.rows.some(row=>row.state==="found"))) {
+      tell("発見した記録があります。探索結果を確認してください。"); return;
     }
     const rows = await append("visit",{
       date:fields.date.value,area:fields.area.value,createdAt,...clock,

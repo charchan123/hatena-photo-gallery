@@ -62,6 +62,10 @@ const url=(base,file)=>pathToFileURL(path.join(base,file)).href;
       assert.deepEqual(await page.evaluate(async()=>(await read())[0]),frozen);
       await page.clock.setFixedTime(new Date(+fixed+122000));
       await l("#stop").click();
+      await l('[name="result"]').selectOption("none_seen");
+      await l("#save-visit").click();
+      await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("探索結果を確認"));
+      await l('[name="result"]').selectOption("observed");
       await l("#save-visit").click();
       await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("探索を保存"));
       const p=await page.evaluate(async()=>(await read()).at(-1).payload);
@@ -104,6 +108,20 @@ const url=(base,file)=>pathToFileURL(path.join(base,file)).href;
       assert.equal(await l("#diary-link").count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
       assert.deepEqual(errors,[]);
+      await page.goto(url(build,"personal/diary.html"));
+      const old=await page.evaluate(async()=>{
+        const payload={date:"2026-12-10",area:"other",createdAt:"2026-12-10T03:00:00.000Z",
+          timeZone:"Asia/Tokyo",seconds:600,method:"estimate",precision:"approximate",sessionId:null,
+          originalClock:null,startedAt:null,endedAt:null,replaces:null,viewed:null,result:"observed",
+          photo:false,habitat:null,species:["demo_01"]};
+        const row={ordinal:1,previous:null,kind:"visit",payload};
+        return [{...row,hash:await digest(row)}];
+      });
+      await page.evaluate(()=>localStorage.removeItem(KEY));
+      await l("#import").setInputFiles({name:"legacy.json",mimeType:"application/json",buffer:Buffer.from(
+        JSON.stringify({schema:4,origin:"synthetic_fixture",appendLog:old}))});
+      await page.waitForFunction(()=>document.querySelector("#status").textContent.includes("バックアップを復元"));
+      assert.deepEqual(await page.evaluate(()=>read()),old);
       await context.close();
     }
   } finally { await browser.close(); }
