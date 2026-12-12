@@ -81,10 +81,11 @@ async function regress(browser,width) {
     },failure);
   }
   await l("#save-visit").evaluate(button=>{button.click();button.click();});
-  await wait("#save-status","探索を保存");
+  await l("#saved-dialog[open]").waitFor();await wait("#save-status","探索を保存しました");
   assert.match(await l("#receipt-data").textContent(),/25分.*未発見 1種.*メモ 1件/);
   assert.equal(await page.evaluate(async()=>(await read()).length),2);
-  await l("#receipt-actions").getByRole("button",{name:"ブログ執筆用の記録を開く"}).click();
+  await l("#close-saved").click();
+  await l("#receipt-actions").getByRole("button",{name:"ブログ執筆用の記録"}).click();
   assert.doesNotMatch(await l("#blog-copy-text").inputValue(),/新規下書きの保護/);
   await l("#copy-memos").check();assert.match(await l("#blog-copy-text").inputValue(),/新規下書きの保護/);
   await l("#close-blog").click();
@@ -95,9 +96,10 @@ async function regress(browser,width) {
   await l("#forecast").click();await wait("#status","事後入力用");
   assert.equal(await page.evaluate(async()=>(await read()).at(-1).payload.model),"retrospective-fixture-v42");
   const pending=page.waitForEvent("download");
+  await l("#backups summary").click();
   await l("#export-draft").click();
   const backup=await pending;
-  assert.match(backup.suggestedFilename(),/draft-v4\.2-2026-12/);
+  assert.match(backup.suggestedFilename(),/draft-v4\.3-2026-12/);
   const contents=fs.readFileSync(await backup.path());
   await l('[name="date"]').fill("2026-12-01");
   page.once("dialog",d=>d.dismiss());
@@ -120,13 +122,13 @@ async function regress(browser,width) {
   },basePayload);
   await page.goto(url(build,"diary.html"));
   await wait("#entries","食い違い");
-  await l("#entries").getByRole("button",{name:"この記録を修正"}).click();
+  await l("#entries").getByRole("button",{name:"確認・修正"}).click();
   await l(".needs-review").first().waitFor();
   await l("#save-visit").click();
   await wait("#save-status","確認結果を選んで");
   await l(".entry-fields [data-state=unchecked]").click();
   await l("#save-visit").click();
-  await wait("#save-status","探索を保存");
+  await l("#saved-dialog[open]").waitFor();await wait("#save-status","探索を保存しました");
   assert.deepEqual(await page.evaluate(async()=>(await read()).at(-1).payload.species),[]);
   await page.goto(url(build,"index.html"));
   await l("#tab-map").click();
@@ -169,7 +171,7 @@ async function regress(browser,width) {
   assert.equal(await l("#elapsed").textContent(),"00:00:08");
   await page.evaluate(()=>{Storage.prototype.setItem=window.oldSet;});
   await l("#save-visit").click();
-  await wait("#save-status","探索を保存");
+  await l("#saved-dialog[open]").waitFor();await wait("#save-status","探索を保存しました");
   assert.equal(await page.evaluate(()=>localStorage.getItem(ACTIVE)),null);
   assert.deepEqual(errors,[]);
   await c.close();

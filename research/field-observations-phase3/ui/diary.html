@@ -11,8 +11,8 @@
 header{background:#263c31;color:#fff;padding:34px 20px 30px}header div,main{max-width:960px;margin:auto}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,5vw,2.4rem)}h2{font-size:1.25rem}header p{color:#e0ebe2}
 main{padding:20px 14px 38px}.demo{background:var(--soft);padding:10px 14px;border-radius:8px;margin-bottom:16px}
-.grid{display:grid;gap:16px;grid-template-columns:1.25fr 1fr;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
-form, .entries{display:grid;gap:.75rem}.field{display:grid;gap:.2rem;min-width:0}.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+form, .entries{display:grid;gap:.75rem;grid-template-columns:minmax(0,1fr)}.field{display:grid;gap:.2rem;min-width:0}.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 input:not([type=checkbox]),select,button,summary{min-height:44px;font:inherit}input:not([type=checkbox]),select{width:100%;min-width:0;border:1px solid #7d9185;border-radius:7px;padding:6px 8px;background:white;color:var(--ink)}
 button{border:1px solid var(--green);background:var(--green);color:#fff;border-radius:8px;padding:6px 12px;font-weight:650;cursor:pointer}
 button.secondary{background:white;color:var(--green)}button:disabled{opacity:.55;cursor:wait}
@@ -44,9 +44,14 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
 .needs-review,#save-status[data-outcome="failure"]{color:#8c251b;font-weight:700}
 #save-status:not(:empty){padding:6px 0}
 [hidden]{display:none!important}
-.grid,.split,form,.entries,.record-card,.record-actions{min-width:0;grid-template-columns:minmax(0,1fr)}
-.grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.split{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid,.split,form,.entries,.record-card,.record-actions{min-width:0}
+#reload-candidates,#add-found{margin-top:8px}
+@media(min-width:801px){
+  .history:has(.entries article:nth-child(3)){align-self:stretch;display:flex;flex-direction:column}
+  .history:has(.entries article:nth-child(3)) .entries{
+    flex:1 1 0;height:0;min-height:400px;overflow:auto;align-content:start;padding:4px;scrollbar-gutter:stable}
+  .history>*{flex-shrink:0}
+}
 .panel,dialog{container-type:inline-size;overflow-wrap:anywhere}
 .draft-box{border-left:3px solid #6b9277;padding:6px 10px;background:#f5f8f3}
 #draft-status{font-size:.94rem;font-weight:700;color:var(--green)}
@@ -59,7 +64,7 @@ dialog::backdrop{background:#20372e80}textarea{width:100%;font:inherit}
   text-decoration:none;font-size:.94rem;font-weight:650;line-height:1.4;border-radius:9px}
 .record-actions a{background:var(--green);color:#fff;border:1px solid var(--green)}
 .record-actions{margin-top:14px}
-.history-switch{grid-template-columns:repeat(3,1fr);gap:4px;margin-top:16px;border-bottom:2px solid var(--green)}
+.history-switch{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;border-bottom:2px solid var(--green)}
 .history-switch button{background:var(--soft);border-color:transparent;color:var(--green);border-radius:9px 9px 0 0;font-size:.9rem;padding-inline:1px}
 .history-switch [aria-pressed=true]{color:white;background:var(--green)}
 .history h2,#receipt-title{margin-bottom:8px}
@@ -90,7 +95,6 @@ html:has(dialog[open]){overflow:hidden}
 #saved-title{outline:0;color:#204d38;font-size:clamp(1.15rem,4vw,1.4rem)}
 #close-saved{margin-top:10px;width:100%;border-color:transparent;background:#eff3ee}
 @media(max-width:800px){.grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:350px){.split{grid-template-columns:1fr}}
 @container(max-width:355px){
   .record-actions:not(.compact){grid-template-columns:1fr}
   .record-card,.entries article{padding:10px}
@@ -98,6 +102,19 @@ html:has(dialog[open]){overflow:hidden}
   .record-stats div{font-size:.76rem}
 }
 @media(hover:hover){button.secondary:hover{background:#edf4ec}.record-actions a:hover{background:#204332}}
+@media(max-height:610px){
+  #saved-dialog{padding-block:12px}
+  .saved-heading{display:flex;gap:8px;align-items:center;justify-content:center;padding-bottom:8px;margin-bottom:8px}
+  .saved-heading svg{width:28px;height:28px;margin:0}
+  #saved-title{font-size:1.03rem}
+  #saved-dialog .record-stats{margin:6px 0}
+  #saved-dialog .record-stats div{padding:2px 0}
+  #saved-dialog .record-date{font-size:1rem}
+  #saved-dialog .record-meta{font-size:.85rem}
+  #saved-actions{gap:8px;margin-top:8px}
+  #saved-actions>*,#close-saved{min-height:44px}
+  #close-saved{margin-top:8px}
+}
 </style>
 </head>
 <body>
@@ -151,7 +168,7 @@ html:has(dialog[open]){overflow:hidden}
 <p id="cancel-help" class="help" hidden>取り消すと今回の編集内容を破棄し、新規の下書きに戻ります。保存済みの記録は変わりません。</p>
 <p id="save-status" role="status" aria-live="polite"></p>
 <section id="save-receipt" class="record-card" aria-labelledby="receipt-title" hidden>
-<h3 id="receipt-title">保存済みの探索記録</h3><div id="receipt-data"></div><div id="receipt-actions" class="record-actions"></div>
+<h3 id="receipt-title" tabindex="-1">保存済みの探索記録</h3><div id="receipt-data"></div><div id="receipt-actions" class="record-actions"></div>
 </section>
 </form></section>
 <section class="panel history" aria-labelledby="snapshot-h"><h2 id="snapshot-h">探索履歴と答え合わせ</h2>
@@ -173,7 +190,7 @@ html:has(dialog[open]){overflow:hidden}
 <button data-list="revision" aria-pressed="false">修正履歴</button>
 </div>
 <p id="history-count" class="help" role="status"></p>
-<div class="entries" id="entries" aria-label="保存済みの履歴"></div>
+<div class="entries" id="entries" tabindex="0" role="region" aria-label="保存済みの履歴"></div>
 <button id="show-more" class="secondary" hidden>過去の記録をさらに表示</button></section>
 </div>
 <section class="panel history-tools" aria-labelledby="gps-heading">

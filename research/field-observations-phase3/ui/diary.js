@@ -285,13 +285,19 @@ function matchFor(rows,visit) {
 }
 function edit(row,resuming=false) {
   if (active) { tell("計時中または未保存の探索を先に保存してください。"); return; }
-  if (actionsInProgress.has(get("save-visit")) || editing) return false;
+  if (actionsInProgress.has(get("save-visit"))) return false;
+  if (editing) {
+    tell("編集中の記録を保存するか、編集を取り消してください。");
+    get("status").scrollIntoView({block:"nearest"});
+    return false;
+  }
   if (!editing) {
     if (!persistDiaryDraft()) return false;
     const prior=readDraft(EDIT_DRAFT);
     if (!resuming && prior?.editing && !confirm("既存の編集下書きを置き換えますか？ 新規の下書きは保持されます。")) return false;
   }
   submission=null;
+  tell("");
   editing = row;
   draftTouched=false;
   get("save-status").textContent="";
@@ -381,7 +387,8 @@ function saveNotice(message,outcome) {
   const status=get("save-status");
   status.textContent=message;status.dataset.outcome=outcome;
   if (outcome==="failure") {
-    status.textContent+=" 内容と保存設定を確認し、もう一度「探索を保存」を押してください。";
+    if (!message.includes("前回入力した内容で保存済み"))
+      status.textContent+=" 確認後、もう一度保存ボタンを押してください。";
     status.scrollIntoView({block:"nearest"});
   }
   tell(message);

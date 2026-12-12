@@ -56,6 +56,12 @@ function recordActions(group,row,compact=false) {
   if (!compact) {
     add("新しい探索記録",()=>{
       get("save-receipt").hidden=true;
+      get("save-status").textContent="";
+      tell("");
+      if (!active && !draftHasWork(draftSnapshot()) && !reviewRows.length && fromNavigation()) {
+        applyNavigation(fromNavigation());
+        renderReview();
+      }
       fields.date.focus({preventScroll:true});
       get("entry-h").scrollIntoView({block:"start"});
     });
@@ -72,13 +78,13 @@ function showReceipt(row) {
   dialog.showModal();
   dialog.scrollTop=0;
 }
-get("close-saved").addEventListener("click",()=>get("saved-dialog").close());
-get("saved-dialog").addEventListener("close",()=>{
-  if (document.activeElement===document.body && !get("save-receipt").hidden && !get("blog-dialog").open) {
-    get("receipt-title").tabIndex=-1;
-    get("receipt-title").focus();
-  }
-});
+function closeToReceipt() {
+  get("saved-dialog").close();
+  get("receipt-title").focus({preventScroll:true});
+  get("save-receipt").scrollIntoView({block:"center"});
+}
+get("close-saved").addEventListener("click",closeToReceipt);
+get("saved-dialog").addEventListener("cancel",event=>{event.preventDefault();closeToReceipt();});
 
 let historyLog=[], historyGroups, historyTab="visit", limit=5;
 function draw(rows,tab="visit") {
@@ -89,20 +95,24 @@ function draw(rows,tab="visit") {
     const key=row.kind==="forecast" ? "forecast" : superseded.has(row.hash) ? "revision" : "visit";
     historyGroups[key].push(row);
   }
-  for (const group of Object.values(historyGroups)) group.reverse();
+  // Most recent exploration first, even after a late correction to an old trip.
+  historyGroups.visit.sort((a,b)=>b.payload.date.localeCompare(a.payload.date)||b.ordinal-a.ordinal);
+  historyGroups.forecast.reverse();
+  historyGroups.revision.reverse();
   switchHistory(tab);
 }
 function switchHistory(tab) {
   historyTab=tab;limit=5;
+  get("entries").scrollTop=0;
   for (const b of document.querySelectorAll("[data-list]")) b.setAttribute("aria-pressed",String(b.dataset.list===tab));
   renderHistory();
 }
 function renderHistory() {
   const group=historyGroups[historyTab];
   const container=get("entries");
-  container.replaceChildren();
+  if (limit===5) container.replaceChildren();
   if (!group.length) container.append(node("p",{visit:"保存した探索記録はありません。",forecast:"保存した予測候補はありません。",revision:"修正前の記録はありません。"}[historyTab]));
-  for (const row of group.slice(0,limit)) {
+  for (const row of group.slice(container.childElementCount,limit)) {
     const section=node("article",""),p=row.payload;
     const detail=text=>{const line=node("p",text);line.className="detail";section.append(line);};
     if (row.kind==="forecast") {
@@ -120,12 +130,13 @@ function renderHistory() {
       recordSummary(section,p,"h3");
       const method={automatic:"自動計測",manual:"手入力",estimate:"概算",corrected:"計測または記録を修正"}[p.method];
       detail([outcomes[p.result],p.photo?"撮影あり":"撮影なし",method].join(" ・ "));
-      if (conflictingRows(p.details,p.species).length) detail("要確認：旧版の確認結果に食い違いがあります。該当種の集計は保留です。");
+      const hasConflict=conflictingRows(p.details,p.species).length>0;
+      if (hasConflict) detail("要確認：旧版の確認結果に食い違いがあります。該当種の集計は保留です。");
       if (old) {
         detail("修正前の履歴（集計対象外）");
         const info=node("details","");
         info.append(node("summary","修正前の内容を見る"));
-        const text=node("p",blogText(p,true)); text.style.whiteSpace="pre-wrap";info.append(text);section.append(info);
+        const text=node("p",hasConflict ? "内容の確認が必要です。" : blogText(p,true)); text.style.whiteSpace="pre-wrap";info.append(text);section.append(info);
       } else {
         const prior=matchFor(historyLog,row);
         if (prior && p.species.length) {
@@ -134,7 +145,7 @@ function renderHistory() {
             detail(label+"："+(hits.map(c=>species[c.species]+"（"+c.rank+"位）").join("、") || "記録との一致なし"));
           }
         } else if (prior) detail("評価対象となる種の観察なし");
-        else detail(p.method==="automatic" ? "探索前に保存した候補なし" : "日時の確実性により事前予測評価の対象外");
+        else detail(p.method==="automatic" ? "探索前に保存した候補なし" : "事前予測評価の対象外");
       }
     }
     const stamp=node("time","保存 "+new Date(p.createdAt).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"}));
@@ -145,7 +156,8 @@ function renderHistory() {
     }
     container.append(section);
   }
-  get("history-count").textContent="全"+group.length+"件中 "+Math.min(limit,group.length)+"件を表示";
+  get("history-count").textContent="全"+group.length+"件中 "+Math.min(limit,group.length)+"件を表示"+
+    (historyTab==="visit" ? " ・ 探索日順" : " ・ 保存順");
   get("show-more").hidden=limit>=group.length;
 }
 for (const b of document.querySelectorAll("[data-list]")) b.addEventListener("click",()=>switchHistory(b.dataset.list));

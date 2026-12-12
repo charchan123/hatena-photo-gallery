@@ -124,16 +124,18 @@ async function checkDiary() {
     await loc('[value="demo_03"]').check();
     await loc("#save-visit").click();
     await waitStatus("探索を保存");
+    await loc("#close-saved").click();
     const log = await page.evaluate(async()=>{const rows=await read();return {visit:rows.at(-1).payload,prior:matchFor(rows,rows.at(-1)).ordinal};});
     assert.equal(log.visit.method,"automatic");
     assert.equal(log.visit.seconds,60);
     assert.equal(log.prior,1);
     assert.equal(log.visit.photo,false);
     assert.match(await loc("#entries").textContent(),/参考候補：未撮影の模擬種C（1位）/);
-    await loc("#entries").getByRole("button",{name:"この記録を修正"}).click();
+    await loc("#entries").getByRole("button",{name:"確認・修正"}).click();
     await loc('[name="startTime"]').fill("09:58:00");
     await loc("#save-visit").click();
     await waitStatus("探索を保存");
+    await loc("#close-saved").click();
     const correction=await page.evaluate(async()=>(await read()).at(-1).payload);
     assert.equal(correction.method,"corrected");
     assert.equal(correction.originalClock.start,log.visit.originalClock.start);
@@ -146,6 +148,7 @@ async function checkDiary() {
     await loc('[name="result"]').selectOption("none_seen");
     await loc("#save-visit").click();
     await waitStatus("探索を保存");
+    await loc("#close-saved").click();
     const manual=await page.evaluate(async()=>(await read()).at(-1).payload);
     assert.equal(manual.method,"manual");
     assert.equal(manual.seconds,3000);
@@ -153,8 +156,10 @@ async function checkDiary() {
     await loc('[name="minutes"]').fill("17");
     await loc("#save-visit").click();
     await waitStatus("探索を保存");
+    await loc("#close-saved").click();
     assert.equal(await page.evaluate(async()=>(await read()).at(-1).payload.method),"estimate");
     const pending = page.waitForEvent("download");
+    await loc("#backups summary").click();
     await loc("#export").click();
     const backup=await pending;
     const contents=fs.readFileSync(await backup.path(),"utf8");
