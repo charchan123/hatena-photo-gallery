@@ -23,7 +23,7 @@ const url=(base,file)=>pathToFileURL(path.join(base,file)).href;
       await l("#tab-map").click();
       await l("#region").selectOption("22130");
       const overlay=l(".map-selection-outline");
-      assert.equal(await overlay.getAttribute("d"),await l('[data-area="22130"]').getAttribute("d"));
+      assert.equal(await overlay.getAttribute("d"),await page.evaluate(()=>NAV_DATA.outlines["22130"]));
       assert.equal(await overlay.evaluate(el=>el.compareDocumentPosition(el.parentElement.querySelector(".pref-name")) & Node.DOCUMENT_POSITION_FOLLOWING),NodeFollowing);
       assert.equal(await overlay.evaluate(el=>getComputedStyle(el).pointerEvents),"none");
       assert.equal(await overlay.evaluate(el=>getComputedStyle(el).animationName),width<600?"none":"selection-pulse");

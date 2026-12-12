@@ -140,7 +140,7 @@ summary { color: var(--forest); padding: 6px 0; }
 .map-area.zero { fill: #f4f2df; }
 .map-area.low { fill: var(--heat-low); }
 .map-area.high { fill: var(--heat-high); }
-.map-area.active, .map-area:focus-visible { stroke: #773818; stroke-width: 2.3px; outline: none; }
+.map-area:focus-visible { stroke: #773818; stroke-width: 2.3px; outline: none; }
 .map-area:hover { stroke: #244433; stroke-width: 2px; }
 .map-label { text-anchor: middle; dominant-baseline: central; font-weight: 750; font-size: 12px; paint-order: stroke; stroke: #fff9ee; stroke-width: 2.9px; fill: #223529; pointer-events: none; }
 .legend { display: flex; flex-wrap: wrap; list-style: none; gap: 6px 12px; padding: 0; margin: 8px 0; font-size: .73rem; color: var(--muted); }

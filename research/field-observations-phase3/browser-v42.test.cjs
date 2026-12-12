@@ -134,7 +134,12 @@ async function regress(browser,width) {
   for (const [id,d] of [geometry[0],geometry.at(-1),geometry.find(r=>r[0]==="19201")]) {
     await l("#region").selectOption(id);
     const outline=l(".map-selection-outline");
-    assert.equal(await outline.getAttribute("d"),d);
+    const expected=await page.evaluate(id=>NAV_DATA.outlines[id],id);
+    assert.equal(await outline.getAttribute("d"),expected ?? d);
+    if(id==="22130"){
+      assert.notEqual(expected,d);
+      assert.equal((expected.match(/M/g)??[]).length,1,"Hamamatsu is drawn with one exterior across ward seams");
+    }
     assert.deepEqual(await outline.evaluate(el=>{
       const style=getComputedStyle(el);
       return [style.fill,style.strokeWidth,style.vectorEffect,

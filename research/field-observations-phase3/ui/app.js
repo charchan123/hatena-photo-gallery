@@ -142,7 +142,7 @@ let highlighted;
 drawMap = (frame, summary) => {
   if (highlighted !== state.area) {
     highlighted = state.area;
-    const path = areas.get(highlighted)?.shape.getAttribute("d");
+    const path = NAV_DATA.outlines?.[highlighted] ?? areas.get(highlighted)?.shape.getAttribute("d");
     selectionOutline.classList.remove("pulse");
     selectionOutline.setAttribute("d",path || "");
     if (path) {

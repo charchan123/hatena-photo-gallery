@@ -12,6 +12,7 @@ SHARED = ("style.css", "model.js", "favorites.js", "representative-photos.js",
 PERSONAL = ("boundaries.js", "prefecture-outlines.js", "diary.html", "diary.js", "diary-observations.js",
             "publication.html", "publication.js")
 DEFAULT = json.loads((HERE / "publication.defaults.json").read_text(encoding="utf-8"))
+OUTLINES = json.loads((HERE / "selection-outlines.json").read_text(encoding="utf-8"))
 REGIONS = json.loads((HERE / "public-regions.json").read_text(encoding="utf-8"))
 PRIVATE_SECTION = re.compile(r"(?:// PERSONAL-BEGIN\b.*?// PERSONAL-END\b|<!-- PERSONAL-BEGIN -->.*?<!-- PERSONAL-END -->)", re.S)
 
@@ -108,7 +109,10 @@ def generate(output, fixture=None, policy=None):
                     body = strip_section(body, "MAP")
             body = body.replace("%%EDITION%%", "個人用詳細版" if personal else "一般公開版の表示例")
             (target / name).write_text(body, encoding="utf-8")
-        body = json.dumps(pack_data(document, personal, policy), ensure_ascii=False, separators=(",", ":"))
+        data = pack_data(document, personal, policy)
+        if personal or map_enabled:
+            data["outlines"] = {key:path for key,path in OUTLINES.items() if personal or key in REGIONS}
+        body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
         (target / "demo.js").write_text("globalThis.NAV_DATA = " + body + ";\n", encoding="utf-8")
 
 
