@@ -146,8 +146,10 @@ async function regress(browser,width) {
   await l("#diary-link").click();
   await l("#entry-h").waitFor();
   await l("#start").click();
+  await wait("#clock-status","探索中");
   await page.clock.setFixedTime(new Date(+date+8000));
   await l("#stop").click();
+  await wait("#clock-status","計時を終了");
   const timer=await page.evaluate(()=>JSON.parse(localStorage.getItem(ACTIVE)));
   await page.evaluate(()=>{
     window.oldSet=Storage.prototype.setItem;

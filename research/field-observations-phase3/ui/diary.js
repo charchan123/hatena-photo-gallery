@@ -29,6 +29,7 @@ const validID = value => typeof value === "string" && /^[0-9a-f-]{36}$/.test(val
 let active = null;
 let timerPersisted = true;
 let editing = null;
+let diaryReady=false;
 let pending = false;
 const actionsInProgress = new Set();
 let gpsGeneration = 0;
@@ -89,10 +90,10 @@ function drawClock() {
   const display = parts.map(n => String(n).padStart(2,"0")).join(":");
   if (get("elapsed").textContent !== display) get("elapsed").textContent = display;
   const running = active && !active.end;
-  get("start").disabled = Boolean(active || editing || pending);
-  get("stop").disabled = !running || pending;
+  get("start").disabled = !diaryReady || Boolean(active || editing || pending);
+  get("stop").disabled = !diaryReady || !running || pending;
   get("discard").hidden = !active;
-  get("save-visit").disabled = Boolean(running) || actionsInProgress.has(get("save-visit"));
+  get("save-visit").disabled = !diaryReady || Boolean(running) || actionsInProgress.has(get("save-visit"));
   get("resume-edit").disabled=Boolean(active);
   const message = (active?.clockSuspect ? "端末時計の変更が疑われます。日時を確認してください。" :
     running ? "探索中です。画面を離れても、開始時刻から計算します。" :
@@ -366,6 +367,7 @@ function resetForm() {
   dateFields();
   updateDiaryMode();
   get("clock-edit").open = false;
+  get("draft-status").textContent="入力途中の下書きはまだありません。";
   drawClock();
 }
 get("cancel-edit").addEventListener("click",()=>{
@@ -535,6 +537,8 @@ window.addEventListener("storage", event => {
 });
 window.addEventListener("pageshow",drawClock);
 active = readActive();
+form.inert=true;
+get("forecast").disabled=true;
 dateFields();
 drawClock();
 window.addEventListener("DOMContentLoaded", () => read().then(rows => {
@@ -544,4 +548,6 @@ window.addEventListener("DOMContentLoaded", () => read().then(rows => {
   }
   initializeDiary(rows);
   draw(rows);
-}).catch(error=>{ initializeDiary([]);tell(storageMessage(error)); }));
+}).catch(error=>{ initializeDiary([]);tell(storageMessage(error)); }).finally(()=>{
+  diaryReady=true; form.inert=false; get("forecast").disabled=false; drawClock();
+}));
