@@ -127,6 +127,8 @@ for (const row of NAV_BOUNDARIES) {
 for (const outline of NAV_PREFECTURE_OUTLINES) {
   get("map").append(svg("path",{d:outline.path,class:"pref-outline","aria-hidden":"true","fill-rule":"evenodd"}));
 }
+const selectionOutline = svg("path", {class:"map-selection-outline","aria-hidden":"true"});
+get("map").append(selectionOutline);
 for (const [name,x,y] of [["山梨県",275,25],["静岡県",103,226]]) {
   const label = svg("text",{x,y,class:"pref-name","aria-hidden":"true"});
   label.textContent = name; get("map").append(label);
@@ -136,8 +138,6 @@ for (const row of NAV_BOUNDARIES.filter(row => row.label)) {
   get("map").append(label);
 }
 
-const selectionOutline = svg("path", {class:"map-selection-outline","aria-hidden":"true"});
-get("map").append(selectionOutline);
 let highlighted;
 drawMap = (frame, summary) => {
   if (highlighted !== state.area) {
@@ -167,6 +167,7 @@ drawMap = (frame, summary) => {
   }
   for (const label of get("map").querySelectorAll(".map-label")) {
     const local = amounts.get(label.dataset.label);
+    label.classList.toggle("selected-map-label",label.dataset.label===state.area);
     label.textContent = regionName(label.dataset.label) + " " + (local.supported ? local.primary : "–");
   }
   get("map-selection").replaceChildren(make("strong",regionName(state.area)),document.createTextNode(" · "+countText(summary,historical)));
@@ -495,7 +496,7 @@ function diaryTarget(frame) {
   const link=get("diary-link");
   if (!link) return;
   try { sessionStorage.setItem(navKey,JSON.stringify({...state,search:get("search").value})); } catch {}
-  if (frame.mode === "past") { link.href="diary.html"; return; }
+
   const base=baseSummary(events,frame,state.area);
   const included=new Set(base.entries.map(row=>row.i));
   const references=baseSummary(referenceEvents,frame,state.area).entries.filter(row=>!included.has(row.i));
@@ -504,10 +505,10 @@ function diaryTarget(frame) {
   const candidates=[
     ...base.entries.map(row=>({species:NAV_SPECIES[row.i].id,source:"blog"})),
     ...references.map(row=>({species:NAV_SPECIES[row.i].id,source:"external"})),
-    ...NAV_DATA.literature.filter(i=>!included.has(i)&&!refIDs.has(i)&&NAV_SPECIES[i].months.includes(season))
+    ...(frame.mode === "past" ? [] : NAV_DATA.literature).filter(i=>!included.has(i)&&!refIDs.has(i)&&NAV_SPECIES[i].months.includes(season))
       .map(i=>({species:NAV_SPECIES[i].id,source:"literature"}))
   ];
-  const params=new URLSearchParams({date:iso(frame.start),scope:state.area,candidates:JSON.stringify(candidates)});
+  const params=new URLSearchParams({date:iso(frame.start),scope:state.area,retrospective:frame.mode === "past" ? "yes" : "no",candidates:JSON.stringify(candidates)});
   link.href="diary.html#"+params;
 }
 restoreNavigation();
@@ -516,8 +517,10 @@ function render(reason) {
   const frame = period(today,state.offset,state.archive);
   const result = laneSummary(frame,state.area,state.focus,allowed());
   get("lane-help").textContent = isReference()
-    ? "外部標本や文献をもとにした参考枠です。撮影の有無は別の欄で選べます。"
-    : "ブログの観察記録をもとにした枠です。この試作では合成記録を使います。";
+    ? frame.mode === "past" ? "選択した地域・時期の外部標本の記録から、同じ地域・時期のブログ観察記録に含まれる種を除いて表示します。"
+      : "博物館の標本記録や文献をもとに、ブログの観察記録だけでは候補に挙がらなかったキノコを表示します。"
+    : frame.mode === "past" ? "選択した地域・時期にブログで観察されたキノコを表示します。"
+      : "このブログの過去の観察記録をもとに、選択した地域・時期の発生候補を表示します。";
   // PERSONAL-BEGIN
   diaryTarget(frame);
   // PERSONAL-END

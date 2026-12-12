@@ -366,7 +366,7 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 .calendar-label .unavailable-photo { font-size: .65rem; }
 
 .map-selection-outline {
-  fill: #dc3d3b22;
+  fill: none;
   stroke: #af2724;
   stroke-width: 3.8px;
   stroke-linejoin: round;
@@ -383,3 +383,6 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 .publication fieldset { border: 1px solid #b8c9bc; border-radius: 9px; margin-block: 12px; padding: 12px; }
 .publication label { display: block; padding: 6px; }
 .species-rule { border-top: 1px solid #e3ebe3; padding-block: 8px; }
+
+.map-label.selected-map-label { fill: #8e2723; font-weight: 800; }
+#map-selection strong { font-size: 1.1rem; }

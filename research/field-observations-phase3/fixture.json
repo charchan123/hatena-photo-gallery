@@ -8,7 +8,7 @@
     {"id":"hokoritake","name":"ホコリタケ","tone":"linen","form":"puff","months":[6,7,8,9,10],"guide":true,"photographed":true,"disclosure":["identity","season","guide","photographed"]},
     {"id":"demo-new","name":"未掲載の模擬種A","months":[1,7,10,11,12],"guide":false,"photographed":false,"disclosure":["identity","season","guide","photographed"]},
     {"id":"demo-literature","name":"未掲載の模擬種B","months":[1,6,7,8,11,12],"guide":false,"photographed":false,"disclosure":["identity","season","guide","photographed"]},
-    {"id":"demo-review","name":"未審査の模擬種","months":[8,9,10,11,12],"guide":false,"photographed":false,"disclosure":[]}
+    {"id":"demo-review","name":"試験用の架空種","months":[8,9,10,11,12],"guide":false,"photographed":false,"disclosure":[]}
   ],
   "national": {
     "normal":["enokitake","shiitake","hiratake","kikurage","hokoritake"],
