@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>キノコ発生ナビ｜キノコと田舎遊び（試作 Ver.5.1）</title>
+<title>キノコ発生ナビ｜キノコと田舎遊び（試作 Ver.5.2）</title>
 <link rel="stylesheet" href="style.css">
 <!-- REGIONAL-BEGIN --><script defer src="boundaries.js"></script><script defer src="prefecture-outlines.js"></script><!-- REGIONAL-END --><script defer src="demo.js"></script>
 <script defer src="representative-photos.js"></script><script defer src="favorites.js"></script><script defer src="model.js"></script><script defer src="app.js"></script>
@@ -13,7 +13,7 @@
 <header class="intro blog-hero"><a class="blog-back" href="https://charchan123.github.io/hatena-photo-gallery/" target="_blank" rel="noopener noreferrer">← 図鑑へ戻る</a>
 <div class="blog-hero-copy"><h1>キノコ発生ナビ</h1>
 <p>時期を選んで、キノコの観察記録や候補を見てみましょう。</p></div></header>
-<p class="preview-notice"><strong>試作 Ver.5.1 · %%EDITION%%</strong>｜観察実績・候補・カレンダーは合成データです。未撮影はブログに確認済みの撮影記録がない状態です。</p>
+<p class="preview-notice"><strong>試作 Ver.5.2 · %%EDITION%%</strong>｜観察実績・候補・カレンダーは合成データです。未撮影はブログに確認済みの撮影記録がない状態です。</p>
 <section class="controls" aria-label="観察条件">
 <div class="selection">
   <div><p class="mode" id="mode"></p><h2 id="period"></h2></div>
@@ -27,6 +27,7 @@
 <label id="season-control" class="region" hidden>候補の範囲<select id="season-level">
 <option value="highlight">今週の注目候補</option><option value="season" selected>季節候補</option><option value="all">すべての候補</option>
 </select></label>
+<p id="highlight-note" class="photo-note" hidden></p>
 <p id="lane-help" class="photo-note" aria-live="polite"></p>
 <!-- PERSONAL-BEGIN --><p class="diary-link"><a id="diary-link" class="pill" href="diary.html">探索日誌・ストップウォッチ</a> <a class="pill" href="publication.html">公開範囲の設定（試作）</a></p><!-- PERSONAL-END -->
 <div class="favorites-controls">
@@ -73,18 +74,20 @@
 </section>
 <!-- MAP-END -->
 <section id="trend-pane" class="pane trend-pane" role="tabpanel" aria-labelledby="tab-trend" hidden>
-  <section class="info-card weekly-section" aria-labelledby="trend-heading"><header class="section-head"><h2 id="trend-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg><span>週ごとの種数</span></h2><p>実績は実線、候補は破線。選んだ週は一覧にも反映されます。</p></header>
-  <div id="trend"></div>
-  <div class="trend-control"><label for="trend-week" class="sr-only">グラフで表示する週</label><input type="range" id="trend-week" min="-4" max="4" step="1" value="0"><div id="trend-dates" class="trend-dates" aria-hidden="true"></div><p id="trend-selection" aria-live="polite"></p></div>
+  <section class="info-card weekly-section" aria-labelledby="trend-heading"><header class="section-head"><h2 id="trend-heading"><svg class="section-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/></svg><span>週ごとの種数</span></h2><p>実績は記録で確認できた種数、候補は選択条件に合う種数です。</p></header>
+  <ul class="chart-key"><li><i class="observed"></i>過去の記録</li><li><i class="candidate"></i>基準週以降の候補</li><li><i class="base"></i>基準週</li><li><i class="selected"></i>選択週</li></ul>
+  <div id="trend"></div><p class="photo-note" id="trend-missing"></p>
+  <div class="trend-control"><label for="trend-week" class="sr-only">グラフで表示する週</label><input type="range" id="trend-week" min="-4" max="4" step="1" value="0"><p id="trend-selection" aria-live="polite"></p></div>
   <div class="weekly-species">
     <div class="weekly-head"><div><h3 id="weekly-heading"></h3><p id="weekly-count"></p></div><button id="show-all" class="pill" type="button">一覧をすべて見る</button></div>
     <div id="weekly-cards" class="cards"></div>
   </div></section>
   <section id="season-year" class="info-card" hidden aria-labelledby="season-heading">
-  <header class="section-head"><h2 id="season-heading">一年を通した季節候補</h2><p>過去の記録を季節ごとに比較します。</p></header>
+  <header class="section-head"><h2 id="season-heading">一年を通した季節候補</h2><p>過去資料から見た季節の傾向です。実際に見つかる種数の予報ではありません。</p></header>
+  <ul class="chart-key"><li><i class="candidate"></i>季節候補</li><li><i class="highlight"></i>注目候補</li><li><i class="selected"></i>選択週</li></ul>
   <div id="season-chart"></div>
   <details><summary>月ごとの候補数を見る</summary><div id="season-months" class="season-months"></div></details>
-  <p class="photo-note">実線は季節候補、破線は注目候補です。すべての候補は基準線で表示します。</p>
+
   <label class="region">季節を選ぶ <select id="season-week"></select></label>
   <p id="season-count" role="status"></p><div id="season-cards" class="cards"></div>
   </section>

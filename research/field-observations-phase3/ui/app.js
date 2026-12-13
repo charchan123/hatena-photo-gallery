@@ -265,13 +265,13 @@ function updateFavorites() {
 function fillCards(container, frame, summary, limit = Infinity) {
   const actual = frame.mode === "past" || frame.mode === "month";
   container.replaceChildren();
-  for (const item of summary.entries.slice(0,limit)) {
+  for (const [index,item] of summary.entries.slice(0,limit).entries()) {
     const kind = NAV_SPECIES[item.i];
     const card = get("card-template").content.cloneNode(true);
     const picture = portrait(kind, card.querySelector(".specimen"));
     picture.parentElement.append(star(kind));
     card.querySelector("h3").textContent = kind.name;
-    if (live) live.card(card,kind,item);
+    if (live) live.card(card,kind,item,index+1);
     else card.querySelector(".card-stat").textContent = item.source === "literature" ? "文献参考（模擬） · 観察記録なし"
       : item.source === "external" ? "外部標本（模擬） · " + item.count + "日 / " + (item.years ?? 1) + "年"
       : frame.mode === "month" ? "観察記録 " + item.count + "件" : item.tier === "actual" ? "観察 " + item.count + "日" :
@@ -299,7 +299,7 @@ function renderCards(frame, summary) {
   const desc = selectedArea() + " · " + countText(summary, actual) +
     (state.focus === null ? "" : " · " + NAV_SPECIES[state.focus].name);
   get("results-heading").textContent = isReference() ? (actual ? "外部標本の採集記録" : "参考候補") : actual ? "観察されたキノコ" : "観察候補";
-  get("basis").textContent = desc;
+  get("basis").textContent = desc + (live && !actual ? " · 表示中の順番で表示" : "");
   if (get("map-species-caption")) get("map-species-caption").textContent = desc;
   if (state.view === "cards") fillCards(get("cards"), frame, summary);
   if (state.view === "map") fillCards(get("map-cards"), frame, summary);
@@ -313,47 +313,65 @@ function renderCards(frame, summary) {
   }
 }
 
-function renderTrend() {
-  const points = graphSteps.map(offset => {
-    const frame = period(today, offset, state.archive);
-    const out = laneSummary(frame, state.area, state.focus, allowed());
-    return {offset, frame, value:out.supported ? out.primary : null, available:frame.start <= frame.end};
-  });
-  const max = Math.max(2, ...points.map(p => p.value || 0));
-  const x = offset => 35 + (offset + 4) * 53;
-  const y = count => 151 - count * 112 / max;
-  const canvas = svg("svg",{viewBox:"0 0 500 172",role:"img","aria-label":isReference() ? "週別の外部資料の種数" : "週別の観察種数と複数年候補種数の推移"});
-  const text = (value, tx, ty, klass) => {
-    const node = svg("text",{x:tx,y:ty,class:klass}); node.textContent = value; canvas.append(node);
-  };
-  for (const mark of [0,max]) {
-    canvas.append(svg("line",{x1:29,x2:468,y1:y(mark),y2:y(mark),class:"grid-line"}));
-    text(mark,8,y(mark)+4,"chart-label");
+function chartText(canvas, value, x, y, attrs={}) {
+  const text=svg("text",{x,y,...attrs});
+  text.textContent=value;
+  canvas.append(text);
+}
+function countChart(host, label, values) {
+  const width=Math.max(host.clientWidth,250), left=34, right=width-16;
+  const top=44, bottom=168;
+  const max=Math.max(1,...values.filter(v=>v!==null));
+  const unit=10**Math.floor(Math.log10(Math.max(1,max/4)));
+  const step=[1,2,5,10].find(n=>n*unit>=max/4)*unit;
+  const ceiling=Math.max(step*2,Math.ceil(max/step)*step);
+  const y=n=>bottom-n*(bottom-top)/ceiling;
+  const canvas=svg("svg",{viewBox:`0 0 ${width} 197`,role:"img","aria-label":label});
+  chartText(canvas,"種数（種）",4,15,{"class":"axis-title"});
+  for(let n=0;n<=ceiling;n+=step){
+    canvas.append(svg("line",{x1:left,x2:right,y1:y(n),y2:y(n),class:"grid-line"}));
+    chartText(canvas,n,left-7,y(n)+4,{"text-anchor":"end"});
   }
-  canvas.append(svg("line",{x1:x(0),x2:x(0),y1:22,y2:151,class:"today-line"}));
-  text(state.archive ? "選択日" : baseLabel, x(0)-12, 15, "chart-label");
-  canvas.append(svg("line",{x1:x(state.offset),x2:x(state.offset),y1:21,y2:151,class:"week-line"}));
-  points.forEach((p, i) => {
-    const prev = points[i-1], kind = p.frame.mode === "past" ? "past" : "candidate";
-    if (p.value === null) return;
-    if (prev && prev.value !== null && (prev.frame.mode === "past") === (kind === "past")) {
-      canvas.append(svg("line",{x1:x(prev.offset),x2:x(p.offset),y1:y(prev.value),y2:y(p.value),class:"series "+kind}));
+  return {canvas,left,right,top,bottom,y};
+}
+function renderTrend() {
+  const points=graphSteps.map(offset=>{
+    const frame=period(today,offset,state.archive);
+    const out=laneSummary(frame,state.area,state.focus,allowed());
+    return {offset,frame,value:out.supported?out.primary:null,available:frame.start<=frame.end};
+  });
+  const host=get("trend");
+  const {canvas,left,right,top,bottom,y}=countChart(host,"週ごとの観察種数と候補種数",points.map(p=>p.value));
+  const x=i=>left+i*(right-left)/(points.length-1);
+  const current=points.findIndex(p=>p.offset===state.offset), base=points.findIndex(p=>p.offset===0);
+  const unknown=live && !NAV_DATA.detail?"資料なし・非表示":"資料不足";
+  const label=p=>!p.available?"対象外":p.value===null?unknown:p.value+"種";
+  canvas.append(svg("line",{x1:x(base),x2:x(base),y1:top-16,y2:bottom,class:"today-line"}),
+    svg("line",{x1:x(current),x2:x(current),y1:top-16,y2:bottom,class:"week-line"}));
+  points.forEach((p,i)=>{
+    const prev=points[i-1],type=p.frame.mode==="past"?"past":"candidate";
+    if(p.value===null || !p.available) return;
+    if(prev?.available && prev.value!==null && (prev.frame.mode==="past")===(type==="past")){
+      canvas.append(svg("line",{x1:x(i-1),x2:x(i),y1:y(prev.value),y2:y(p.value),class:"series "+type}));
     }
-    canvas.append(svg("circle",{cx:x(p.offset),cy:y(p.value),r:p.offset===state.offset ? 6 : 4,class:"dot "+kind}));
   });
-  const ticks = points.map(point => {
-    const label = document.createElement("span");
-    label.textContent = (monthOf(point.frame.start)+1) + "/" + new Date(point.frame.start).getUTCDate();
-    label.classList.toggle("selected", point.offset === state.offset);
-    label.classList.toggle("unavailable", !point.available);
-    return label;
+  points.forEach((p,i)=>{
+    const day=new Date(p.frame.start);
+    const attrs={"text-anchor":"middle",class:i===current?"point-selected":i===base?"point-base":""};
+    chartText(canvas,(day.getUTCMonth()+1)+"/"+day.getUTCDate(),x(i),188,attrs);
+    if(!p.available || p.value===null) {
+      chartText(canvas,p.available?"—":"×",x(i),bottom-7,{...attrs,class:"point-missing"});
+      return;
+    }
+    canvas.append(svg("circle",{cx:x(i),cy:y(p.value),r:i===current?5:3,class:"dot "+(p.frame.mode==="past"?"past":"candidate")}));
+    chartText(canvas,p.value,x(i),y(p.value)-9,{...attrs,class:(attrs.class+" point-value").trim(),"data-offset":p.offset});
   });
-  get("trend-dates").replaceChildren(...ticks);
-  const selected = points.find(p => p.offset === state.offset);
-  trendSlider.value = state.offset;
-  trendSlider.setAttribute("aria-valuetext", periodLabel(selected.frame) + " · " + (selected.value === null ? "資料不足" : selected.value + "種"));
-  get("trend-selection").textContent = periodLabel(selected.frame) + " · " + (selected.value === null ? "資料不足" : selected.value + "種");
-  get("trend").replaceChildren(canvas);
+  const selected=points[current];
+  trendSlider.value=state.offset;
+  trendSlider.setAttribute("aria-valuetext",periodLabel(selected.frame)+" · "+label(selected));
+  get("trend-selection").textContent="選択週 "+periodLabel(selected.frame)+" · "+label(selected);
+  get("trend-missing").textContent="— "+unknown+"　× 対象外　0 条件に該当する種なし";
+  host.replaceChildren(canvas);
 }
 
 function make(tag, value) {
@@ -563,6 +581,10 @@ function render(reason) {
   }
   if (live) {
     get("season-control").hidden=isReference() || frame.mode==="past";
+    const note=get("highlight-note");
+    const highlights=live.summary(frame,state.area,false,null,null,"highlight");
+    note.hidden=get("season-control").hidden || !highlights.supported || highlights.primary>0;
+    note.textContent="注目候補は0種です。同時期の観察が複数そろっていません。季節候補もご覧ください。";
     get("season-level").value=state.level;
     if (!get("season-control").hidden) get("lane-help").textContent+=" 注目は同時期の複数観察、季節候補は最も近い記録が前後56日以内です。";
   }
@@ -617,20 +639,6 @@ function renderSeasonYear() {
   const index=state.annualIndex ?? Math.max(0,samples.findLastIndex(x=>x.date<=today));
   if(!menu.options.length) {
     samples.forEach((x,i)=>addOption(menu,md(stamp(x.date))+" の週",i));
-    const canvas=svg("svg",{viewBox:"0 0 560 150", role:"img","aria-label":"1月から12月の週ごとの季節候補数"});
-    const x=i=>30+i*510/(samples.length-1);
-    const y=n=>114-96*n/Math.max(1,samples[0].normal.length);
-    for(const level of ["all","season","highlight"]){
-      const points=samples.map((r,i)=>x(i)+","+y(r.normal.filter(k=>live.includes(r.stages[k],level)).length)).join(" ");
-      canvas.append(svg("polyline",{points,fill:"none",stroke:level==="all"?"#8d9e8a":"#275442",
-        "stroke-width":level==="all"?1:2,"stroke-dasharray":level==="highlight"?"5 4":"none"}));
-    }
-    for(const [i,r] of samples.entries()){
-      if(samples[i-1]?.date.slice(0,7)===r.date.slice(0,7)) continue;
-      const label=svg("text",{x:x(i),y:139,"font-size":13});
-      label.textContent=Number(r.date.slice(5,7))+"月";canvas.append(label);
-    }
-    get("season-chart").append(canvas);
     const grid=get("season-months");
     for(let month=0;month<12;month++){
       const rows=samples.filter(row=>monthOf(stamp(row.date))===month);
@@ -645,14 +653,37 @@ function renderSeasonYear() {
     }
   }
   menu.value=index;
+  const host=get("season-chart");
+  const totals=samples.map(row=>Object.values(row.stages).reduce((counts,stage)=>{
+    if(stage==="highlight") counts.highlight++;
+    if(stage!=="all") counts.season++;
+    return counts;
+  },{season:0,highlight:0}));
+  const {canvas,left,right,top,bottom,y}=countChart(host,"年間の季節候補と注目候補の種数",totals.map(t=>t.season));
+  const x=i=>left+i*(right-left)/(samples.length-1);
+  canvas.append(svg("line",{x1:x(index),x2:x(index),y1:top-10,y2:bottom,class:"week-line"}));
+  for(const level of ["season","highlight"]){
+    const points=totals.map((r,i)=>x(i)+","+y(r[level])).join(" ");
+    canvas.append(svg("polyline",{points,fill:"none",class:"series "+(level==="season"?"candidate":"highlight")}));
+    canvas.append(svg("circle",{cx:x(index),cy:y(totals[index][level]),r:4,class:"dot "+(level==="season"?"candidate":"highlight")}));
+  }
+  for(const [i,r] of samples.entries()){
+    if(samples[i-1]?.date.slice(0,7)===r.date.slice(0,7)) continue;
+    const month=Number(r.date.slice(5,7));
+    chartText(canvas,month+(host.clientWidth<490?"":"月"),x(i),188,{"text-anchor":"middle"});
+  }
+  host.replaceChildren(canvas);
   const sample=samples[index];
-  const rows=sample.normal.map((id,i)=>({i:NAV_SPECIES.findIndex(s=>s.id===id),rank:i+1,source:"blog"}));
+  const rows=sample.normal.map((id,i)=>({i:NAV_SPECIES.findIndex(s=>s.id===id),rank:i+1,source:"blog",highlight:sample.stages[id]==="highlight"}));
   const preview=rows.filter(r=>live.includes(sample.stages[NAV_SPECIES[r.i].id],state.level));
   const attention=Object.values(sample.stages).filter(stage=>stage==="highlight").length;
   const season=Object.values(sample.stages).filter(stage=>stage!=="all").length;
-  get("season-count").textContent="全地域 · 注目 "+attention+"種 · 季節 "+season+"種 · 全順位 "+rows.length+"種";
+  get("season-count").textContent=md(stamp(sample.date))+" の週・全地域 · 注目 "+attention+"種 · 季節 "+season+"種 · 全順位 "+rows.length+"種";
   fillCards(get("season-cards"),{mode:"climatology"},{entries:preview,supported:rows.length>0},6);
 }
+window.addEventListener("resize",()=>{
+  if(state.view==="trend"){renderTrend();if(live) renderSeasonYear();}
+});
 get("season-week").addEventListener("change",event=>{state.annualIndex=Number(event.target.value);renderSeasonYear();});
 get("season-level").addEventListener("change",event=>{state.level=event.target.value;render();});
 get("photo-status").addEventListener("change", event => {

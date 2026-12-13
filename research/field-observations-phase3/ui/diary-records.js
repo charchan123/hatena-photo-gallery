@@ -112,6 +112,55 @@ function switchHistory(tab) {
   for (const b of document.querySelectorAll("[data-list]")) b.setAttribute("aria-pressed",String(b.dataset.list===tab));
   renderHistory();
 }
+function renderForecast(section,p) {
+  const localName=typeof NAV_BOUNDARIES==="undefined"?null:NAV_BOUNDARIES.find(r=>r.id===p.scope)?.name;
+  const region=p.scope==="all"?"全地域":localName ||
+    (/^\d{5}$/.test(p.scope||"")?"市町村コード "+p.scope:areas[p.area]);
+  section.append(node("h3",p.date+" の週 ・ "+region));
+  section.append(node("p","保存 "+dayText(p.createdAt)+" "+formatTime.format(new Date(p.createdAt))));
+  const names=new Map(p.candidates.map(c=>[c.species,c]));
+  const displayName=c=>real?c.name:species[c.species];
+  if (p.retrospective || p.model==="retrospective-fixture-v42") section.append(node("p","事後入力の候補（評価対象外）"));
+  else if(!real) section.append(node("p","試験用の候補"));
+  if(Array.isArray(p.visible)) {
+    const label=p.lane==="reference"?"外部資料の参考候補":
+      {highlight:"今週の注目候補",season:"季節候補",all:"すべての候補",past:"過去の観察記録"}[p.level];
+    section.append(node("strong",label+" ・ 保存時の画面 "+p.visible.length+"種"));
+    if(p.visible.length){
+      const list=node(p.retrospective?"ul":"ol","");
+      list.className="saved-visible";
+      for(const key of p.visible) list.append(node("li",displayName(names.get(key))));
+      section.append(list);
+    }else section.append(node("p","保存時の絞り込みでは該当する種がありませんでした。"));
+  }else section.append(node("p","旧版の保存記録には、画面に表示していた種の情報がありません。"));
+  const all=node("details","");
+  all.className="saved-all";
+  all.append(node("summary","全候補の詳細（"+p.candidates.length+"種）"));
+  const groups=[
+    ["通常候補",c=>c.lane==="normal"],
+    ["外部参考候補",c=>c.lane==="reference" && c.source!=="research"],
+    ["図鑑未掲載・研究用候補",c=>c.source==="research"]
+  ];
+  for(const [label,match] of groups) {
+    const items=p.candidates.filter(match);
+    if(!items.length) continue;
+    all.append(node("h4",label+"（"+items.length+"種）"));
+    const list=node(p.retrospective?"ul":"ol","");
+    for(const c of items){
+      const li=node("li",displayName(c)+(real?" · "+sourceLabels[c.source]:""));
+      if(!p.retrospective)li.value=c.rank;
+      list.append(li);
+    }
+    all.append(list);
+  }
+  section.append(all);
+  if(real){
+    const data=node("details","");
+    data.append(node("summary","データの詳細"),node("p","モデル "+p.model),
+      node("p","データ識別番号 "+p.dataVersion),node("p","絞り込み版 "+(p.filterVersion||"記録なし")));
+    section.append(data);
+  }
+}
 function renderHistory() {
   const group=historyGroups[historyTab];
   const container=get("entries");
@@ -121,17 +170,7 @@ function renderHistory() {
     const section=node("article",""),p=row.payload;
     const detail=text=>{const line=node("p",text);line.className="detail";section.append(line);};
     if (row.kind==="forecast") {
-      section.append(node("h3",p.date+" ・ "+areas[p.area]));
-      if(real) detail((p.retrospective?"事後入力・評価対象外":"実資料の候補")+" · "+p.model+" · "+p.dataVersion.slice(0,10)+" · 保存 "+dayText(p.createdAt)+" "+formatTime.format(new Date(p.createdAt)));
-      else detail(p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補");
-      if(p.filterVersion) detail("画面の候補 "+p.visible.length+"種 ／ 全順位 "+p.candidates.length+"種 ・ "+p.filterVersion);
-      for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
-        const items=p.candidates.filter(c=>c.lane===lane);
-        if (!items.length) continue;
-        const list=node("ol","");
-        for (const c of items) list.append(node("li",real?c.name+" · "+sourceLabels[c.source]:species[c.species]));
-        section.append(node("strong",label),list);
-      }
+      renderForecast(section,p);
     } else {
       const old=historyTab==="revision";
       recordSummary(section,p,"h3");

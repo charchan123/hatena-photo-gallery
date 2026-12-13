@@ -21,7 +21,8 @@ globalThis.LiveFeed = (() => {
         .map(([k,source],i)=>({i:names.get(k),source,rank:i+1}));
     }
     const eligible=rows.filter(r=>actual || ref || includes(scores.stages?.[data.species[r.i].id],level));
-    const entries=eligible.filter(r=>(focus===null || r.i===focus) && (!filter || filter.has(r.i)));
+    const entries=eligible.filter(r=>(focus===null || r.i===focus) && (!filter || filter.has(r.i)))
+      .map(r=>({...r,highlight:!actual && !ref && scores.stages?.[data.species[r.i].id]==="highlight"}));
     return {entries,primary:entries.length,supported:rows.length>0};
   }
   function includes(stage,level) {
@@ -61,10 +62,22 @@ globalThis.LiveFeed = (() => {
     return {...extra,date,scope,area:scope.startsWith("19")?"yamanashi":scope.startsWith("22")?"shizuoka":"other",
       model:data.model,dataVersion:data.version,generatedAt:data.generatedAt,retrospective:t<base,candidates};
   }
-  function card(card,kind,item) {
+  function card(card,kind,item,position) {
     const stat=card.querySelector(".card-stat");
-    stat.textContent=(item.rank?item.rank+"位 · ":"")+rankSource[item.source]+
-      (item.count?" "+item.count+"件":"")+" · "+(kind.photographed?"撮影済み":"未撮影");
+    if(item.rank) {
+      const order=document.createElement("strong");
+      order.className="display-rank";
+      order.textContent=position+"位";
+      order.title=(item.source==="blog"?"通常候補":"外部資料")+"の元順位 "+item.rank+"位";
+      stat.append(order, " · ");
+    }
+    if(item.highlight) {
+      const flag=document.createElement("span");
+      flag.className="highlight-badge";flag.textContent="注目";
+      card.querySelector("h3").after(flag);
+    }
+    stat.append(rankSource[item.source]+
+      (item.count?" "+item.count+"件":"")+" · "+(kind.photographed?"撮影済み":"未撮影"));
     if(!kind.guide) { stat.append(" · 図鑑未掲載"); return; }
     const detail=document.createElement("details");
     const title=document.createElement("summary");
