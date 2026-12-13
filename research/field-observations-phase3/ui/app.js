@@ -670,7 +670,7 @@ function renderSeasonYear() {
   for(const [i,r] of samples.entries()){
     if(samples[i-1]?.date.slice(0,7)===r.date.slice(0,7)) continue;
     const month=Number(r.date.slice(5,7));
-    chartText(canvas,month+(host.clientWidth<490?"":"月"),x(i),188,{"text-anchor":"middle"});
+    chartText(canvas,month+(host.clientWidth<490?"":"月"),x(i),191,{"text-anchor":"middle"});
   }
   host.replaceChildren(canvas);
   const sample=samples[index];

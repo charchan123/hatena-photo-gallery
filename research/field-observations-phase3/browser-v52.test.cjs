@@ -10,6 +10,16 @@ fs.mkdirSync(shots,{recursive:true});
 const file=(root,name)=>pathToFileURL(path.join(root,name)).href;
 const baseline=JSON.parse(fs.readFileSync(path.join(before,"build.json"),"utf8"));
 
+async function checkChartLabels(locator) {
+  const limits=await locator.evaluate(svg=>{
+      const rect=svg.getBoundingClientRect();
+      const boxes=[...svg.querySelectorAll("text")].map(n=>n.getBoundingClientRect());
+      return {ok:boxes.every((b,i)=>b.left>=rect.left-1 && b.right<=rect.right+1 && b.top>=rect.top-1 && b.bottom<=rect.bottom+1 &&
+        boxes.every((a,j)=>i===j || a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top)),rect:rect.toJSON(),boxes:boxes.map((b,i)=>[svg.querySelectorAll("text")[i].textContent,b.x,b.y,b.width,b.height])};
+    });
+  assert.ok(limits.ok,JSON.stringify(limits));
+}
+
 async function check(browser,root,width,isOld,priorLog) {
   const ctx=await browser.newContext({viewport:{width,height:900},offline:true,hasTouch:width<600});
   const p=await ctx.newPage(), errors=[];
@@ -52,13 +62,7 @@ async function check(browser,root,width,isOld,priorLog) {
     await p.locator("#trend-week").press("ArrowRight");
     assert.equal(await p.locator("#trend .point-value.point-selected").textContent(),"4");
     await p.locator("#trend-week").press("ArrowLeft");
-    const limits=await p.locator("#trend svg").evaluate(svg=>{
-      const rect=svg.getBoundingClientRect();
-      const boxes=[...svg.querySelectorAll("text")].map(n=>n.getBoundingClientRect());
-      return {ok:boxes.every((b,i)=>b.left>=rect.left-1 && b.right<=rect.right+1 && b.top>=rect.top-1 && b.bottom<=rect.bottom+1 &&
-        boxes.every((a,j)=>i===j || a.right<=b.left || b.right<=a.left || a.bottom<=b.top || b.bottom<=a.top)),rect:rect.toJSON(),boxes:boxes.map((b,i)=>[svg.querySelectorAll("text")[i].textContent,b.x,b.y,b.width,b.height])};
-    });
-    assert.ok(limits.ok,JSON.stringify(limits));
+    await checkChartLabels(p.locator("#trend svg"));
   }
   await shot(".weekly-section","weekly");
   assert.equal(await p.locator("#season-week option").count(),53);
@@ -66,6 +70,7 @@ async function check(browser,root,width,isOld,priorLog) {
   if(!isOld) {
     assert.match(await p.locator("#season-count").innerText(),/8月13日.*17種.*55種.*69種/);
     assert.equal(await p.locator("#season-chart polyline").count(),2);
+    await checkChartLabels(p.locator("#season-chart svg"));
     assert.match(await p.locator("#season-chart").innerText(),/種数（種）/);
     assert.ok(await p.locator("#season-cards .highlight-badge").count()>0);
   }
