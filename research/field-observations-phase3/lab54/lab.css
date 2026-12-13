@@ -1,0 +1,18 @@
+#access,#labbar,#notice,#office{font:15px/1.65 system-ui,sans-serif;color:#234635;box-sizing:border-box}
+#access{margin:8vh auto;width:min(420px,94%);padding:clamp(16px,5vw,36px);background:white;border:1px solid #d4dfd4;border-radius:20px;box-shadow:0 10px 42px #1a432910}
+#access img{border-radius:19px;display:block;margin:0 0 14px}
+#access small{letter-spacing:.1em}#access h1{font-size:1.62rem;margin:4px 0 16px}
+#access form{display:grid;gap:16px;margin:16px auto}
+#access input,#access select{display:block;width:100%;font:inherit;background:#f8faf6;padding:9px;border:1px solid #859b87;border-radius:9px;margin-top:5px}
+#access button,#labbar button,#office button{padding:8px 13px;border:1px solid #24523f;border-radius:9px;background:#24523f;color:white;min-height:44px;font:inherit;font-weight:650}
+#entry-note,#updates{font-size:.87rem;color:#5a644d}
+#labbar:not([hidden]){display:flex;align-items:center;background:#e8efe4;flex-wrap:wrap;gap:4px 14px;font-size:14px;padding:0 max(12px,(100% - 1060px)/2)}
+#signal:before{content:"";width:9px;height:9px;background:#277451;display:inline-block;border-radius:50%;margin-right:7px}
+#signal[data-off]:before{background:#a95c1b}
+#labbar details{margin-left:auto;border:none;padding:0}
+#labbar summary{min-height:44px;line-height:44px;padding:0;cursor:pointer;font-weight:bold}
+#labbar details[open]{flex-basis:100%}
+#labbar details div{padding:0 0 12px}
+#labbar button{font-size:14px;margin:6px 5px 0 0}
+#labbar #leave{background:#fff;color:#244d37}
+#notice{position:sticky;top:0;background:#fff4db;padding:12px;text-align:center;z-index:100}
