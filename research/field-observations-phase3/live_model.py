@@ -1,6 +1,7 @@
 """Private build only. Reuse Phase 1 eligibility and Phase 2/3 seasonal rules."""
 from collections import Counter, defaultdict
 from datetime import date, timedelta
+from functools import lru_cache
 from math import exp
 from statistics import fmean
 import re
@@ -71,9 +72,12 @@ def season_words(text):
     return set(range(start,end+1) if start<=end else [*range(start,13),*range(1,end+1)])
 
 
+@lru_cache(maxsize=4096)
+def phase(d):
+    return date(2000,d.month,d.day).timetuple().tm_yday
+
+
 def circular(a,b):
-    def phase(d):
-        return date(2000,d.month,d.day).timetuple().tm_yday
     gap=abs(phase(a)-phase(b))
     return min(gap,366-gap)
 
@@ -197,7 +201,7 @@ def ranks(day, area, events, external, literature, research):
                          for k in ordered(e)] + [[k,"research"] for k in ordered(f)]}
 
 
-def aggregate(cutoff, events, vouchers, literature, unlisted, detail):
+def aggregate(cutoff, events, vouchers, literature, unlisted, detail, *, daily=False):
     scopes = {"all"}
     counts = defaultdict(lambda:defaultdict(Counter))
     for key,day,region,city in events:
@@ -222,6 +226,16 @@ def aggregate(cutoff, events, vouchers, literature, unlisted, detail):
     # Historical specimen calendar is nationwide, never apportioned to a municipality.
     forecasts = {scope:[ranks(cutoff+timedelta(days=i*7),scope,events,external,literature,research)
                         for i in range(5)] for scope in sorted(scopes)}
+    if daily:
+        start=date(2000,1,1)
+        # Transfer ranked lists and stages only, never raw observations or a model input calendar.
+        profiles={}
+        for scope in sorted(scopes):
+            profiles[scope]={}
+            for n in range(366):
+                day=start+timedelta(days=n)
+                profiles[scope][day.strftime("%m-%d")]=ranks(day,scope,events,external,literature,research)
+        return dict(counts),forecasts,profiles
     return dict(counts),forecasts
 
 

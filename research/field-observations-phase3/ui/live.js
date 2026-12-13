@@ -6,12 +6,27 @@ globalThis.LiveFeed = (() => {
   const offset=t=>Math.floor((t-base)/weekMs);
   const anchor=t=>base+offset(t)*weekMs;
   const coverage=area=>Object.hasOwn(data.forecast,area);
+  const profile=(time,area)=>data.daily?data.daily[area]?.[Forecast.iso(time).slice(5)]:data.forecast[area]?.[offset(time)];
+  function frame(today,relative,archive=""){
+    if(!data.daily || (!archive && relative>=0)) return Forecast.period(today,relative,archive);
+    const cutoff=Forecast.stamp(today);
+    const start=anchor(archive?Forecast.stamp(archive):cutoff)+relative*weekMs;
+    return {start,end:Math.min(start+6*Forecast.DAY,cutoff-Forecast.DAY),mode:"past",cutoff};
+  }
+  function annual(year){
+    if(!data.daily) return data.annual;
+    const points=[];
+    for(let t=Date.UTC(year,0,1);t<Date.UTC(year+1,0,1);t+=weekMs){
+      points.push({date:Forecast.iso(t),...profile(t,"all")});
+    }
+    return points;
+  }
   const rankSource={blog:"ブログ",external:"国内標本",both:"国内標本＋図鑑",literature:"図鑑の時期",research:"未掲載・研究用"};
   function summary(frame,area,ref,focus=null,filter=null,level="all") {
     const w=offset(frame.start), actual=frame.mode==="past";
     const scope=ref && actual ? "national" : area;
     const stats=data.counts[scope]?.["w"+w];
-    const scores=data.forecast[area]?.[w];
+    const scores=profile(frame.start,area);
     let rows=[];
     if (actual && w<0 && stats) {
       rows=Object.entries(stats).sort(([a,x],[b,y])=>y-x||a.localeCompare(b))
@@ -38,11 +53,15 @@ globalThis.LiveFeed = (() => {
   function handoff(params) {
     if(params.get("version")!==data.version) return null;
     const scope=params.get("scope"),date=params.get("date"),t=Date.parse(date);
-    if(!coverage(scope)||!Number.isFinite(t)||offset(t)>4||offset(t)<-3000 || (t>=base && t!==anchor(t))) return null;
-    const frame={start:t,mode:t<base?"past":"candidate"};
+    if(!coverage(scope)||!Number.isFinite(t)||Forecast.iso(t)!==date) return null;
+    const today=Forecast.stamp(Forecast.jst());
+    const past=data.daily?params.get("mode")==="past":t<base;
+    if(data.daily && (past ? (t>=today || t!==anchor(t)) : (t<today || t>today+4*weekMs))) return null;
+    if(!data.daily && (offset(t)>4||offset(t)<-3000 || (t>=base && t!==anchor(t)))) return null;
+    const frame={start:t,mode:past?"past":"candidate"};
     const candidates=[];
     for(const ref of [false,true]){
-      if(ref && t<base) continue; // A museum voucher is not an observation on a blog outing.
+      if(ref && past) continue; // A museum voucher is not an observation on a blog outing.
       for(const [idx,r] of summary(frame,scope,ref).entries.entries()){
         const s=data.species[r.i];
         candidates.push({species:s.id,source:r.source,rank:idx+1,lane:ref?"reference":"normal",name:s.name});
@@ -52,15 +71,15 @@ globalThis.LiveFeed = (() => {
     const level=params.get("level");
     const lane=params.get("lane");
     const visible=(params.get("visible")||"").split(",").filter(Boolean);
-    const profiles=data.forecast[scope]?.[offset(t)];
+    const profiles=profile(t,scope);
     const extra=data.filterVersion ? {
-      filterVersion:data.filterVersion, level:t<base?"past":level, lane, visible
+      filterVersion:data.filterVersion, level:past?"past":level, lane, visible
     } : {};
     if(data.filterVersion && (!["highlight","season","all"].includes(level) || !["normal","reference"].includes(lane) ||
         visible.some(k=>!candidates.some(c=>c.species===k && c.lane===lane &&
-        (t<base || lane==="reference" || includes(profiles?.stages[k],level)))))) return null;
+        (past || lane==="reference" || includes(profiles?.stages[k],level)))))) return null;
     return {...extra,date,scope,area:scope.startsWith("19")?"yamanashi":scope.startsWith("22")?"shizuoka":"other",
-      model:data.model,dataVersion:data.version,generatedAt:data.generatedAt,retrospective:t<base,candidates};
+      model:data.model,dataVersion:data.version,generatedAt:data.generatedAt,retrospective:past,candidates};
   }
   function card(card,kind,item,position) {
     const stat=card.querySelector(".card-stat");
@@ -90,5 +109,5 @@ globalThis.LiveFeed = (() => {
     detail.className="live-guide";
     stat.after(detail);
   }
-  return {summary,calendar,handoff,anchor,coverage,card,includes};
+  return {summary,calendar,handoff,anchor,coverage,card,includes,frame,annual};
 })();

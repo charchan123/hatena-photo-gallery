@@ -29,10 +29,10 @@ def check(root,personal,baseline):
         return bundle
     data=read(root)
     if (data["detail"] or data["source"]!="real" or set(data["counts"])!={"all","national"}
-            or set(data["forecast"])!={"all"} or "outlines" in data):
+            or set(data["forecast"])!={"all"} or set(data.get("daily",{}))!={"all"} or "outlines" in data):
         raise ValueError("Not a portable snapshot")
     if set(data)!={"source","detail","edition","species","forecast","counts","version","asOf",
-                   "generatedAt","model","cache","portalHash","pages","main","annual","filterVersion"}:
+                   "generatedAt","model","cache","portalHash","pages","main","annual","filterVersion","daily"}:
         raise ValueError("Unexpected fields")
     for bins in data["counts"].values():
         for period,counts in bins.items():
@@ -103,9 +103,9 @@ def main():
             ("personal",personal,"個人確認専用。再配布・公開はしないでください。地域別の実集計は入っていません。\n"
              "地図の操作例・旧版の日誌は合成データ専用です。旧版の履歴と下書きは旧版側で取り込んでください。\n"
              "この版の操作確認も架空のメモを使い、バックアップは個人で保管してください。")]:
-            assets["START.txt"]=("キノコ発生ナビ Ver.5.2\nすべて展開し、index.html を Chrome または Edge で開きます。\n"
+            assets["START.txt"]=("キノコ発生ナビ Ver.5.3\nすべて展開し、index.html を Chrome または Edge で開きます。\n"
                                  +start+"\n図鑑など外部リンクのみインターネット接続が必要です。\n").encode("utf-8-sig")
-            archive(out/("kinoko-field-v52-"+edition+".zip"),assets)
+            archive(out/("kinoko-field-v53-"+edition+".zip"),assets)
 
 
 if __name__=="__main__":

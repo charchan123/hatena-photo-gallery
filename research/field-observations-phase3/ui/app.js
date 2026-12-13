@@ -10,8 +10,9 @@ const svg = (tag, attrs) => {
   return node;
 };
 const live = globalThis.LiveFeed;
-const today = live ? NAV_DATA.asOf : jst();
-const baseLabel = live ? "基準日" : "今日";
+let today = live && !NAV_DATA.daily ? NAV_DATA.asOf : jst();
+const baseLabel = live && !NAV_DATA.daily ? "基準日" : "今日";
+const selectedFrame=(offset=state.offset)=>live ? live.frame(today,offset,state.archive) : period(today,offset,state.archive);
 const selectedArea = () => live && isReference() ? "国内資料" : regionName(state.area);
 const year = yearOf(stamp(today));
 const state = {area:"all", focus:null, offset:0, level:"season", annualIndex:null, archive:"", view:"cards", calendarYear:year - 1, calendarPage:0, preview:null, month:null, monthLimit:24, favoriteOnly:false, lane:"normal", photoStatus:""};
@@ -336,7 +337,7 @@ function countChart(host, label, values) {
 }
 function renderTrend() {
   const points=graphSteps.map(offset=>{
-    const frame=period(today,offset,state.archive);
+    const frame=selectedFrame(offset);
     const out=laneSummary(frame,state.area,state.focus,allowed());
     return {offset,frame,value:out.supported?out.primary:null,available:frame.start<=frame.end};
   });
@@ -345,7 +346,8 @@ function renderTrend() {
   const x=i=>left+i*(right-left)/(points.length-1);
   const current=points.findIndex(p=>p.offset===state.offset), base=points.findIndex(p=>p.offset===0);
   const unknown=live && !NAV_DATA.detail?"資料なし・非表示":"資料不足";
-  const label=p=>!p.available?"対象外":p.value===null?unknown:p.value+"種";
+  const label=p=>!p.available?"対象外":p.value===null?
+    (live && NAV_DATA.daily && p.frame.mode==="past" && p.frame.start>=stamp(NAV_DATA.asOf)?"収録期間外":unknown):p.value+"種";
   canvas.append(svg("line",{x1:x(base),x2:x(base),y1:top-16,y2:bottom,class:"today-line"}),
     svg("line",{x1:x(current),x2:x(current),y1:top-16,y2:bottom,class:"week-line"}));
   points.forEach((p,i)=>{
@@ -539,8 +541,8 @@ function diaryTarget(frame) {
   try { sessionStorage.setItem(navKey,JSON.stringify({...state,picked:state.picked,search:get("search").value})); } catch {}
 
   if (live) {
-    const date=state.archive && !state.offset ? state.picked : iso(frame.start);
-    const args=new URLSearchParams({scope:state.area,date,version:NAV_DATA.version,level:state.level,lane:state.lane,
+    const date=!NAV_DATA.daily && state.archive && !state.offset ? state.picked : iso(frame.start);
+    const args=new URLSearchParams({scope:state.area,date,mode:frame.mode,version:NAV_DATA.version,level:state.level,lane:state.lane,
       visible:laneSummary(frame,state.area,state.focus,allowed()).entries.map(r=>NAV_SPECIES[r.i].id).join(",")});
     link.href=frame.start<=frame.end ? "diary.html#"+args : "diary.html";
     return;
@@ -562,7 +564,7 @@ function diaryTarget(frame) {
 restoreNavigation();
 // PERSONAL-END
 function render(reason) {
-  const frame = period(today,state.offset,state.archive);
+  const frame = selectedFrame();
   const result = laneSummary(frame,state.area,state.focus,allowed());
   get("lane-help").textContent = isReference()
     ? frame.mode === "past" ? "選択した地域・時期の外部標本の記録から、同じ地域・時期のブログ観察記録に含まれる種を除いて表示します。"
@@ -572,12 +574,16 @@ function render(reason) {
   // PERSONAL-BEGIN
   if (live) {
     const historical=frame.mode==="past";
+    const clock=get("clock-date");
+    clock.hidden=!NAV_DATA.daily;
+    clock.textContent="今日（日本時間） "+today;
     get("lane-help").textContent=isReference() ?
       (historical ? "全国の標本集計です。選択地域での観察を示しません。" :
       "ブログ候補を除いた国内標本・図鑑の参考順位です。末尾は未掲載の研究用候補です。市町村での実績を示しません。") :
       (historical ? "撮影日と記事の観察日が一致した記録です。" : "過去の観察時期に近い順です。順位は発生確率を示しません。");
     if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と3種未満の週・月のブログ実績は省略しています。";
     else if (!live.coverage(state.area)) get("lane-help").textContent+=" この地域の候補は資料不足です。";
+    if(NAV_DATA.daily && historical && frame.start>=stamp(NAV_DATA.asOf)) get("lane-help").textContent+=" この週は資料の収録期間外です。観察実績は不明です。";
   }
   if (live) {
     get("season-control").hidden=isReference() || frame.mode==="past";
@@ -590,7 +596,7 @@ function render(reason) {
   }
   diaryTarget(frame);
   // PERSONAL-END
-  const mode = {past:"過去実績",now:live?"基準週の観察候補":"現在の観察候補",future:"将来の観察候補"}[frame.mode];
+  const mode = {past:"過去実績",now:"現在の観察候補",future:"将来の観察候補"}[frame.mode];
   get("mode").textContent = isReference()
     ? (frame.mode === "past" ? "外部標本の採集記録" : "外部資料の参考候補") : mode;
   get("period").textContent = periodLabel(frame);
@@ -631,15 +637,18 @@ get("lane").addEventListener("change", event => {
   render();
 });
 function renderSeasonYear() {
-  const samples=NAV_DATA.annual;
+  const samples=live.annual(yearOf(stamp(today)));
   if(!samples?.length) return;
   const section=get("season-year");
   section.hidden=false;
   const menu=get("season-week");
   const index=state.annualIndex ?? Math.max(0,samples.findLastIndex(x=>x.date<=today));
-  if(!menu.options.length) {
+  const seasonYear=samples[0].date.slice(0,4);
+  if(menu.dataset.year!==seasonYear){
+    menu.dataset.year=seasonYear;
+    menu.replaceChildren();
     samples.forEach((x,i)=>addOption(menu,md(stamp(x.date))+" の週",i));
-    const grid=get("season-months");
+    const grid=get("season-months");grid.replaceChildren();
     for(let month=0;month<12;month++){
       const rows=samples.filter(row=>monthOf(stamp(row.date))===month);
       const range=level=>{
@@ -700,7 +709,21 @@ get("show-all").addEventListener("click", () => {
   get("tab-cards").focus();
 });
 get("calendar-year").addEventListener("change", event => { state.calendarYear = Number(event.target.value); renderCalendar(); });
-get("reset").addEventListener("click", () => { state.archive = ""; state.offset = 0; render(); });
+function refreshToday() {
+  if(!live || !NAV_DATA.daily || today===jst()) return;
+  today=jst();state.annualIndex=null;
+  const currentYear=yearOf(stamp(today)), years=get("calendar-year");
+  if(![...years.options].some(option=>Number(option.value)===currentYear))
+    years.prepend(new Option(currentYear+"年",currentYear));
+  picker.max=iso(stamp(today)-DAY);
+  render();
+}
+if(live && NAV_DATA.daily){
+  setInterval(refreshToday,30000);
+  window.addEventListener("pageshow",refreshToday);
+  window.addEventListener("focus",refreshToday);
+}
+get("reset").addEventListener("click", () => { state.archive = ""; state.offset = 0; refreshToday();render(); });
 get("archive").addEventListener("submit", event => {
   event.preventDefault(); state.picked=picker.value; state.archive = live ? iso(live.anchor(stamp(picker.value))) : picker.value; state.offset = 0;
   state.calendarYear = Number(picker.value.slice(0,4)); render();

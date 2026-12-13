@@ -183,12 +183,12 @@ def snapshot(cache,pages,at,detail):
         for field in ("habitat","season","ecology"):
             if re.search(r"\d+月\d+日|\d+年|市|郡|町|村|標高|https?://",item.get(field,"")):
                 item[field]="詳細は図鑑でご確認ください"
-    counts,forecast=aggregate(cutoff,events,vouchers,literature,research,detail)
+    counts,forecast,daily=aggregate(cutoff,events,vouchers,literature,research,detail,daily=True)
     # Aggregated specimen periods only, within the archive control range.
     counts["national"]={k:v for k,v in counts["national"].items() if len(v)>=3}
     data=dict(annual=annual_profile(cutoff.year,events),filterVersion=SEASON_RULE,edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
               asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
-              species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast)
+              species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast,daily=daily)
     data["version"]=sha256(encode(data).encode()).hexdigest()
     if detail:
         data["outlines"]=OUTLINES
@@ -256,13 +256,13 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
 
 def adapt(html,data):
     scope="市域集計あり・端末内限定" if data["detail"] else "持ち出し用・地域内訳なし"
-    html=html.replace("Ver.4.3","Ver.5.2").replace("その他の広域","全地域・その他")
+    html=html.replace("Ver.4.3","Ver.5.3").replace("その他の広域","全地域・その他")
     html=html.replace("</style>", "#candidate-entries{max-height:65vh;overflow:auto;padding:0 5px} .entries li{overflow-wrap:anywhere}</style>")
     html=html.replace('<p id="favorite-status"', '<label class="photo-note">写真の★を照合する場合のみ、この版の portal-data.json を選択（端末内のみ）<input id="local-portal" type="file" accept=".json"></label><p id="favorite-status"')
     html=html.replace('<script defer src="app.js">','<script defer src="live.js"></script><script defer src="app.js">')
     html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="live.js"></script><script src="diary.js">')
     html=re.sub(r'<p class="preview-notice">.*?</p>',
-        f'<p class="preview-notice"><strong>Ver.5.2 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
+        f'<p class="preview-notice"><strong>Ver.5.3 個人確認用 · 実資料</strong>｜{scope}　資料の基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
     html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
         '<p>ブログは同じ種・同日を1件とします。標本は3種以上ある週・月だけを表示します。探索の偏りがあるため、未記録でも発生していないとは限りません。'
         '過去は基準日に揃えた7日区切り。注目は28日以内かつ42日以内に2観察日以上。季節は56日以内。別の年の同じ時期も含めます。'
@@ -270,7 +270,7 @@ def adapt(html,data):
         '出典・利用条件は同梱の SOURCES.md を参照してください。未撮影は採用可能な撮影記録がない状態です。'
         '発生確率や食用の判断には使えません。</p>',html)
     html=html.replace("合成記録の地域・週","選択した地域・週").replace("実データで利用を検討する場合も、","")
-    html=html.replace("今日に戻る","基準週に戻る").replace("週の開始日","週に含まれる日")
+    html=html.replace("週の開始日","週に含まれる日")
     html=html.replace('<a class="pill" href="publication.html">公開範囲の設定（試作）</a>',
                       '<a class="pill" href="legacy/diary.html">旧版の合成履歴</a>')
     html=re.sub(r'<p class="demo">.*?</p>',
