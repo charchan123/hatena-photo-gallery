@@ -7,7 +7,7 @@ import unittest
 
 from build_live import private, ROOT, encode
 from build_preview import generate, HERE
-from live_model import aggregate, inventory, ranks, season_words, week
+from live_model import aggregate, inventory, ranks, season_words, week, seasonal_stage, annual_profile
 
 
 def photo(i, title="2025年10月9日静岡県浜松市", **values):
@@ -61,6 +61,17 @@ class Live(unittest.TestCase):
         public_bins,portable=aggregate(self.day,rows,vouchers,{},set(),False)
         self.assertEqual(set(portable),{"all"})
         self.assertFalse(public_bins["all"])
+
+    def test_season_levels_keep_sparse_records_and_year_wrap(self):
+        self.assertEqual(seasonal_stage([1]),"season")
+        self.assertEqual(seasonal_stage([28,42]),"highlight")
+        self.assertEqual(seasonal_stage([56]),"season")
+        self.assertEqual(seasonal_stage([57]),"all")
+        rows=[("winter",date(2024,12,28),"unknown",None)]
+        profile=annual_profile(2026,rows)
+        self.assertEqual(len(profile),53)
+        self.assertEqual(profile[0]["stages"]["winter"],"season")
+        self.assertEqual(profile[26]["stages"]["winter"],"all")
 
     def test_public_invariant(self):
         with tempfile.TemporaryDirectory() as out:

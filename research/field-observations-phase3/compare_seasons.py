@@ -37,6 +37,7 @@ def compare(phase, portal):
 def evaluate(train,test,master,covered,vouchers):
     counts=defaultdict(Counter)
     sizes=defaultdict(list)
+    by_area=defaultdict(Counter)
     for current in test:
         local=[e for e in train if current.point and current.point==e.point and covered(e)]
         main=covered(current) and len({e.species for e in local})>=10
@@ -55,6 +56,9 @@ def evaluate(train,test,master,covered,vouchers):
                 scores[e.species]+=weight*together(current.day,e.day)
                 distances[e.species].append(circular(current.day,e.day))
         order=sorted(scores,key=lambda k:(-scores[k],k))
+        region="同じ市の学習あり" if local else "同じ市の学習なし"
+        by_area[region].update(samples=1,with_model_candidates=bool(order),
+            all_covered=int(current.species in order),season_covered=int(current.species in distances and seasonal_stage(distances[current.species])!="all"))
         top=max(scores.values(),default=0)
         def literature(key):
             body=master[key].get("season") or {}
@@ -86,7 +90,7 @@ def evaluate(train,test,master,covered,vouchers):
                            sparse_removed=int(len(distances.get(key,()))==1 and key not in ids))
                 sizes[cohort,name].append(len(ids))
     return {cohort:{name:dict(row, median=median(sizes[cohort,name]))
-                    for (c,name),row in counts.items() if c==cohort} for cohort in ("all83","main38","other45")}
+                    for (c,name),row in counts.items() if c==cohort} for cohort in ("all83","main38","other45")},dict(by_area)
 
 
 if __name__=="__main__":
@@ -111,8 +115,8 @@ if __name__=="__main__":
         vouchers={key:sorted({(date.fromisoformat(r["stamp"]),r["province"]) for r in records
                              if r["agency"] in DATASETS and len(r["stamp"])==10 and r["stamp"]<"2026"})
                   for key,records in rows.items()}
-        result=evaluate(train,test,master,covered,{k:v for k,v in vouchers.items() if v})
+        result,areas=evaluate(train,test,master,covered,{k:v for k,v in vouchers.items() if v})
         for cohort,expected in (("all83",83),("main38",38),("other45",45)):
             if result[cohort]["all"]["observations"]!=expected:
                 raise SystemExit("Cohort mismatch")
-        print(json.dumps({"cohortCoverage":"verified archive" if args.weather_cache else "archive extent proxy", "results":result},indent=2))
+        print(json.dumps({"cohortCoverage":"verified archive" if args.weather_cache else "archive extent proxy", "areas":areas,"results":result},indent=2))

@@ -1,0 +1,283 @@
+{
+  "cohortCoverage": "archive extent proxy",
+  "areas": {
+    "\u540c\u3058\u5e02\u306e\u5b66\u7fd2\u3042\u308a": {
+      "samples": 46,
+      "with_model_candidates": 46,
+      "all_covered": 26,
+      "season_covered": 17
+    },
+    "\u540c\u3058\u5e02\u306e\u5b66\u7fd2\u306a\u3057": {
+      "samples": 37,
+      "with_model_candidates": 21,
+      "all_covered": 12,
+      "season_covered": 9
+    }
+  },
+  "results": {
+    "all83": {
+      "external_full": {
+        "observations": 83,
+        "covered": 35,
+        "top5": 5,
+        "top10": 7,
+        "median": 63
+      },
+      "external_within_56": {
+        "observations": 83,
+        "covered": 35,
+        "top5": 5,
+        "top10": 7,
+        "median": 62
+      },
+      "all": {
+        "observations": 83,
+        "covered": 38,
+        "top5": 15,
+        "top10": 25,
+        "removed": 0,
+        "sparse_removed": 0,
+        "median": 19
+      },
+      "within_42": {
+        "observations": 83,
+        "covered": 23,
+        "top5": 12,
+        "top10": 20,
+        "removed": 15,
+        "sparse_removed": 10,
+        "median": 11
+      },
+      "multiple_records": {
+        "observations": 83,
+        "covered": 17,
+        "top5": 12,
+        "top10": 17,
+        "removed": 21,
+        "sparse_removed": 21,
+        "median": 9
+      },
+      "absolute_025": {
+        "observations": 83,
+        "covered": 17,
+        "top5": 12,
+        "top10": 17,
+        "removed": 21,
+        "sparse_removed": 16,
+        "median": 8
+      },
+      "relative_025": {
+        "observations": 83,
+        "covered": 23,
+        "top5": 15,
+        "top10": 21,
+        "removed": 15,
+        "sparse_removed": 13,
+        "median": 7
+      },
+      "within_42_or_guide": {
+        "observations": 83,
+        "covered": 36,
+        "top5": 16,
+        "top10": 25,
+        "removed": 2,
+        "sparse_removed": 1,
+        "median": 17
+      },
+      "season": {
+        "observations": 83,
+        "covered": 26,
+        "top5": 14,
+        "top10": 23,
+        "removed": 12,
+        "sparse_removed": 9,
+        "median": 11
+      },
+      "highlight": {
+        "observations": 83,
+        "covered": 10,
+        "top5": 10,
+        "top10": 10,
+        "removed": 28,
+        "sparse_removed": 21,
+        "median": 3
+      }
+    },
+    "main38": {
+      "external_full": {
+        "observations": 38,
+        "covered": 13,
+        "top5": 1,
+        "top10": 2,
+        "median": 63.0
+      },
+      "external_within_56": {
+        "observations": 38,
+        "covered": 13,
+        "top5": 1,
+        "top10": 2,
+        "median": 62.0
+      },
+      "all": {
+        "observations": 38,
+        "covered": 22,
+        "top5": 8,
+        "top10": 13,
+        "removed": 0,
+        "sparse_removed": 0,
+        "median": 19.0
+      },
+      "within_42": {
+        "observations": 38,
+        "covered": 13,
+        "top5": 7,
+        "top10": 12,
+        "removed": 9,
+        "sparse_removed": 7,
+        "median": 11.0
+      },
+      "multiple_records": {
+        "observations": 38,
+        "covered": 9,
+        "top5": 5,
+        "top10": 9,
+        "removed": 13,
+        "sparse_removed": 13,
+        "median": 9.0
+      },
+      "absolute_025": {
+        "observations": 38,
+        "covered": 11,
+        "top5": 7,
+        "top10": 11,
+        "removed": 11,
+        "sparse_removed": 9,
+        "median": 8.5
+      },
+      "relative_025": {
+        "observations": 38,
+        "covered": 12,
+        "top5": 8,
+        "top10": 12,
+        "removed": 10,
+        "sparse_removed": 8,
+        "median": 7.0
+      },
+      "within_42_or_guide": {
+        "observations": 38,
+        "covered": 20,
+        "top5": 7,
+        "top10": 12,
+        "removed": 2,
+        "sparse_removed": 1,
+        "median": 18.0
+      },
+      "season": {
+        "observations": 38,
+        "covered": 13,
+        "top5": 7,
+        "top10": 12,
+        "removed": 9,
+        "sparse_removed": 7,
+        "median": 11.0
+      },
+      "highlight": {
+        "observations": 38,
+        "covered": 5,
+        "top5": 5,
+        "top10": 5,
+        "removed": 17,
+        "sparse_removed": 13,
+        "median": 3.0
+      }
+    },
+    "other45": {
+      "external_full": {
+        "observations": 45,
+        "covered": 22,
+        "top5": 4,
+        "top10": 5,
+        "median": 65
+      },
+      "external_within_56": {
+        "observations": 45,
+        "covered": 22,
+        "top5": 4,
+        "top10": 5,
+        "median": 64
+      },
+      "all": {
+        "observations": 45,
+        "covered": 16,
+        "top5": 7,
+        "top10": 12,
+        "removed": 0,
+        "sparse_removed": 0,
+        "median": 18
+      },
+      "within_42": {
+        "observations": 45,
+        "covered": 10,
+        "top5": 5,
+        "top10": 8,
+        "removed": 6,
+        "sparse_removed": 3,
+        "median": 11
+      },
+      "multiple_records": {
+        "observations": 45,
+        "covered": 8,
+        "top5": 7,
+        "top10": 8,
+        "removed": 8,
+        "sparse_removed": 8,
+        "median": 9
+      },
+      "absolute_025": {
+        "observations": 45,
+        "covered": 6,
+        "top5": 5,
+        "top10": 6,
+        "removed": 10,
+        "sparse_removed": 7,
+        "median": 5
+      },
+      "relative_025": {
+        "observations": 45,
+        "covered": 11,
+        "top5": 7,
+        "top10": 9,
+        "removed": 5,
+        "sparse_removed": 5,
+        "median": 6
+      },
+      "within_42_or_guide": {
+        "observations": 45,
+        "covered": 16,
+        "top5": 9,
+        "top10": 13,
+        "removed": 0,
+        "sparse_removed": 0,
+        "median": 15
+      },
+      "season": {
+        "observations": 45,
+        "covered": 13,
+        "top5": 7,
+        "top10": 11,
+        "removed": 3,
+        "sparse_removed": 2,
+        "median": 11
+      },
+      "highlight": {
+        "observations": 45,
+        "covered": 5,
+        "top5": 5,
+        "top10": 5,
+        "removed": 11,
+        "sparse_removed": 8,
+        "median": 3
+      }
+    }
+  }
+}

@@ -55,7 +55,7 @@ def review(path, cutoff):
                            for d in r["possible_days"] if (r["species"],date.fromisoformat(d)) not in events})
             for kind in ("batch_identity_review","individual_review")}
     return dict(previous=len(old),photos=dict(counts),groups=dict(Counter(r["kind"] for r in ranked)),
-                possible_species_day_upper_bounds=unique),ranked
+                possible_species_day_upper_bounds={kind:min(n,sum(r["upper_bound"] for r in ranked if r["kind"]==kind)) for kind,n in unique.items()}),ranked
 
 
 if __name__=="__main__":
