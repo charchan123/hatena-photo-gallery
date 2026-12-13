@@ -16,3 +16,17 @@
 #labbar button{font-size:14px;margin:6px 5px 0 0}
 #labbar #leave{background:#fff;color:#244d37}
 #notice{position:sticky;top:0;background:#fff4db;padding:12px;text-align:center;z-index:100}
+.desk{background:#f4f6f1;margin:0}
+#office{max-width:864px;margin:0 auto;padding:24px 14px}
+#office h1{margin:20px 0 0;font-size:clamp(1.45rem,5vw,2rem)}
+#office h2{margin:0;font-size:1.18rem}
+#office section{background:white;border-radius:17px;padding:clamp(14px,3vw,24px);border:1px solid #d3dfd3;margin:14px 0}
+#office .heading,#tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+#office strong{background:#e7f3df;border-radius:16px;padding:4px 14px;font-size:14px}
+#office .compare{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#office .compare div{padding:12px;border-radius:10px;background:#f1f5ef;font-size:13px}
+#office b{display:block;font-size:19px}
+#office a{color:#26513d}#office button{flex:1 1 158px}
+#office button:disabled{color:#646f69;background:#f6f6f3;border-color:#c9d4c9}
+#office p{font-size:14px;color:#506459;margin:12px 0;overflow-wrap:anywhere}
+@media(max-width:680px){#office .compare{grid-template-columns:repeat(2,1fr)}}

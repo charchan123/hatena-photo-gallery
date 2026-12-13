@@ -176,6 +176,9 @@
     el("owner").textContent=({family:"家族 A",guest:"家族 B",manager:"管理者"})[current.user]+
       "　端末利用期限 "+new Date(current.expires).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})+" JST";
     el("revision").textContent="合成資料 "+current.revision;
+    el("manage").hidden=current.user!=="manager";
+    el("manage").onclick=()=>{if(navigator.onLine&&reachable)location.assign("/api/manage/office.html");
+      else write("管理画面は接続中のみ開けます。");};
     el("access").hidden=true;
     el("labbar").hidden=false;
     document.body.append(el("content").content);

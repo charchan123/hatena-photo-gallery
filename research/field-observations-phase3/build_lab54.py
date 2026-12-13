@@ -10,6 +10,7 @@ import sys
 import zlib
 
 from build_preview import HERE, UI, OUTLINES, generate
+from lab54.release import prepare
 from live_model import PREF, SEASON_RULE, aggregate
 
 LAB = HERE / 'lab54'
@@ -30,7 +31,7 @@ def synthetic(revision):
     species['demo-new']['hasVouchers'] = True
     counts,forecast,daily = aggregate(date(2026,12,13),events,vouchers,
         {'demo-literature':[1,6,12]},set(),True,daily=True)
-    return dict(edition='personal',source='lab54',model='B-DE-F/5.0',filterVersion=SEASON_RULE,
+    return dict(pages=f'fixture-{revision}',edition='personal',source='lab54',model='B-DE-F/5.0',filterVersion=SEASON_RULE,
                 generatedAt='2026-12-13T00:00:00+09:00',sourceDate='2026-12-12',asOf='2026-12-13',
                 detail=True,species=list(species.values()),outlines=OUTLINES,
                 counts=counts,forecast=forecast,daily=daily,revision=revision)
@@ -93,9 +94,14 @@ def build(root):
             for p in sorted(shell.rglob('*')) if p.is_file()}
     sw=(LAB/'worker.js').read_text(encoding='utf8').replace('/*FILES*/',json.dumps(assets))
     (shell/'sw.js').write_text(sw.replace('BUILD_ID',sha256(sw.encode()).hexdigest()[:16]),encoding='utf8')
+    data=[synthetic(1),synthetic(2)]
+    summary=prepare(dict(result="success",published="fixture-2"),*data,"fixture-2")
+    summary["digests"]=[]
     for rev in (1,2):
-        (root/f'synthetic{rev}.json').write_text(json.dumps(synthetic(rev),ensure_ascii=False,separators=(',',':')),encoding='utf8')
-    for name in ['serve.py','start.bat']:
+        (root/f'synthetic{rev}.json').write_text(json.dumps(data[rev-1],ensure_ascii=False,separators=(',',':')),encoding='utf8')
+        summary['digests'].append(sha256((root/f'synthetic{rev}.json').read_bytes()).hexdigest())
+    (root/'report.json').write_text(json.dumps(summary),encoding='utf8')
+    for name in ['serve.py','start.bat','release.py','office.html','office.js']:
         shutil.copy(LAB/name,root)
 
 

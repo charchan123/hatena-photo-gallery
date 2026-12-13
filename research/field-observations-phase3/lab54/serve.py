@@ -1,5 +1,6 @@
 """Local demonstration only. No arbitrary files, remote services or user uploads."""
 from hashlib import sha256
+from release import Staging
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -20,7 +21,7 @@ class Lab(ThreadingHTTPServer):
         self.root=root
         self.codes={u:secrets.token_hex(5) for u in USERS}
         self.sessions={}
-        self.revision=1
+        self.stage=Staging(json.loads((root/"report.json").read_bytes()))
         shell=root/'personal'
         worker=(shell/'sw.js').read_text(encoding='utf8')
         allow=json.loads(worker.split("const files=",1)[1].split(";")[0])
@@ -32,7 +33,10 @@ class Lab(ThreadingHTTPServer):
             self.files[name]=path.read_bytes()
         self.packs={}
         for rev in [1,2]:
-            data=json.loads((root/f'synthetic{rev}.json').read_bytes())
+            raw=(root/f'synthetic{rev}.json').read_bytes()
+            if sha256(raw).hexdigest()!=self.stage.summary["digests"][rev-1]:
+                raise ValueError("Incomplete data")
+            data=json.loads(raw)
             if data.get('source')!='lab54' or data.get('revision')!=rev:
                 raise ValueError('Synthetic fixtures only')
             for user in USERS:
@@ -103,9 +107,10 @@ class Handler(BaseHTTPRequestHandler):
         who,expires=server.sessions.get(key,(None,0))
         if not who or expires<=time.time():
             return self.reply(401)
-        digest,pack=server.packs[who,server.revision]
+        rev=server.stage.revision
+        digest,pack=server.packs[who,rev]
         if not post and path=='/api/state':
-            return self.reply(200,dict(user=who,expires=expires*1000,version=digest,revision=server.revision))
+            return self.reply(200,dict(user=who,expires=expires*1000,version=digest,revision=rev))
         if not post and path=='/api/data/'+who:
             return self.reply(200,pack)
         if path.startswith('/api/manage') and who=='manager':
@@ -113,6 +118,16 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(403)
 
     def management(self,path,post):
+        if not post and path in ("/api/manage/office.html","/api/manage/office.js"):
+            name=path.split("/")[-1]
+            return self.reply(200,(self.server.root/name).read_bytes(),
+                              "text/html" if name.endswith(".html") else "application/javascript")
+        step=path.removeprefix("/api/manage/")
+        if (post and step in ("prepare","simulate","rollback")) or (not post and step=="view"):
+            try:
+                return self.reply(200,self.server.stage.preview(step))
+            except ValueError:
+                return self.reply(409)
         self.reply(403)
 
 

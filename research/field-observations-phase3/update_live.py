@@ -97,8 +97,8 @@ def update(previous,output,report,cache,at,pages):
     report.write_text(encode(delta)+"\n",encoding="utf8")
     if any(delta["needs_review"].values()):
         raise ValueError("Species identity or ID changed. Keep the old build and review the local report.")
-    if len(new_obs[0])<.8*len(old_obs[0]):
-        raise ValueError("Unexpected upstream inventory reduction. Review before rebuilding.")
+    from lab54.release import require_safe
+    require_safe(delta,[(len(old_obs[i]),len(new_obs[i])) for i in range(3)])
     build(output,cache,photo_dir,pages,at,old["detail"])
 
 
