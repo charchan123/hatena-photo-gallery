@@ -326,7 +326,7 @@ function countChart(host, label, values) {
   const step=[1,2,5,10].find(n=>n*unit>=max/4)*unit;
   const ceiling=Math.max(step*2,Math.ceil(max/step)*step);
   const y=n=>bottom-n*(bottom-top)/ceiling;
-  const canvas=svg("svg",{viewBox:`0 0 ${width} 197`,role:"img","aria-label":label});
+  const canvas=svg("svg",{viewBox:`0 0 ${width} 220`,role:"img","aria-label":label});
   chartText(canvas,"種数（種）",4,15,{"class":"axis-title"});
   for(let n=0;n<=ceiling;n+=step){
     canvas.append(svg("line",{x1:left,x2:right,y1:y(n),y2:y(n),class:"grid-line"}));
@@ -358,13 +358,13 @@ function renderTrend() {
   points.forEach((p,i)=>{
     const day=new Date(p.frame.start);
     const attrs={"text-anchor":"middle",class:i===current?"point-selected":i===base?"point-base":""};
-    chartText(canvas,(day.getUTCMonth()+1)+"/"+day.getUTCDate(),x(i),188,attrs);
+    chartText(canvas,(day.getUTCMonth()+1)+"/"+day.getUTCDate(),x(i),host.clientWidth<360 && i%2 ? 207 : 191,attrs);
     if(!p.available || p.value===null) {
       chartText(canvas,p.available?"—":"×",x(i),bottom-7,{...attrs,class:"point-missing"});
       return;
     }
     canvas.append(svg("circle",{cx:x(i),cy:y(p.value),r:i===current?5:3,class:"dot "+(p.frame.mode==="past"?"past":"candidate")}));
-    chartText(canvas,p.value,x(i),y(p.value)-9,{...attrs,class:(attrs.class+" point-value").trim(),"data-offset":p.offset});
+    chartText(canvas,p.value,x(i),y(p.value)-11,{...attrs,class:(attrs.class+" point-value").trim(),"data-offset":p.offset});
   });
   const selected=points[current];
   trendSlider.value=state.offset;
