@@ -122,7 +122,9 @@ def snapshot(cache,pages,at,detail):
     if sha256(fixed).hexdigest()!=PORTAL_SHA:
         raise ValueError("Unexpected fixed source")
     old,prior=catalogs(json.loads(fixed))
-    if datetime.fromisoformat(git("log","-1","--format=%cI",pages).decode().strip())>at:
+    deployed=datetime.fromisoformat(git("log","-1","--format=%cI",pages).decode().strip())
+    source_date=deployed.astimezone(timezone(timedelta(hours=9))).date()
+    if deployed>at:
         raise ValueError("Build date predates the deployment")
     source=git("show",pages+":portal-data.json")
     doc=json.loads(source)
@@ -187,7 +189,7 @@ def snapshot(cache,pages,at,detail):
     # Aggregated specimen periods only, within the archive control range.
     counts["national"]={k:v for k,v in counts["national"].items() if len(v)>=3}
     data=dict(annual=annual_profile(cutoff.year,events),filterVersion=SEASON_RULE,edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
-              asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
+              asOf=str(cutoff),sourceDate=str(source_date),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
               species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast,daily=daily)
     data["version"]=sha256(encode(data).encode()).hexdigest()
     if detail:
@@ -227,7 +229,7 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
             html=(site/name).read_text(encoding="utf-8")
             (site/name).write_text(adapt(html,data),encoding="utf-8")
         photos={}
-        if photo_dir:
+        if photo_dir and pages==PAGES:
             for k,digest in PHOTO.items():
                 image=private(photo_dir)/(k+".jpg")
                 if not image.is_file():
@@ -260,9 +262,9 @@ def adapt(html,data):
     html=html.replace("</style>", "#candidate-entries{max-height:65vh;overflow:auto;padding:0 5px} .entries li{overflow-wrap:anywhere}</style>")
     html=html.replace('<p id="favorite-status"', '<label class="photo-note">写真の★を照合する場合のみ、この版の portal-data.json を選択（端末内のみ）<input id="local-portal" type="file" accept=".json"></label><p id="favorite-status"')
     html=html.replace('<script defer src="app.js">','<script defer src="live.js"></script><script defer src="app.js">')
-    html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="live.js"></script><script src="diary.js">')
+    html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="model.js"></script><script src="live.js"></script><script src="diary.js">')
     html=re.sub(r'<p class="preview-notice">.*?</p>',
-        f'<p class="preview-notice"><strong>Ver.5.3 個人確認用 · 実資料</strong>｜{scope}　資料の基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
+        f'<p class="preview-notice"><strong>Ver.5.3 個人確認用 · 実資料</strong>｜{scope}　資料の基準日 {data["sourceDate"]}・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
     html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
         '<p>ブログは同じ種・同日を1件とします。標本は3種以上ある週・月だけを表示します。探索の偏りがあるため、未記録でも発生していないとは限りません。'
         '過去は基準日に揃えた7日区切り。注目は28日以内かつ42日以内に2観察日以上。季節は56日以内。別の年の同じ時期も含めます。'

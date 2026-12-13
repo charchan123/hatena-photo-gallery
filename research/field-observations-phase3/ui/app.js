@@ -347,7 +347,7 @@ function renderTrend() {
   const current=points.findIndex(p=>p.offset===state.offset), base=points.findIndex(p=>p.offset===0);
   const unknown=live && !NAV_DATA.detail?"資料なし・非表示":"資料不足";
   const label=p=>!p.available?"対象外":p.value===null?
-    (live && NAV_DATA.daily && p.frame.mode==="past" && p.frame.start>=stamp(NAV_DATA.asOf)?"収録期間外":unknown):p.value+"種";
+    (live && NAV_DATA.daily && p.frame.mode==="past" && p.frame.start>stamp(NAV_DATA.sourceDate || NAV_DATA.asOf)?"収録期間外":unknown):p.value+"種";
   canvas.append(svg("line",{x1:x(base),x2:x(base),y1:top-16,y2:bottom,class:"today-line"}),
     svg("line",{x1:x(current),x2:x(current),y1:top-16,y2:bottom,class:"week-line"}));
   points.forEach((p,i)=>{
@@ -514,6 +514,7 @@ function restoreNavigation() {
     for (const key of ["area","focus","offset","level","annualIndex","archive","view","calendarYear","calendarPage","preview","month","monthLimit","favoriteOnly","lane","photoStatus"]) {
       if (Object.hasOwn(saved,key)) state[key] = saved[key];
     }
+    if(live && NAV_DATA.daily && saved.clock!==today){state.archive="";state.offset=0;state.annualIndex=null;}
     get("lane").value=state.lane;
     get("photo-status").value=state.photoStatus;
     get("favorite-only").checked=state.favoriteOnly;
@@ -538,7 +539,7 @@ if(live) get("local-portal").addEventListener("change",async event=>{
 function diaryTarget(frame) {
   const link=get("diary-link");
   if (!link) return;
-  try { sessionStorage.setItem(navKey,JSON.stringify({...state,picked:state.picked,search:get("search").value})); } catch {}
+  try { sessionStorage.setItem(navKey,JSON.stringify({...state,clock:today,picked:state.picked,search:get("search").value})); } catch {}
 
   if (live) {
     const date=!NAV_DATA.daily && state.archive && !state.offset ? state.picked : iso(frame.start);
@@ -583,7 +584,7 @@ function render(reason) {
       (historical ? "撮影日と記事の観察日が一致した記録です。" : "過去の観察時期に近い順です。順位は発生確率を示しません。");
     if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と3種未満の週・月のブログ実績は省略しています。";
     else if (!live.coverage(state.area)) get("lane-help").textContent+=" この地域の候補は資料不足です。";
-    if(NAV_DATA.daily && historical && frame.start>=stamp(NAV_DATA.asOf)) get("lane-help").textContent+=" この週は資料の収録期間外です。観察実績は不明です。";
+    if(NAV_DATA.daily && historical && frame.start>stamp(NAV_DATA.sourceDate || NAV_DATA.asOf)) get("lane-help").textContent+=" この週は資料の収録期間外です。観察実績は不明です。";
   }
   if (live) {
     get("season-control").hidden=isReference() || frame.mode==="past";

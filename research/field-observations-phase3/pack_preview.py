@@ -32,7 +32,7 @@ def check(root,personal,baseline):
             or set(data["forecast"])!={"all"} or set(data.get("daily",{}))!={"all"} or "outlines" in data):
         raise ValueError("Not a portable snapshot")
     if set(data)!={"source","detail","edition","species","forecast","counts","version","asOf",
-                   "generatedAt","model","cache","portalHash","pages","main","annual","filterVersion","daily"}:
+                   "generatedAt","model","cache","portalHash","pages","main","annual","filterVersion","daily","sourceDate"}:
         raise ValueError("Unexpected fields")
     for bins in data["counts"].values():
         for period,counts in bins.items():

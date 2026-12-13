@@ -34,7 +34,7 @@ def compare(phase, portal):
     return train,test,master,archive_range
 
 
-def evaluate(train,test,master,covered,vouchers):
+def evaluate(train,test,master,covered,vouchers,guide_months=None):
     counts=defaultdict(Counter)
     sizes=defaultdict(list)
     by_area=defaultdict(Counter)
@@ -61,6 +61,8 @@ def evaluate(train,test,master,covered,vouchers):
             all_covered=int(current.species in order),season_covered=int(current.species in distances and seasonal_stage(distances[current.species])!="all"))
         top=max(scores.values(),default=0)
         def literature(key):
+            if guide_months is not None:
+                return current.day.month in guide_months.get(key,set())
             body=master[key].get("season") or {}
             return isinstance(body,dict) and bool(body.get("source_ids")) and current.day.month in season_words(body.get("summary") or "")
         methods={
@@ -96,6 +98,7 @@ def evaluate(train,test,master,covered,vouchers):
 if __name__=="__main__":
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("--cache",type=Path,required=True)
+    cli.add_argument("--published-guide",action="store_true",help="Separate retrospective comparison with current deployed guide")
     cli.add_argument("--weather-cache",type=Path, help="Optional existing Phase 1 archive, no fetching")
     args=cli.parse_args()
     raw=git("show",FIXED+":portal-data.json")
@@ -115,8 +118,30 @@ if __name__=="__main__":
         vouchers={key:sorted({(date.fromisoformat(r["stamp"]),r["province"]) for r in records
                              if r["agency"] in DATASETS and len(r["stamp"])==10 and r["stamp"]<"2026"})
                   for key,records in rows.items()}
-        result,areas=evaluate(train,test,master,covered,{k:v for k,v in vouchers.items() if v})
+        months=None
+        research={}
+        if args.published_guide:
+            from build_live import published,identity
+            from live_model import HOLD
+            pages=git("rev-parse","origin/gh-pages").decode().strip()
+            latest,approved=catalogs(json.loads(git("show",pages+":portal-data.json")))
+            months={}
+            for k,name in sorted(approved.items()):
+                if k not in master or k in HOLD or identity(master[k])!=identity(latest[k]):
+                    continue
+                fields=published(pages,name)
+                if fields["sources"] and fields["scientific"]==identity(latest[k])[1]:
+                    window=season_words(fields["season"])
+                    if window:
+                        months[k]=window
+            earliest=git("log","--reverse","--first-parent","--format=%cI",pages).decode().splitlines()[0][:10]
+            research={"published":pages,"scope":"Latest guide used retrospectively (no historical applicability assumed)",
+                      "eligibleGuideSpecies":len(months),"earliestAvailableFirstParentDate":earliest,
+                      "evalDaysWithoutPriorArchivalDeployment":sum(not git("rev-list","-1","--first-parent",
+                           "--before="+day.isoformat()+"T00:00:00+09:00",pages).strip() for day in sorted({e.day for e in test})),
+                      "distinctEvalDays":len({e.day for e in test})}
+        result,areas=evaluate(train,test,master,covered,{k:v for k,v in vouchers.items() if v},months)
         for cohort,expected in (("all83",83),("main38",38),("other45",45)):
             if result[cohort]["all"]["observations"]!=expected:
                 raise SystemExit("Cohort mismatch")
-        print(json.dumps({"cohortCoverage":"verified archive" if args.weather_cache else "archive extent proxy", "areas":areas,"results":result},indent=2))
+        print(json.dumps({"cohortCoverage":"verified archive" if args.weather_cache else "archive extent proxy", "areas":areas,"results":result,**({"guideResearch":research} if research else {})},indent=2))
