@@ -14,7 +14,7 @@ import tempfile
 from analyze import load_observations
 from collect import HERE, ROOT, DATASETS, PORTAL_SHA, UNLISTED
 from build_preview import generate, OUTLINES
-from live_model import inventory, aggregate, season_words, HOLD, civil
+from live_model import inventory, aggregate, season_words, HOLD, civil, annual_profile, SEASON_RULE
 
 PAGES = "c3ab91e28de627120eddaeaec46116559ed16b28"
 FIXED = "2cf2d8889a8f160bd62a022e2556938be1379ac2"
@@ -152,7 +152,7 @@ def snapshot(cache,pages,at,detail):
     counts,forecast=aggregate(cutoff,events,vouchers,literature,research,detail)
     # Aggregated specimen periods only, within the archive control range.
     counts["national"]={k:v for k,v in counts["national"].items() if len(v)>=3}
-    data=dict(edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
+    data=dict(annual=annual_profile(cutoff.year,events),filterVersion=SEASON_RULE,edition="personal",source="real",model="B-DE-F/5.0",generatedAt=at.isoformat(),
               asOf=str(cutoff),pages=pages,main=main[1],portalHash=sha256(source).hexdigest(),cache=CACHE,detail=detail,
               species=sorted(catalog.values(),key=lambda r:r["name"]),counts=counts,forecast=forecast)
     data["version"]=sha256(encode(data).encode()).hexdigest()
@@ -219,16 +219,16 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
 
 def adapt(html,data):
     scope="市域集計あり・端末内限定" if data["detail"] else "持ち出し用・地域内訳なし"
-    html=html.replace("Ver.4.3","Ver.5.0").replace("その他の広域","全地域・その他")
+    html=html.replace("Ver.4.3","Ver.5.1").replace("その他の広域","全地域・その他")
     html=html.replace("</style>", "#candidate-entries{max-height:65vh;overflow:auto;padding:0 5px} .entries li{overflow-wrap:anywhere}</style>")
     html=html.replace('<p id="favorite-status"', '<label class="photo-note">写真の★を照合する場合のみ、この版の portal-data.json を選択（端末内のみ）<input id="local-portal" type="file" accept=".json"></label><p id="favorite-status"')
     html=html.replace('<script defer src="app.js">','<script defer src="live.js"></script><script defer src="app.js">')
     html=html.replace('<script src="diary.js">','<script src="boundaries.js"></script><script src="live.js"></script><script src="diary.js">')
     html=re.sub(r'<p class="preview-notice">.*?</p>',
-        f'<p class="preview-notice"><strong>Ver.5.0 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
+        f'<p class="preview-notice"><strong>Ver.5.1 個人確認用 · 実資料</strong>｜{scope}　基準日 {data["asOf"]}（前日まで）・生成 {data["generatedAt"][:16].replace("T"," ")} JST</p>',html)
     html=re.sub(r'<p>記録・候補はすべて合成.*?</p>',
         '<p>ブログは同じ種・同日を1件とします。標本は3種以上ある週・月だけを表示します。探索の偏りがあるため、未記録でも発生していないとは限りません。'
-        '過去は基準日に揃えた7日区切り。基準週以降は季節の近さで全候補を並べるため、種数が同じでも順位が変わります。'
+        '過去は基準日に揃えた7日区切り。注目は28日以内かつ42日以内に2観察日以上。季節は56日以内。別の年の同じ時期も含めます。'
         '図鑑の出典は各図鑑ページで確認できます。外部資料は国内9標本コレクション（1970～2025年、種・日・広域で集約）。'
         '出典・利用条件は同梱の SOURCES.md を参照してください。未撮影は採用可能な撮影記録がない状態です。'
         '発生確率や食用の判断には使えません。</p>',html)

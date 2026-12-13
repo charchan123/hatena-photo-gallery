@@ -153,14 +153,35 @@ def week(day,cutoff):
     return (day-cutoff).days//7
 
 
+SEASON_RULE = "season-week-v1"
+
+
+def regional_weight(area, broad, city):
+    if area == "all" or city == area:
+        return 1
+    return .25 if PREF.get(area[:2]) == broad else 0
+
+
+def seasonal_evidence(day, area, events):
+    gaps=defaultdict(list)
+    scores=Counter()
+    for key, prior, broad, city in events:
+        weight=regional_weight(area,broad,city)
+        if weight:
+            gaps[key].append(circular(day,prior))
+            scores[key]+=weight*together(day,prior)
+    return gaps,scores
+
+
+def seasonal_stage(gaps):
+    if min(gaps)<=28 and sum(gap<=42 for gap in gaps)>=2:
+        return "highlight"
+    return "season" if min(gaps)<=56 else "all"
+
+
 def ranks(day, area, events, external, literature, research):
     region = PREF.get(area[:2])
-    b = Counter()
-    for key, prior, broad, city in events:
-        if area=="all" or city==area:
-            b[key] += together(day,prior)
-        elif region==broad:
-            b[key] += .25*together(day,prior)
+    gaps,b=seasonal_evidence(day,area,events)
     d = external_scores(day,region,external)
     e = Counter({key:value for key,value in d.items() if key not in b})
     papers = {key for key,months in literature.items() if day.month in months and key not in b}
@@ -171,6 +192,7 @@ def ranks(day, area, events, external, literature, research):
         return sorted(scores,key=lambda k:(-scores[k],k))
 
     return {"normal":ordered(b),
+            "stages":{key:seasonal_stage(gaps[key]) for key in b},
             "reference":[[k, "both" if k in d and k in papers else "external" if k in d else "literature"]
                          for k in ordered(e)] + [[k,"research"] for k in ordered(f)]}
 
@@ -201,3 +223,17 @@ def aggregate(cutoff, events, vouchers, literature, unlisted, detail):
     forecasts = {scope:[ranks(cutoff+timedelta(days=i*7),scope,events,external,literature,research)
                         for i in range(5)] for scope in sorted(scopes)}
     return dict(counts),forecasts
+
+
+
+def annual_profile(year, events):
+    """Fixed climatology, independent of the clock used to display a snapshot."""
+    first=date(year,1,1)
+    result=[]
+    for offset in range(0,(date(year+1,1,1)-first).days,7):
+        day=first+timedelta(days=offset)
+        gaps,scores=seasonal_evidence(day,"all",events)
+        ordered=sorted(scores,key=lambda k:(-scores[k],k))
+        stages={key:seasonal_stage(gaps[key]) for key in ordered}
+        result.append({"date":str(day),"normal":ordered,"stages":stages})
+    return result
