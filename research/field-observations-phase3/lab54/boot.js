@@ -80,7 +80,7 @@
     checking=true;
     try{
       const s=await (await api("state")).json();
-      reachable=true;signal();
+      reachable=true;signal();dispatchEvent(new Event("lab:connection"));
       if(s.user!==current.user||s.expires!==current.expires)return lock("expired");
       pendingPack=null;
       el("apply-pack").hidden=true;
@@ -198,7 +198,7 @@
       }
     },true);
     const diary=location.pathname==="/diary.html";
-    for(const name of ["boundaries","model","live",...(diary?["diary","diary-observations","diary-records"]:
+    for(const name of ["boundaries","model","live",...(diary?["diary","diary-observations","diary-records","replica"]:
       ["prefecture-outlines","favorites","app"])])await script(name);
     dispatchEvent(new Event("lab:ready"));
   }catch(e){

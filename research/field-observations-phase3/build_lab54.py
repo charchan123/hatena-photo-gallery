@@ -62,6 +62,9 @@ def page(html):
     html=html.replace('フォームの地域と日付でこの週の候補を保存します。','ナビから引き継いだ合成の候補を固定します。')
     html=html.replace('その他の広域','全地域・その他')
     extra='<link rel="manifest" href="/app.webmanifest"><meta name="theme-color" content="#204f3d"><link rel="stylesheet" href="/lab.css">'
+    html=html.replace('<section class="panel history-tools" aria-labelledby="gps-heading">',
+                      (LAB/'replica.html').read_text(encoding='utf8')+'<section class="panel history-tools" aria-labelledby="gps-heading">')
+    html=html.replace('<button id="gps-delete"', '<div class="actions"><button class="secondary" id="erase-start">開始だけ削除</button><button class="secondary" id="erase-end">終了だけ削除</button></div><button id="gps-delete"')
     gate=(LAB/'gate.html').read_text(encoding='utf8')
     return (html.replace('</head>',extra+'</head>').replace('<body>','<body>'+gate+'<template id="content">')
         .replace('</body>','</template><script src="/boot.js"></script></body>'))
@@ -85,10 +88,13 @@ def build(root):
             body=body.replace('"DOMContentLoaded"','"lab:ready"')
             body=body.replace('event.key===','Lab.key(event.key)===').replace('event.key ===','Lab.key(event.key) ===') if p.name=="diary.js" else body.replace("event.key===", "Lab.key(event.key)===")
             body=body.replace('if (!kind.guide || (live && !NAV_REPRESENTATIVE_PHOTOS[kind.id]))','if (!kind.guide)')
+            body=body.replace('if (!live) specimen.classList','if (kind.guide) specimen.classList')
+            body=body.replace('if (Lab.store.getItem(KEY)!==encoded) throw Error("write verification");',
+                              'if (Lab.store.getItem(KEY)!==encoded) throw Error("write verification"); dispatchEvent(new Event("lab:saved"));')
             p.write_text(body,encoding='utf8')
     for n in (192,512):
         (shell/f'icon-{n}.png').write_bytes(icon(n))
-    for name in ['boot.js','lab.css','app.webmanifest']:
+    for name in ['boot.js','replica.js','lab.css','app.webmanifest']:
         shutil.copy(LAB/name,shell)
     assets={'/'+p.relative_to(shell).as_posix():sha256(p.read_bytes()).hexdigest()
             for p in sorted(shell.rglob('*')) if p.is_file()}
