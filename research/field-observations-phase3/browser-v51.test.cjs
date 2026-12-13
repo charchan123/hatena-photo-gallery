@@ -14,8 +14,8 @@ async function check(browser,width){
   const errors=[];
   page.on("pageerror",e=>errors.push(e.message));
   page.setDefaultTimeout(6000);
-  await page.goto(url("index.html"));
   await page.clock.setFixedTime(new Date("2026-12-13T11:00:00+09:00"));
+  await page.goto(url("index.html"));
   const ids=()=>page.locator("#cards [data-favorite]").evaluateAll(nodes=>nodes.map(x=>x.dataset.favorite));
   for(const stage of ["season","highlight","all"]){
     await page.selectOption("#season-level",stage);
@@ -23,7 +23,7 @@ async function check(browser,width){
       LiveFeed.includes(NAV_DATA.forecast.all[0].stages[k],stage)),stage);
     assert.deepEqual(await ids(),expected);
   }
-  assert.equal(await page.locator("#cards img").count(),7);
+  assert.equal(await page.locator("#cards img").count(),await page.evaluate(()=>NAV_DATA.forecast.all[0].normal.filter(id=>id in NAV_REPRESENTATIVE_PHOTOS).length));
   await page.selectOption("#season-level","season");
   if([390,1280].includes(width)){
     await page.locator("#results").evaluate(n=>n.scrollIntoView());
@@ -74,7 +74,7 @@ async function check(browser,width){
   assert.deepEqual(await page.evaluate(async()=>(await read())[0].payload),snapshot);
   assert.deepEqual(errors,[]);
   await ctx.close();
-  console.log(width,"season levels, annual previews, seven photos, immutable snapshot, quota and immediate reload passed");
+  console.log(width,"season levels, annual previews, approved photos, immutable snapshot, quota and immediate reload passed");
 }
 
 (async()=>{

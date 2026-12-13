@@ -23,7 +23,9 @@ async function oldEntry(browser){
  const p=await ctx.newPage();
  await p.clock.setFixedTime(baseClock);
  await p.goto(url(old,"index.html"));
- await p.click("#diary-link");await p.click("#forecast");
+ await p.click("#diary-link");
+   await p.waitForFunction(()=>typeof diaryReady!=="undefined" && diaryReady);
+   await p.click("#forecast");
  await p.waitForFunction(()=>typeof savedForecast!=="undefined" && savedForecast);
  const rows=await p.evaluate(()=>localStorage.getItem(KEY));
  await ctx.close();
@@ -57,7 +59,9 @@ async function check(browser,width,fixture){
    assert.match(await p.locator("#lane-help").innerText(),/観察実績は不明/);
    await p.click("#reset");await p.locator("#trend-week").press("ArrowRight");
    assert.equal(await p.evaluate(()=>Forecast.iso(selectedFrame().start)),"2027-07-03");
-   await p.click("#diary-link");await p.click("#forecast");
+   await p.click("#diary-link");
+   await p.waitForFunction(()=>typeof diaryReady!=="undefined" && diaryReady);
+   await p.click("#forecast");
    await p.waitForFunction(()=>typeof savedForecast!=="undefined" && savedForecast);
    assert.deepEqual(await p.evaluate(async()=>{const {date,retrospective}= (await read()).at(-1).payload;return [date,retrospective]}),["2027-07-03",false]);
   }
