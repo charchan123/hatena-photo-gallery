@@ -14,7 +14,7 @@ const today = live ? NAV_DATA.asOf : jst();
 const baseLabel = live ? "基準日" : "今日";
 const selectedArea = () => live && isReference() ? "国内資料" : regionName(state.area);
 const year = yearOf(stamp(today));
-const state = {area:"all", focus:null, offset:0, archive:"", view:"cards", calendarYear:year - 1, calendarPage:0, preview:null, month:null, monthLimit:24, favoriteOnly:false, lane:"normal", photoStatus:""};
+const state = {area:"all", focus:null, offset:0, level:"season", annualIndex:null, archive:"", view:"cards", calendarYear:year - 1, calendarPage:0, preview:null, month:null, monthLimit:24, favoriteOnly:false, lane:"normal", photoStatus:""};
 const events = live ? [] : eventsFor(NAV_DATA.normal, NAV_SPECIES, year);
 const referenceEvents = live ? [] : eventsFor(NAV_DATA.external, NAV_SPECIES, year);
 const isReference = () => state.lane !== "normal";
@@ -24,7 +24,7 @@ function eligible(kind) {
 }
 function laneSummary(frame, area, focus, chosen) {
   const filtered = new Set(NAV_SPECIES.flatMap((kind,i) => eligible(kind) && (!chosen || chosen.has(i)) ? [i] : []));
-  if (live) return live.summary(frame,area,isReference(),focus,filtered);
+  if (live) return live.summary(frame,area,isReference(),focus,filtered,state.level);
   if (!isReference()) return baseSummary(events,frame,area,focus,filtered);
   const own = baseSummary(events,frame,area);
   const existing = new Set(own.entries.map(row => row.i));
@@ -289,7 +289,7 @@ function fillCards(container, frame, summary, limit = Infinity) {
     empty.className = "empty";
     empty.textContent = noFavorites() ? "お気に入りのキノコがまだありません。"
       : !summary.supported ? (frame.mode === "month" ? "この地域・年・月の資料が不足しています。" : "この地域と週の資料が不足しています。")
-      : actual ? "記録なし · 選択条件に合う観察記録がありません。" : "選択した条件に該当する候補はありません。";
+      : actual ? "記録なし · 選択条件に合う観察記録がありません。" : "選択した条件に該当する候補はありません。候補の範囲を広げると全順位を確認できます。";
     container.append(empty);
   }
 }
@@ -491,7 +491,7 @@ function restoreNavigation() {
   try {
     const saved = JSON.parse(sessionStorage.getItem(navKey));
     if (!saved) return;
-    for (const key of ["area","focus","offset","archive","view","calendarYear","calendarPage","preview","month","monthLimit","favoriteOnly","lane","photoStatus"]) {
+    for (const key of ["area","focus","offset","level","annualIndex","archive","view","calendarYear","calendarPage","preview","month","monthLimit","favoriteOnly","lane","photoStatus"]) {
       if (Object.hasOwn(saved,key)) state[key] = saved[key];
     }
     get("lane").value=state.lane;
@@ -522,7 +522,8 @@ function diaryTarget(frame) {
 
   if (live) {
     const date=state.archive && !state.offset ? state.picked : iso(frame.start);
-    const args=new URLSearchParams({scope:state.area,date,version:NAV_DATA.version});
+    const args=new URLSearchParams({scope:state.area,date,version:NAV_DATA.version,level:state.level,lane:state.lane,
+      visible:laneSummary(frame,state.area,state.focus,allowed()).entries.map(r=>NAV_SPECIES[r.i].id).join(",")});
     link.href=frame.start<=frame.end ? "diary.html#"+args : "diary.html";
     return;
   }
@@ -560,6 +561,11 @@ function render(reason) {
     if (!NAV_DATA.detail) get("lane-help").textContent+=" 地域内訳と3種未満の週・月のブログ実績は省略しています。";
     else if (!live.coverage(state.area)) get("lane-help").textContent+=" この地域の候補は資料不足です。";
   }
+  if (live) {
+    get("season-control").hidden=isReference() || frame.mode==="past";
+    get("season-level").value=state.level;
+    if (!get("season-control").hidden) get("lane-help").textContent+=" 注目は同時期の複数観察、季節候補は最も近い記録が前後56日以内です。";
+  }
   diaryTarget(frame);
   // PERSONAL-END
   const mode = {past:"過去実績",now:live?"基準週の観察候補":"現在の観察候補",future:"将来の観察候補"}[frame.mode];
@@ -587,6 +593,7 @@ function render(reason) {
   renderCards(frame,result);
   if (state.view === "trend") {
     renderTrend();
+    if (live) renderSeasonYear();
     if (reason !== "week") renderCalendar();
   }
 }
@@ -601,6 +608,53 @@ get("lane").addEventListener("change", event => {
   }
   render();
 });
+function renderSeasonYear() {
+  const samples=NAV_DATA.annual;
+  if(!samples?.length) return;
+  const section=get("season-year");
+  section.hidden=false;
+  const menu=get("season-week");
+  const index=state.annualIndex ?? Math.max(0,samples.findLastIndex(x=>x.date<=today));
+  if(!menu.options.length) {
+    samples.forEach((x,i)=>addOption(menu,md(stamp(x.date))+" の週",i));
+    const canvas=svg("svg",{viewBox:"0 0 560 150", role:"img","aria-label":"1月から12月の週ごとの季節候補数"});
+    const x=i=>30+i*510/(samples.length-1);
+    const y=n=>114-96*n/Math.max(1,samples[0].normal.length);
+    for(const level of ["all","season","highlight"]){
+      const points=samples.map((r,i)=>x(i)+","+y(r.normal.filter(k=>live.includes(r.stages[k],level)).length)).join(" ");
+      canvas.append(svg("polyline",{points,fill:"none",stroke:level==="all"?"#8d9e8a":"#275442",
+        "stroke-width":level==="all"?1:2,"stroke-dasharray":level==="highlight"?"5 4":"none"}));
+    }
+    for(const [i,r] of samples.entries()){
+      if(samples[i-1]?.date.slice(0,7)===r.date.slice(0,7)) continue;
+      const label=svg("text",{x:x(i),y:139,"font-size":13});
+      label.textContent=Number(r.date.slice(5,7))+"月";canvas.append(label);
+    }
+    get("season-chart").append(canvas);
+    const grid=get("season-months");
+    for(let month=0;month<12;month++){
+      const rows=samples.filter(row=>monthOf(stamp(row.date))===month);
+      const range=level=>{
+        const counts=rows.map(row=>row.normal.filter(k=>live.includes(row.stages[k],level)).length);
+        const min=Math.min(...counts), max=Math.max(...counts);
+        return min===max ? min : min+"〜"+max;
+      };
+      const item=make("p","");
+      item.append(make("strong",(month+1)+"月"),make("span","季節 "+range("season")+"種 · 注目 "+range("highlight")+"種"));
+      grid.append(item);
+    }
+  }
+  menu.value=index;
+  const sample=samples[index];
+  const rows=sample.normal.map((id,i)=>({i:NAV_SPECIES.findIndex(s=>s.id===id),rank:i+1,source:"blog"}));
+  const preview=rows.filter(r=>live.includes(sample.stages[NAV_SPECIES[r.i].id],state.level));
+  const attention=Object.values(sample.stages).filter(stage=>stage==="highlight").length;
+  const season=Object.values(sample.stages).filter(stage=>stage!=="all").length;
+  get("season-count").textContent="全地域 · 注目 "+attention+"種 · 季節 "+season+"種 · 全順位 "+rows.length+"種";
+  fillCards(get("season-cards"),{mode:"climatology"},{entries:preview,supported:rows.length>0},6);
+}
+get("season-week").addEventListener("change",event=>{state.annualIndex=Number(event.target.value);renderSeasonYear();});
+get("season-level").addEventListener("change",event=>{state.level=event.target.value;render();});
 get("photo-status").addEventListener("change", event => {
   state.photoStatus = event.target.value; state.calendarPage = 0; render();
 });

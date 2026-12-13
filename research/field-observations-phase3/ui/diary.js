@@ -144,16 +144,31 @@ async function timerAction(work) {
     drawClock();
   }
 }
-get("start").addEventListener("click", () => timerAction(() => {
-  const start = now();
-  if (active || readActive() || editing) return;
-  const id = crypto.randomUUID();
-  writeActive({id,start,end:null,lastSeen:start,clockSuspect:false});
-  clockSample = undefined;
-  dateFields();
-  persistDiaryDraft();
-  requestMock(id,"start");
-}));
+get("start").addEventListener("click", () => {
+  if (pending || !diaryReady || active || editing) return;
+  // Commit before returning to the browser event loop, even if navigation follows this click.
+  pending = true;
+  try {
+    if (readActive()) { active=readActive(); dateFields(); return; }
+    const start=now();
+    const id=crypto.randomUUID();
+    const session={id,start,end:null,lastSeen:start,clockSuspect:false};
+    const encoded=JSON.stringify(session);
+    localStorage.setItem(ACTIVE,encoded);
+    if(localStorage.getItem(ACTIVE)!==encoded) throw Error("write verification");
+    active=session;
+    timerPersisted=true;
+    clockSample=undefined;
+    dateFields();
+    persistDiaryDraft();
+    requestMock(id,"start");
+  } catch (error) {
+    tell("探索を開始できませんでした。"+storageMessage(error));
+  } finally {
+    pending=false;
+    drawClock();
+  }
+});
 get("stop").addEventListener("click", () => timerAction(() => {
   if (!active || active.end || (timerPersisted && readActive()?.id !== active.id)) return;
   saveClockAnchor();

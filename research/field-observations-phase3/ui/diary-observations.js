@@ -16,7 +16,13 @@ let draftTouched=false;
 function validLinkedForecast(p,base) {
   if (real) {
     const rank={normal:0,reference:0};
-    return keysAre(p,[...base,"model","dataVersion","scope","candidates","generatedAt","retrospective"]) &&
+    const extended=holds(p||{},"filterVersion");
+    return keysAre(p,[...base,"model","dataVersion","scope","candidates","generatedAt","retrospective",
+      ...(extended?["filterVersion","visible","level","lane"]:[])]) &&
+      (!extended || (p.filterVersion==="season-week-v1" &&
+        ["past","highlight","season","all"].includes(p.level) && ["normal","reference"].includes(p.lane) &&
+        Array.isArray(p.visible) && Array.isArray(p.candidates) && new Set(p.visible).size===p.visible.length &&
+        p.visible.every(k=>p.candidates.some(c=>c?.species===k && c.lane===p.lane)))) &&
       typeof p.retrospective==="boolean" && p.model==="B-DE-F/5.0" &&
       /^[a-f0-9]{64}$/.test(p.dataVersion) && Number.isFinite(Date.parse(p.generatedAt)) &&
       /^(all|19|22|19[0-9]{3}|22[0-9]{3})$/.test(p.scope) &&
@@ -130,7 +136,7 @@ function applyNavigation(incoming) {
   linkedForecast=incoming;
   fields.date.value=incoming.date;
   fields.area.value=incoming.area;
-  reviewRows=rowsFor(incoming.candidates);
+  reviewRows=rowsFor(incoming.visible ? incoming.candidates.filter(c=>incoming.visible.includes(c.species)) : incoming.candidates);
 }
 function initializeDiary(log) {
   const legacy=real ? null : readDraft(LEGACY_DRAFT);
@@ -208,7 +214,7 @@ function renderReview() {
     : "単独で開くと架空の種で試せます。発生ナビから開くと選択週の合成候補を引き継ぎます。";
   if (real) get("linked-scope").textContent=linkedForecast ?
     linkedForecast.date+" を含む週・"+(linkedForecast.scope==="all"?"全地域":NAV_BOUNDARIES.find(x=>x.id===linkedForecast.scope)?.name || areas[linkedForecast.area])+
-    (linkedForecast.retrospective?"・過去実績（評価対象外）":"・通常と参考の全順位（絞り込み前）") :
+    (linkedForecast.retrospective?"・過去実績（評価対象外）":"・表示中の候補と全順位を保存") :
     editing?"保存した記録を編集中です。":"資料のある週を発生ナビで選ぶと候補を引き継ぎます。";
   for (const row of reviewRows) {
     const wrapper=node("fieldset",""); wrapper.className="entry-fields";

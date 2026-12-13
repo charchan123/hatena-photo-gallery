@@ -23,6 +23,7 @@ async function run(browser,width,folder){
   const match=(a,b)=>assert.ok(JSON.stringify(a)===JSON.stringify(b),"display vs aggregate");
   await p.clock.setFixedTime(new Date(info.asOf+"T02:00:00Z"));
   await p.goto(pageURL(folder));await check();
+  if(info.filterVersion)await l("#season-level").selectOption("all");
   const now=info.forecast.all[0];
   match(await ids("#cards"),now.normal);
   await l("#results").evaluate(x=>x.scrollIntoView());
@@ -119,9 +120,10 @@ async function diary(browser,width){
   const info=load(pack);
   const ctx=await browser.newContext({offline:true,viewport:{width,height:844}});
   const p=await ctx.newPage();p.setDefaultTimeout(6000);
-  const fixed=Date.parse(info.asOf+"T02:00:00Z");
+  const fixed=Math.max(Date.parse(info.asOf+"T02:00:00Z"),Date.parse(info.generatedAt)+60000);
   await p.clock.setFixedTime(new Date(fixed));
   await p.goto(pageURL(pack));
+  if(info.filterVersion)await p.selectOption("#season-level","all");
   await p.evaluate(()=>localStorage.setItem("kinoko_diary_v4_log","[]"));
   await p.click("#diary-link");await p.waitForFunction(()=>typeof diaryReady!=="undefined" && diaryReady);
   await p.click("#forecast");await p.waitForFunction(()=>savedForecast!==null);

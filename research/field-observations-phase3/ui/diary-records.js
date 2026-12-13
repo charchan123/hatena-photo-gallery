@@ -124,6 +124,7 @@ function renderHistory() {
       section.append(node("h3",p.date+" ・ "+areas[p.area]));
       if(real) detail((p.retrospective?"事後入力・評価対象外":"実資料の候補")+" · "+p.model+" · "+p.dataVersion.slice(0,10)+" · 保存 "+dayText(p.createdAt)+" "+formatTime.format(new Date(p.createdAt)));
       else detail(p.model==="retrospective-fixture-v42" ? "事後入力の候補（事前予測評価の対象外）" : "試験用の候補");
+      if(p.filterVersion) detail("画面の候補 "+p.visible.length+"種 ／ 全順位 "+p.candidates.length+"種 ・ "+p.filterVersion);
       for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
         const items=p.candidates.filter(c=>c.lane===lane);
         if (!items.length) continue;
@@ -148,6 +149,7 @@ function renderHistory() {
         if (prior && p.species.length) {
           for (const [lane,label] of [["normal","通常候補"],["reference","参考候補"]]) {
             const hits=prior.payload.candidates.filter(c=>c.lane===lane && p.species.includes(c.species));
+            if (prior.payload.visible) detail(label+"の画面表示との一致 "+hits.filter(c=>prior.payload.visible.includes(c.species)).length+"種");
             detail(label+"："+(hits.map(c=>species[c.species]+"（"+c.rank+"位）").join("、") || "記録との一致なし"));
           }
         } else if (prior) detail("評価対象となる種の観察なし");

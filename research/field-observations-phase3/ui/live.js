@@ -7,7 +7,7 @@ globalThis.LiveFeed = (() => {
   const anchor=t=>base+offset(t)*weekMs;
   const coverage=area=>Object.hasOwn(data.forecast,area);
   const rankSource={blog:"ブログ",external:"国内標本",both:"国内標本＋図鑑",literature:"図鑑の時期",research:"未掲載・研究用"};
-  function summary(frame,area,ref,focus=null,filter=null) {
+  function summary(frame,area,ref,focus=null,filter=null,level="all") {
     const w=offset(frame.start), actual=frame.mode==="past";
     const scope=ref && actual ? "national" : area;
     const stats=data.counts[scope]?.["w"+w];
@@ -20,8 +20,12 @@ globalThis.LiveFeed = (() => {
       rows=(ref?scores.reference:scores.normal.map(k=>[k,"blog"]))
         .map(([k,source],i)=>({i:names.get(k),source,rank:i+1}));
     }
-    const entries=rows.filter(r=>(focus===null || r.i===focus) && (!filter || filter.has(r.i)));
+    const eligible=rows.filter(r=>actual || ref || includes(scores.stages?.[data.species[r.i].id],level));
+    const entries=eligible.filter(r=>(focus===null || r.i===focus) && (!filter || filter.has(r.i)));
     return {entries,primary:entries.length,supported:rows.length>0};
+  }
+  function includes(stage,level) {
+    return level==="all" || stage==="highlight" || (level==="season" && stage==="season");
   }
   function calendar(ref,area,year) {
     const bins=data.counts[ref?"national":area];
@@ -44,7 +48,17 @@ globalThis.LiveFeed = (() => {
       }
     }
     if(!candidates.length) return null;
-    return {date,scope,area:scope.startsWith("19")?"yamanashi":scope.startsWith("22")?"shizuoka":"other",
+    const level=params.get("level");
+    const lane=params.get("lane");
+    const visible=(params.get("visible")||"").split(",").filter(Boolean);
+    const profiles=data.forecast[scope]?.[offset(t)];
+    const extra=data.filterVersion ? {
+      filterVersion:data.filterVersion, level:t<base?"past":level, lane, visible
+    } : {};
+    if(data.filterVersion && (!["highlight","season","all"].includes(level) || !["normal","reference"].includes(lane) ||
+        visible.some(k=>!candidates.some(c=>c.species===k && c.lane===lane &&
+        (t<base || lane==="reference" || includes(profiles?.stages[k],level)))))) return null;
+    return {...extra,date,scope,area:scope.startsWith("19")?"yamanashi":scope.startsWith("22")?"shizuoka":"other",
       model:data.model,dataVersion:data.version,generatedAt:data.generatedAt,retrospective:t<base,candidates};
   }
   function card(card,kind,item) {
@@ -63,5 +77,5 @@ globalThis.LiveFeed = (() => {
     detail.className="live-guide";
     stat.after(detail);
   }
-  return {summary,calendar,handoff,anchor,coverage,card};
+  return {summary,calendar,handoff,anchor,coverage,card,includes};
 })();

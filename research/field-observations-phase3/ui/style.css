@@ -392,3 +392,8 @@ body {background:#f7fcf4;color:#25412d;font-family:-apple-system,BlinkMacSystemF
 #local-portal {display:block;max-width:100%;margin-block:8px;}
 .specimen.unavailable-photo::after { display:none; }
 .card a[hidden] { display:none; }
+#season-chart svg{display:block;width:100%;height:auto;max-height:230px}
+#season-count{margin:10px 0}
+#season-control{margin:6px 0}
+.season-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px;padding:6px 0}
+.season-months p{display:grid;padding:7px 8px;border:1px solid #d2dfd5;border-radius:6px;font-size:.84rem;margin:0}

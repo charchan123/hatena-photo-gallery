@@ -20,6 +20,9 @@ PAGES = "c3ab91e28de627120eddaeaec46116559ed16b28"
 FIXED = "2cf2d8889a8f160bd62a022e2556938be1379ac2"
 CACHE = "2d6dcd420ba2a350ebeab1fd77aa95f08435ad3f85923671951cfc5e18d23b9e"
 PHOTO = {
+    "makukinugasatake":"14961b749064ce32f4a29e87c71362c08d0ac6097290e9077d559ce300d2f6f5",
+    "dokutsurutake":"15cc2faba5b944934c56aa89b66975c5f8a60a2d2d7df9bfeb353c1496d69936",
+    "amigasatake":"b4220ff7b3c5a6d47d271008190feb15786715efe6d3b96b59e0ac9562c63e7b",
     "enokitake":"78e402f237161dfa40f269b0bda97a76d16858c6b6ea8acdd4d21e88caf1f412",
     "hiratake":"19cf9f2a8a6dc0185c1c1421df5f88cacb22556f1efd0ee408c99771c2d00fe9",
     "kikurage":"ef196e9be498de39a9dc696023b802a0fda8772ca0a358959700f2727fe7e705",
@@ -195,7 +198,10 @@ def build(output,cache,photo_dir,pages,at,detail,previous=None):
         photos={}
         if photo_dir:
             for k,digest in PHOTO.items():
-                raw=(private(photo_dir)/(k+".jpg")).read_bytes()
+                image=private(photo_dir)/(k+".jpg")
+                if not image.is_file():
+                    continue
+                raw=image.read_bytes()
                 if sha256(raw).hexdigest()!=digest or b"Exif" in raw or b"http://ns.adobe.com" in raw:
                     raise ValueError("Unverified representative image")
                 if not any(r["id"]==k and r["guide"] and r["photographed"] for r in data["species"]):
