@@ -57,13 +57,16 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','no-referrer')
         self.send_header('Permissions-Policy','geolocation=(), camera=(), microphone=()')
-        self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
         self.send_header('Content-Type',mime)
         self.send_header('Content-Length',str(len(body)))
         if cookie is not None:
             self.send_header('Set-Cookie','nav54='+cookie+'; HttpOnly; Path=/api; SameSite=Strict'+('' if cookie else '; Max-Age=0'))
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError,ConnectionResetError):
+            pass
 
     def do_GET(self):
         self.dispatch(False)

@@ -3,7 +3,11 @@
   const el=id=>document.getElementById(id);
   const entry=el("entry-note"), msg=el("updates"), key="lab54.active";
   let registration, current, pendingPack, locked=false, checking=false, reachable=true;
+  let noticeTimer;
+  document.addEventListener("click",()=>{el("notice").hidden=true;},true);
   const write=text=>{
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>{el("notice").hidden=true;},6000);
     el("notice").hidden=false;
     el("notice").textContent=text;
   };
@@ -63,7 +67,9 @@
     document.body.hidden=true;
     localStorage.removeItem(key);
     try{await pack("delete");}catch{}
-    location.replace("/index.html#"+reason);
+    if(reason==="bye" && navigator.onLine)try{await renew();}catch{}
+    history.replaceState(null,"","/index.html#"+reason);
+    location.reload();
   }
   const matches=p=>localStorage.getItem(key)===p.user+"."+p.expires;
   const signal=()=>{
@@ -121,12 +127,13 @@
   el("leave").onclick=async()=>{
     if(!confirm("この端末の候補資料を削除します。日誌と下書きは残ります。ログアウトしますか？"))return;
     localStorage.setItem("lab54.revoke","1");
-    api("logout",{}).then(()=>localStorage.removeItem("lab54.revoke")).catch(()=>{});
+
     await lock("bye");
   };
+  let revoking;
   function renew(){
     if(localStorage.getItem("lab54.revoke")&&!localStorage.getItem(key))
-      return api("logout",{}).then(()=>localStorage.removeItem("lab54.revoke"));
+      return revoking??=api("logout",{}).then(()=>localStorage.removeItem("lab54.revoke")).finally(()=>{revoking=null;});
   }
   el("enter").onsubmit=async e=>{
     e.preventDefault();
@@ -142,7 +149,8 @@
       const p=await download(s);
       await pack("put",p);
       localStorage.setItem(key,p.user+"."+p.expires);
-      location.replace("/index.html");
+      history.replaceState(null,"","/index.html");
+      location.reload();
     }catch(e){
       entry.textContent=e.message==="401"?"利用者とコードを確認してください。":"準備できません。サーバーと空き容量を確認してください。";
     }finally{btn.disabled=false;}
@@ -159,7 +167,18 @@
       navigator.serviceWorker.ready.then(r=>{registration=r;el("revision").dataset.ready="yes";el("shell-state").textContent="オフライン起動の準備ができました。";});
     }
     if(!localStorage.getItem(key)){
-      if(navigator.onLine)renew()?.catch(()=>{});
+      // Retry cleanup if a previous session ended during an IndexedDB write.
+      try{await pack("delete");}catch{}
+      const retry=()=>{if(navigator.onLine)renew()?.catch(()=>{});};
+      addEventListener("online",retry);
+      if(localStorage.getItem("lab54.revoke")){
+        retry();
+        const id=setInterval(()=>{
+          if(!localStorage.getItem("lab54.revoke"))clearInterval(id);
+          else retry();
+        },2500);
+      }
+      el("enter").hidden=false;
       if(location.hash==="#expired")entry.textContent="利用期限が切れました。再度ログインしてください。";
       if(location.hash==="#bye")entry.textContent="ログアウトしました。日誌はこの端末に残ります。";
       return;
@@ -170,9 +189,10 @@
     await check();
     if(locked||!matches(current))return;
     const prefix="lab54."+current.user+".";
-    globalThis.Lab={user:current.user,store:scoped(localStorage,prefix),session:scoped(sessionStorage,prefix),
+    globalThis.Lab={image:v=>typeof v==="string"&&/^data:image\/png;base64,[a-zA-Z0-9+/]{1,32000}={0,2}$/.test(v),
+      user:current.user,store:scoped(localStorage,prefix),session:scoped(sessionStorage,prefix),
       key:k=>k?.startsWith(prefix)?k.slice(prefix.length):null,api,write};
-    globalThis.NAV_REPRESENTATIVE_PHOTOS=Object.freeze({});
+    globalThis.NAV_REPRESENTATIVE_PHOTOS=Object.freeze(NAV_DATA.sampleImage);
     el("owner").textContent=({family:"家族 A",guest:"家族 B",manager:"管理者"})[current.user]+
       "　端末利用期限 "+new Date(current.expires).toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"})+" JST";
     el("revision").textContent="合成資料 "+current.revision;
@@ -183,7 +203,7 @@
     el("labbar").hidden=false;
     document.body.append(el("content").content);
     addEventListener("storage",e=>{
-      if(e.key===key&&!matches(current))location.replace("/index.html");
+      if((!e.key||e.key===key)&&!matches(current)){document.body.hidden=true;location.reload();}
     });
     addEventListener("offline",signal);
     addEventListener("online",check);
@@ -203,6 +223,7 @@
     dispatchEvent(new Event("lab:ready"));
   }catch(e){
     if(current && !locked && !el("access").hidden)return lock("expired");
-    write("起動できません。ブラウザの保存設定を確認し、再接続してください。");
+    entry.textContent="起動できません。ブラウザの保存設定を確認し、再接続してください。";
+    write(entry.textContent);
   }
 })();

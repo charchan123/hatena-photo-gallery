@@ -61,3 +61,24 @@ class LabTests(unittest.TestCase):
             for n,expected in [(1,b'sample'),(2,None)]:
                 (cache/'index.html').write_text(pair*n,encoding='utf8')
                 self.assertEqual(Media(cache,False).get(dict(observation_id=key,src='')),expected)
+
+    def test_independent_builds(self):
+        from build_lab54 import build
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            a,b=Path(temp)/"a",Path(temp)/"b"
+            build(a)
+            def private_change(rev):
+                return dict(synthetic(rev),test_only="PRIVATE-CANARY")
+            with patch("build_lab54.synthetic",private_change):
+                build(b)
+            self.assertNotEqual((a/"synthetic1.json").read_bytes(),(b/"synthetic1.json").read_bytes())
+            for edition in ("public","personal"):
+                def files(root):
+                    return {f.relative_to(root):f.read_bytes() for f in (root/edition).rglob("*") if f.is_file()}
+                self.assertEqual(files(a),files(b))
+                for path,data in files(b).items():
+                    self.assertNotIn(b"PRIVATE-CANARY",data)
+                    if edition=="public":
+                        for token in (b"/api/",b"lab54",b"kinoko_real",b"mockEndpoints",b"sw.js"):
+                            self.assertNotIn(token,data)

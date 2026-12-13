@@ -1,4 +1,5 @@
 """Create a loopback-only, synthetic laboratory. No real-data input path."""
+from base64 import b64encode
 from datetime import date
 from hashlib import sha256
 import json
@@ -33,6 +34,7 @@ def synthetic(revision):
         {'demo-literature':[1,6,12]},set(),True,daily=True)
     return dict(pages=f'fixture-{revision}',edition='personal',source='lab54',model='B-DE-F/5.0',filterVersion=SEASON_RULE,
                 generatedAt='2026-12-13T00:00:00+09:00',sourceDate='2026-12-12',asOf='2026-12-13',
+                sampleImage={"enokitake":"data:image/png;base64,"+b64encode(icon(192)).decode("ascii")},
                 detail=True,species=list(species.values()),outlines=OUTLINES,
                 counts=counts,forecast=forecast,daily=daily,revision=revision)
 
@@ -61,6 +63,8 @@ def page(html):
     html=html.replace('模擬候補を保存','この週の候補を保存')
     html=html.replace('フォームの地域と日付でこの週の候補を保存します。','ナビから引き継いだ合成の候補を固定します。')
     html=html.replace('その他の広域','全地域・その他')
+    html=html.replace("合成データ限定。個人の記録を入力しないでください。","")
+    html=html.replace("写真は種類の参考です。合成記録の地域・週とは結び付いていません。","画像は通信試験用のアイコンと模式図です。実際の写真は含まれません。")
     extra='<link rel="manifest" href="/app.webmanifest"><meta name="theme-color" content="#204f3d"><link rel="stylesheet" href="/lab.css">'
     html=html.replace('<section class="panel history-tools" aria-labelledby="gps-heading">',
                       (LAB/'replica.html').read_text(encoding='utf8')+'<section class="panel history-tools" aria-labelledby="gps-heading">')
@@ -72,6 +76,8 @@ def page(html):
 
 def build(root):
     generate(root)
+    landing=root/"public"/"index.html"
+    landing.write_text(landing.read_text(encoding="utf8").replace("Ver.5.3","Ver.5.4"),encoding="utf8")
     shell=root/'personal'
     for name in ['demo.js','publication.html','publication.js','representative-photos.js']:
         (shell/name).unlink()
@@ -89,6 +95,10 @@ def build(root):
             body=body.replace('event.key===','Lab.key(event.key)===').replace('event.key ===','Lab.key(event.key) ===') if p.name=="diary.js" else body.replace("event.key===", "Lab.key(event.key)===")
             body=body.replace('if (!kind.guide || (live && !NAV_REPRESENTATIVE_PHOTOS[kind.id]))','if (!kind.guide)')
             body=body.replace('if (!live) specimen.classList','if (kind.guide) specimen.classList')
+            body=body.replace(r"/^representative-photos\/[a-z0-9-]+\.jpg$/.test(", "Lab.image(")
+            body=body.replace("の代表写真","の試験用アイコン")
+            body=body.replace("撮影日と記事の観察日が一致した記録です。","試験用に作成した観察記録です。")
+            body=body.replace("選択週の合成候補・複数年の記録がある種数","選択週の合成候補・表示中の種数")
             body=body.replace('if (Lab.store.getItem(KEY)!==encoded) throw Error("write verification");',
                               'if (Lab.store.getItem(KEY)!==encoded) throw Error("write verification"); dispatchEvent(new Event("lab:saved"));')
             p.write_text(body,encoding='utf8')
