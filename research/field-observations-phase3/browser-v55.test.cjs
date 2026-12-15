@@ -108,8 +108,153 @@ async function scan(p,strings){
     return !terms.some(t=>text.some(s=>s.includes(t)));
   },strings));
 }
-async function recovery(){}
-async function faults(){}
+async function recovery(source,file,key,old,device){
+  // Source context unavailable. A new browser profile with different wrapping keys.
+  await source.context().close();
+  const p=await start(390);
+  assert.ok(await login(p));
+  await p.frameLocator("#screen").locator("#diary-link").click();let f=await diary(p);
+  await f.click("#forecast");await f.waitForFunction(()=>savedForecast!==null);
+  await f.evaluate(()=>Lab.flush());
+  const prior=await f.evaluate(()=>savedForecast);
+  async function load(doc,secretValue,success,legacy=false){
+    if(!await p.isVisible("#panel"))await p.click("#settings");
+    if(!await p.isVisible("#file"))await p.locator("#panel summary").first().click();
+    await p.setInputFiles("#file",{name:"restore.k55",mimeType:"application/octet-stream",buffer:Buffer.from(doc)});
+    if(!legacy)await p.fill("#restoreKey",secretValue);
+    if(success){
+      p.once("dialog",x=>{if(legacy)p.once("dialog",y=>y.accept());return x.accept();});
+      await Promise.all([p.waitForEvent("load"),p.click(legacy?"#old":"#restore")]);
+    }else{
+      await p.click("#restore");await p.waitForFunction(()=>document.querySelector("#progress").textContent.includes("できません"));
+    }
+  }
+  await load(file,"wrong",false);
+  let tamper=JSON.parse(file);
+  tamper.box.c=(tamper.box.c[0]==="A"?"B":"A")+tamper.box.c.slice(1);
+  await load(JSON.stringify(tamper),key,false);
+  assert.equal(await f.evaluate(()=>savedForecast===null),false);
+  await p.evaluate(()=>{window.put=IDBObjectStore.prototype.put;IDBObjectStore.prototype.put=function(){throw new DOMException("full","QuotaExceededError");};});
+  p.once("dialog",x=>x.accept());await load(file,key,false);
+  await p.evaluate(()=>{IDBObjectStore.prototype.put=window.put;});
+  await p.reload();assert.ok(await login(p,"family",false));
+  assert.ok(await p.evaluate(h=>JSON.parse(bridge.store.getItem("kinoko_real_v5_log"))[0].hash===h,prior));
+  await load(file,key,true);
+  async function reopen(expected){
+    assert.ok(await login(p,"family",false));
+    await p.frameLocator("#screen").locator("#diary-link").click();
+    f=await diary(p);
+    assert.ok(await f.evaluate(async e=>(await read()).at(-1).hash===e,expected));
+  }
+  await reopen(old.appendLog.at(-1).hash);
+  await p.click("#settings");await p.locator("#panel summary").first().click();
+  p.once("dialog",d=>d.accept());
+  await Promise.all([p.waitForEvent("load"),p.locator("#branches button").first().click()]);
+  await reopen(prior);
+  await load(JSON.stringify(old),"",true,true);await reopen(old.appendLog.at(-1).hash);
+  await p.click("#settings");await p.locator("#panel summary").nth(1).click();await p.click("#list");
+  p.once("dialog",d=>d.accept());await p.locator("#devices button").first().click();
+  await p.waitForFunction(()=>document.querySelector("#progress").textContent.includes("解除"));
+  assert.ok(lab.devices.get(device).revoked&&![...lab.sessions.values()].some(x=>x.device===device));
+  const next=secret();
+  await p.fill("#next",next);
+  await Promise.all([p.waitForEvent("load"),p.click("#change")]);
+  assert.ok(!await login(p,"family",false));
+  assert.ok(await login(p,"family",false,next));
+  await p.context().setOffline(true);
+  await p.click("#settings");
+  await Promise.all([p.waitForEvent("load"),p.click("#logout")]);
+  assert.ok(!await login(p,"family",false,next));
+  await p.context().setOffline(false);assert.ok(await login(p,"family",true,next));
+  assert.ok(await p.evaluate(()=>JSON.parse(bridge.store.getItem("kinoko_real_v5_log")).length===2));
+  await p.click("#lock");await p.waitForSelector("#enter");
+  assert.ok(await login(p,"guest"));
+  await load(file,key,false);
+  await p.context().close();
+  console.log("recovery, quota, old JSON, branch, lost device, phrase change, offline logout, foreign account passed");
+}
+async function faults(){
+  const p=await start(768),ctx=p.context();
+  assert.ok(await login(p));
+  const device=Array.from(lab.devices.keys()).at(-1);
+  const other=await ctx.newPage();
+  await other.goto(url);assert.ok(!await login(other,"family",false));await other.close();
+  await p.frameLocator("#screen").locator("#diary-link").click();
+  let f=await diary(p);
+  await p.evaluate(()=>{
+    window.original=SubtleCrypto.prototype.encrypt;
+    SubtleCrypto.prototype.encrypt=async()=>{throw Error("synthetic");};
+  });
+  await f.click("#start");await f.waitForFunction(()=>!pending);
+  assert.ok(await f.evaluate(()=>!active&&!Lab.store.getItem(ACTIVE)));
+  await p.evaluate(()=>SubtleCrypto.prototype.encrypt=original);
+  // A reload before the encryption resolves must leave the previous valid head.
+  await p.evaluate(()=>{
+    SubtleCrypto.prototype.encrypt=()=>new Promise(()=>{});
+    document.querySelector("iframe").contentDocument.querySelector("#start").click();
+  });
+  p.once("dialog",d=>d.accept());await p.reload();
+  assert.ok(await login(p,"family",false));
+  assert.ok(await p.evaluate(()=>!bridge.store.getItem("kinoko_real_v5_running")));
+  const admin=await start(390);assert.ok(await login(admin,"manager"));
+  const manage=async n=>{
+    const id=Array.from(lab.devices.keys()).at(-1);
+    assert.equal(await post(admin,"manage",{device:id,revision:n}),200);
+  };
+  await manage(2);
+  await p.route("**/api/data",r=>r.fulfill({json:{value:"{}",hash:"invalid"}}));
+  await p.click("#settings");await p.click("#update");
+  await p.waitForFunction(()=>document.querySelector("#progress").textContent.includes("できません"));
+  assert.equal(await p.evaluate(()=>bridge.data.revision),1);
+  await p.unroute("**/api/data");
+  await Promise.all([p.waitForEvent("load"),p.click("#update")]);
+  assert.ok(await login(p,"family",false));
+  assert.equal(await p.evaluate(()=>bridge.data.revision),2);
+  await manage(0);assert.equal(await post(p,"data",{device}),403);
+  await manage(1);await admin.context().close();
+  // Make a locked copy stale, then swap user, purpose or ciphertext.
+  await p.evaluate(async()=>{
+    const {openVault}=await import("/vault.js");
+    window.openTest=openVault;
+    window.changeState=async fn=>{
+      const db=await new Promise(ok=>{let r=indexedDB.open("field-lab55");r.onsuccess=()=>ok(r.result);});
+      await new Promise(ok=>{
+        const t=db.transaction("state","readwrite"),s=t.objectStore("state"),r=s.get("family");
+        r.onsuccess=()=>{const a=r.result;fn(a);s.put(a,"family");};t.oncomplete=ok;
+      });db.close();
+    };
+    await changeState(a=>window.oldHead=structuredClone(a));
+  });
+  await p.evaluate(async pass=>{
+    const a=await openTest("family",pass,false),b=await openTest("family",pass,false);
+    await a.save({});
+    let failed=false;try{await b.save({});}catch{failed=true;}
+    if(!failed)throw Error("stale writer");
+  },phrase);
+  assert.ok(await p.evaluate(async pass=>{
+    const rejected=async()=>{try{await openTest("family",pass,false);return false;}catch{return true;}};
+    await changeState(a=>{window.validHead=structuredClone(a);a.body=oldHead.body;});
+    if(!await rejected())return false;
+    await changeState(a=>a.body=a.wrap);
+    if(!await rejected())return false;
+    await changeState(a=>Object.assign(a,oldHead));
+    if(!await rejected())return false;
+    await changeState(a=>Object.assign(a,validHead));
+    return validHead.body.i!==oldHead.body.i&&validHead.body.s!==oldHead.body.s;
+  },phrase));
+  await ctx.setOffline(true);await p.reload();
+  assert.ok(await login(p,"family",false));
+  await p.evaluate(()=>{const t=Date.now();Date.now=()=>t-3600000;});
+  await p.waitForSelector("#enter");
+  await p.evaluate(()=>{const t=Date.now();Date.now=()=>t+13*3600000;});
+  assert.ok(!await login(p,"family",false));
+  await p.reload();assert.ok(await login(p,"family",false));
+  lab.sessions.clear();await ctx.setOffline(false);
+  await p.waitForSelector("#enter");
+  await ctx.setOffline(true);assert.ok(!await login(p,"family",false));
+  await ctx.close();
+  console.log("exclusive writer, interrupted commit, crypto failure, stale state, time, revocation, corrupt update and rollback passed");
+}
 (async()=>{
   try{
     const base=temp+"/site";

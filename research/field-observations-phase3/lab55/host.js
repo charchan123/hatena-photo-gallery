@@ -17,6 +17,13 @@ async function api(path,body={},vault=v){
   if(!r.ok)throw Error(String(r.status));
   return r.json();
 }
+async function retire(){
+  if(!localStorage.getItem("k55-logout"))return;
+  await api("logout",{},{});
+  localStorage.removeItem("k55-logout");
+}
+addEventListener("online",()=>retire().catch(()=>{}));
+if(navigator.onLine)retire().catch(()=>{});
 async function material(vault){
   const {value,hash}=await api("data",{},vault);
   const data=JSON.parse(value);
@@ -103,11 +110,13 @@ async function lock(logout=false,force=false){
   if(!force&&dirty)return say("保存できていない入力を確認してください。");
   dead=true;document.body.hidden=true;clearKeys();
   try{
+    if(force)setTimeout(()=>location.replace("/index.html"),4000);
     await flush().catch(()=>{if(!force&&!logout)throw Error("unsaved");});
     if(logout){
       // A durable local tombstone denies offline unlock even without network.
       await v.save({until:0});
-      if(navigator.onLine)await api("logout").catch(()=>{});
+      localStorage.setItem("k55-logout","1");
+      if(navigator.onLine)await retire().catch(()=>{});
     }
   }catch{
     if(!force){dead=false;document.body.hidden=false;message("保存できず中止しました。");say("保存に失敗しました。容量を確認してください。");return;}
@@ -149,7 +158,11 @@ function open(vault){
   frame.hidden=false;frame.src=items[timer]?"/diary.html":"/nav.html";
   status();
   setInterval(guard,1000);setInterval(check,60000);
-  addEventListener("online",check);addEventListener("offline",status);
+  // Some browsers miss an online event immediately after a cached reload.
+  let wasOffline=!navigator.onLine;
+  setTimeout(check,2500);
+  setInterval(()=>{if(wasOffline&&navigator.onLine)check();wasOffline=!navigator.onLine;},2000);
+  addEventListener("online",()=>{check();setTimeout(check,1200);});addEventListener("offline",status);
   for(const name of ["pointerdown","keydown"])addEventListener(name,touch,true);
   document.addEventListener("visibilitychange",()=>{
     guard();hiddenAt=document.hidden?Date.now():0;
@@ -170,7 +183,7 @@ $("entry").onsubmit=async e=>{
       const code=$("code").value.trim();
       const vault=await openVault(user,$("pass").value,!!code);
       $("code").value=$("pass").value="";
-      if(code)await authenticate(vault,code);
+      if(code){await retire();await authenticate(vault,code);}
       else{
         if(!valid(vault.state))throw Error("time");
         if(navigator.onLine){

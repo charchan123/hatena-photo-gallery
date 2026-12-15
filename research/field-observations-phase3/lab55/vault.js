@@ -64,8 +64,10 @@ function transaction(db,user,previous,next,data,include=false){
         t.abort();return;
       }
       if(next){
-        s.put(next,user);m.put(next.seq,user);
-        if(data)t.objectStore("data").put(data,user);
+        try{
+          s.put(next,user);m.put(next.seq,user);
+          if(data)t.objectStore("data").put(data,user);
+        }catch(error){t.abort();no(error);}
       }
     };
   });
@@ -81,7 +83,7 @@ export async function openVault(user,phrase,create){
   const read=row=>codec(root,stateTag(row.seq),false,undefined,row.body);
   let state=head?await read(head):{items:{},branches:[],seen:0};
   let data=head?await codec(root,["data",user,device,state.hash],false,undefined,pack):null;
-  if(head&&(head.format!==format||state.hash!==await digest(json(data))))throw Error("pack");
+  if(head&&(head.format!==format||state.hash!==await digest(json(data))||state.binding!==await digest(json(head.wrap))))throw Error("pack");
   async function commit(change,replacement,newPhrase){
     const candidate={...state,...change,seen:Math.max(Date.now(),state.seen)};
     let fresh;
@@ -91,6 +93,7 @@ export async function openVault(user,phrase,create){
     }
     const seq=(head?.seq||0)+1;
     const wrap=(!head||newPhrase)?await codec(newPhrase||phrase,label,true,encode(root)):head.wrap;
+    candidate.binding=await digest(json(wrap));
     const next={device,format,wrap,seq,body:await codec(root,stateTag(seq),false,candidate)};
     // Before commit check decryption. Then wait for strict transaction completion and a separate read.
     if(json(await read(next))!==json(candidate))throw Error("verification");
