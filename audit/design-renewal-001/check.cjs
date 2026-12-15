@@ -41,6 +41,14 @@ fs.mkdirSync(out,{recursive:true});
    await inspect(key);
    await shot(key+'-full',true);
    if([390,1280].includes(width))await shot(key);
+   if(variant==='b'){
+    for(const k of ['white','amber','morel','orange','cover']){
+     await click('.controls button:last-child');
+     await page.waitForSelector('.b-photo [data-zoom='+k+']');
+     await inspect(key+'-'+k);
+    }
+    await click('.film [data-pick=white]');await click('.controls button:first-child');
+   }
    await click('[data-zoom=cover]');
    await page.waitForSelector('#light[open]');
    await inspect(key+'-light');

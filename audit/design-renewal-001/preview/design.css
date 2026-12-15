@@ -120,3 +120,51 @@ select{padding:8px}.list{grid-template-columns:1fr}.pair img{margin-bottom:12px}
 @media(max-width:900px){.toc p{text-wrap:balance}.intro{letter-spacing:0;font-size:15px}}
 @media(min-width:761px) and (max-width:845px){.cover{grid-template-columns:48% 1fr}.hero img{aspect-ratio:.87}.intro{font-size:14px}}
 @media(max-width:360px){.intro{font-size:14px;text-wrap:balance}.intro br{display:none}}
+/* B – 写真展 */
+.b{--ink:#f5f2e9;--paper:#181a19;--mid:#c0c2bc;--accent:#f0b68c;--line:#444946;color-scheme:dark}
+.b .mast{border-color:var(--line);padding:18px 0;position:relative}
+.b .brand{font-size:26px}.b .mark{display:none}
+.b .mainnav{justify-content:center;gap:6vw}
+.b .mainnav a{font-weight:500;letter-spacing:.08em}
+.b .wrap{max-width:1224px}
+.b .stage{display:grid;grid-template-columns:62% 1fr;gap:5%;align-items:center}
+.b .exhibit{margin:32px 0 44px}
+.b-photo{position:relative}
+.b-photo img{aspect-ratio:1.49;object-position:50% 70%}
+.b-info .label a{color:var(--accent);font-size:14px;letter-spacing:.09em;padding:10px 0}
+.b-info h2{font-size:clamp(26px,2.65vw,42px);margin:12px 0 6px;letter-spacing:.06em;text-wrap:balance}
+.b-info p{line-height:2.1;margin:24px 0;max-width:23em;text-wrap:pretty}
+.b-actions{border-top:1px solid var(--line);padding-top:8px}
+.b-actions a{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;min-height:46px;text-decoration:none;width:100%}
+.controls{display:flex;align-items:center;gap:8px;position:absolute;left:0;bottom:0;background:#181a19df}
+.controls button{width:48px;height:48px;text-align:center}
+.controls button:first-child svg{transform:rotate(180deg)}
+.controls span{font:14px Georgia;letter-spacing:.08em}
+.film{display:grid;grid-template-columns:repeat(5,11.6%) 1fr;gap:1.05%;margin-top:16px;align-items:center}
+.film button{display:block;opacity:.62;box-shadow:none}
+.film button[aria-pressed=true]{opacity:1;outline:2px solid var(--accent);outline-offset:3px}
+.film button:is(:hover,:focus-visible){opacity:1}
+.film img{aspect-ratio:1.8}
+.film a{display:flex;align-items:center;justify-content:flex-end;gap:16px;font:600 20px var(--serif);min-height:44px}
+.b-intro{font:18px/1.9 var(--serif);text-align:center;letter-spacing:.05em;margin:52px auto}
+.b-lower{display:grid;grid-template-columns:2fr 1fr;gap:6%;margin-bottom:58px}
+.b-lower .stories{grid-template-columns:1fr 1fr}
+.b-lower .story{display:block}.b-lower .story:first-child{grid-column:span 2}
+.b-lower .story:not(:first-child) img{aspect-ratio:1.6;margin-bottom:8px}
+.b-lower section>a img{aspect-ratio:1.05;margin-bottom:16px}
+.b .heading{border-color:var(--line)}
+.b-lower .heading h2{font-size:clamp(18px,1.7vw,24px)}
+@media(min-width:1001px){.b header{position:relative}.b .mast{padding:26px 0}.b .mainnav{position:absolute;top:26px;left:30%;right:20%;gap:2.4vw;border:0}.b .mainnav a{font-size:14px}.b .tools{gap:18px}}
+@media(max-width:1000px){.b .stage{grid-template-columns:56% 1fr;gap:4%}.b-photo img{aspect-ratio:1.12;object-position:35% center}.b-info p{font-size:15px;margin:12px 0}.b-lower{grid-template-columns:1.6fr 1fr}.b-lower .heading a{font-size:13px}.b-lower .heading a svg{display:none}}
+@media(max-width:760px){
+.b .brand{font-size:20px}.b .mast{padding:8px 0}
+.b .mainnav{gap:0 10px;justify-content:space-around}.b .mainnav a{font-size:14px;padding:9px 0;min-height:44px}
+.b .exhibit{margin:16px 0 24px;display:flex;flex-direction:column}
+.b .stage{display:contents}.b-photo{order:0}.b-photo img{aspect-ratio:1.35}
+.b .film{order:1;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 24px}
+.film img{aspect-ratio:1.28;min-height:44px}.film a{display:none}
+.b-info{order:2}.b-info h2{font-size:24px;margin:6px 0 0}.b-info .label a{font-size:13px}
+.b-info p{margin:10px 0 16px;line-height:1.85;max-width:none}.controls{gap:0}.controls button{width:44px;height:44px}
+.b-intro{text-align:left;margin:24px 0;font-size:16px}.b-lower{display:block;margin-bottom:32px}.b-lower .stories{margin-bottom:32px}.b-lower .story:not(:first-child){display:grid}.b-lower .story:not(:first-child) img{aspect-ratio:1;margin:0}
+}
+@media(max-width:760px){.controls{top:0;bottom:auto;left:auto;right:0;background:#181a19c9}}

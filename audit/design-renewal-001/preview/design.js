@@ -10,7 +10,7 @@ const nav={
  lab:['不明キノコ研究室','正体不明のキノコの写真を見る','67件']
 };
 const keys=Object.keys(nav), names=Object.keys(guide).sort((a,b)=>a.localeCompare(b,'ja'));
-const designs={a:['写真と目次','写真の隣に、目的の違いが分かる4つの入口を並べました。初めての人におすすめです。']};
+const designs={b:['写真展','作品を切り替えて、撮影時のコメントとその日の記事をたどれます。写真をじっくり見る人向けです。'],a:['写真と目次','写真の隣に、目的の違いが分かる4つの入口を並べました。初めての人におすすめです。']};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const icon=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${d}</svg>`;
 const search=icon('<circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/>'),
@@ -27,7 +27,7 @@ const toolbar=()=>`<div class="tools">${link('find',search+'<span>検索</span>'
 const brand=()=>link('',mark+`<span>${home}</span>`,'brand');
 function header(){
  return `<header class="wrap"><div class="mast">${route?brand():'<h1>'+brand()+'</h1>'}${toolbar()}</div>
- ${route?`<nav class="mainnav">${menuLinks()}</nav>`:''}</header>`;
+ ${route||theme==='b'?`<nav class="mainnav">${menuLinks()}</nav>`:''}</header>`;
 }
 const aboutLinks=()=>about.map(([t,s,u])=>live(u,t)).join('');
 const footer=()=>`<footer><div class="wrap"><div class="bottom"><div>${brand()}<p>${intro}</p></div><nav>${menuLinks()}${link('find','記事検索・カテゴリー・アーカイブ')}</nav></div>
@@ -100,11 +100,35 @@ function detail(){return title('ベニテングタケ','撮影したキノコの
  <h3>食毒情報・注意事項</h3><p>公的・専門資料には毒性の記載があります</p><p>このページの情報を、キノコを採ったり、調理したり、食べたりする判断には使わないでください。毒性についての記載がなくても、安全とは限りません。</p>
  ${live(pages+encodeURIComponent(guide['ベニテングタケ']),'図鑑情報・出典')}</div></div>
  <h2>観察写真</h2><div class="group">${['b3','cover','b7'].map(k=>zoom(k,'ベニテングタケ')).join('')}</div>${link('best','2025年 年間ベストショット'+arrow,'inlink')}`;}
+const exhibit=['cover','white','amber','morel','orange'];
+function bStage(k){
+ const p=photos[k],idx=exhibit.indexOf(k);
+ return `<div class="b-photo">${zoom(k,p.name)}<div class="controls">
+ <button data-pick="${exhibit[(idx+4)%5]}" aria-label="前の作品">${arrow}</button>
+ <span>0${idx+1}　/　05</span><button data-pick="${exhibit[(idx+1)%5]}" aria-label="次の作品">${arrow}</button></div></div>
+ <div class="b-info"><div aria-live="polite"><div class="label">${link('best',k==='cover'?'2025年 年間ベストショット':'2025年のベストショット')}</div>
+ <h2>${p.name}</h2><small>${p.caption}</small><p>${esc(p.note)}</p></div>
+ <div class="b-actions">${k==='cover'?link('beni','図鑑を見る'+arrow):goGuide(p.name)}${live(p.url,'この日の観察記録を見る')}</div></div>`;
+}
+function designB(){return `
+ <section class="exhibit"><div class="stage">${bStage('cover')}</div>
+ <div class="film">${exhibit.map(k=>`<button aria-label="${photos[k].name}を展示" aria-pressed="${k==='cover'}" data-pick="${k}">${img(k,photos[k].name)}</button>`).join('')}${link('best','ベストショット'+arrow)}</div></section>
+ <p class="b-intro">${intro}</p>
+ <div class="b-lower">${latest()}<section>${heading('lab','不明キノコ研究室','調査記録へ')}${link('lab',img('q1','オオジョウゴタケ？')+'<h3>オオジョウゴタケ？</h3><p>正体不明のキノコの写真を見る</p>')}</section></div>
+ ${heading('guide','キノコ図鑑','図鑑を見る')}<p>${nav.guide[1]}</p>
+ `;}
+function pick(b){
+ const k=b.dataset.pick,controls=[...document.querySelectorAll('.controls button')],n=controls.indexOf(b);
+ $('.stage').innerHTML=bStage(k);
+ document.querySelectorAll('.film button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.pick===k)));
+ if(n>=0)document.querySelectorAll('.controls button')[n].focus({preventScroll:true});
+}
+
 function compare(){return `<main id="main" class="wrap compare"><div class="mast">${mark}<h1>${home}</h1></div><h2>トップページの比較</h2><p>各案のメニューから、別の案に切り替えられます。「公開版 ↗」だけがインターネットに接続します。</p>
- ${Object.entries(designs).map(([k,[name,desc]])=>`<a href="#${k}/"><b>${k.toUpperCase()}</b><div><h2>${name}</h2><p>${desc}</p></div>${arrow}</a>`).join('')}</main>`;}
+ ${Object.entries(designs).sort().map(([k,[name,desc]])=>`<a href="#${k}/"><b>${k.toUpperCase()}</b><div><h2>${name}</h2><p>${desc}</p></div>${arrow}</a>`).join('')}</main>`;}
 const closeBtn='<button class="close" data-close aria-label="閉じる">×</button>';
 function menu(){
- $('#menu').innerHTML=closeBtn+`<nav>${link('','トップへ')}${menuLinks()}${link('find','検索・カテゴリー・アーカイブ')}</nav><h3>デザイン試作</h3><div class="inline">${Object.keys(designs).map(k=>`<a href="#${k}/">${k.toUpperCase()}案</a>`).join('')}<a href="#">比較に戻る</a></div>`;
+ $('#menu').innerHTML=closeBtn+`<nav>${link('','トップへ')}${menuLinks()}${link('find','検索・カテゴリー・アーカイブ')}</nav><h3>デザイン試作</h3><div class="inline">${Object.keys(designs).sort().map(k=>`<a href="#${k}/">${k.toUpperCase()}案</a>`).join('')}<a href="#">比較に戻る</a></div>`;
  $('#menu').showModal();
 }
 function openImage(k){
@@ -112,7 +136,7 @@ function openImage(k){
  d.innerHTML=closeBtn+img(k,name)+`<div>${photos[k]?caption(k):esc(name)}</div>`;d.showModal();
 }
 const routes={guide:guidePage,find:findPage,log:findPage,best:bestPage,lab:labPage,beni:detail,story:storyPage};
-const homes={a:designA};
+const homes={a:designA,b:designB};
 function render(){
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  if(location.hash==='#main'&&theme){history.replaceState(null,'','#'+theme+'/'+route+(id?'/'+id:''));$('#main').focus();window.scrollTo(0,0);return}
@@ -131,6 +155,7 @@ document.addEventListener('click',e=>{
  if(el.matches('[data-close]')||el.tagName==='DIALOG'&&e.target===el){el.closest('dialog').close();return}
  if(el.matches('a')){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(el.hash&&el.hash===location.hash)render()}
  if(el.hasAttribute('data-menu'))menu();
+ if(el.dataset.pick)pick(el);
  if(el.dataset.zoom)openImage(el.dataset.zoom);
  if(el.dataset.fill||el.dataset.row){
    row=el.dataset.row?Number(el.dataset.row):-1;$('.query input').value=el.dataset.fill||'';syncKana();results();
