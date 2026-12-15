@@ -168,3 +168,67 @@ select{padding:8px}.list{grid-template-columns:1fr}.pair img{margin-bottom:12px}
 .b-intro{text-align:left;margin:24px 0;font-size:16px}.b-lower{display:block;margin-bottom:32px}.b-lower .stories{margin-bottom:32px}.b-lower .story:not(:first-child){display:grid}.b-lower .story:not(:first-child) img{aspect-ratio:1;margin:0}
 }
 @media(max-width:760px){.controls{top:0;bottom:auto;left:auto;right:0;background:#181a19c9}}
+/* C – 観察マガジン */
+.c{--paper:#fff;--ink:#152e30;--line:#c9d5d4;--mid:#465e5c;--accent:#ad3720}
+.c :is(h1,h2,h3,.brand){font-family:var(--sans);letter-spacing:.01em}
+.c .mast{gap:24px;border:0;padding:24px 0}
+.c .mast p{font-size:13px;line-height:1.7;margin-right:auto}
+.c .mast .brand{font-size:clamp(24px,2.56vw,36px);font-weight:700}
+.c form{display:flex;max-width:34%;flex:1}
+.c form button{background:var(--ink);color:white;width:69px;flex-shrink:0;text-align:center;font-weight:700;font-size:14px}
+.c .query{min-height:46px;padding:7px 12px;gap:9px}
+.c .mast>button{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}
+.c .mainnav{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink)}
+.c .mainnav a{display:flex;justify-content:center;align-items:center;gap:12px;padding:12px 2px;font-size:16px}
+.c .mainnav a+a{border-left:1px solid var(--line)}
+.c .mainnav svg{width:18px;color:var(--accent)}
+.mag{display:grid;grid-template-columns:54% 1fr;gap:4%;margin:32px 0 48px}
+.c .heading{padding:15px 0 7px;border-top:2px solid var(--ink)}
+.mag .heading{padding:0;border:0}
+.c .heading h2{font-size:clamp(21px,2vw,28px)}
+.c .heading h2:before{content:"";display:inline-block;width:.24em;height:.9em;margin-right:.48em;vertical-align:-.025em;background:var(--accent)}
+.c .heading+p,.options p{font-size:14px;color:var(--mid)}
+.mag .story{gap:4%;grid-template-columns:31% 1fr;border-bottom:1px solid var(--line);padding:16px 0}
+.mag .story img{aspect-ratio:1.39}
+.mag .story h3{font-size:clamp(16px,1.45vw,21px);line-height:1.45;text-wrap:pretty}
+.mag .story p{font-size:14px;line-height:1.6}
+.mag .inlink{margin:6px 0 0 auto;text-decoration:none}
+.mag figcaption{align-items:end;padding-top:16px}
+.mag .kicker{font-weight:bold;color:var(--accent);font-size:13px}
+.mag .species{display:flex;align-items:center;gap:15px;font:700 clamp(22px,2vw,30px)/1.55 var(--serif);letter-spacing:.05em}
+.mag figcaption small{padding-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:6%;background:#eff4f1;padding:24px 3% 30px;margin-top:20px}
+.options a{font-size:19px;font-weight:700;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-decoration:none}
+.c-panels{display:grid;grid-template-columns:1.9fr 1fr;gap:4%}
+.c-plates{display:grid;grid-template-columns:1fr 1fr;gap:3%}
+.c-panels img{height:clamp(180px,19vw,260px);margin-top:18px}
+.c-panels h3{font-size:15px;margin-top:10px;font-weight:500}
+@media(max-width:1120px){
+.c .mast p{display:none}.c .mast form{margin-left:auto;max-width:42%}
+.mag .story p{-webkit-line-clamp:1}.mag .story img{aspect-ratio:1.15}.mag .story{padding:12px 0}
+.mag .hero img{aspect-ratio:1.12}
+.c-panels{grid-template-columns:1.45fr 1fr}
+}
+@media(min-width:761px) and (max-width:910px){
+.mag{grid-template-columns:49% 1fr}.mag .story p{display:none}.mag .story h3{font-size:15px}.mag .story img{aspect-ratio:1}
+.mag .hero img{aspect-ratio:.9}.c .mainnav a{font-size:14px;gap:6px}.options{gap:4%}.options a{font-size:16px}.c-panels .heading svg{display:none}
+}
+@media(max-width:760px){
+.c .mast{display:flex;flex-wrap:wrap;gap:8px 12px;padding:7px 0 12px}
+.c .mast .brand{font-size:21px}.c .mast form{order:3;flex:none;width:100%;max-width:none}
+.c .mainnav{grid-template-columns:1fr 1.3fr;border-top-width:2px}
+.c .mainnav a{font-size:14px;min-height:44px;gap:6px;padding:8px 0}
+.c .mainnav a:nth-child(3){border-left:none}.c .mainnav a:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.c .mainnav svg{width:15px}
+.mag{display:block;margin:16px 0 30px}.mag .hero img{aspect-ratio:1.8}
+.mag figcaption{padding-top:10px}.mag .species{font-size:19px;gap:6px}.mag .species svg{width:17px}
+.mag figcaption small{font-size:12px}.mag .kicker{font-size:12px}
+.mag section{margin-top:20px;border-top:2px solid var(--ink);padding-top:7px}
+.mag .story{margin:0;border-top:0;padding:14px 0}.mag .story:not(:first-child) p{-webkit-line-clamp:1}
+.mag .heading+p{font-size:13px}.mag .story h3{font-size:16px}
+.options,.c-panels{display:block}.options{padding:6px 18px 16px;margin-top:12px}
+.options>div+div{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+.options a{font-size:17px}.c-panels>div+div{margin-top:32px}
+.c-panels img{height:auto;aspect-ratio:1.1}.c-panels a>img{aspect-ratio:1.7}
+.c .heading h2{font-size:19px}
+}

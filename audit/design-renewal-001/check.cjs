@@ -41,6 +41,12 @@ fs.mkdirSync(out,{recursive:true});
    await inspect(key);
    await shot(key+'-full',true);
    if([390,1280].includes(width))await shot(key);
+   if(variant==='c'){
+    await page.fill('form input','富士山');await click('form button');
+    await page.waitForSelector('.records a');
+    assert.equal(await page.inputValue('input'),'富士山');
+    await inspect(key+'-quick-search');await click('header .brand');await page.waitForSelector('.mag');
+   }
    if(variant==='b'){
     for(const k of ['white','amber','morel','orange','cover']){
      await click('.controls button:last-child');

@@ -10,7 +10,7 @@ const nav={
  lab:['不明キノコ研究室','正体不明のキノコの写真を見る','67件']
 };
 const keys=Object.keys(nav), names=Object.keys(guide).sort((a,b)=>a.localeCompare(b,'ja'));
-const designs={b:['写真展','作品を切り替えて、撮影時のコメントとその日の記事をたどれます。写真をじっくり見る人向けです。'],a:['写真と目次','写真の隣に、目的の違いが分かる4つの入口を並べました。初めての人におすすめです。']};
+const designs={c:['観察マガジン','トップから図鑑と記事を横断検索。新しい観察記録をすぐ読みたい人や、地域で探したい人向けです。'],b:['写真展','作品を切り替えて、撮影時のコメントとその日の記事をたどれます。写真をじっくり見る人向けです。'],a:['写真と目次','写真の隣に、目的の違いが分かる4つの入口を並べました。初めての人におすすめです。']};
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const icon=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${d}</svg>`;
 const search=icon('<circle cx="10" cy="10" r="7.2"/><path d="m15.5 15.5 6 6"/>'),
@@ -26,6 +26,7 @@ const menuLinks=()=>keys.map(k=>link(k,nav[k][0])).join('');
 const toolbar=()=>`<div class="tools">${link('find',search+'<span>検索</span>')}<button data-menu aria-haspopup="dialog" aria-label="メニュー">${lines}<span>メニュー</span></button></div>`;
 const brand=()=>link('',mark+`<span>${home}</span>`,'brand');
 function header(){
+ if(theme==='c'&&!route)return cHeader();
  return `<header class="wrap"><div class="mast">${route?brand():'<h1>'+brand()+'</h1>'}${toolbar()}</div>
  ${route||theme==='b'?`<nav class="mainnav">${menuLinks()}</nav>`:''}</header>`;
 }
@@ -124,6 +125,29 @@ function pick(b){
  if(n>=0)document.querySelectorAll('.controls button')[n].focus({preventScroll:true});
 }
 
+function cHeader(){return `<header class="wrap">
+ <div class="mast"><h1>${brand()}</h1><p>${intro.replace('。キ','。<br>キ')}</p>
+ <form role="search">${querybox('キノコ名・地域・記事名')}<button>検索</button></form>
+ <button data-menu aria-label="メニュー" aria-haspopup="dialog">${lines}</button></div>
+ <nav class="mainnav">${keys.map(k=>link(k,nav[k][0]+arrow)).join('')}</nav></header>`;}
+function designC(){return `
+ <div class="mag">
+  <figure>${zoom('cover','ベニテングタケ','hero')}
+  <figcaption><div>${link('best','2025年 年間ベストショット','kicker')}${link('beni','ベニテングタケ'+arrow,'species')}</div>
+  <small>2025年10月5日　富士山(山梨県)</small></figcaption></figure>
+  <section>${heading('log','観察記録','すべて見る')}<p>${nav.log[1]}</p>
+  ${[0,1,2].map(story).join('')}${link('find','記事検索・カテゴリー・アーカイブ'+arrow,'inlink')}</section>
+ </div>
+ <section class="c-guide">${heading('guide','キノコを探す','図鑑を見る')}<p>${nav.guide[1]}</p>
+ <div class="options"><div>${link('guide','名前から探す'+arrow)}<p>名前を検索したり、五十音順の一覧から探せます。</p></div>
+ <div>${live(pages+'season.html','季節から探す')}<p>このブログで撮影したキノコを、季節ごとにまとめています。</p></div>
+ <div>${live(pages+'features.html','特徴から探す')}<p>傘やヒダなど、見た目の特徴から絞り込めます。</p></div></div></section>
+ <section class="c-panels"><div>${heading('best')}<p>${nav.best[1]}</p><div class="c-plates">${plate('morel')}${plate('violet')}</div></div>
+ <div>${heading('lab','不明キノコ研究室','調査記録へ')}<p>${nav.lab[1]}</p>${link('lab',img('q0','オオジョウゴタケ？')+'<h3>オオジョウゴタケ？</h3>')}</div></section>`;}
+document.addEventListener('submit',e=>{
+ e.preventDefault();location.hash=theme+'/find/'+encodeURIComponent(e.target.querySelector('input').value.trim());
+});
+
 function compare(){return `<main id="main" class="wrap compare"><div class="mast">${mark}<h1>${home}</h1></div><h2>トップページの比較</h2><p>各案のメニューから、別の案に切り替えられます。「公開版 ↗」だけがインターネットに接続します。</p>
  ${Object.entries(designs).sort().map(([k,[name,desc]])=>`<a href="#${k}/"><b>${k.toUpperCase()}</b><div><h2>${name}</h2><p>${desc}</p></div>${arrow}</a>`).join('')}</main>`;}
 const closeBtn='<button class="close" data-close aria-label="閉じる">×</button>';
@@ -136,7 +160,7 @@ function openImage(k){
  d.innerHTML=closeBtn+img(k,name)+`<div>${photos[k]?caption(k):esc(name)}</div>`;d.showModal();
 }
 const routes={guide:guidePage,find:findPage,log:findPage,best:bestPage,lab:labPage,beni:detail,story:storyPage};
-const homes={a:designA,b:designB};
+const homes={a:designA,b:designB,c:designC};
 function render(){
  document.querySelectorAll('dialog[open]').forEach(d=>d.close());
  if(location.hash==='#main'&&theme){history.replaceState(null,'','#'+theme+'/'+route+(id?'/'+id:''));$('#main').focus();window.scrollTo(0,0);return}
