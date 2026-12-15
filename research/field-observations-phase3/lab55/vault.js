@@ -85,7 +85,7 @@ export async function openVault(user,phrase,create){
   let data=head?await codec(root,["data",user,device,state.hash],false,undefined,pack):null;
   if(head&&(head.format!==format||state.hash!==await digest(json(data))||state.binding!==await digest(json(head.wrap))))throw Error("pack");
   async function commit(change,replacement,newPhrase){
-    const candidate={...state,...change,seen:Math.max(Date.now(),state.seen)};
+    const candidate={...state,...change,seen:change.issued??Math.max(Date.now(),state.seen)};
     let fresh;
     if(replacement){
       candidate.hash=await digest(json(replacement));

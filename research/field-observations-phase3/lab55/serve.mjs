@@ -63,7 +63,7 @@ export function laboratory(tls){
       }
       if(path==='/api/login'){
         const c=challenges.get(nonce);challenges.delete(nonce);
-        if(!c||c.user!==user||c.device!==device)return deny();
+        if(!c||c.sid||c.user!==user||c.device!==device)return deny();
         if(!current&&(key.kty!=='EC'||key.crv!=='P-256'||key.d))return deny();
         const pub=current?.pub||createPublicKey({key,format:'jwk'});
         if(!verify('sha256',Buffer.from(JSON.stringify(['lab55',origin,user,device,nonce])),
@@ -75,6 +75,16 @@ export function laboratory(tls){
         return finish(200,{issued:now,until});
       }
       if(!current||!session||session.user!==user||session.device!==device)return finish(401);
+      if(path==='/api/proof'){
+        if(challenges.size>=32)return deny();
+        const id=token();
+        challenges.set(id,{user,device,sid,until:now+30000});
+        return finish(200,{nonce:id});
+      }
+      const proof=challenges.get(nonce);challenges.delete(nonce);
+      if(!proof||proof.sid!==sid||proof.device!==device||proof.user!==user||
+        !verify('sha256',Buffer.from(JSON.stringify(['request55',origin,user,device,nonce,path,target??null,revision??null])),
+          {key:current.pub,dsaEncoding:'ieee-p1363'},Buffer.from(signature,'base64url')))return deny();
       if(path==='/api/devices')return finish(200,Array.from(devices,([id,d])=>
         d.user===user&&!d.revoked?{id,registered:d.registered}:null).filter(Boolean));
       if(path==='/api/revoke'&&devices.get(target)?.user===user){
@@ -97,6 +107,7 @@ export function laboratory(tls){
   return {server,codes,sessions,devices};
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href){
+  if(!process.stdout.isTTY)throw Error('Interactive console required');
   const {server,codes}=laboratory();
   server.listen(8755,'127.0.0.1',()=>{
     console.log('http://127.0.0.1:8755/   Synthetic data only. Temporary test codes (do not share)');

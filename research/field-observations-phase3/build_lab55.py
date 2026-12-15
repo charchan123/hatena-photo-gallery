@@ -51,12 +51,14 @@ def build(root):
         ('// Commit before returning to the browser event loop, even if navigation follows this click.',
          '// Verify encrypted persistence before activating the stopwatch.'),
         ('Lab.store.setItem(ACTIVE,encoded);','await Lab.commit(ACTIVE,encoded);'),
-        ('Lab.store.setItem(KEY,encoded);','await Lab.commit(KEY,encoded);'),
+        ('Lab.store.setItem(KEY,encoded);','await Lab.commit(KEY,encoded,kind==="visit"?[...(active?[ACTIVE]:[]),editing?EDIT_DRAFT:DRAFT]:[]);'),
         ('get("stop").addEventListener("click", () => timerAction(() =>','get("stop").addEventListener("click", () => timerAction(async () =>'),
         ('writeActive({...active,end,clockSuspect:active.clockSuspect || end < active.start});',
          '''const stopped={...active,end,clockSuspect:active.clockSuspect || end < active.start};
   try { await Lab.commit(ACTIVE,JSON.stringify(stopped));active=stopped; }
   catch { tell("終了を保存できません。計時を続けます。");return; }'''),
+        ('if (active) writeActive(null);\n    clearStoredDraft(editing ? EDIT_DRAFT : DRAFT);',
+         'if (active) active=null;'),
         ('showReceipt(saved);','await Lab.flush(); showReceipt(saved);'),
         ('if (document.hidden && active','if (!pending && !actionsInProgress.size && document.hidden && active')
     ])

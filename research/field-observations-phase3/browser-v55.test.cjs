@@ -46,13 +46,17 @@ async function exercise(w){
   const device=Array.from(lab.devices.keys()).at(-1);
   assert.equal(await post(p,"manage",{device,revision:2}),403);
   assert.equal(await post(p,"data",{device,user:"guest"}),403);
-  assert.equal(await post(p,"data",{device}),200);
+  assert.equal(await post(p,"data",{device}),403);
   for(const page of ["synthetic1.json","/api/data","serve.mjs"])
     assert.ok(await p.evaluate(async url=>(await fetch(url)).status>=400,page));
   await p.frameLocator("#screen").locator("#tab-map").waitFor();
   await ctx.setOffline(true);
   let f=child(p);
   await snap(p,w,"nav");
+  if(w===1280){
+    await p.click("#settings");await p.click("#export");
+    await p.waitForSelector("#keybox:visible");await p.click("#close");
+  }
   await f.click("#tab-map");await f.selectOption("#region","22130");
   assert.ok(await f.locator(".map-selection-outline").count());
   await f.click("#tab-trend");await f.locator("#trend-week").press("ArrowRight");
@@ -198,8 +202,9 @@ async function faults(){
   assert.ok(await p.evaluate(()=>!bridge.store.getItem("kinoko_real_v5_running")));
   const admin=await start(390);assert.ok(await login(admin,"manager"));
   const manage=async n=>{
-    const id=Array.from(lab.devices.keys()).at(-1);
-    assert.equal(await post(admin,"manage",{device:id,revision:n}),200);
+    if(!await admin.isVisible("#panel")){await admin.click("#settings");await admin.click("#admin summary");}
+    await admin.click('[data-release="'+n+'"]');
+    await admin.waitForFunction(()=>document.querySelector("#progress").textContent.includes("変更"));
   };
   await manage(2);
   await p.route("**/api/data",r=>r.fulfill({json:{value:"{}",hash:"invalid"}}));
@@ -210,7 +215,10 @@ async function faults(){
   await Promise.all([p.waitForEvent("load"),p.click("#update")]);
   assert.ok(await login(p,"family",false));
   assert.equal(await p.evaluate(()=>bridge.data.revision),2);
-  await manage(0);assert.equal(await post(p,"data",{device}),403);
+  await manage(0);
+  await p.click("#settings");await p.click("#update");
+  await p.waitForFunction(()=>document.querySelector("#progress").textContent.includes("停止"));
+  await p.click("#close");
   await manage(1);await admin.context().close();
   // Make a locked copy stale, then swap user, purpose or ciphertext.
   await p.evaluate(async()=>{
@@ -244,11 +252,18 @@ async function faults(){
   },phrase));
   await ctx.setOffline(true);await p.reload();
   assert.ok(await login(p,"family",false));
+  await p.frameLocator("#screen").locator("#diary-link").click();
+  f=await diary(p);await f.click("#start");await f.waitForFunction(()=>active&&!pending);
+  await f.evaluate(()=>Lab.flush());
+  const started=await f.evaluate(()=>active.start);
   await p.evaluate(()=>{const t=Date.now();Date.now=()=>t-3600000;});
   await p.waitForSelector("#enter");
   await p.evaluate(()=>{const t=Date.now();Date.now=()=>t+13*3600000;});
   assert.ok(!await login(p,"family",false));
-  await p.reload();assert.ok(await login(p,"family",false));
+  await p.reload();assert.ok(!await login(p,"family",false));
+  await ctx.setOffline(false);assert.ok(await login(p));
+  await ctx.setOffline(true);await p.reload();assert.ok(await login(p,"family",false));
+  f=await diary(p);assert.ok(await f.evaluate(t=>active.start===t,started));
   lab.sessions.clear();await ctx.setOffline(false);
   await p.waitForSelector("#enter");
   await ctx.setOffline(true);assert.ok(!await login(p,"family",false));

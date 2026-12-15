@@ -12,12 +12,22 @@ function touch(){last=Date.now();}
 const sw=navigator.serviceWorker;
 if(sw)sw.register("/sw.js").then(()=>sw.ready).then(()=>{ready=true;status();}).catch(()=>say("圏外の準備に失敗しました。"));
 async function api(path,body={},vault=v){
+  if(["challenge","login","logout"].includes(path))return request(path,body,vault);
+  const {nonce}=await request("proof",{},vault);
+  const priv=await crypto.subtle.importKey("jwk",vault.state.pair.secret,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+  const bytes=utf(JSON.stringify(["request55",location.origin,vault.user,vault.device,nonce,"/api/"+path,body.target??null,body.revision??null]));
+  const signature=enc(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},priv,bytes));
+  return request(path,{...body,nonce,signature},vault);
+}
+async function request(path,body,vault){
   const r=await fetch("/api/"+path,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({user:vault.user,device:vault.device,...body}),cache:"no-store",redirect:"error",signal:AbortSignal.timeout(6000)});
   if(!r.ok)throw Error(String(r.status));
   return r.json();
 }
-async function retire(){
+let retirement;
+function retire(){return retirement??=sendLogout().finally(()=>{retirement=null;});}
+async function sendLogout(){
   if(!localStorage.getItem("k55-logout"))return;
   await api("logout",{},{});
   localStorage.removeItem("k55-logout");
@@ -44,7 +54,7 @@ async function authenticate(vault,code){
   const grant=await api("login",{key,signature,nonce},vault);
   if(Math.abs(grant.issued-Date.now())>60000||grant.until-grant.issued!==43200000)throw Error("time");
   await vault.save({...grant,pair:pair||{pub:key,secret:await crypto.subtle.exportKey("jwk",priv)}},
-    vault.data?undefined:await material(vault));
+    vault.data?undefined:await material({...vault,state:{pair:{secret:await crypto.subtle.exportKey("jwk",priv)}}}));
 }
 function valid(s){
   return s.until>Date.now()&&Date.now()>=s.issued-60000&&s.seen<=Date.now()+3000&&s.until-s.issued<=43200000;
@@ -58,7 +68,7 @@ async function verify(vault){
 function status(){
   if(!v||dead)return;
   const s=v.state,b=s.copy,count=JSON.parse(items[log]||"[]").length;
-  const warn=!b||b.head!==JSON.parse(items[log]||"[]").at(-1)?.hash&&count>0||Date.now()-b.time>7*86400000||b.serial!==s.serial;
+  const warn=!b||b.head!==(JSON.parse(items[log]||"[]").at(-1)?.hash??null)||Date.now()-b.time>7*86400000||b.serial!==s.serial;
   $("signal").textContent=(navigator.onLine?"接続中":"圏外")+(warn?" · 要バックアップ":"")+(ready?"":" · 準備中");
   $("status").textContent=(ready?"圏外の準備済み":"圏外の準備ができていません")+"　登録済み・解除中\n資料基準日 "+v.data.sourceDate+"　合成資料 第"+v.data.revision+"版\n圏外の期限 "+date(s.until)+"（日本時間）";
   $("counts").textContent="履歴 "+count+"件（候補・修正を含む）　下書き "+
@@ -73,8 +83,9 @@ function queue(work){
   return task;
 }
 // Normal fields reflect current input immediately. Critical fields become visible only after readback.
-function write(k,x,critical=false){
-  const apply=o=>{if(x===null)delete o[k];else o[k]=x;};
+function write(k,x,critical=false,remove=[]){
+  if(dead&&!critical)return; // Ignore late pagehide clock anchors after lock.
+  const apply=o=>{for(const name of remove)delete o[name];if(x===null)delete o[k];else o[k]=x;};
   if(!critical)apply(items);
   return queue(async()=>{
     const next={...items};
@@ -107,11 +118,11 @@ function settings(){
 async function lock(logout=false,force=false){
   if(dead)return;
   if(!force&&working())return say("処理中です。完了後に再度押してください。");
-  if(!force&&dirty)return say("保存できていない入力を確認してください。");
+  if(!force&&dirty&&!confirm("保存を確認できない入力があります。最後に保存できた状態まで戻ってロックしますか？"))return;
   dead=true;document.body.hidden=true;clearKeys();
   try{
     if(force)setTimeout(()=>location.replace("/index.html"),4000);
-    await flush().catch(()=>{if(!force&&!logout)throw Error("unsaved");});
+    await flush().catch(()=>{if(!force&&!logout&&!dirty)throw Error("unsaved");});
     if(logout){
       // A durable local tombstone denies offline unlock even without network.
       await v.save({until:0});
@@ -127,8 +138,10 @@ async function lock(logout=false,force=false){
 function guard(){
   if(!v||dead)return;
   const now=Date.now();
-  if(!valid(v.state)||now<wall-3000||Math.abs(now-wall-(performance.now()-mono))>120000||
-      now-last>1800000||hiddenAt&&now-hiddenAt>300000){lock(false,true);return;}
+  if(!valid(v.state)||now<wall-3000||Math.abs(now-wall-(performance.now()-mono))>120000){
+    lock(true,true);return;
+  }
+  if(now-last>1800000||hiddenAt&&now-hiddenAt>300000){lock(false,true);return;}
   wall=now;mono=performance.now();
 }
 async function check(){
@@ -152,7 +165,7 @@ function open(vault){
   window.bridge={data:v.data,user:v.user,touch,settings,go,write:say,key:()=>null,
     session:{setItem:(k,x)=>memory.set(k,x),getItem:k=>memory.get(k)??null},
     store:{getItem:k=>items[k]??null,setItem:(k,x)=>write(k,x),removeItem:k=>write(k,null)},
-    commit:(k,x)=>write(k,x,true),flush,
+    commit:(k,x,remove)=>write(k,x,true,remove),flush,
     image:x=>typeof x==="string"&&/^data:image\/png;base64,[a-zA-Z0-9+/]{1,32000}={0,2}$/.test(x)};
   $("gate").hidden=true;$("bar").hidden=false;$("admin").hidden=v.user!=="manager";
   frame.hidden=false;frame.src=items[timer]?"/diary.html":"/nav.html";
@@ -185,7 +198,7 @@ $("entry").onsubmit=async e=>{
       $("code").value=$("pass").value="";
       if(code){await retire();await authenticate(vault,code);}
       else{
-        if(!valid(vault.state))throw Error("time");
+        if(!valid(vault.state)){await vault.save({until:0});throw Error("time");}
         if(navigator.onLine){
           try{await verify(vault);}
           catch(e){
@@ -262,6 +275,7 @@ bind($("export"),async()=>{
   const result=await backup(v.user,{time,meta,items:frozen,model:v.data.model,data:v.data.version});
   const test=await unpack(v.user,result.key,JSON.parse(result.file));
   if(JSON.stringify(test.items)!==JSON.stringify(frozen))throw Error("verify");
+  if(dead||!panel.open)return;
   const url=URL.createObjectURL(new Blob([result.file],{type:"application/octet-stream"}));
   $("keybox").hidden=false;$("recovery").type="password";$("recovery").value=result.key;
   Object.assign(document.createElement("a"),{href:url,download:"kinoko-55-"+crypto.randomUUID().slice(0,8)+".k55"}).click();
