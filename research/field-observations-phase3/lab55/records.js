@@ -28,4 +28,4 @@ window.migrate=async (old,previous)=>{
   throw Error("legacy");
 };
 get("secure").onclick=()=>Lab.settings();
-dispatchEvent(new Event("lab:ready"));
+if(window.name!=="validator")dispatchEvent(new Event("lab:ready"));

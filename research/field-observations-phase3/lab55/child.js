@@ -1,5 +1,5 @@
 "use strict";
-const Lab=parent.bridge;
+const Lab=window.name==="validator"?{...parent.bridge,store:{getItem:()=>null,setItem:()=>{},removeItem:()=>{}},flush:async()=>{},handoff:""}:parent.bridge;
 if(!Lab)location.replace("/");
 globalThis.NAV_DATA=Lab.data;
 globalThis.NAV_REPRESENTATIVE_PHOTOS=NAV_DATA.sampleImage;
