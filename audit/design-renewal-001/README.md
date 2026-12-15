@@ -13,3 +13,4 @@
 ## 再開
 専用ブランチ draft/design-renewal-001-20261216 のみ。git fetch origin で同名のリモートと手元の git status、git log -6、git diff を照合する。分岐や未保存分は別途退避して確認。強制上書き禁止。最新SHAは git rev-parse HEAD で取得。変更対象はこのフォルダのみ。generate.yml の push は main 限定、配信は output のみ。PR検査と公開は別。マージ・設定変更・本番適用は禁止。
 - 1 調査・情報設計を保存。次は preview/ にA案、画面と操作の検査、B・C、比較の順。各段階の追記を優先。
+- 2 A案と共通下層の抜粋、検索、拡大を実装。preview/index.html 起点。check.cjs a で6幅・66画面状態を確認。screens/ に代表例。次はB。
