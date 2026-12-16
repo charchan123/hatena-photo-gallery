@@ -367,6 +367,7 @@ function render(){
  $('toggle').className=ready||done?'primary':'';
  const key=phase+live;
  if(!live&&done)$('state').textContent=day+'・終了';
+ if(live&&run&&!problem&&fix&&fix.accuracy>15)$('state').textContent='精度に注意';
  if($('toggle').dataset.state!==key){
   $('toggle').dataset.state=key;
   $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?'探索開始':done?'もう一度探索':'再開');
@@ -472,8 +473,8 @@ function paintLand(){
 function draw(){
  if(!W)return;
  const next=view==='manual'?cam:frame();
- if(!cam||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&cam.realPhase!==phase){paintLand()}
- if(live)cam.realPhase=phase;
+ if(!cam||live&&!!origin!==cam.hasOrigin||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&cam.realPhase!==phase){paintLand()}
+ if(live){cam.realPhase=phase;cam.hasOrigin=!!origin}
  ctx.clearRect(0,0,W,H);
  const pos=p=>projection(p.x,p.y);
  for(const seg of segments){
@@ -603,9 +604,13 @@ const chart=$('chart'),plot=chart.getContext('2d');
 function profile(){
  const data=elevations.filter(p=>p[1]!=null).map(p=>p[1]);
  $('summary').textContent=(live?'端末の高さ　':'現在の標高　')+$('alt').innerText+
- (live?'　鉛直精度 '+(fix?.vertical!=null&&!problem?'±'+Math.ceil(fix.vertical)+' m':'未取得')+'　最終有効点 '+(fix?fixTime(fix):'—'):'');
+ (live?'　鉛直精度 '+(fix?.alt!=null&&fix?.vertical!=null&&!problem?'±'+Math.ceil(fix.vertical)+' m':'未取得')+'　最終有効点 '+(fix?fixTime(fix):'—'):'');
  $('note').textContent='横軸は探索時間です。未取得区間は空白にし、3 m未満の上下動は累積に加えません。すべて合成値です。';
- if(live)$('note').textContent='端末の高さは仕様上WGS84楕円体基準。地理院標高は未取得です。空白は欠測。上下動は5 mと鉛直精度の大きい方を目安に集計します。';
+ if(live){
+  const validHeight=elevations.findLast(v=>v[1]!=null);
+  const at=validHeight?new Date(validHeight[3]).toLocaleTimeString('ja-JP',{hour12:false}):'未取得';
+  $('note').textContent='端末高度の最終取得 '+at+'。仕様上はWGS84楕円体基準。地理院標高は未取得です。空白は欠測。上下動は5 mと鉛直精度（不明なら10 m）の大きい方を目安に集計します。'
+ }
  const lo=data.reduce((a,b)=>Math.min(a,b),Infinity),hi=data.reduce((a,b)=>Math.max(a,b),-Infinity);
  let anchor=null,up=0,down=0,line=[];
  plot.clearRect(0,0,720,360);
@@ -664,7 +669,7 @@ for(const id of ['heights','review']){
 // Only a confirmed session can own a geolocation subscription.
 let live=false,watchId=null,generation=0,received=0,poor=null,origin=null,epoch=0,
     wakeWanted=false,wake=null,latestTimestamp=0,monitorStart=0,wakeState='';
-function fixTime(p){return live?new Date(p.utc).toLocaleTimeString('ja-JP',{hour12:false}):clock(28800+p.time)}
+function fixTime(p){return live?new Date(p.utc).toLocaleTimeString('ja-JP',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'}):clock(28800+p.time)}
 function clearLive(){
  for(const k of ['summary','moment','deviceInfo','numbers','note'])$(k).textContent='';
  plot.clearRect(0,0,720,360);
@@ -742,9 +747,9 @@ function acceptPosition({coords:c,timestamp:ts}){
  if(fix){
   const dt=(ts-fix.utc)/1000;
   if(dt>20)missing('信号消失');
-  if((!gap||problem==='位置飛び')&&vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
+  if((!gap||problem==='位置飛び'||dt<20&&problem!=='測位待ち')&&vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
  }
- projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt,p.vertical]);render()
+ projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt,p.vertical,p.utc]);render()
 }
 function showSettings(){
  $('choice').value=live?'live':'demo';$('keep').checked=wakeWanted;layerSettings();choose();
@@ -860,7 +865,7 @@ function paintTiles(){
   phase!=='running'?'地図通信停止中':error?'地図取得失敗':tileCount>=400?'通信上限':'地図読込中';
  if(!fix){
   const y=topPad+(H-topPad)*.46;
-  labelText(phase==='ready'?'探索開始で測位します':'有効な測位を待っています',W*.45,y)
+  labelText(phase==='ready'?'探索開始で測位します':phase==='running'?'有効な測位を待っています':'有効な測位なし',W*.45,y)
  }
 }
 function labelText(message,x,y){label(bg,message,x,y,W<360?13:15,'#375643','#f7faf5')}
@@ -909,6 +914,7 @@ const keyText=s=>s.trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromC
 const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
 let pins,selected,draft,activeSession,day,dirty,markers=[],focusGuide=null;
 function resetExtras(){
+ $('ok').onclick=null;
  pins=[];markers=[];selected=draft=focusGuide=null;activeSession=uid();day='';dirty=false;
  $('pinForm').reset();
  for(const id of ['entries','related','suggestions','pinInfo','pinTitle','pinMemo','pinFacts','guideStatus','storageInfo','bookStatus'])$(id).replaceChildren()
@@ -950,7 +956,7 @@ function btn(txt,fn,cls){
  const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b
 }
 function facts(p){
- return fixTime(p)+'　'+(p.alt==null?'高度未取得':p.alt+' m')+'　精度 ±'+Math.ceil(p.accuracy)+' m'
+ return (live?new Date(p.utc).toLocaleDateString('ja-JP'):day)+' '+fixTime(p)+'　'+(p.alt==null?'高度未取得':p.alt+' m')+'　精度 ±'+Math.ceil(p.accuracy)+' m'
 }
 function lookup(){
  const input=$('mushroom'),q=keyText(input.value),cat=$('category').value;
@@ -1016,7 +1022,7 @@ function listPins(){
  $('currentTab').classList.add('active');$('pastTab').classList.remove('active');
  $('pastTab').hidden=live||!historyEnabled;$('article').hidden=live||!start;
  $('archive').hidden=live||!historyEnabled||phase!=='done'||!start;
- $('storageInfo').textContent=live?'実測はメモリ内のみ。画面を閉じると消えます。':
+ $('storageInfo').textContent=live?'実測はメモリ内のみ。確認後はリセットで破棄してください。':
   historyEnabled?(phase==='done'?'合成履歴はこのブラウザ内に平文で保存します。実際の情報は入力しないでください。':'探索終了後に合成履歴を保存できます。'):'';
  $('bookStatus').textContent=(live?'実GPS・一時記録':'合成・こならの森')+'　'+clock(elapsed)+'　'+pins.length+'件';
  const list=$('entries');list.replaceChildren();
