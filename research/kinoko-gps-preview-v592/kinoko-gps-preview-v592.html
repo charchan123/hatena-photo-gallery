@@ -169,6 +169,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
  .actions button svg{display:none}
  footer{gap:3px}
 }
+#journal{min-width:44px}
 </style>
 <main>
 <header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
@@ -365,6 +366,7 @@ function render(){
  $('warning').textContent=problem?loss+'｜'+(fix?'最終位置を表示':'測位待ち'):notice||(segments.length>1?'欠測区間あり・距離に含まず':'');
  $('toggle').className=ready||done?'primary':'';
  const key=phase+live;
+ if(!live&&done)$('state').textContent=day+'・終了';
  if($('toggle').dataset.state!==key){
   $('toggle').dataset.state=key;
   $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?'探索開始':done?'もう一度探索':'再開');
@@ -1024,7 +1026,98 @@ function listPins(){
   title.append(el('small',facts(p.p)));item.append(el('span',i+1,'pinNo'),title);list.append(item)
  })
 }
-const historyEnabled=false;
+const historyEnabled=true;
+// Synthetic-only snapshots. Coordinates are reconstructed from distance on the built-in course.
+const historyKey='kinoko.preview592.synthetic.v1';
+function packPoint(p){
+ if(live||!Number.isFinite(p?.demoMetres)||'utc' in p)throw Error();
+ return [p.time,p.demoMetres,p.alt==null]
+}
+function unpackPoint(row){
+ const [t,s,noAlt]=row;
+ if(!Number.isFinite(t)||t<0||!Number.isFinite(s)||s<0||s>lengthM)throw Error();
+ return {...source.sample(s,t,noAlt?'noalt':'normal'),demoMetres:s}
+}
+function makeRecord(){
+ if(live||phase!=='done'||!start||pins.some(p=>!p.synthetic||p.session!==activeSession))throw Error();
+ return {schema:1,type:'synthetic',id:activeSession,day,elapsed,metres,walked,problem,
+  track:segments.map(seg=>seg.map(packPoint)),end:packPoint(fix),altitudes:elevations,
+  discoveries:pins.map(p=>({id:p.id,point:packPoint(p.p),name:p.name,kind:p.kind,guideId:p.guideId,memo:p.memo}))}
+}
+function validate(r){
+ if(r.type!=='synthetic'||r.schema!==1||typeof r.day!=='string'||!/^[a-f0-9]{24}$/.test(r.id)||
+  ![r.elapsed,r.metres,r.walked].every(Number.isFinite)||typeof r.problem!=='string'||
+  !r.track.length||!r.track.every(s=>s.length&&s.every(unpackPoint))||
+  !r.altitudes.every(([t,h])=>Number.isFinite(t)&&(h===null||Number.isFinite(h)))||
+  !r.discoveries.every(d=>[d.id,d.name,d.kind,d.memo].every(v=>typeof v==='string')&&unpackPoint(d.point)))throw Error();
+ unpackPoint(r.end);
+ return r
+}
+function readHistory(){
+ if(live)throw Error();
+ return JSON.parse(localStorage.getItem(historyKey)||'[]').map(validate)
+}
+function saveHistory(rows){
+ if(live||rows.length>15)throw Error();
+ localStorage.setItem(historyKey,JSON.stringify(rows))
+}
+function thumbnail(r){
+ const c=document.createElement('canvas');c.width=140;c.height=112;c.className='mini';
+ const g=c.getContext('2d'),points=r.track.flat().map(unpackPoint),xs=points.map(p=>p.x),ys=points.map(p=>p.y);
+ const l=Math.min(...xs),b=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-b,z=Math.min(110/Math.max(1,w),86/Math.max(1,h));
+ const xy=p=>[70+(p.x-l-w/2)*z,56+(p.y-b-h/2)*z];
+ for(const part of r.track)path(g,part.map(v=>xy(unpackPoint(v))),'#28744e',5);
+ disc(g,...xy(points[0]),6,'#fff','#28593f',3);
+ for(const d of r.discoveries)disc(g,...xy(unpackPoint(d.point)),6,'#af501d','white',2);
+ return c
+}
+function reopen(r){
+ if(live)return;
+ validate(r);$('book').close();reset();phase='done';day=r.day;elapsed=r.elapsed;walked=r.walked;
+ activeSession=r.id;metres=r.metres;lastSample=Math.floor(elapsed);problem=r.problem;
+ segments=r.track.map(seg=>seg.map(unpackPoint));fix=unpackPoint(r.end);start=segments[0][0];
+ elevations=r.altitudes;
+ pins=r.discoveries.map(d=>({id:d.id,session:r.id,synthetic:true,name:d.name,kind:d.kind,memo:d.memo,guideId:d.guideId,p:unpackPoint(d.point)}));
+ dirty=false;render()
+}
+function historyList(message=''){
+ if(live)return;
+ $('currentTab').classList.remove('active');$('pastTab').classList.add('active');
+ $('archive').hidden=$('article').hidden=true;
+ const list=$('entries');list.replaceChildren();$('bookStatus').textContent='このブラウザの合成記録';
+ $('storageInfo').textContent=message||'保存は最大15件。端末や開き方を変えると共有されません。';
+ try{
+  const rows=readHistory();
+  if(!rows.length)list.append(el('p','合成探索を終了し「今回の発見」から保存してください。'));
+  for(const r of rows){
+   const wrap=el('div','','row'),title=el('span',r.day+'　こならの森');
+   const count=new Set(r.discoveries.filter(d=>d.guideId).map(d=>d.guideId)).size;
+   title.append(el('small',clock(r.elapsed)+'・'+Math.round(r.metres)+' m'),el('small','図鑑 '+count+'種・ピン '+r.discoveries.length+'件'));
+   const open=btn('',()=>{
+    if(phase!=='ready')confirmAction('この履歴を開きますか？','表示中の未保存の探索は破棄されます。','開く',()=>reopen(r));
+    else reopen(r)
+   });open.append(thumbnail(r),title);
+   const del=btn('削除',()=>confirmAction('履歴を削除しますか？','このブラウザの保存分を削除します。表示中の同じ記録も消えます。','削除',()=>{
+    try{
+     saveHistory(readHistory().filter(item=>item.id!==r.id));
+     if(activeSession===r.id)reset();
+     historyList('削除しました。')
+    }catch{storageError()}
+   }),'delete');
+   wrap.append(open,del);list.append(wrap)
+  }
+ }catch{storageError()}
+}
+function storageError(){$('storageInfo').textContent='保存領域を利用できません。ブラウザ設定、容量、保存件数を確認してください。'}
+$('archive').onclick=()=>{
+ if(live||phase!=='done')return;
+ try{
+  const row=makeRecord(),rows=readHistory().filter(r=>r.id!==row.id);
+  if(rows.length>=15){$('storageInfo').textContent='上限の15件です。合成履歴から不要なものを削除してください。';return}
+  saveHistory([row,...rows]);dirty=false;historyList('保存しました。項目を押すと経路を再表示できます。')
+ }catch{storageError()}
+};
+$('pastTab').onclick=()=>historyList();
 
 reset();resize();new ResizeObserver(resize).observe($('map'));
 </script>
