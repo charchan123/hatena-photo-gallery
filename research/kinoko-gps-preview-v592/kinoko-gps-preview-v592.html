@@ -138,7 +138,7 @@ dialog :focus-visible{outline:2px solid #275d9e}
 <section id="map" aria-label="架空の森の地図。北が上">
 <canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
 <div class="cards">
-<div class="card" role="button" aria-label="標高推移を見る" tabindex="0" id="heights"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg>現在の標高<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
+<div class="card" role="button" aria-label="標高推移を見る" tabindex="0" id="heights"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg><span id="heightLabel">現在の標高</span><svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
 <div class="card" role="button" aria-label="経路を逆順で見る" tabindex="0" id="review"><div class="label">出発地点まで<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
 </div>
 <div id="north">N<svg viewBox="0 0 28 32"><path d="M14 1 26 30 14 23 2 30Z"/></svg></div>
@@ -284,6 +284,7 @@ function render(){
  $('last').textContent='最終測位 '+(fix?fixTime(fix):'—');
  $('rate').textContent=live?'':'×'+speed;
  $('modeName').textContent=live?'実GPS':'合成GPS';
+ $('heightLabel').textContent=live?'GPS高度':'現在の標高';
  $('sim').classList.toggle('live',live);
  $('map').setAttribute('aria-label',live?'実測・北が上':'架空の森・北が上');
  $('warning').style.top=(topPad||165)+'px';
@@ -300,6 +301,9 @@ function render(){
   $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?'探索開始':done?'もう一度探索':'再開');
  }
  $('end').hidden=ready||done;
+ if(live&&$('detail').open&&$('detail').dataset.kind==='heights')profile();
+ if(live&&wakeWanted&&run&&wakeState)$('state').textContent+='・'+wakeState;
+ if(live&&run&&start&&!problem&&v.d>=200&&!$('warning').textContent)$('warning').textContent='出発から直線200 m以上（仮）';
  draw();
 }
 const terrain=$('terrain'),route=$('route'),bg=terrain.getContext('2d'),ctx=route.getContext('2d');
@@ -523,8 +527,10 @@ route.onlostpointercapture=route.onpointercancel=route.onpointerup=e=>touches.de
 const chart=$('chart'),plot=chart.getContext('2d');
 function profile(){
  const data=elevations.filter(p=>p[1]!=null).map(p=>p[1]);
- $('summary').textContent='現在の標高　'+$('alt').innerText;
+ $('summary').textContent=(live?'端末の高さ　':'現在の標高　')+$('alt').innerText+
+ (live?'　鉛直精度 '+(fix?.vertical!=null&&!problem?'±'+Math.ceil(fix.vertical)+' m':'未取得')+'　最終有効点 '+(fix?fixTime(fix):'—'):'');
  $('note').textContent='横軸は探索時間です。未取得区間は空白にし、3 m未満の上下動は累積に加えません。すべて合成値です。';
+ if(live)$('note').textContent='端末の高さは仕様上WGS84楕円体基準。地理院標高は未取得です。空白は欠測。上下動は5 mと鉛直精度の大きい方を目安に集計します。';
  const lo=data.reduce((a,b)=>Math.min(a,b),Infinity),hi=data.reduce((a,b)=>Math.max(a,b),-Infinity);
  let anchor=null,up=0,down=0,line=[];
  plot.clearRect(0,0,720,360);
@@ -536,10 +542,10 @@ function profile(){
    label(plot,Math.round(top-i*(top-bottom)/2)+' m',50,y,23,'#486654')
   }
   label(plot,'開始',110,330,22,'#496353');label(plot,clock(elapsed),637,330,22,'#496353');
-  for(const [t,h] of elevations){
+  for(const [t,h,precision] of elevations){
    if(h==null){path(plot,line,'#236947',6);line=[];anchor=null;continue}
    if(anchor===null)anchor=h;
-   if(Math.abs(h-anchor)>=3){up+=Math.max(0,h-anchor);down+=Math.max(0,anchor-h);anchor=h}
+   if(Math.abs(h-anchor)>=(live?Math.max(5,precision??10):3)){up+=Math.max(0,h-anchor);down+=Math.max(0,anchor-h);anchor=h}
    const x=100+592*t/Math.max(elapsed,1),y=34+260*(top-h)/(top-bottom);
    line.push([x,y]);if(line.length===1)disc(plot,x,y,5,'#236947')
   }
@@ -550,7 +556,8 @@ function profile(){
 function trace(){
  plot.clearRect(0,0,720,360);
  const list=segments.flat().reverse();
- $('summary').textContent='記録した経路を最後の地点からさかのぼれます。';
+ $('summary').textContent='出発地点までの直線 '+$('distance').innerText+'　記録距離 '+$('total').innerText+
+ (segments.length>1?'　中断・欠測あり':'');
  $('note').textContent='緑が記録経路、橙が選択点です。欠測部分は飛ばします。直線の方角や安全に通れる帰路を示すものではありません。';
  $('scrub').disabled=list.length<2;
  $('scrub').max=Math.max(0,list.length-1);
@@ -573,6 +580,7 @@ for(const id of ['heights','review']){
  card.onclick=()=>{
   tick();$('title').textContent=alt?'標高の推移':'来た道を確認';
   $('back').hidden=alt;$('numbers').hidden=!alt;$('scrub').value=0;
+  $('detail').dataset.kind=id;
   if(alt)profile();else trace();
   $('detail').showModal()
  };
@@ -583,6 +591,8 @@ let live=false,watchId=null,generation=0,received=0,poor=null,origin=null,epoch=
     wakeWanted=false,wake=null,latestTimestamp=0,monitorStart=0,wakeState='';
 function fixTime(p){return live?new Date(p.utc).toLocaleTimeString('ja-JP',{hour12:false}):clock(28800+p.time)}
 function clearLive(){
+ for(const k of ['summary','moment','deviceInfo','numbers','note'])$(k).textContent='';
+ plot.clearRect(0,0,720,360);
  stopSensors();origin=null;poor=null;latestTimestamp=0;wakeWanted=false;wakeState='';clearMap();
 }
 function stopSensors(){
@@ -602,7 +612,7 @@ async function stayAwake(){
 }
 function pauseLive(){
  if(phase==='running')syncTime();
- stopSensors();phase='paused';gap=true;problem='';elevations.push([elapsed,null]);render()
+ stopSensors();phase='paused';gap=true;elevations.push([elapsed,null]);render()
 }
 function syncTime(){
  elapsed=(performance.now()-epoch)/1000;lastSample=Math.floor(elapsed)
@@ -657,9 +667,9 @@ function acceptPosition({coords:c,timestamp:ts}){
  if(fix){
   const dt=(ts-fix.utc)/1000;
   if(dt>20)missing('信号消失');
-  if(vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
+  if((!gap||problem==='位置飛び')&&vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
  }
- projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt]);render()
+ projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt,p.vertical]);render()
 }
 function showSettings(){
  $('choice').value=live?'live':'demo';$('keep').checked=wakeWanted;layerSettings();choose();
