@@ -57,7 +57,29 @@ def layout():
     ck('heights.getBoundingClientRect().right<review.getBoundingClientRect().left')
     ck("Array.from(document.querySelectorAll('main button')).filter(b=>b.offsetWidth).every(b=>b.offsetHeight>=44&&b.offsetWidth>=44)")
 def exerciseExtras():
-    pass
+    global t
+    t=page()
+    t.evaluate('clearInterval(timer);reset();begin();advance(485);window.tick=()=>{}')
+    tap('pinAdd');t.fill('#mushroom','まつたけ');t.fill('#memo','木の根元（架空）')
+    shot('390-pin-editor');tap('writePin')
+    ck("pins[0].guideId==='matutake'")
+    link=t.locator('#related a')
+    assert link.get_attribute('href').endswith('.html#guide-view') and '?' not in link.get_attribute('href') and link.get_attribute('rel')=='noopener noreferrer'
+    shot('390-pin-detail');tap('pinDetail [data-close]')
+    xy=t.evaluate("()=>{let r=route.getBoundingClientRect();return [r.left+markers[0].x,r.top+markers[0].y]}")
+    t.touchscreen.tap(*xy)
+    ck('pinDetail.open')
+    tap('pinDetail [data-close]');tap('pinAdd');tap('writePin')
+    ck("pins.length===2 && !pins[1].guideId && markers.length===1")
+    tap('editPin');t.select_option('#category','キノコ');t.fill('#mushroom','タマゴタケ');tap('writePin')
+    ck('!!pins[1].guideId')
+    tap('dropPin');tap('ok');ck('pins.length===1')
+    t.evaluate('advance(80)');shot('390-map-pin')
+    tap('journal');tap('article');ck('story.open');tap('story [data-close]');tap('book [data-close]')
+    tap('end');tap('ok')
+    print('PASS pin tap, two species, unknown, edit, delete, safe guide link and mock article')
+    t.close()
+
 failure=False
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM'))

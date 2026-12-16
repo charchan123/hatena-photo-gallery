@@ -131,6 +131,44 @@ dialog :focus-visible{outline:2px solid #275d9e}
 #panel select:disabled{opacity:.6}
 #panel .row.actions{box-shadow:0 16px 0 white}
 @media(max-height:400px){#mapStatus,#credit{font-size:11px;padding:2px 4px}}
+#journal{font-size:14px;min-height:44px;padding:0 10px;gap:5px;border-radius:12px;background:#eff5ea;color:#28593f}
+#journal svg{width:17px}
+#pinAdd{background:#fff5e5;border:1px solid #e6cfa7;color:#81420d;gap:4px}
+#pinAdd:disabled{background:#f1f3ef;border-color:#e1e7db;color:#5e715f;cursor:default}
+#pinAdd svg{width:20px}
+footer .actions button{padding:0 7px;font-size:clamp(15px,4.2vw,18px)}
+footer .actions{gap:8px}
+.status{margin-block:-4px}
+#entries{display:grid;gap:9px;margin:12px 0}
+#entries button,.wide{width:100%;white-space:normal;overflow-wrap:anywhere}
+#entries button{justify-content:flex-start;text-align:left;gap:12px;padding:10px 12px;background:#f2f6ef}
+#entries .delete{width:auto;align-self:center;background:white;color:#9e3824;font-size:14px}
+#entries .row{display:grid;grid-template-columns:1fr auto;gap:4px}
+#entries small{display:block;font-size:13px;font-weight:500;color:#425d4f}
+.mini{position:static;touch-action:auto;cursor:pointer;width:70px;height:56px;border-radius:8px;flex-shrink:0;background:#dcead6}
+#entries .pinNo{flex:none;display:grid;place-items:center;background:#ad501a;color:#fff;border-radius:30px;min-width:29px;height:29px}
+.nav button{flex:1;padding:0 8px}
+.nav button.active{background:var(--green);color:#fff}
+dialog{overflow-wrap:anywhere}
+dialog .wide{margin:10px 0}
+dialog button[data-close]{min-width:46px;padding:0;border-radius:50%}
+dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;width:100%;border:1px solid #b3c6b8;border-radius:9px;padding:10px;margin-top:6px;font:16px/1.45 inherit;font-family:inherit;font-size:16px;color:#19372c}
+#suggestions{display:flex;gap:6px;flex-wrap:wrap}
+#suggestions button{font-size:14px;padding:0 12px}
+#guideStatus,#pinNotice{font-size:13px}
+#pinMemo{white-space:pre-wrap}
+#related a{display:block;background:#e8f1e9;padding:12px;color:#245836;border-radius:10px;text-align:center;font-weight:bold;text-decoration:none}
+.danger{color:#943b24;background:#fff0ea}
+@media(max-width:359px){.actions button svg{width:16px}footer .actions button{gap:3px;font-size:14px;padding:0 4px}#journal{font-size:13px;padding:0 7px}.status{font-size:11px}}
+@media(orientation:landscape) and (max-height:560px){
+ .status{margin:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:11px;gap:0}
+ #journal{grid-column:2;grid-row:1/3;padding:0 7px;font-size:12px}#journal svg{display:none}
+ footer .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ footer .actions button{font-size:14px;padding:0 3px;gap:3px}
+ #toggle{grid-column:1/-1}#pinAdd:first-child{grid-column:1/-1}
+ .actions button svg{display:none}
+ footer{gap:3px}
+}
 </style>
 <main>
 <header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
@@ -149,10 +187,10 @@ dialog :focus-visible{outline:2px solid #275d9e}
 <button id="center" aria-label="現在地に戻る" title="現在地に戻る"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg></button></div>
 </section>
 <footer>
-<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span></div>
+<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span><button id="journal"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg><span id="journalLabel">記録</span></button></div>
 <div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
 <div><div class="label"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/></svg>移動距離</div><div id="total">0.00 <small>km</small></div></div></div>
-<div class="row actions"><button id="toggle" class="primary">探索開始</button><button id="end" class="primary" hidden>探索終了</button></div>
+<div class="row actions"><button id="toggle" class="primary">探索開始</button><button id="pinAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z M9 9h6m-3-3v6"/></svg>発見</button><button id="end" class="primary" hidden>探索終了</button></div>
 </footer>
 </main>
 <dialog id="panel"><div class="row"><h2>探索設定</h2><button id="close" aria-label="閉じる">✕</button></div>
@@ -181,6 +219,37 @@ dialog :focus-visible{outline:2px solid #275d9e}
 <div id="back"><div class="row"><span>最後の記録</span><span>出発地点</span></div><input type="range" id="scrub" aria-label="過去の記録を逆順でたどる" min="0" value="0"><b id="moment"></b></div>
 <p id="note"></p></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
+<dialog id="book">
+ <div class="row"><h2 id="bookTitle">探索の記録</h2><button data-close="book" aria-label="記録を閉じる">✕</button></div>
+ <p id="bookStatus"></p>
+ <div class="row nav"><button id="currentTab">今回の発見</button><button id="pastTab">合成履歴</button></div>
+ <div id="entries"></div>
+ <button id="archive" class="primary wide">合成履歴に保存</button>
+ <button id="article" class="wide">関連する模擬記事を読む</button>
+ <p id="storageInfo" role="status"></p>
+</dialog>
+<dialog id="editor">
+ <div class="row"><h2 id="editTitle">発見を記録</h2><button data-close="editor" aria-label="記録をやめる">✕</button></div>
+ <p class="tip" id="pinInfo"></p>
+ <form id="pinForm" autocomplete="off">
+ <label>記録区分<select id="category"><option>キノコ</option><option>お気に入り</option><option>再訪候補</option><option>不明・候補名</option><option>目印</option></select></label>
+ <label>キノコ名・目印（空欄なら不明）<input id="mushroom" autocomplete="off" maxlength="64" placeholder="例　まつたけ" spellcheck="false"></label>
+ <div id="suggestions"></div><p id="guideStatus"></p>
+ <label>観察メモ<textarea id="memo" rows="2" maxlength="320" placeholder="試験用の内容だけを入力" autocomplete="off" spellcheck="false"></textarea></label>
+ <p id="pinNotice"></p>
+ <div class="row actions"><button type="button" data-close="editor">キャンセル</button><button class="primary" id="writePin">登録</button></div>
+ </form>
+</dialog>
+<dialog id="pinDetail">
+ <div class="row"><h2 id="pinTitle"></h2><button data-close="pinDetail" aria-label="詳細を閉じる">✕</button></div>
+ <p class="tip" id="pinFacts"></p><p id="pinMemo"></p><div id="related"></div>
+ <div class="row actions"><button id="dropPin" class="danger">削除</button><button id="editPin" class="primary">編集</button></div>
+</dialog>
+<dialog id="story">
+ <div class="row"><h2>模擬記事</h2><button data-close="story" aria-label="記事を閉じる">✕</button></div>
+ <h3>こならの森を歩いて</h3><p>沢の小径から苔の丘へ。木の根元や落ち葉の間を見ながら、ゆっくり歩きました。</p>
+ <p>合成履歴との連携を試すための例文です。公開ブログには接続しません。</p>
+</dialog>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), R=6371008.8, rad=Math.PI/180;
@@ -249,7 +318,7 @@ function sample(){
  const v=elevations.at(-1);
  if(!v||v[0]!==lastSample)elevations.push([lastSample,null]);
  else v[1]=null;
- const f=source.sample(walked,lastSample,mode);
+ const f=source.sample(walked,lastSample,mode);if(f)f.demoMetres=walked;
  // Keep rejecting a sustained artificial jump even after a long outage.
  if(mode==='jump'&&(!fix||vector(fix,f).d>1000)){problem='位置飛び';gap=true;return}
  record(f,lastSample);
@@ -443,7 +512,7 @@ let stamp=performance.now();
 function tick(){
  if(live){liveClock();return}
  const now=performance.now();
- if(phase==='running'&&!$('detail').open&&!$('panel').open&&!$('confirm').open&&!document.hidden){
+ if(phase==='running'&&!document.querySelector('dialog[open]')&&!document.hidden){
   const delta=(now-stamp)*speed/1000;
   if(Math.floor(elapsed+delta)>lastSample)advance(delta);
   else elapsed+=delta;
@@ -456,13 +525,17 @@ function begin(){
  if(live){requestStart();return}
  if(phase==='ready')view='auto';
  phase='running';stamp=performance.now();
- if(!start){fix=null;if(!lastSample)elevations=[]}
+ if(!start){fix=null;if(!lastSample)elevations=[];if(!live)day=new Date().toLocaleDateString('ja-JP')}
  sample();render()
 }
 $('toggle').onclick=()=>{
  tick();
  if(phase==='done'&&live){requestStart();return}
- if(phase==='done'){const keep=speed;reset();speed=keep}
+ if(phase==='done'){
+  const go=()=>{const keep=speed;reset();speed=keep;begin()};
+  if(dirty)confirmAction('記録を破棄しますか？','「記録」から合成履歴に保存できます。','新しく開始',go);else go();
+  return
+ }
  if(phase==='running'){if(live)pauseLive();else{phase='paused';render()}}else begin()
 };
 function confirmAction(title,hint,ok,action){
@@ -828,9 +901,130 @@ async function getTile(key,version){
 }
 window.addEventListener('offline',()=>{if(live){suspendMap();refreshMap()}});
 window.addEventListener('online',()=>{if(live){failedTiles.clear();refreshMap()}});
-function drawPins(){}
-function resetExtras(){}
-function renderExtras(){}
+// Link only verified master identifiers to exact existing public page names.
+const guide=new Map([["kaentake","カエンタケ"],["dokutsurutake","ドクツルタケ"],["chichiawatake","チチアワタケ"],["hiratake","ヒラタケ"],["yanagimatsutake","ヤナギマツタケ"],["chaamigasatake","チャアミガサタケ"],["ooshirokarakasatake","オオシロカラカサタケ"],["aitake","アイタケ"],["matsuouji","マツオウジ"],["usuhiratake","ウスヒラタケ"],["kiirosuppontake","キイロスッポンタケ"],["akayamadori","アカヤマドリ"],["hiromenotogariamigasatake","ヒロメノトガリアミガサタケ"],["amigasatake","アミガサタケ"],["kikurage","キクラゲ"],["hebikinokomodoki","ヘビキノコモドキ"],["hanaiguchi","ハナイグチ"],["karakasatake","カラカサタケ"],["yamaiguchi","ヤマイグチ"],["kikubanaiguchi","キクバナイグチ"],["kurokawa","クロカワ"],["oowaraitake","オオワライタケ"],["aorouji","アオロウジ"],["urabenigasa","ウラベニガサ"],["togariamigasatake","トガリアミガサタケ"],["noutake","ノウタケ"],["ukonhatsu","ウコンハツ"],["enokitake","エノキタケ"],["kinigaiguchi","キニガイグチ"],["kotengutakemodoki","コテングタケモドキ"],["tamagotake","タマゴタケ"],["aragekikurage","アラゲキクラゲ"],["uraguronigaiguchi","ウラグロニガイグチ"],["ookitunetake","オオキツネタケ"],["kiamiashiiguchi","キアミアシイグチ"],["seitakaiguchi","セイタカイグチ"],["tamachoreitake","タマチョレイタケ"],["tsubaaburashimeji","ツバアブラシメジ"],["hoteishimeji","ホテイシメジ"],["midorinigaiguchi","ミドリニガイグチ"],["miyamatamagotake","ミヤマタマゴタケ"],["akajikou","アカジコウ"],["akamomitake","アカモミタケ"],["amitake","アミタケ"],["anzutake","アンズタケ"],["usutake","ウスタケ"],["urabenihoteisimeji","ウラベニホテイシメジ"],["oniigutimodoki","オニイグチモドキ"],["kakisimeji","カキシメジ"],["kaninotume","カニノツメ"],["kabairoturutake","カバイロツルタケ"],["kawarihatu","カワリハツ"],["gantake","ガンタケ"],["kitunetake","キツネタケ"],["kiraratake","キララタケ"],["kusaurabenitake","クサウラベニタケ"],["kutibenitake","クチベニタケ"],["kuritake","クリタケ"],["kurohatu","クロハツ"],["kotamagotengutake","コタマゴテングタケ"],["kotubutake","コツブタケ"],["syougenji","ショウゲンジ"],["siroonitake","シロオニタケ"],["tititake","チチタケ"],["cyanamemututake","チャナメツムタケ"],["tutiguri","ツチグリ"],["turutake","ツルタケ"],["tengutake","テングタケ"],["naratake","ナラタケ"],["nigakuritake","ニガクリタケ"],["numeriiguti","ヌメリイグチ"],["numerisugitake","ヌメリスギタケ"],["hatakesimeji","ハタケシメジ"],["hatinosutake","ハチノスタケ"],["hatutake","ハツタケ"],["haratake","ハラタケ"],["hokoritake","ホコリタケ"],["matutake","マツタケ"],["mannentake","マンネンタケ"],["mukitake","ムキタケ"],["yamadoritakemodoki","ヤマドリタケモドキ"],["rurihatutake","ルリハツタケ"],["benitengutake","ベニテングタケ"],["dokuyamadori","ドクヤマドリ"],["shiitake","シイタケ"]]);
+const keyText=s=>s.trim().normalize('NFKC').replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+let pins,selected,draft,activeSession,day,dirty,markers=[],focusGuide=null;
+function resetExtras(){
+ pins=[];markers=[];selected=draft=focusGuide=null;activeSession=uid();day='';dirty=false;
+ $('pinForm').reset();
+ for(const id of ['entries','related','suggestions','pinInfo','pinTitle','pinMemo','pinFacts','guideStatus','storageInfo','bookStatus'])$(id).replaceChildren()
+}
+function renderExtras(){
+ $('pinAdd').hidden=phase!=='running'&&phase!=='paused';
+ $('pinAdd').disabled=phase!=='running'||!fix||!!problem;
+ $('journalLabel').textContent=pins.length?'記録 '+pins.length:'記録';
+}
+function drawPins(){
+ markers=[];
+ for(const [i,pin] of pins.entries()){
+  const [ax,ay]=projection(pin.p.x,pin.p.y);
+  if(ax<0||ay<0||ax>W||ay>H)continue;
+  let x=clamp(ax+22,18,W-18),y=clamp(ay-30,topPad+16,H-18);
+  const found=markers.find(m=>Math.hypot(m.x-x,m.y-y)<30);
+  if(found){found.ids.push(i);continue}
+  markers.push({x,y,ax,ay,ids:[i]})
+ }
+ for(const m of markers){
+  const {x,y,ax,ay,ids}=m;
+  path(ctx,[[ax,ay],[x,y]],'#8b461d',2);
+  disc(ctx,x,y,14,'#ad501a','#fff',2.6);
+  label(ctx,ids.length>1?'×'+ids.length:String(ids[0]+1),x,y,13,'#fff','#ad501a')
+ }
+}
+let downAt=null;
+route.addEventListener('pointerdown',e=>{downAt=touches.size===1?[e.offsetX,e.offsetY]:null});
+route.addEventListener('click',e=>{
+ if(!downAt||Math.hypot(e.offsetX-downAt[0],e.offsetY-downAt[1])>8)return;
+ const hit=markers.find(m=>Math.hypot(e.offsetX-m.x,e.offsetY-m.y)<23);
+ if(hit){if(hit.ids.length===1)details(pins[hit.ids[0]]);else book()}
+});
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>$(btn.dataset.close).close());
+function el(tag,txt,cls){
+ const n=document.createElement(tag);n.textContent=txt;if(cls)n.className=cls;return n
+}
+function btn(txt,fn,cls){
+ const b=el('button',txt,cls);b.type='button';b.onclick=fn;return b
+}
+function facts(p){
+ return fixTime(p)+'　'+(p.alt==null?'高度未取得':p.alt+' m')+'　精度 ±'+Math.ceil(p.accuracy)+' m'
+}
+function lookup(){
+ const input=$('mushroom'),q=keyText(input.value),cat=$('category').value;
+ const list=$('suggestions');list.replaceChildren();focusGuide=null;
+ if(cat!=='目印'&&cat!=='不明・候補名'){
+  const matches=[...guide].filter(([id,name])=>q?name.includes(q):['マツタケ','タマゴタケ','シイタケ'].includes(name));
+  focusGuide=matches.find(([id,name])=>name===q)?.[0]||null;
+  for(const [id,name] of matches.slice(0,5)){
+   list.append(btn(name,()=>{input.value=name;lookup()}))
+  }
+ }
+ $('guideStatus').textContent=focusGuide?'図鑑と連携　'+guide.get(focusGuide):q?'仮名・目印として登録できます。':'ひらがな・カタカナで図鑑を検索'
+}
+$('mushroom').oninput=$('category').onchange=lookup;
+function edit(pin=null){
+ if(!pin&&(!fix||problem||phase!=='running'))return;
+ draft=pin||{id:uid(),session:activeSession,p:{...fix},synthetic:!live};
+ $('editTitle').textContent=pin?'発見を編集':'発見を記録';
+ $('pinInfo').textContent=facts(draft.p)+(draft.p.accuracy>15?'　位置の誤差に注意':'');
+ $('pinNotice').textContent=live?'実測中。メモリだけに記録します。機密情報は入力しないでください。':'合成用です。実在の場所や個人情報は入力しないでください。';
+ $('category').value=pin?.kind||'キノコ';$('mushroom').value=pin?.name||'';$('memo').value=pin?.memo||'';
+ $('writePin').textContent=pin?'変更する':'登録';lookup();$('editor').showModal()
+}
+$('pinAdd').onclick=()=>edit();
+$('pinForm').onsubmit=e=>{
+ e.preventDefault();
+ if(!draft||draft.session!==activeSession||draft.synthetic===live)return;
+ lookup();
+ const name=$('mushroom').value.trim(),category=$('category').value;
+ const item={...draft,name:guide.get(focusGuide)||name||(category==='目印'?'目印':'不明キノコ'),
+  kind:!name&&category!=='目印'?'不明・候補名':category,guideId:focusGuide,memo:$('memo').value.trim()};
+ const i=pins.findIndex(p=>p.id===item.id);
+ if(i<0)pins.push(item);else pins[i]=item;
+ dirty=true;$('editor').close();render();if($('book').open)listPins();details(item)
+};
+function details(item){
+ selected=item;
+ $('pinTitle').textContent=item.name;
+ $('pinFacts').textContent=item.kind+'　'+facts(item.p)+(item.p.accuracy>15?'　位置精度に注意':'');
+ $('pinMemo').textContent=item.memo||'メモなし';
+ const box=$('related');box.replaceChildren();
+ if(!live&&guide.has(item.guideId)){
+  const a=el('a','図鑑で見る ↗');
+  a.href='https://charchan123.github.io/hatena-photo-gallery/'+encodeURIComponent(guide.get(item.guideId))+'.html#guide-view';
+  a.target='_blank';a.rel='noopener noreferrer';a.referrerPolicy='no-referrer';
+  a.onclick=e=>{if(!window.confirm('公開図鑑を別タブで開きます。IPと閲覧種名が外部に伝わります。'))e.preventDefault()};
+  box.append(a)
+ }
+ if(!live)box.append(btn('関連する模擬記事を読む',()=>$('story').showModal(),'wide'));
+ else box.append(el('p','実測中は外部リンクを使用せず、端末内でのみ表示します。'));
+ $('pinDetail').showModal()
+}
+$('editPin').onclick=()=>{$('pinDetail').close();edit(selected)};
+$('dropPin').onclick=()=>confirmAction('この発見を削除しますか？','現在表示している探索から外します。','削除',()=>{
+ pins=pins.filter(p=>p.id!==selected.id);dirty=true;$('pinDetail').close();
+ if($('book').open)listPins();render()
+});
+function book(){listPins();$('book').showModal()}
+$('journal').onclick=book;
+$('currentTab').onclick=()=>listPins();
+$('article').onclick=()=>$('story').showModal();
+function listPins(){
+ $('currentTab').classList.add('active');$('pastTab').classList.remove('active');
+ $('pastTab').hidden=live||!historyEnabled;$('article').hidden=live||!start;
+ $('archive').hidden=live||!historyEnabled||phase!=='done'||!start;
+ $('storageInfo').textContent=live?'実測はメモリ内のみ。画面を閉じると消えます。':
+  historyEnabled?(phase==='done'?'合成履歴はこのブラウザ内に平文で保存します。実際の情報は入力しないでください。':'探索終了後に合成履歴を保存できます。'):'';
+ $('bookStatus').textContent=(live?'実GPS・一時記録':'合成・こならの森')+'　'+clock(elapsed)+'　'+pins.length+'件';
+ const list=$('entries');list.replaceChildren();
+ if(!pins.length)list.append(el('p','有効な測位中に「発見」を押すと、その時点の位置を記録できます。'));
+ pins.forEach((p,i)=>{
+  const item=btn('',()=>details(p)),title=el('span',p.name);
+  title.append(el('small',facts(p.p)));item.append(el('span',i+1,'pinNo'),title);list.append(item)
+ })
+}
+const historyEnabled=false;
 
 reset();resize();new ResizeObserver(resize).observe($('map'));
 </script>
