@@ -129,8 +129,314 @@ dialog .actions button{font-size:16px}
 <label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>
 <label>シミュレーション<select id="scenario"><option value="normal">通常歩行・測位復帰</option><option value="bad">精度悪化</option><option value="lost">信号消失</option><option value="noalt">標高なし</option><option value="jump">異常な位置飛び</option><option value="still">長時間の静止</option></select></label>
 <p>架空の森を朝8時から歩きます。実際の位置情報は使いません。設定中はシミュレーションを止めます。</p>
-<p>地図は北が上。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
+<p>地図は北が上。青い点の細い円が精度半径で、薄い光彩は目印です。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
 <p>一時停止中は時間・移動・測位を停止します。精度不良や信号消失の区間はつながず、移動距離に含めません。</p>
 <div class="row actions"><button id="reset">リセット</button><button class="primary" id="apply">設定を反映</button></div></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), R=6371008.8, rad=Math.PI/180;
+const bearingNames=['北','北東','東','南東','南','南西','西','北西'];
+// Synthetic local east/south metres around a fictional origin. No device sensors.
+function point(x,y){
+  return {x,y,lat:-y/R/rad,lon:x/R/rad};
+}
+function vector(a,b){
+  const u=a.lat*rad,v=b.lat*rad,l=(b.lon-a.lon)*rad;
+  const h=Math.sin((v-u)/2)**2+Math.cos(u)*Math.cos(v)*Math.sin(l/2)**2;
+  const d=2*R*Math.asin(Math.sqrt(Math.min(1,h)));
+  const deg=(Math.atan2(Math.sin(l)*Math.cos(v),Math.cos(u)*Math.sin(v)-Math.sin(u)*Math.cos(v)*Math.cos(l))/rad+360)%360;
+  return {d,deg,name:bearingNames[Math.round(deg/45)%8]};
+}
+const waypoints=[[0,0],[33,-35],[41,-56],[20,-95],[27,-110],[100,-146],[92,-192],[95,-208],[154,-247],[141,-300],[151,-315],[209,-342],[235,-295],[219,-231],[244,-195],[302,-184],[346,-215],[361,-271],[401,-307],[416,-357],[389,-410],[312,-435],[269,-404],[218,-429],[183,-471],[113,-454],[65,-418],[33,-356],[-18,-332],[-53,-273],[-41,-224],[-75,-182],[-91,-133],[-66,-105],[-76,-61],[-55,-29],[0,0]];
+// Interpolate the sample trail once, then travel by arc length.
+const course=[];
+for(let i=0;i<waypoints.length-1;i++){
+ const p=waypoints[Math.max(0,i-1)],a=waypoints[i],b=waypoints[i+1],q=waypoints[Math.min(i+2,waypoints.length-1)];
+ for(let j=0;j<16;j++){
+  const t=j/16;
+  course.push(a.map((v,k)=>v+0.5*t*(b[k]-p[k]+t*(2*p[k]-5*v+4*b[k]-q[k]+t*(3*v-p[k]-3*b[k]+q[k])))));
+ }
+}
+course.push([0,0]);
+let lengthM=0;
+course.forEach(([x,y],i)=>{if(i)lengthM+=Math.hypot(x-course[i-1][0],y-course[i-1][1]);course[i].push(lengthM)});
+function position(s){
+ const i=course.findIndex(v=>v[2]>=s);
+ if(i<=0)return point(0,0);
+ const a=course[i-1],b=course[i],k=(s-a[2])/(b[2]-a[2]);
+ return point(a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1]));
+}
+function level(x,y){return 786+x*.104-y*.122+12*Math.sin((x+1.2*y)/135)+9*Math.cos((y-.6*x)/82)}
+const source={
+ sample(s,t,mode){
+  const p=position(s);
+  if(mode==='lost')return null;
+  const jitter=mode==='still'?point(p.x+1.2*Math.cos(t),p.y+1.2*Math.sin(t)):p;
+  return {...(mode==='jump'?point(p.x+1350,p.y-800):jitter),time:t,
+   alt:mode==='noalt'?null:Math.round(level(p.x,p.y)),accuracy:mode==='bad'?85:Math.round(9+3*Math.sin(t/19)+Math.cos(t/7))};
+ }
+};
+let phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
+function reset(){
+ phase='ready';mode='normal';speed=20;elapsed=metres=walked=lastSample=0;
+ fix=source.sample(0,0,mode);start=null;segments=[];gap=false;problem='';view='auto';cam=null;
+ render();
+}
+function record(f,t){
+ const prev=fix;
+ if(!f||f.accuracy>35||!Number.isFinite(f.accuracy)||
+   (prev&&vector(prev,f).d>Math.max(12,3*(t-prev.time)))){
+   problem=!f?'信号消失':f.accuracy>35?'精度低下':'位置飛び';
+   gap=true;return;
+ }
+ problem='';fix=f;
+ if(!start)start=f;
+ if(gap||!segments.length){segments.push([f]);gap=false;return}
+ const seg=segments.at(-1),d=vector(seg.at(-1),f).d;
+ if(d>=Math.max(3,f.accuracy*.35)){metres+=d;seg.push(f)}
+}
+function sample(){
+ const f=source.sample(walked,lastSample,mode);
+ // Keep rejecting a sustained artificial jump even after a long outage.
+ if(mode==='jump'&&fix&&vector(fix,f).d>1000){problem='位置飛び';gap=true;return}
+ record(f,lastSample);
+}
+function advance(seconds){
+ if(phase!=='running')return;
+ elapsed+=seconds;
+ while(lastSample+1<=elapsed){
+  lastSample++;
+  if(mode!=='still')walked=Math.min(lengthM,walked+1.15);
+  sample();
+  if(walked>=lengthM){elapsed=lastSample;phase='done';view='auto';break}
+ }
+ render();
+}
+function clock(t){return [Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t)%60].map(n=>String(n).padStart(2,'0')).join(':')}
+const icon=d=>'<svg viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="'+d+'"/></svg>';
+function render(){
+ const ready=phase==='ready',run=phase==='running',done=phase==='done',v=start&&fix?vector(fix,start):null;
+ $('alt').innerHTML=problem||!fix||fix.alt==null?'未取得':fix.alt+' <small>m</small>';
+ $('acc').textContent=problem?(problem==='精度低下'?'± 85 m':'測位不可'):fix?'± '+fix.accuracy+' m':'未測位';
+ $('distance').innerHTML=!v||problem?'—':Math.round(v.d)+' <small>m</small>';
+ const direction=v&&!problem&&v.d>=1;
+ $('dir').textContent=direction?v.name:problem?'測位待ち':ready?'開始前':'出発地点';
+ $('degrees').textContent=direction?Math.round(v.deg)%360+'°・直線':'直線距離';
+ $('arrow').classList.toggle('off',!direction);
+ $('arrow').style.transform='rotate('+(v?.deg||0)+'deg)';
+ $('watch').textContent=clock(elapsed);
+ $('total').innerHTML=(metres/1000).toFixed(2)+' <small>km</small>';
+ $('state').textContent=({ready:'開始前',paused:'一時停止中',done:'探索終了',running:problem||'GPS良好'})[phase];
+ $('last').textContent='最終測位 '+(fix?clock(28800+fix.time):'—');
+ $('rate').textContent='×'+speed;
+ document.documentElement.style.setProperty('--dot',problem?'#c6661a':run?'#288456':'#728477');
+ $('acc').style.color=problem?'#963e0c':'';
+ $('warning').textContent=problem?problem+'｜'+(fix?'最終位置を表示':'測位待ち'):segments.length>1?'欠測区間あり・距離に含まず':'';
+ $('toggle').className=ready||done?'primary':'';
+ const key=phase;
+ if($('toggle').dataset.state!==key){
+  $('toggle').dataset.state=key;
+  $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?'探索開始':done?'もう一度探索':'再開');
+ }
+ $('end').hidden=ready||done;
+ draw();
+}
+const terrain=$('terrain'),route=$('route'),bg=terrain.getContext('2d'),ctx=route.getContext('2d');
+let W,H,dpr,topPad,compact;
+function resize(){
+ W=route.clientWidth;H=route.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
+ for(const c of [terrain,route]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+ topPad=document.querySelector('.cards').getBoundingClientRect().bottom-route.getBoundingClientRect().top+10;
+ compact=H<370;
+ if(view==='manual')view='auto';
+ cam=null;draw();
+}
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function frame(){
+ const p=fix||point(0,0);
+ let x=p.x,y=p.y,z=cam?.z||1;
+ const left=W>500?64:46,right=W-(compact?88:70),upper=topPad+(segments.length>1||problem?50:21),lower=H-(compact?38:54);
+ if(view==='auto'){
+  const list=[...segments.flat(),p],xs=list.map(v=>v.x),ys=list.map(v=>v.y);
+  let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+  z=Math.min(1.85,Math.max(.12,(right-left)/Math.max(1,r-l)),Math.max(.1,(lower-upper)/Math.max(1,b-t)));
+  if(!start)z=1.1;
+  x=(l+r)/2;y=(t+b)/2;
+ }
+ return {z,x:x+(W-left-right)/2/z,y:y+(H-upper-lower)/2/z};
+}
+function projection(x,y){return [(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2]}
+function path(c,points,color,width,dash=[]){
+ if(!points.length)return;
+ c.beginPath();for(const a of points)c.lineTo(...a);
+ c.lineCap=c.lineJoin='round';c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+}
+function disc(c,x,y,r,fill,stroke,width=1){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill();
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function label(c,str,x,y,size,color,halo='#ebf3e3'){
+ c.font='bold '+size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=halo;c.lineWidth=3;c.strokeText(str,x,y);c.fillStyle=color;c.fillText(str,x,y)
+}
+function paintLand(){
+ const c=bg,z=cam.z,west=cam.x-W/2/z,east=cam.x+W/2/z,north=cam.y-H/2/z,south=cam.y+H/2/z;
+ c.fillStyle='#dbe9d2';c.fillRect(0,0,W,H);
+ // Irregular stands of deciduous trees and conifers.
+ const hash=(a,b)=>{const n=Math.sin(a*17.11+b*23.327)*13493;return n-Math.floor(n)};
+ const tile=2**Math.round(Math.log2(210/z));
+ for(let i=Math.floor(west/tile)-1;i<=east/tile+1;i++)for(let j=Math.floor(north/tile)-1;j<=south/tile+1;j++){
+  const [x,y]=projection((i+.4*hash(i,j))*tile,(j+.6*hash(j,i))*tile);
+  c.fillStyle=hash(i,j)>.45?'#92bb8e36':'#f4f5d549';c.beginPath();
+  for(let k=0;k<56;k++){let a=k*Math.PI/28,r=tile*z*(.39+.06*Math.sin(a*3+i)+.04*Math.cos(a*5+j));c.lineTo(x+r*Math.cos(a),y+1.25*r*Math.sin(a))}c.closePath();c.fill();
+ }
+ // Contours from the same synthetic elevation field as the receiver.
+ const step=10/z,interval=z<.35?20:z<.8?10:5;
+ c.lineWidth=1;
+ for(let i=0;i<W+10;i+=10)for(let j=0;j<H+10;j+=10){
+  const x=west+i/z,y=north+j/z;
+  const h=[level(x,y),level(x+step,y),level(x+step,y+step),level(x,y+step)];
+  const pts=[[i,j],[i+10,j],[i+10,j+10],[i,j+10]];
+  for(let k=Math.ceil(Math.min(...h)/interval)*interval;k<=Math.max(...h);k+=interval){
+   const edge=[];
+   for(let n=0;n<4;n++){const m=(n+1)%4;
+    if((h[n]<k)!==(h[m]<k))edge.push(pts[n].map((v,a)=>v+(pts[m][a]-v)*(k-h[n])/(h[m]-h[n])));
+   }
+   if(edge.length>=2)path(c,edge,k%(5*interval)?'#8e9c7061':'#879469a6',k%(5*interval)?.9:1.35)
+  }
+ }
+ const cell=2**Math.round(Math.log2(44/z));
+ for(let i=Math.floor(west/cell)-1;i<=east/cell+1;i++)for(let j=Math.floor(north/cell)-1;j<=south/cell+1;j++){
+  const ran=hash(i,j);if(ran<.23)continue;
+  const [x,y]=projection((i+ran*.65)*cell,(j+hash(j,i)*.7)*cell);
+  c.save();c.translate(x,y);const k=.68+ran*.48;c.scale(k,k);
+  c.fillStyle='#739b754f';c.fill(new Path2D('M0 -10L-5 0H-3L-8 7H-1V10H1V7H8L3 0H5Z'));
+  if(ran>.76){c.translate(12,5);c.scale(.67,.67);c.fill(new Path2D('M0 -10L-7 6H7Z'))}c.restore()
+ }
+ const creek=[],trail=[],fork=[];
+ for(let ix=-10;ix<=W+10;ix+=5){
+  const x=west+ix/z;
+  creek.push(projection(x,154-x*.59+19*Math.sin(x/41)+7*Math.cos(x/13)));
+  trail.push(projection(x,-x*.91+24*Math.sin(x/59)-12*Math.sin(x/105)));
+  fork.push(projection(x,-365+.44*x+26*Math.sin(x/75)));
+ }
+ path(c,creek,'#9fc9ca',6);path(c,creek,'#c7e4e1',3);
+ path(c,fork,'#f8f5df',5);path(c,fork,'#aeaa8c',1.3,[4,6]);
+ path(c,trail,'#c5c7ac',14);path(c,trail,'#fffbed',12);path(c,trail,'#c1b99c',1.4,[6,7]);
+ for(const [x,y,name] of [[-83,-82,'こならの森'],[300,-80,'沢の小径'],[35,-282,'苔の丘'],[348,-351,'白樺峠'],[-186,164,'あおば沢'],[195,58,'みずき沢'],[-280,-266,'ひぐらし林']]){
+  if(z<.39&&x<100&&y>-200)continue;
+  const [u,v]=projection(x,y);
+  if(u<40||u>W-42||v<10||v>H-10)continue;
+  label(c,name,u,v,13,name.endsWith('沢')?'#467f89':'#53734e');
+ }
+ const m=[5,10,20,50,100,200,500,1000].filter(n=>n*z<=85).pop()||5;
+ $('scale').style.width=m*z+'px';$('scale').textContent=m+' m';
+}
+function draw(){
+ if(!W)return;
+ const next=view==='manual'?cam:frame();
+ if(!cam||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}
+ ctx.clearRect(0,0,W,H);
+ const pos=p=>projection(p.x,p.y);
+ for(const seg of segments){
+  const line=seg.map(pos);
+  path(ctx,line,'#fffeff',9);path(ctx,line,'#28744e',5);
+  if(segments.length>1)for(const end of [line[0],line.at(-1)])disc(ctx,...end,4,'#fff','#267149',2)
+ }
+ if(!fix)return;
+ const [x,y]=pos(fix),[a,b]=pos(start||fix),sep=Math.hypot(x-a,y-b);
+ if(start&&sep>10&&!problem)path(ctx,[[x,y],[a,b]],'#a66220',2.6,[7,7]);
+ const r=fix.accuracy*cam.z;
+ if(!problem){
+  disc(ctx,x,y,Math.max(24,r),'#2984ef27');
+  disc(ctx,x,y,r,'#2984ef30','#2574c577');
+ }
+ if(sep>29&&start){
+  disc(ctx,a,b,15,'white','#355c3c',3);
+  ctx.fillStyle='#365d3e';ctx.fill(new Path2D('M'+(a-7)+' '+(b-1)+'l7 -6 7 6v8h-5v-5h-4v5h-5z'));
+ }
+ if(start||phase==='ready'){
+  const text=start?'出発地点':'出発予定地',width=start?78:94;
+  const nearScale=b>H-93&&a<141;
+  const lx=nearScale?a+width/2+21:Math.max(width/2+6,a),ly=nearScale?b:b+34;
+  if(ly<H-10&&lx+width/2<W-5&&Math.hypot(lx-x,ly-y)>26){
+   ctx.beginPath();ctx.roundRect(lx-width/2,ly-13,width,26,7);ctx.fillStyle='#ffffffef';ctx.fill();
+   label(ctx,text,lx,ly,14,'#234e35','white')
+  }
+ }
+ ctx.shadowColor='#21372e55';ctx.shadowBlur=5;
+ disc(ctx,x,y,11,problem?'#697970':'#287eee','white',4);ctx.shadowBlur=0;
+ if(!problem&&r<13)disc(ctx,x,y,r,'transparent','#dceeffaa',1.2);
+}
+let stamp=performance.now();
+function tick(){
+ const now=performance.now();
+ if(phase==='running'&&!$('panel').open&&!$('confirm').open&&!document.hidden){
+  const delta=(now-stamp)*speed/1000;
+  if(Math.floor(elapsed+delta)>lastSample)advance(delta);
+  else elapsed+=delta;
+ }
+ stamp=now;
+}
+setInterval(tick,100);
+document.addEventListener('visibilitychange',()=>{stamp=performance.now()});
+function begin(){
+ phase='running';view='auto';stamp=performance.now();
+ if(!start){fix=source.sample(0,0,'normal');record(fix,0)}
+ sample();render()
+}
+$('toggle').onclick=()=>{
+ tick();
+ if(phase==='done')reset();
+ if(phase==='running'){phase='paused';render()}else begin()
+};
+function ask(ending){
+ $('question').textContent=ending?'探索を終了しますか？':'初期状態に戻しますか？';
+ $('hint').textContent=ending?'終了後も記録した経路を確認できます。':'この画面の記録と設定を消します。';
+ $('ok').textContent=ending?'終了する':'リセット';
+ $('ok').onclick=()=>{$('confirm').close();if(ending){phase='done';view='auto';render()}else reset()};
+ $('confirm').showModal()
+}
+$('end').onclick=()=>{tick();ask(true)};
+$('cancel').onclick=()=>$('confirm').close();
+$('sim').onclick=()=>{
+ tick();$('speed').value=String(speed);$('scenario').value=mode;
+ $('scenario').disabled=$('speed').disabled=phase==='done';
+ $('panel').showModal()
+};
+$('close').onclick=()=>$('panel').close();
+$('apply').onclick=()=>{
+ speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
+ if(phase==='running')sample();
+ render()
+};
+$('reset').onclick=()=>{$('panel').close();ask(false)};
+for(const modal of document.querySelectorAll('dialog'))modal.onclose=()=>{stamp=performance.now()};
+$('center').onclick=()=>{view='follow';draw()};
+$('fit').onclick=()=>{view='auto';draw()};
+function zoom(f,x=W/2,y=H/2){
+ const z=clamp(cam.z*f,.08,9);
+ cam.x+=(x-W/2)*(1/cam.z-1/z);cam.y+=(y-H/2)*(1/cam.z-1/z);
+ cam.z=z;view='manual';draw()
+}
+$('in').onclick=()=>zoom(1.45,W/2,(topPad+H)/2);
+$('out').onclick=()=>zoom(1/1.45,W/2,(topPad+H)/2);
+route.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.offsetX,e.offsetY)};
+const touches=new Map();
+route.onpointerdown=e=>{route.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.offsetX,e.offsetY])};
+route.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return;
+ const old=touches.get(e.pointerId),cur=[e.offsetX,e.offsetY];
+ touches.set(e.pointerId,cur);
+ if(touches.size===2){
+  const other=[...touches.values()].find(p=>p!==cur);
+  const distance=p=>Math.hypot(other[0]-p[0],other[1]-p[1]);
+  if(distance(old)>2)zoom(distance(cur)/distance(old),(cur[0]+other[0])/2,(cur[1]+other[1])/2)
+ }else{
+  view='manual';cam.x-=(cur[0]-old[0])/cam.z;cam.y-=(cur[1]-old[1])/cam.z;draw()
+ }
+};
+route.onlostpointercapture=route.onpointercancel=route.onpointerup=e=>touches.delete(e.pointerId);
+reset();resize();new ResizeObserver(resize).observe($('map'));
+</script>
 </html>
