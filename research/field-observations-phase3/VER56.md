@@ -26,3 +26,11 @@
 [Access署名検証](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/) ・ [D1バッチ](https://developers.cloudflare.com/d1/worker-api/d1-database/) ・ [R2整合性](https://developers.cloudflare.com/r2/reference/consistency/)
 
 次の作業は永続台帳と巻き戻し試験。
+
+## 2　永続台帳
+
+lab56/registry.mjs の registry.sqlite に合成利用者、端末ID、正規化したP-256公開鍵、権限、登録・最終認証・期限・失効日時、失効フラグ、登録世代、認証世代を保存。秘密鍵・合言葉・復旧キー・日誌は送らない。通常の監査は操作、世代、試験アカウント、対象ID、時刻の直近128件。失効行は監査の上限で消さない。登録時の鍵の再利用を別IDでも拒否。
+
+同一ローカルディスクでBEGIN IMMEDIATE、DELETEジャーナルとFULL同期を使用。別ファイルwitness.sqliteの番号・内容指紋を毎回照合し、同じトランザクションで進める。片側の欠落、台帳だけの巻き戻し、整合性エラーなら停止。故障後は最後の正常な両ファイルを対で戻し、失効一覧を照合する。双方が古い場合やディレクトリ全体の削除は判別できない。実運用では復旧対象外の独立した失効台帳と復旧中の配信停止が必要。
+
+node --test lab56/registry.test.mjs の2件成功。再オープン・鍵使い回し・権限・二接続・書き込み中断・旧版差し替えを確認。次は本人・端末認証。
