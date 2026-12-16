@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>キノコ探索ナビ｜Ver.5.9 Preview</title>
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{font:15px/1.4 "Segoe UI",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#19372c;--green:#28593f;--muted:#496356;--pad:clamp(12px,4vw,24px);--shadow:0 2px 8px #1835231f,0 0 0 1px #304a3220}
 body{margin:0;background:#fff;font-variant-numeric:tabular-nums}
 main{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:500px}
@@ -16,7 +16,7 @@ h1,h2,p{margin:0}
 h1{display:flex;align-items:center;gap:8px;font-size:clamp(17px,5.2vw,22px);letter-spacing:.02em}
 button,select{color:inherit;font:inherit;font-weight:700;border:0;cursor:pointer;background:#eef3ea;min-height:46px;border-radius:12px}
 button{justify-content:center;gap:7px;touch-action:manipulation;padding:0 14px;white-space:nowrap}
-button:active{filter:brightness(.90)}
+button:active,.card:active{filter:brightness(.90)}
 button:focus-visible,select:focus-visible{outline:3px solid #1269cd;outline-offset:1px}
 svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #sim{border-radius:24px;background:#edf3e9;color:var(--green);font-size:14px;min-height:44px;padding:0 12px}
@@ -101,6 +101,17 @@ dialog .actions button{font-size:16px}
 @media(orientation:landscape) and (max-height:370px){
  h1{display:none}.stats .label{font-size:12px}.stats .label svg{display:none}footer{padding-top:0}#watch,#total{font-size:20px}
 }
+.card{position:relative;pointer-events:auto;cursor:pointer;text-align:left}
+.card:focus-visible{outline:3px solid #176ed0}
+.card .more{width:14px;height:14px;color:#5c7967}
+#detail{width:min(94vw,460px);padding:18px}
+#chart{position:static;width:100%;height:auto;touch-action:auto;cursor:default;margin:10px 0;background:#f5f8f1;border-radius:12px}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted)}
+#numbers b{color:#173c2b;font-size:18px;float:right}
+#scrub{width:100%;height:44px;accent-color:var(--green);margin:0}
+#panel .actions{position:sticky;bottom:0;background:white;padding-top:6px}
+#panel label{margin:9px 0}#panel p{margin:8px 0;font-size:13px}
+@media(max-width:359px){.card .more{width:10px}.card .label{gap:3px}}
 </style>
 <main>
 <header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
@@ -108,8 +119,8 @@ dialog .actions button{font-size:16px}
 <section id="map" aria-label="架空の森の地図。北が上">
 <canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
 <div class="cards">
-<div class="card"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg>現在の標高</div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
-<div class="card"><div class="label">出発地点まで</div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
+<div class="card" role="button" aria-label="標高推移を見る" tabindex="0" id="heights"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg>現在の標高<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
+<div class="card" role="button" aria-label="経路を逆順で見る" tabindex="0" id="review"><div class="label">出発地点まで<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
 </div>
 <div id="north">N<svg viewBox="0 0 28 32"><path d="M14 1 26 30 14 23 2 30Z"/></svg></div>
 <div id="scale"></div><div id="warning" role="status"></div>
@@ -128,10 +139,17 @@ dialog .actions button{font-size:16px}
 <dialog id="panel"><div class="row"><h2>合成GPSの設定</h2><button id="close" aria-label="閉じる">✕</button></div>
 <label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>
 <label>シミュレーション<select id="scenario"><option value="normal">通常歩行・測位復帰</option><option value="bad">精度悪化</option><option value="lost">信号消失</option><option value="noalt">標高なし</option><option value="jump">異常な位置飛び</option><option value="still">長時間の静止</option></select></label>
+<label>注意表示のテスト<select id="alertMode"><option value="">オフ</option><option value="far">直線で200 m以上</option><option value="sun">日没まで20分（仮）</option><option value="low">電池残量15%（仮）</option></select></label>
+<p>注意表示は試験用の仮の基準です。山での安全を保証しません。</p>
 <p>架空の森を朝8時から歩きます。実際の位置情報は使いません。設定中はシミュレーションを止めます。</p>
 <p>地図は北が上。青い点の細い円が精度半径で、薄い光彩は目印です。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
 <p>一時停止中は時間・移動・測位を停止します。精度不良や信号消失の区間はつながず、移動距離に含めません。</p>
 <div class="row actions"><button id="reset">リセット</button><button class="primary" id="apply">設定を反映</button></div></dialog>
+<dialog id="detail"><div class="row"><h2 id="title"></h2><button id="dismiss" aria-label="詳細を閉じる">✕</button></div>
+<p id="summary"></p><canvas id="chart" width="720" height="360"></canvas>
+<div id="numbers"></div>
+<div id="back"><div class="row"><span>最後の記録</span><span>出発地点</span></div><input type="range" id="scrub" aria-label="過去の記録を逆順でたどる" min="0" value="0"><b id="moment"></b></div>
+<p id="note"></p></dialog>
 <dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
 <script>
 'use strict';
@@ -177,9 +195,9 @@ const source={
    alt:mode==='noalt'?null:Math.round(level(p.x,p.y)),accuracy:mode==='bad'?85:Math.round(9+3*Math.sin(t/19)+Math.cos(t/7))};
  }
 };
-let phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
+let elevations,alertMode,phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
 function reset(){
- phase='ready';mode='normal';speed=20;elapsed=metres=walked=lastSample=0;
+ elevations=[];alertMode='';phase='ready';mode='normal';speed=20;elapsed=metres=walked=lastSample=0;
  fix=source.sample(0,0,mode);start=null;segments=[];gap=false;problem='';view='auto';cam=null;
  render();
 }
@@ -197,10 +215,14 @@ function record(f,t){
  if(d>=Math.max(3,f.accuracy*.35)){metres+=d;seg.push(f)}
 }
 function sample(){
+ const v=elevations.at(-1);
+ if(!v||v[0]!==lastSample)elevations.push([lastSample,null]);
+ else v[1]=null;
  const f=source.sample(walked,lastSample,mode);
  // Keep rejecting a sustained artificial jump even after a long outage.
  if(mode==='jump'&&(!fix||vector(fix,f).d>1000)){problem='位置飛び';gap=true;return}
  record(f,lastSample);
+ if(!problem)elevations.at(-1)[1]=f.alt;
 }
 function advance(seconds){
  if(phase!=='running')return;
@@ -232,7 +254,9 @@ function render(){
  $('rate').textContent='×'+speed;
  document.documentElement.style.setProperty('--dot',problem?'#c6661a':run?'#288456':'#728477');
  $('acc').style.color=problem?'#963e0c':'';
- $('warning').textContent=problem?problem+'｜'+(fix?'最終位置を表示':'測位待ち'):segments.length>1?'欠測区間あり・距離に含まず':'';
+ const notice=alertMode==='far'&&v?.d>=200?'直線で200 m以上（仮）':alertMode==='low'?'電池残量15%（仮）':alertMode==='sun'?'日没まで20分（仮）':'';
+ const loss=problem==='信号消失'&&lastSample-(fix?.time||0)>=60?'未測位1分以上':problem;
+ $('warning').textContent=problem?loss+'｜'+(fix?'最終位置を表示':'測位待ち'):notice||(segments.length>1?'欠測区間あり・距離に含まず':'');
  $('toggle').className=ready||done?'primary':'';
  const key=phase;
  if($('toggle').dataset.state!==key){
@@ -256,7 +280,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function frame(){
  const p=fix||point(0,0);
  let x=p.x,y=p.y,z=cam?.z||1;
- const left=W>500?64:46,right=W-(compact||H<400?108:76),upper=topPad+(segments.length>1||problem?50:21),lower=H-(compact?38:54);
+ const left=W>500?64:46,right=W-(compact||H<400?108:76),upper=topPad+($('warning').textContent?56:21),lower=H-(compact?38:54);
  if(view==='auto'){
   const list=[...segments.flat(),p],xs=list.map(v=>v.x),ys=list.map(v=>v.y);
   let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
@@ -327,7 +351,7 @@ function paintLand(){
  for(const [x,y,name] of [[-83,-82,'こならの森'],[300,-80,'沢の小径'],[35,-282,'苔の丘'],[348,-351,'白樺峠'],[-186,164,'あおば沢'],[195,58,'みずき沢'],[-280,-266,'ひぐらし林']]){
   if(z<.39&&x<100&&y>-200)continue;
   const [u,v]=projection(x,y);
-  if(u<40||u>W-42||v<10||v>H-10)continue;
+  if(u<40||u>W-42||v<10||v>H-10||(u>W-148&&v>H-110)||(u>W-101&&v>H-226))continue;
   label(c,name,u,v,13,name.endsWith('沢')?'#467f89':'#53734e');
  }
  const m=[5,10,20,50,100,200,500,1000].filter(n=>n*z<=85).pop()||5;
@@ -374,7 +398,7 @@ function draw(){
 let stamp=performance.now();
 function tick(){
  const now=performance.now();
- if(phase==='running'&&!$('panel').open&&!$('confirm').open&&!document.hidden){
+ if(phase==='running'&&!$('detail').open&&!$('panel').open&&!$('confirm').open&&!document.hidden){
   const delta=(now-stamp)*speed/1000;
   if(Math.floor(elapsed+delta)>lastSample)advance(delta);
   else elapsed+=delta;
@@ -386,7 +410,7 @@ document.addEventListener('visibilitychange',()=>{stamp=performance.now()});
 function begin(){
  if(phase==='ready')view='auto';
  phase='running';stamp=performance.now();
- if(!start)fix=null;
+ if(!start){fix=null;if(!lastSample)elevations=[]}
  sample();render()
 }
 $('toggle').onclick=()=>{
@@ -404,16 +428,16 @@ function ask(ending){
 $('end').onclick=()=>{tick();ask(true)};
 $('cancel').onclick=()=>$('confirm').close();
 $('sim').onclick=()=>{
- tick();$('speed').value=String(speed);$('scenario').value=mode;
+ tick();$('alertMode').value=alertMode;$('speed').value=String(speed);$('scenario').value=mode;
  $('scenario').disabled=$('speed').disabled=phase==='done';
  $('panel').showModal()
 };
 $('close').onclick=()=>$('panel').close();
 $('apply').onclick=()=>{
- speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
- if(phase==='running')sample();
+ const previousMode=mode;alertMode=$('alertMode').value;speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
+ if(phase==='running'&&mode!==previousMode)sample();
  if(phase==='ready'){
-  fix=null;problem='';gap=false;
+  fix=null;elevations=[];problem='';gap=false;
   if(['lost','jump','bad'].includes(mode))sample();
   else fix=source.sample(0,0,mode)
  }
@@ -446,6 +470,65 @@ route.onpointermove=e=>{
  }
 };
 route.onlostpointercapture=route.onpointercancel=route.onpointerup=e=>touches.delete(e.pointerId);
+// Detail sheets pause simulated time. Never bridge missing elevations or track gaps.
+const chart=$('chart'),plot=chart.getContext('2d');
+function profile(){
+ const data=elevations.filter(p=>p[1]!=null).map(p=>p[1]);
+ $('summary').textContent='現在の標高　'+$('alt').innerText;
+ $('note').textContent='横軸は探索時間です。未取得区間は空白にし、3 m未満の上下動は累積に加えません。すべて合成値です。';
+ const lo=data.reduce((a,b)=>Math.min(a,b),Infinity),hi=data.reduce((a,b)=>Math.max(a,b),-Infinity);
+ let anchor=null,up=0,down=0,line=[];
+ plot.clearRect(0,0,720,360);
+ if(data.length){
+  const bottom=lo-2,top=hi+2;
+  for(let i=0;i<3;i++){
+   const y=34+130*i;
+   path(plot,[[97,y],[695,y]],'#d4e1d2',2);
+   label(plot,Math.round(top-i*(top-bottom)/2)+' m',50,y,23,'#486654')
+  }
+  label(plot,'開始',110,330,22,'#496353');label(plot,clock(elapsed),637,330,22,'#496353');
+  for(const [t,h] of elevations){
+   if(h==null){path(plot,line,'#236947',6);line=[];anchor=null;continue}
+   if(anchor===null)anchor=h;
+   if(Math.abs(h-anchor)>=3){up+=Math.max(0,h-anchor);down+=Math.max(0,anchor-h);anchor=h}
+   const x=100+592*t/Math.max(elapsed,1),y=34+260*(top-h)/(top-bottom);
+   line.push([x,y]);if(line.length===1)disc(plot,x,y,5,'#236947')
+  }
+  path(plot,line,'#236947',6)
+ }else label(plot,'標高の記録はまだありません',360,180,30,'#496353');
+ $('numbers').innerHTML=['最高','最低','上昇','下降'].map((s,i)=>'<span>'+s+' <b>'+(data.length?[hi,lo,up,down][i]+' m':'—')+'</b></span>').join('')
+}
+function trace(){
+ plot.clearRect(0,0,720,360);
+ const list=segments.flat().reverse();
+ $('summary').textContent='記録した経路を最後の地点からさかのぼれます。';
+ $('note').textContent='緑が記録経路、橙が選択点です。欠測部分は飛ばします。直線の方角や安全に通れる帰路を示すものではありません。';
+ $('scrub').disabled=list.length<2;
+ $('scrub').max=Math.max(0,list.length-1);
+ if(!list.length){label(plot,'探索開始後に確認できます',360,180,29,'#496353');$('moment').textContent='';return}
+ const xs=list.map(p=>p.x),ys=list.map(p=>p.y);
+ const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+ const z=Math.min(550/Math.max(1,r-l),262/Math.max(1,b-t));
+ const xy=p=>[360+(p.x-(l+r)/2)*z,176+(p.y-(t+b)/2)*z];
+ for(const seg of segments){path(plot,seg.map(xy),'#347653',7);disc(plot,...xy(seg[0]),5,'#347653')}
+ const p=list[Number($('scrub').value)];
+ const [x,y]=xy(start);
+ disc(plot,x,y,16,'#245238','white',4);label(plot,'出発',x,y+30,22,'#245238');
+ disc(plot,...xy(p),13,'#dd6d16','white',4);
+ $('moment').textContent='記録時刻　'+clock(28800+p.time)+'　'+(p.alt==null?'標高未取得':p.alt+' m');
+}
+$('scrub').oninput=trace;
+$('dismiss').onclick=()=>$('detail').close();
+for(const id of ['heights','review']){
+ const card=$(id),alt=id==='heights';
+ card.onclick=()=>{
+  tick();$('title').textContent=alt?'標高の推移':'来た道を確認';
+  $('back').hidden=alt;$('numbers').hidden=!alt;$('scrub').value=0;
+  if(alt)profile();else trace();
+  $('detail').showModal()
+ };
+ card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}
+}
 reset();resize();new ResizeObserver(resize).observe($('map'));
 </script>
 </html>
