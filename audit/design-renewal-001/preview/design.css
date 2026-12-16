@@ -232,3 +232,19 @@ select{padding:8px}.list{grid-template-columns:1fr}.pair img{margin-bottom:12px}
 .c-panels img{height:auto;aspect-ratio:1.1}.c-panels a>img{aspect-ratio:1.7}
 .c .heading h2{font-size:19px}
 }
+.compare{max-width:1080px}
+.compare>a img{width:40%;border:1px solid #deded9}
+.compare>a b{font:italic 31px Georgia;margin-right:.7em}
+.compare>a h2{font-size:24px}
+.compare>a div{flex:1}
+.compare>a{gap:4%}
+@media(max-width:660px){
+ .compare>a{display:grid;grid-template-columns:1fr auto;gap:14px 6px}
+ .compare>a img{width:100%;grid-column:span 2}
+ .compare>a h2{font-size:20px}.compare>p{margin-bottom:20px;font-size:15px}
+ .compare .mast{margin-bottom:24px}
+ .mag .story h3{text-wrap:balance}
+ .mag .story:not(:first-child){margin-top:0;padding-top:14px;border-top:0}
+ .c .mainnav a{min-height:44px}
+}
+@media(max-width:360px){.c .query{padding:7px 9px;gap:7px}.c .query input{font-size:16px}.c .filters label input::placeholder{font-size:14px}}

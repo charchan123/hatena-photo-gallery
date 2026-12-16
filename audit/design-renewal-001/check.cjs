@@ -11,7 +11,7 @@ fs.mkdirSync(out,{recursive:true});
  page.setDefaultTimeout(3000);
  const errors=[],metrics=[],external=new Set();
  page.on('pageerror',e=>errors.push(String(e)));
- page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push(r.url())});
+ page.on('request',r=>{if(!r.url().startsWith('file:')&&!r.url().startsWith('data:image/webp;base64,'))errors.push(r.url())});
  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
  const click=async s=>page.locator(s).first().click();
  const inspect=async label=>{
@@ -38,7 +38,7 @@ fs.mkdirSync(out,{recursive:true});
    await inspect('index-'+width);
    await click('a[href="#'+variant+'/"]');
    await page.waitForSelector('.brand');
-   await inspect(key);
+   await page.mouse.move(0,0);await inspect(key);
    await shot(key+'-full',true);
    if([390,1280].includes(width))await shot(key);
    if(variant==='c'){

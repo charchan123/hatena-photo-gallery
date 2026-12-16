@@ -432,12 +432,12 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/09/23/225259",
    "month": "2026/09",
    "tags": [
+    "ヤマイグチ",
     "アブラシメジモドキ",
     "ウスタケ",
     "サクラシメジモドキ",
     "カキシメジ(広義)",
-    "ショウゲンジ",
-    "キノコ探索日記"
+    "ショウゲンジ"
    ]
   },
   {
@@ -484,12 +484,12 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/08/28/072504",
    "month": "2026/09",
    "tags": [
+    "キニガイグチ",
     "ニワタケ",
     "オニテングタケ",
     "クリイロイグチモドキ",
     "シロオニタケ",
-    "キアミアシイグチ",
-    "キノコ探索日記"
+    "キアミアシイグチ"
    ]
   },
   {
@@ -497,9 +497,9 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/08/27/114428",
    "month": "2026/09",
    "tags": [
+    "キイロオオフウセンタケ(仮称)",
     "ガンタケ",
     "ヨゴレキアミアシイグチ？",
-    "キノコ探索日記",
     "オニテングタケ"
    ]
   },
@@ -508,10 +508,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/08/28/070419",
    "month": "2026/09",
    "tags": [
+    "コテングタケモドキ",
     "ワセヌメリササタケ(仮称)",
     "オニテングタケ",
-    "アカヤマドリ",
-    "キノコ探索日記"
+    "アカヤマドリ"
    ]
   },
   {
@@ -519,6 +519,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/08/28/065210",
    "month": "2026/08",
    "tags": [
+    "ウスキテングタケ",
     "ヤグラタケ",
     "アンズタケ(広義)",
     "アシナガイグチ",
@@ -527,7 +528,6 @@ const content = {
     "テングタケ",
     "フサヒメホウキタケ",
     "アイカシワギタケ",
-    "キノコ探索日記",
     "キアシヤマドリタケ(仮称)"
    ]
   },
@@ -536,6 +536,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/08/28/063744",
    "month": "2026/08",
    "tags": [
+    "キイボカサタケ",
     "カバイロツルタケ",
     "アカヤマドリ",
     "コガネフウセンタケ？",
@@ -545,7 +546,6 @@ const content = {
     "ヤマドリタケモドキ",
     "セイタカイグチ",
     "オオキイロフウセンタケ(仮称)",
-    "キノコ探索日記",
     "ヘビキノコモドキ"
    ]
   },
@@ -605,7 +605,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/04/25/142944",
    "month": "2026/04",
    "tags": [
-    "キノコ探索日記"
+    "チャアミガサタケ"
    ]
   },
   {
@@ -613,8 +613,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/04/25/142122",
    "month": "2026/04",
    "tags": [
-    "アミガサタケ",
-    "キノコ探索日記"
+    "チャアミガサタケ",
+    "アミガサタケ"
    ]
   },
   {
@@ -622,14 +622,14 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/04/25/140414",
    "month": "2026/04",
    "tags": [
+    "トガリアミガサタケ",
     "チャアミガサタケ",
     "ヒトクチタケ",
     "テングノメシガイ",
     "クロハナビラニカワタケ",
     "キクラゲ",
     "ノイバラハルシメジ",
-    "タマチョレイタケ",
-    "キノコ探索日記"
+    "タマチョレイタケ"
    ]
   },
   {
@@ -651,20 +651,20 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/03/29/093050",
    "month": "2026/03",
    "tags": [
-    "オオシトネタケ",
-    "キノコ探索日記"
+    "タマチョレイタケ",
+    "オオシトネタケ"
    ]
   },
   {
    "title": "2026年2月28日　静岡県沼津市",
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/03/01/021543",
-   "month": "2026/02",
+   "month": "2026/03",
    "tags": [
+    "ヒメキクラゲ",
     "ハチノスタケ",
     "ウラベニガサ",
     "エノキタケ",
     "アラゲキクラゲ",
-    "キノコ探索日記",
     "スギカワタケ"
    ]
   },
@@ -673,10 +673,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2026/01/25/143516",
    "month": "2026/01",
    "tags": [
+    "不明菌",
     "ホコリタケの仲間",
     "ニガクリタケ",
-    "シイタケ",
-    "キノコ探索日記"
+    "シイタケ"
    ]
   },
   {
@@ -684,8 +684,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/11/18/233247",
    "month": "2025/11",
    "tags": [
-    "キヤマタケ？",
-    "キノコ探索日記"
+    "不明フウセンタケ",
+    "キヤマタケ？"
    ]
   },
   {
@@ -693,6 +693,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/11/04/001435",
    "month": "2025/11",
    "tags": [
+    "ハマクサギタマゴタケ",
     "ウスキモリノカサ",
     "ウラベニホテイシメジ",
     "センニンタケ",
@@ -706,8 +707,7 @@ const content = {
     "カノシタ",
     "ヌメリスギタケ",
     "ホコリタケの仲間",
-    "不明菌",
-    "キノコ探索日記"
+    "不明菌"
    ]
   },
   {
@@ -715,10 +715,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/11/03/230727",
    "month": "2025/11",
    "tags": [
+    "キサケツバタケ",
     "ヤナギマツタケ",
     "オオワライタケ",
-    "ミツバアケビ",
-    "キノコ探索日記"
+    "ミツバアケビ"
    ]
   },
   {
@@ -726,10 +726,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/10/26/205011",
    "month": "2025/10",
    "tags": [
+    "オオワライタケ",
     "オオシロカラカサタケ",
     "アカキツネガサ",
-    "チチアワタケ",
-    "キノコ探索日記"
+    "チチアワタケ"
    ]
   },
   {
@@ -737,6 +737,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/10/20/182648",
    "month": "2025/10",
    "tags": [
+    "クチベニタケ",
     "不明種",
     "ワカクサタケの仲間？",
     "ムラサキアブラシメジモドキ？",
@@ -753,7 +754,6 @@ const content = {
     "ミネシメジ",
     "ヤマドリタケモドキ",
     "クロアシボソノボリリュウ",
-    "キノコ探索日記",
     "ユキラッパタケ",
     "キツネノハナガサ"
    ]
@@ -763,6 +763,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/10/13/003302",
    "month": "2025/10",
    "tags": [
+    "ムキタケ",
     "チャナメツムタケ",
     "キハツダケ",
     "キノボリイグチ",
@@ -790,7 +791,6 @@ const content = {
     "キヌメリガサ",
     "ヌメリササタケ",
     "ヌメリスギタケモドキ",
-    "キノコ探索日記",
     "トビイロノボリリュウタケ",
     "ヤマイグチ"
    ]
@@ -800,6 +800,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/10/05/231736",
    "month": "2025/10",
    "tags": [
+    "ナラタケ",
     "キノボリイグチ",
     "シロヌメリイグチ",
     "ホコリタケ",
@@ -822,7 +823,6 @@ const content = {
     "カバイロツルタケ",
     "オオダイアシベニイグチ",
     "ドクツルタケ",
-    "キノコ探索日記",
     "オオキツネタケ",
     "フサクギタケ",
     "ツバアブラシメジ",
@@ -837,6 +837,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/29/221943",
    "month": "2025/09",
    "tags": [
+    "オオミノクロアワタケ",
     "キイロイグチ",
     "キタマゴタケ",
     "カバイロコナテングタケ",
@@ -863,8 +864,7 @@ const content = {
     "セイタカイグチ",
     "ウスヒラタケ",
     "テングタケダマシ",
-    "コテングタケモドキ",
-    "キノコ探索日記"
+    "コテングタケモドキ"
    ]
   },
   {
@@ -872,6 +872,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/22/202854",
    "month": "2025/09",
    "tags": [
+    "キアミアシイグチ",
     "キクバナイグチ",
     "ヤマドリタケモドキ",
     "フモトニガイグチ？",
@@ -879,7 +880,6 @@ const content = {
     "ニオイコベニタケ",
     "コガネキクバナイグチ",
     "ベニイグチ",
-    "キノコ探索日記",
     "ノウタケ"
    ]
   },
@@ -888,9 +888,9 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/20/131420",
    "month": "2025/09",
    "tags": [
+    "オオシロカラカサタケ",
     "ハラタケ",
-    "ヒガンバナ",
-    "キノコ探索日記"
+    "ヒガンバナ"
    ]
   },
   {
@@ -898,7 +898,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/15/103524",
    "month": "2025/09",
    "tags": [
-    "キノコ探索日記"
+    "Butyriboletus roseogriseus？"
    ]
   },
   {
@@ -906,6 +906,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/15/103448",
    "month": "2025/09",
    "tags": [
+    "不明菌",
     "カラカサタケ",
     "ハナホウキタケ",
     "ヒカゲウラベニタケ",
@@ -913,8 +914,7 @@ const content = {
     "カエンタケ",
     "チシオタケ",
     "不明ホウキタケ",
-    "Butyriboletus roseogriseus？",
-    "キノコ探索日記"
+    "Butyriboletus roseogriseus？"
    ]
   },
   {
@@ -922,6 +922,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/15/103432",
    "month": "2025/09",
    "tags": [
+    "ミネシメジ",
     "ミヤママスタケ",
     "不明種",
     "ウラグロニガイグチ",
@@ -936,8 +937,7 @@ const content = {
     "ドクツルタケ",
     "ホコリタケ",
     "ミヤマミドリニガイグチ",
-    "コガネヤマドリ",
-    "キノコ探索日記"
+    "コガネヤマドリ"
    ]
   },
   {
@@ -953,11 +953,11 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/12/180154",
    "month": "2025/09",
    "tags": [
+    "不明ベニタケ",
     "アンズタケ",
     "ニセアシベニイグチ",
     "ウコンハツ",
-    "ニワタケ",
-    "キノコ探索日記"
+    "ニワタケ"
    ]
   },
   {
@@ -965,6 +965,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/09/07/122234",
    "month": "2025/09",
    "tags": [
+    "クサハツ",
     "不明イグチ",
     "ベニタケ",
     "ベニタケ科不明種",
@@ -982,8 +983,7 @@ const content = {
     "ヒメカバイロタケ",
     "カバイロツルタケ",
     "ハチタケ",
-    "キクバナイグチ",
-    "キノコ探索日記"
+    "キクバナイグチ"
    ]
   },
   {
@@ -991,6 +991,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/08/24/113813",
    "month": "2025/08",
    "tags": [
+    "不明アワタケ",
     "ミドリニガイグチ",
     "カエンタケ",
     "クサイロハツ",
@@ -1003,7 +1004,6 @@ const content = {
     "テングタケ",
     "ヘビキノコモドキ",
     "コショウイグチ",
-    "キノコ探索日記",
     "Lanmaoa angustispora"
    ]
   },
@@ -1034,10 +1034,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/08/04/001512",
    "month": "2025/08",
    "tags": [
+    "Lanmaoa angustispora",
     "ヤマドリタケモドキ",
     "マンネンタケ",
     "ノウタケ",
-    "キノコ探索日記",
     "不明テングタケ"
    ]
   },
@@ -1046,8 +1046,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/31/003906",
    "month": "2025/07",
    "tags": [
-    "ヤマドリタケモドキ",
-    "キノコ探索日記"
+    "Lanmaoa angustispora",
+    "ヤマドリタケモドキ"
    ]
   },
   {
@@ -1055,8 +1055,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/28/001613",
    "month": "2025/07",
    "tags": [
-    "Lanmaoa angustispora",
-    "キノコ探索日記"
+    "ヤマドリタケモドキ",
+    "Lanmaoa angustispora"
    ]
   },
   {
@@ -1064,6 +1064,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/13/113015",
    "month": "2025/07",
    "tags": [
+    "シロウロコツルタケ",
     "不明ハラタケ",
     "キヒダタケ",
     "マツオウジ",
@@ -1073,7 +1074,6 @@ const content = {
     "アイタケ",
     "ヒロヒダタケ",
     "アンズタケ",
-    "キノコ探索日記",
     "ハナガサイグチ",
     "アオゾメクロツブタケ",
     "ハマクサギタマゴタケ"
@@ -1084,8 +1084,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/10/222315",
    "month": "2025/07",
    "tags": [
+    "ヘビキノコモドキ",
     "ヨゴレキアミアシイグチ？",
-    "キノコ探索日記",
     "Lanmaoa angustispora"
    ]
   },
@@ -1104,6 +1104,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/06/222231",
    "month": "2025/07",
    "tags": [
+    "アミスギタケ",
     "オオゴムタケ",
     "ニオイコベニタケ",
     "ニガイグチモドキ",
@@ -1118,7 +1119,6 @@ const content = {
     "ハチタケ",
     "ダイダイイグチ",
     "コテングタケモドキ",
-    "キノコ探索日記",
     "クロタマゴテングタケ",
     "オニイグチモドキ"
    ]
@@ -1128,10 +1128,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/07/06/220032",
    "month": "2025/07",
    "tags": [
+    "ヤマドリタケモドキ",
     "ヘビキノコモドキ",
     "アワタケ(広義)",
-    "マンネンタケ",
-    "キノコ探索日記"
+    "マンネンタケ"
    ]
   },
   {
@@ -1139,6 +1139,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/06/22/133910",
    "month": "2025/06",
    "tags": [
+    "アワタケ(広義)",
     "ヒロヒダタケ",
     "クラガタノボリリュウorナガエノチャワンタケ",
     "アシボソニガイグチ",
@@ -1154,7 +1155,6 @@ const content = {
     "ミドリニガイグチ",
     "キヒダタケ",
     "キュウバンタケ",
-    "キノコ探索日記",
     "コウジタケ"
    ]
   },
@@ -1163,6 +1163,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/06/15/191757",
    "month": "2025/06",
    "tags": [
+    "ケショウハツ",
     "不明菌",
     "イタチタケ",
     "ハナオチバタケ",
@@ -1173,8 +1174,7 @@ const content = {
     "シロハツ",
     "キヒダタケ",
     "アカカバイロタケ",
-    "モリノカレバタケ",
-    "キノコ探索日記"
+    "モリノカレバタケ"
    ]
   },
   {
@@ -1195,10 +1195,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/06/08/004256",
    "month": "2025/06",
    "tags": [
+    "オオキヌハダトマヤタケ",
     "ヒナノヒガサ",
     "ヤナギマツタケ",
     "不明種",
-    "キノコ探索日記",
     "クロハツ",
     "コショウイグチ"
    ]
@@ -1208,6 +1208,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/05/25/205946",
    "month": "2025/05",
    "tags": [
+    "不明種",
     "コツブオオワライタケ",
     "フサヒメホウキタケ",
     "キララタケ",
@@ -1223,7 +1224,6 @@ const content = {
     "ナラタケ",
     "フジイロチャワンタケモドキ",
     "キノハダアシグロタケ(仮称)",
-    "キノコ探索日記",
     "エノキタケ",
     "カワキタケ",
     "アクニオイタケ",
@@ -1235,11 +1235,11 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/05/21/212840",
    "month": "2025/05",
    "tags": [
+    "コナエカレバタケ(仮称)",
     "アミスギタケ",
     "ベニタケ",
     "マツオウジ",
-    "アミタケ",
-    "キノコ探索日記"
+    "アミタケ"
    ]
   },
   {
@@ -1247,6 +1247,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/05/21/190107",
    "month": "2025/05",
    "tags": [
+    "キクラゲ",
     "不明ベニタケ",
     "ツルタケの仲間",
     "キツネタケ",
@@ -1254,7 +1255,6 @@ const content = {
     "ヘビキノコモドキ",
     "ベニタケ",
     "シロソウメンタケ",
-    "キノコ探索日記",
     "ヒナノヒガサ",
     "ツルタケ",
     "モリノカレバタケ"
@@ -1265,7 +1265,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/05/11/181436",
    "month": "2025/05",
    "tags": [
-    "キノコ探索日記"
+    "キクラゲ"
    ]
   },
   {
@@ -1289,13 +1289,13 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/04/19/225104",
    "month": "2025/04",
    "tags": [
+    "チャアミガサタケ",
     "アミガサタケ",
     "チャコブタケ",
     "シイタケ",
     "ジャガイモタケ",
     "ヌメリスギタケ",
-    "ヒトクチタケ",
-    "キノコ探索日記"
+    "ヒトクチタケ"
    ]
   },
   {
@@ -1313,6 +1313,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/04/06/170647",
    "month": "2025/04",
    "tags": [
+    "アクニオイタケ",
     "アラゲキクラゲ",
     "トガリアミガサタケ",
     "チャアミガサタケ",
@@ -1324,8 +1325,7 @@ const content = {
     "ウラベニガサ",
     "シイタケ",
     "ノイバラハルシメジ",
-    "ヒラタケ",
-    "キノコ探索日記"
+    "ヒラタケ"
    ]
   },
   {
@@ -1333,10 +1333,10 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/04/04/234031",
    "month": "2025/04",
    "tags": [
+    "シイタケ",
     "不明菌",
     "タマキクラゲ",
-    "ヒトクチタケ",
-    "キノコ探索日記"
+    "ヒトクチタケ"
    ]
   },
   {
@@ -1352,7 +1352,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/23/100254",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "クズヒトヨタケ"
    ]
   },
   {
@@ -1360,7 +1360,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/20/125435",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ウラベニガサ"
    ]
   },
   {
@@ -1368,7 +1368,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/20/124612",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ハチノスタケ"
    ]
   },
   {
@@ -1384,7 +1384,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/185435",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ヒラタケ"
    ]
   },
   {
@@ -1392,7 +1392,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/184223",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "シイタケ"
    ]
   },
   {
@@ -1400,7 +1400,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/163304",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ベニタケ科不明種"
    ]
   },
   {
@@ -1408,8 +1408,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/162515",
    "month": "2025/03",
    "tags": [
-    "オオワライタケ",
-    "キノコ探索日記"
+    "ヘビキノコモドキ",
+    "オオワライタケ"
    ]
   },
   {
@@ -1417,7 +1417,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/161128",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "オオワライタケ"
    ]
   },
   {
@@ -1425,8 +1425,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/160458",
    "month": "2025/03",
    "tags": [
-    "チチアワタケ",
-    "キノコ探索日記"
+    "オオワライタケ",
+    "チチアワタケ"
    ]
   },
   {
@@ -1434,7 +1434,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/155633",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ノウタケ"
    ]
   },
   {
@@ -1442,7 +1442,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/154618",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "コツブタケ"
    ]
   },
   {
@@ -1450,7 +1450,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/153803",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "ニセショウロ"
    ]
   },
   {
@@ -1458,8 +1458,8 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/120323",
    "month": "2025/03",
    "tags": [
-    "オオワライタケ",
-    "キノコ探索日記"
+    "ニガクリタケ",
+    "オオワライタケ"
    ]
   },
   {
@@ -1467,7 +1467,7 @@ const content = {
    "url": "https://exsudoporus-ruber.hatenablog.jp/entry/2025/03/16/114433",
    "month": "2025/03",
    "tags": [
-    "キノコ探索日記"
+    "イボテングタケ"
    ]
   },
   {
