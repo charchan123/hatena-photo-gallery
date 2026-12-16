@@ -86,7 +86,7 @@ dialog .actions button{font-size:16px}
  #tools{gap:6px}#tools button,.zoom{width:44px;min-height:44px}
 }
 @media(max-height:595px) and (orientation:portrait){
- #tools{grid-template-columns:44px 44px}.zoom{display:none}
+ #tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
 }
 @media(orientation:landscape) and (max-height:560px){
  main{min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) clamp(184px,29vw,255px);grid-template-rows:auto 1fr}
@@ -199,7 +199,7 @@ function record(f,t){
 function sample(){
  const f=source.sample(walked,lastSample,mode);
  // Keep rejecting a sustained artificial jump even after a long outage.
- if(mode==='jump'&&fix&&vector(fix,f).d>1000){problem='位置飛び';gap=true;return}
+ if(mode==='jump'&&(!fix||vector(fix,f).d>1000)){problem='位置飛び';gap=true;return}
  record(f,lastSample);
 }
 function advance(seconds){
@@ -207,7 +207,7 @@ function advance(seconds){
  elapsed+=seconds;
  while(lastSample+1<=elapsed){
   lastSample++;
-  if(mode!=='still')walked=Math.min(lengthM,walked+1.15);
+  if(start&&mode!=='still')walked=Math.min(lengthM,walked+1.15);
   sample();
   if(walked>=lengthM){elapsed=lastSample;phase='done';view='auto';break}
  }
@@ -226,7 +226,7 @@ function render(){
  $('arrow').classList.toggle('off',!direction);
  $('arrow').style.transform='rotate('+(v?.deg||0)+'deg)';
  $('watch').textContent=clock(elapsed);
- $('total').innerHTML=(metres/1000).toFixed(2)+' <small>km</small>';
+ $('total').innerHTML=metres<100?Math.round(metres)+' <small>m</small>':(metres/1000).toFixed(2)+' <small>km</small>';
  $('state').textContent=({ready:'開始前',paused:'一時停止中',done:'探索終了',running:problem||'GPS良好'})[phase];
  $('last').textContent='最終測位 '+(fix?clock(28800+fix.time):'—');
  $('rate').textContent='×'+speed;
@@ -256,7 +256,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function frame(){
  const p=fix||point(0,0);
  let x=p.x,y=p.y,z=cam?.z||1;
- const left=W>500?64:46,right=W-(compact?88:70),upper=topPad+(segments.length>1||problem?50:21),lower=H-(compact?38:54);
+ const left=W>500?64:46,right=W-(compact||H<400?108:76),upper=topPad+(segments.length>1||problem?50:21),lower=H-(compact?38:54);
  if(view==='auto'){
   const list=[...segments.flat(),p],xs=list.map(v=>v.x),ys=list.map(v=>v.y);
   let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
@@ -264,6 +264,7 @@ function frame(){
   if(!start)z=1.1;
   x=(l+r)/2;y=(t+b)/2;
  }
+ if(view==='follow')return {x,y:y+(H-upper-lower)/2/z,z};
  return {z,x:x+(W-left-right)/2/z,y:y+(H-upper-lower)/2/z};
 }
 function projection(x,y){return [(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2]}
@@ -357,9 +358,11 @@ function draw(){
  }
  if(start||phase==='ready'){
   const text=start?'出発地点':'出発予定地',width=start?78:94;
-  const nearScale=b>H-93&&a<141;
-  const lx=nearScale?a+width/2+21:Math.max(width/2+6,a),ly=nearScale?b:b+34;
-  if(ly<H-10&&lx+width/2<W-5&&Math.hypot(lx-x,ly-y)>26){
+  const nearScale=b>H-93&&a<115;
+  let lx=nearScale?a+width/2+21:Math.max(width/2+6,a),ly=nearScale?b:b+34;
+  if(ly>H-100&&lx+width/2>W-108){lx=a-width/2-20;ly=b}
+  if(lx<width/2+5){lx=a;ly=b-33}
+  if(ly<H-10&&lx+width/2<W-(ly>H-100?105:5)&&Math.hypot(lx-x,ly-y)>26){
    ctx.beginPath();ctx.roundRect(lx-width/2,ly-13,width,26,7);ctx.fillStyle='#ffffffef';ctx.fill();
    label(ctx,text,lx,ly,14,'#234e35','white')
   }
@@ -378,16 +381,17 @@ function tick(){
  }
  stamp=now;
 }
-setInterval(tick,100);
+const timer=setInterval(tick,100);
 document.addEventListener('visibilitychange',()=>{stamp=performance.now()});
 function begin(){
- phase='running';view='auto';stamp=performance.now();
- if(!start){fix=source.sample(0,0,'normal');record(fix,0)}
+ if(phase==='ready')view='auto';
+ phase='running';stamp=performance.now();
+ if(!start)fix=null;
  sample();render()
 }
 $('toggle').onclick=()=>{
  tick();
- if(phase==='done')reset();
+ if(phase==='done'){const keep=speed;reset();speed=keep}
  if(phase==='running'){phase='paused';render()}else begin()
 };
 function ask(ending){
@@ -408,6 +412,11 @@ $('close').onclick=()=>$('panel').close();
 $('apply').onclick=()=>{
  speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
  if(phase==='running')sample();
+ if(phase==='ready'){
+  fix=null;problem='';gap=false;
+  if(['lost','jump','bad'].includes(mode))sample();
+  else fix=source.sample(0,0,mode)
+ }
  render()
 };
 $('reset').onclick=()=>{$('panel').close();ask(false)};
