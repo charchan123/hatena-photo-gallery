@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://cyberjapandata.gsi.go.jp/xyz/; base-uri 'none'; form-action 'none'">
 <title>キノコ探索ナビ｜Ver.5.9 Preview 2</title>
 <meta name="referrer" content="no-referrer">
 <style>
@@ -122,6 +122,15 @@ dialog .actions button{font-size:16px}
 #sim.live #rate{display:none}
 dialog{overscroll-behavior:contain}
 dialog :focus-visible{outline:2px solid #275d9e}
+#mapStatus,#credit{position:absolute;background:#fffffff0;padding:3px 7px;color:#264b37;font-weight:bold;font-size:12px;border-radius:6px;z-index:1}
+#mapStatus{left:var(--in);bottom:calc(var(--in) + 25px);pointer-events:none}
+#credit{bottom:var(--in);left:calc(var(--in) + 97px)}
+#stopMap{width:100%;font-size:14px;color:#853617;background:#fff1e4}
+#layers{border:1px solid #cadbce;border-radius:12px;padding:4px 12px}
+#panel .check{display:flex;margin:4px 0}
+#panel select:disabled{opacity:.6}
+#panel .row.actions{box-shadow:0 16px 0 white}
+@media(max-height:400px){#mapStatus,#credit{font-size:11px;padding:2px 4px}}
 </style>
 <main>
 <header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
@@ -133,7 +142,7 @@ dialog :focus-visible{outline:2px solid #275d9e}
 <div class="card" role="button" aria-label="経路を逆順で見る" tabindex="0" id="review"><div class="label">出発地点まで<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
 </div>
 <div id="north">N<svg viewBox="0 0 28 32"><path d="M14 1 26 30 14 23 2 30Z"/></svg></div>
-<div id="scale"></div><div id="warning" role="status"></div>
+<span hidden id="mapStatus"></span><a id="credit" hidden href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noreferrer noopener">地理院タイル</a><div id="scale"></div><div id="warning" role="status"></div>
 <div id="tools">
 <div class="zoom"><button id="in" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="out" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
 <button id="fit" title="経路全体" aria-label="経路全体"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m6 15 4-5 4 4 4-6"/></svg></button>
@@ -150,7 +159,10 @@ dialog :focus-visible{outline:2px solid #275d9e}
 <label>測位モード<select id="choice"><option value="demo">合成GPS（架空の森）</option><option value="live">実GPS（端末の位置情報）</option></select></label>
 <section id="realSettings" hidden>
 <p class="tip">「探索開始」後の確認画面で許可すると、現在地と歩いた経路を表示します。実測はこのページのメモリだけに保持し、履歴には保存しません。端末の測位サービスが通信する場合があります。</p>
-<div id="layers"></div>
+<div id="layers"><label class="check"><input id="allowMap" type="checkbox">地理院地図の通信を許可</label>
+<p>地理院に表示範囲のタイル番号・IPが伝わり、場所を推測できます。経路やピンは送信しません。オフでも測位と軌跡は使えます。外部標高通信はありません。</p>
+<select id="layer" aria-label="地図の種類"><option value="std">標準地図</option><option value="pale">淡色地図</option></select>
+<button id="stopMap">地図通信を今すぐ停止</button></div>
 <label class="check"><input id="keep" type="checkbox">画面を点灯したままにする</label>
 <p>電池消費が増えます。非表示になると自動で一時停止します。再開は手動です。</p>
 <p id="deviceInfo"></p>
@@ -308,7 +320,7 @@ function frame(){
  if(view==='auto'){
   const list=[...segments.flat(),p],xs=list.map(v=>v.x),ys=list.map(v=>v.y);
   let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
-  z=Math.min(1.85,Math.max(.12,(right-left)/Math.max(1,r-l)),Math.max(.1,(lower-upper)/Math.max(1,b-t)));
+  z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.1,(lower-upper)/Math.max(1,b-t)));
   if(!start)z=1.1;
   x=(l+r)/2;y=(t+b)/2;
  }
@@ -385,7 +397,8 @@ function paintLand(){
 function draw(){
  if(!W)return;
  const next=view==='manual'?cam:frame();
- if(!cam||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}
+ if(!cam||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&cam.realPhase!==phase){paintLand()}
+ if(live)cam.realPhase=phase;
  ctx.clearRect(0,0,W,H);
  const pos=p=>projection(p.x,p.y);
  for(const seg of segments){
@@ -412,6 +425,7 @@ function draw(){
   let lx=nearScale?a+width/2+21:Math.max(width/2+6,a),ly=nearScale?b:b+34;
   if(ly>H-100&&lx+width/2>W-108){lx=a-width/2-20;ly=b}
   if(lx<width/2+5){lx=a;ly=b-33}
+  if(live&&ly>H-80&&lx<203){ly=b-34;lx=a}
   if(ly<H-10&&lx+width/2<W-(ly>H-100?105:5)&&Math.hypot(lx-x,ly-y)>26){
    ctx.beginPath();ctx.roundRect(lx-width/2,ly-13,width,26,7);ctx.fillStyle='#ffffffef';ctx.fill();
    label(ctx,text,lx,ly,14,'#234e35','white')
@@ -483,7 +497,7 @@ for(const modal of document.querySelectorAll('dialog'))modal.onclose=()=>{stamp=
 $('center').onclick=()=>{view='follow';draw()};
 $('fit').onclick=()=>{view='auto';draw()};
 function zoom(f,x=W/2,y=H/2){
- const z=clamp(cam.z*f,.08,9);
+ const z=clamp(cam.z*f,live?.0004:.08,9);
  cam.x+=(x-W/2)*(1/cam.z-1/z);cam.y+=(y-H/2)*(1/cam.z-1/z);
  cam.z=z;view='manual';draw()
 }
@@ -679,19 +693,131 @@ function interrupt(){if(live&&phase==='running')pauseLive()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
 window.addEventListener('pagehide',()=>{if(live){live=false;reset();for(const d of document.querySelectorAll('dialog[open]'))d.close()}});
 window.addEventListener('freeze',interrupt);
-let chosenLayer='';
-function clearMap(){chosenLayer=''}
-function suspendMap(){}
-function mapDisclosure(){return '地図通信なし。'}
-function setLayer(){}
-function layerSettings(){}
-function readLayer(){return ''}
-function realMap(){bg.fillStyle='#edf4ee';bg.fillRect(0,0,W,H);$('scale').textContent='地図なし'}
+// Normalized XYZ coordinates. Scaling both axes at the start preserves tile alignment.
+let chosenLayer='',tileEpoch=0,pendingTiles=new Map(),bitmaps=new Map(),visibleTiles=[],
+ tileFrame=0,tileDelay=0,failedTiles=new Set(),tileCount=0;
+const layerTitle={'':'地図なし',std:'標準地図',pale:'淡色地図'};
+const merc=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2];
 function projectReal(p){
- if(!origin)origin=p;
- p.x=R*rad*(p.lon-origin.lon)*Math.cos(origin.lat*rad);
- p.y=R*rad*(origin.lat-p.lat)
+ const [u,v]=merc(p.lat,p.lon);
+ if(!origin)origin={u,v,size:2*Math.PI*R*Math.cos(p.lat*rad)};
+ const du=u-origin.u;
+ p.x=(du-Math.round(du))*origin.size;
+ p.y=(v-origin.v)*origin.size
 }
+function suspendMap(){
+ tileEpoch++;clearTimeout(tileDelay);cancelAnimationFrame(tileFrame);
+ for(const controller of pendingTiles.values())controller.abort();
+ pendingTiles.clear()
+}
+function clearMap(){
+ suspendMap();chosenLayer='';visibleTiles=[];failedTiles.clear();tileCount=0;
+ for(const tile of bitmaps.values())tile.close();bitmaps.clear();
+ $('credit').hidden=true;$('mapStatus').hidden=true
+}
+function mapDisclosure(){
+ return chosenLayer?'地理院に表示範囲のタイル番号とIPが伝わり、閲覧地域が推測されます。':'地図通信なし。'
+}
+function setLayer(layer){
+ if(layer!==chosenLayer||failedTiles.size){clearMap();chosenLayer=layer;refreshMap()}
+}
+function layerSettings(){
+ $('allowMap').checked=!!chosenLayer;$('layer').value=chosenLayer||'std';$('layer').disabled=!chosenLayer;
+ $('stopMap').hidden=!chosenLayer
+}
+function readLayer(){return $('allowMap').checked&&['std','pale'].includes($('layer').value)?$('layer').value:''}
+$('allowMap').onchange=()=>{
+ $('layer').disabled=!$('allowMap').checked;
+ if(!$('allowMap').checked&&chosenLayer){setLayer('');$('stopMap').hidden=true}
+};
+$('stopMap').onclick=()=>{setLayer('');layerSettings()};
+function refreshMap(){if(W&&cam){paintLand();draw()}}
+function permitted(){return live&&!!origin&&!!chosenLayer&&phase==='running'&&!document.hidden&&navigator.onLine}
+function tilesForView(){
+ const zoom=clamp(Math.round(Math.log2(origin.size*cam.z/256)),5,18),n=2**zoom;
+ const side=origin.size*cam.z/n;
+ const left=(origin.u+cam.x/origin.size)*n-W/2/side;
+ const top=(origin.v+cam.y/origin.size)*n-H/2/side;
+ const tiles=[];
+ if(!Number.isFinite(side)||side<32||side>4096)return tiles;
+ for(let x=Math.floor(left);x<left+W/side;x++){
+  for(let y=Math.floor(top);y<top+H/side;y++){
+   if(y<0||y>=n)continue;
+   const key=chosenLayer+'/'+zoom+'/'+((x%n+n)%n)+'/'+y+'.png';
+   tiles.push({key,x:(x-left)*side,y:(y-top)*side,side})
+  }
+ }
+ return tiles.length<=64?tiles:[]
+}
+function drawGrid(){
+ bg.fillStyle='#eaf1e7';bg.fillRect(0,0,W,H);
+ if(!cam)return;
+ const step=10**Math.ceil(Math.log10(38/cam.z));
+ const size=step*cam.z/(step*cam.z>155?2:1);
+ const [a,b]=projection(0,0);
+ for(let x=a%size;x<W;x+=size)path(bg,[[x,0],[x,H]],'#d1dfd1',1);
+ for(let y=b%size;y<H;y+=size)path(bg,[[0,y],[W,y]],'#d1dfd1',1);
+ const m=[5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000].filter(d=>d*cam.z<=90).pop()||5;
+ $('scale').style.width=m*cam.z+'px';$('scale').textContent=m>=1000?m/1000+' km':m+' m'
+}
+function paintTiles(){
+ if(!live||!cam)return;
+ drawGrid();let drawn=0;
+ for(const t of visibleTiles){
+  const bitmap=bitmaps.get(t.key);
+  if(bitmap){bg.drawImage(bitmap,t.x,t.y,t.side+.45,t.side+.45);drawn++}
+ }
+ $('credit').hidden=!drawn;
+ const label=$('mapStatus');label.hidden=false;
+ const error=visibleTiles.some(t=>failedTiles.has(t.key));
+ label.textContent=!chosenLayer?'地図なし':!origin?'測位後に地図表示':!navigator.onLine?'圏外・相対表示':
+  !visibleTiles.length?'縮尺範囲外':drawn===visibleTiles.length?layerTitle[chosenLayer]:
+  phase!=='running'?'地図通信停止中':error?'地図取得失敗':tileCount>=400?'通信上限':'地図読込中';
+ if(!fix){
+  const y=topPad+(H-topPad)*.46;
+  labelText(phase==='ready'?'探索開始で測位します':'有効な測位を待っています',W*.45,y)
+ }
+}
+function labelText(message,x,y){label(bg,message,x,y,W<360?13:15,'#375643','#f7faf5')}
+function realMap(){
+ visibleTiles=chosenLayer&&origin&&navigator.onLine?tilesForView():[];
+ paintTiles();
+ clearTimeout(tileDelay);
+ for(const [key,c] of pendingTiles)if(!visibleTiles.some(t=>t.key===key))c.abort();
+ if(permitted())tileDelay=setTimeout(loadVisible,180)
+}
+function loadVisible(){
+ if(!permitted())return;
+ for(const {key} of visibleTiles){
+  if(pendingTiles.size>=4||tileCount>=400)return;
+  if(pendingTiles.has(key)||bitmaps.has(key)||failedTiles.has(key))continue;
+  getTile(key,tileEpoch)
+ }
+}
+async function getTile(key,version){
+ const c=new AbortController();pendingTiles.set(key,c);tileCount++;
+ let timeout=false;
+ const deadline=setTimeout(()=>{timeout=true;c.abort()},9000);
+ try{
+  const r=await fetch('https://cyberjapandata.gsi.go.jp/xyz/'+key,
+   {signal:c.signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store'});
+  if(!r.ok)throw Error();
+  const tile=await createImageBitmap(await r.blob());
+  if(version!==tileEpoch||!permitted()||c.signal.aborted||tile.width!==256||tile.height!==256){tile.close();throw Error()}
+  bitmaps.set(key,tile);
+  if(bitmaps.size>72)for(const [k,img] of bitmaps)if(!visibleTiles.some(t=>t.key===k)){img.close();bitmaps.delete(k);break}
+ }catch{
+  if(version===tileEpoch&&(!c.signal.aborted||timeout))failedTiles.add(key)
+ }finally{
+  clearTimeout(deadline);
+  if(version===tileEpoch){
+   pendingTiles.delete(key);cancelAnimationFrame(tileFrame);
+   tileFrame=requestAnimationFrame(paintTiles);loadVisible()
+  }
+ }
+}
+window.addEventListener('offline',()=>{if(live){suspendMap();refreshMap()}});
+window.addEventListener('online',()=>{if(live){failedTiles.clear();refreshMap()}});
 function drawPins(){}
 function resetExtras(){}
 function renderExtras(){}
