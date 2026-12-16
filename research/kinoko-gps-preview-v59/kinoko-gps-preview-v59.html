@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ探索ナビ｜Ver.5.9 Preview</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.4 "Segoe UI",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#19372c;--green:#28593f;--muted:#496356;--pad:clamp(12px,4vw,24px);--shadow:0 2px 8px #1835231f,0 0 0 1px #304a3220}
+body{margin:0;background:#fff;font-variant-numeric:tabular-nums}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:500px}
+header,footer,.row,button,.label,.bearing,.status{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:calc(9px + env(safe-area-inset-top)) var(--pad) 9px;gap:6px}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;gap:8px;font-size:clamp(17px,5.2vw,22px);letter-spacing:.02em}
+button,select{color:inherit;font:inherit;font-weight:700;border:0;cursor:pointer;background:#eef3ea;min-height:46px;border-radius:12px}
+button{justify-content:center;gap:7px;touch-action:manipulation;padding:0 14px;white-space:nowrap}
+button:active{filter:brightness(.90)}
+button:focus-visible,select:focus-visible{outline:3px solid #1269cd;outline-offset:1px}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sim{border-radius:24px;background:#edf3e9;color:var(--green);font-size:14px;min-height:44px;padding:0 12px}
+#sim svg{width:17px}
+#map{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:250px;background:#dcead3;border-block:1px solid #cfdcc9;--in:clamp(10px,3.5vw,22px)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.cards{position:absolute;inset:var(--in) var(--in) auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.card{width: min(45vw,181px);border-radius:16px;background:#fffffff7;box-shadow:var(--shadow);padding:12px 15px}
+.label{font-size:14px;color:var(--muted);gap:6px;font-weight:600}
+.label svg{width:18px;height:18px}
+.value{font-size:clamp(29px,8.8vw,37px);font-weight:750;line-height:1.28;letter-spacing:-.02em}
+small{font-size:.55em;letter-spacing:0}
+#alt{border-bottom:1px solid #dce5da;margin-bottom:6px;padding-bottom:4px}
+#acc{font-weight:700;font-size:18px;color:#206343}
+#acc:before,#state:before{content:'';display:inline-block;width:9px;height:9px;background:var(--dot,#358a57);border-radius:50%;margin-right:7px;vertical-align:2px}
+.card+div{text-align:center}
+.card+div .label,.bearing{justify-content:center}
+.bearing{gap:8px;margin-top:6px;font-size:15px;font-weight:700}
+.bearing span{display:flex;flex-direction:column}
+#degrees{font-size:13px;color:var(--muted)}
+#arrow{background:#edf3e8;width:42px;height:42px;border:1px solid #d6e1d0;border-radius:50%;padding:6px;color:#2a6243;stroke:none;fill:currentColor}
+#arrow.off{visibility:hidden;width:0;padding:0}
+#tools{position:absolute;right:var(--in);bottom:var(--in);display:grid;gap:9px}
+#tools button,.zoom{border-radius:50%;padding:0;background:white;box-shadow:var(--shadow);width:48px;min-height:48px;color:var(--green)}
+.zoom{border-radius:24px;overflow:hidden}
+#tools .zoom button{box-shadow:none;border-radius:0}
+.zoom button+button{border-top:1px solid #d9e4d7}
+#tools #center{color:#1d67bb}
+#center svg{width:27px;height:27px}
+#north{position:absolute;left:var(--in);top:174px;text-align:center;font-size:14px;font-weight:800;text-shadow:0 0 3px #fff;pointer-events:none}
+#north svg{fill:#274c38;stroke:white;width:26px;height:29px}
+#scale{position:absolute;left:var(--in);bottom:var(--in);font-size:13px;font-weight:bold;text-align:center;border:solid #254735;border-width:0 2px 2px;background:#ffffffab;pointer-events:none}
+#warning{position:absolute;top:169px;left:50%;transform:translateX(-50%);font-weight:bold;color:#803809;background:#fff5d9;padding:8px 12px;border-radius:10px;max-width:70%;width:max-content;box-shadow:var(--shadow);font-size:14px;pointer-events:none}
+footer{flex-direction:column;align-items:stretch;gap:11px;padding:10px var(--pad) calc(14px + env(safe-area-inset-bottom))}
+.status{justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;gap:4px}
+#state{color:var(--green)}
+#state:before{vertical-align:1px}
+#warning:empty,[hidden]{display:none!important}
+.stats>div+div{text-align:right}
+.stats>div+div .label{justify-content:flex-end}
+#watch,#total{font-weight:750;line-height:1.2;font-size:clamp(27px,8.5vw,35px)}
+#total{font-size:clamp(25px,7.8vw,32px)}
+.actions{gap:12px}
+.actions button{flex:1;min-height:54px;font-size:18px}
+.primary{color:white;background:var(--green)}
+dialog{border:0;border-radius:22px;color:inherit;padding:22px;width:min(92vw,440px);box-shadow:0 14px 54px #102d2340;max-height:94dvh}
+dialog::backdrop{background:#142b2580}
+h2{font-size:20px}
+dialog button{min-height:46px}
+dialog .row{gap:10px}
+dialog p{font-size:14px;color:var(--muted);margin:13px 0;line-height:1.65}
+select{display:block;padding:9px 12px;width:100%;margin-top:5px;color:#234934;background:#f1f5ef}
+label{display:block;font-weight:bold;margin:13px 0}
+#close{width:46px;border-radius:50%}
+dialog .actions button{font-size:16px}
+@media(min-width:760px){
+ header{padding:12px 26px}footer{display:grid;grid-template-columns:1fr 1fr;gap:10px 6vw;padding:12px 4vw 18px}
+ .status{grid-column:1/-1}.card{width:194px}.stats{gap:28px}#north{top:190px}
+}
+@media(max-width:359px),(max-height:690px){
+ header{padding-block:4px}h1{gap:4px}#sim{padding:0 8px;font-size:13px;gap:4px}
+ .card{padding:8px 10px;border-radius:13px}.label{font-size:13px}.value{font-size:27px}
+ #alt{margin-bottom:3px;padding-bottom:2px}.bearing{margin-top:4px;font-size:14px}#arrow{width:36px;height:36px}
+ #acc{font-size:16px}#north,#warning{top:133px}#warning{font-size:12px;max-width:65%;padding:6px 8px}
+ footer{gap:6px;padding-block:7px}.actions button{font-size:16px;min-height:48px}.status{font-size:12px}
+ #tools{gap:6px}#tools button,.zoom{width:44px;min-height:44px}
+}
+@media(max-height:595px) and (orientation:portrait){
+ #tools{grid-template-columns:44px 44px}.zoom{display:none}
+}
+@media(orientation:landscape) and (max-height:560px){
+ main{min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) clamp(184px,29vw,255px);grid-template-rows:auto 1fr}
+ #map{grid-column:1;grid-row:1/3;--in:8px}
+ header,footer{grid-column:2;display:flex;flex-direction:column;padding:7px 11px;gap:4px}
+ h1{font-size:16px}h1 svg{width:23px}
+ .stats,.status{flex-direction:column;align-items:start;gap:3px}.stats>div+div .label{justify-content:start}
+ .stats>div+div{text-align:left}.actions{gap:5px;flex-direction:column}.actions button{width:100%;font-size:15px;min-height:44px}
+ #watch,#total{font-size:23px}.card{max-width:150px;width:45%;padding:6px 9px}
+ #north,#warning{top:124px}.cards{gap:5px}#tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
+}
+@media(orientation:landscape) and (max-height:370px){
+ h1{display:none}.stats .label{font-size:12px}.stats .label svg{display:none}footer{padding-top:0}#watch,#total{font-size:20px}
+}
+</style>
+<main>
+<header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
+<button id="sim" aria-haspopup="dialog">合成GPS <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button></header>
+<section id="map" aria-label="架空の森の地図。北が上">
+<canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
+<div class="cards">
+<div class="card"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg>現在の標高</div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
+<div class="card"><div class="label">出発地点まで</div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
+</div>
+<div id="north">N<svg viewBox="0 0 28 32"><path d="M14 1 26 30 14 23 2 30Z"/></svg></div>
+<div id="scale"></div><div id="warning" role="status"></div>
+<div id="tools">
+<div class="zoom"><button id="in" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="out" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<button id="fit" title="経路全体" aria-label="経路全体"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m6 15 4-5 4 4 4-6"/></svg></button>
+<button id="center" aria-label="現在地に戻る" title="現在地に戻る"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg></button></div>
+</section>
+<footer>
+<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span></div>
+<div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
+<div><div class="label"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/></svg>移動距離</div><div id="total">0.00 <small>km</small></div></div></div>
+<div class="row actions"><button id="toggle" class="primary">探索開始</button><button id="end" class="primary" hidden>探索終了</button></div>
+</footer>
+</main>
+<dialog id="panel"><div class="row"><h2>合成GPSの設定</h2><button id="close" aria-label="閉じる">✕</button></div>
+<label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>
+<label>シミュレーション<select id="scenario"><option value="normal">通常歩行・測位復帰</option><option value="bad">精度悪化</option><option value="lost">信号消失</option><option value="noalt">標高なし</option><option value="jump">異常な位置飛び</option><option value="still">長時間の静止</option></select></label>
+<p>架空の森を朝8時から歩きます。実際の位置情報は使いません。設定中はシミュレーションを止めます。</p>
+<p>地図は北が上。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
+<p>一時停止中は時間・移動・測位を停止します。精度不良や信号消失の区間はつながず、移動距離に含めません。</p>
+<div class="row actions"><button id="reset">リセット</button><button class="primary" id="apply">設定を反映</button></div></dialog>
+<dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
+</html>
