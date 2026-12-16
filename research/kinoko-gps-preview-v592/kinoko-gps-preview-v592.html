@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ探索ナビ｜Ver.5.9 Preview 2</title>
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font:15px/1.4 "Segoe UI",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#19372c;--green:#28593f;--muted:#496356;--pad:clamp(12px,4vw,24px);--shadow:0 2px 8px #1835231f,0 0 0 1px #304a3220}
+body{margin:0;background:#fff;font-variant-numeric:tabular-nums}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:500px}
+header,footer,.row,button,.label,.bearing,.status{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:calc(9px + env(safe-area-inset-top)) var(--pad) 9px;gap:6px}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;gap:8px;font-size:clamp(17px,5.2vw,22px);letter-spacing:.02em}
+button,select{color:inherit;font:inherit;font-weight:700;border:0;cursor:pointer;background:#eef3ea;min-height:46px;border-radius:12px}
+button{justify-content:center;gap:7px;touch-action:manipulation;padding:0 14px;white-space:nowrap}
+button:active,.card:active{filter:brightness(.90)}
+button:focus-visible,select:focus-visible{outline:3px solid #1269cd;outline-offset:1px}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sim{border-radius:24px;background:#edf3e9;color:var(--green);font-size:14px;min-height:44px;padding:0 12px}
+#sim svg{width:17px}
+#map{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:250px;background:#dcead3;border-block:1px solid #cfdcc9;--in:clamp(10px,3.5vw,22px)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.cards{position:absolute;inset:var(--in) var(--in) auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.card{width: min(45vw,181px);border-radius:16px;background:#fffffff7;box-shadow:var(--shadow);padding:12px 15px}
+.label{font-size:14px;color:var(--muted);gap:6px;font-weight:600}
+.label svg{width:18px;height:18px}
+.value{font-size:clamp(29px,8.8vw,37px);font-weight:750;line-height:1.28;letter-spacing:-.02em}
+small{font-size:.55em;letter-spacing:0}
+#alt{border-bottom:1px solid #dce5da;margin-bottom:6px;padding-bottom:4px}
+#acc{font-weight:700;font-size:18px;color:#206343}
+#acc:before,#state:before{content:'';display:inline-block;width:9px;height:9px;background:var(--dot,#358a57);border-radius:50%;margin-right:7px;vertical-align:2px}
+.card+div{text-align:center}
+.card+div .label,.bearing{justify-content:center}
+.bearing{gap:8px;margin-top:6px;font-size:15px;font-weight:700}
+.bearing span{display:flex;flex-direction:column}
+#degrees{font-size:13px;color:var(--muted)}
+#arrow{background:#edf3e8;width:42px;height:42px;border:1px solid #d6e1d0;border-radius:50%;padding:6px;color:#2a6243;stroke:none;fill:currentColor}
+#arrow.off{visibility:hidden;width:0;padding:0}
+#tools{position:absolute;right:var(--in);bottom:var(--in);display:grid;gap:9px}
+#tools button,.zoom{border-radius:50%;padding:0;background:white;box-shadow:var(--shadow);width:48px;min-height:48px;color:var(--green)}
+.zoom{border-radius:24px;overflow:hidden}
+#tools .zoom button{box-shadow:none;border-radius:0}
+.zoom button+button{border-top:1px solid #d9e4d7}
+#tools #center{color:#1d67bb}
+#center svg{width:27px;height:27px}
+#north{position:absolute;left:var(--in);top:174px;text-align:center;font-size:14px;font-weight:800;text-shadow:0 0 3px #fff;pointer-events:none}
+#north svg{fill:#274c38;stroke:white;width:26px;height:29px}
+#scale{position:absolute;left:var(--in);bottom:var(--in);font-size:13px;font-weight:bold;text-align:center;border:solid #254735;border-width:0 2px 2px;background:#ffffffab;pointer-events:none}
+#warning{position:absolute;top:169px;left:50%;transform:translateX(-50%);font-weight:bold;color:#803809;background:#fff5d9;padding:8px 12px;border-radius:10px;max-width:70%;width:max-content;box-shadow:var(--shadow);font-size:14px;pointer-events:none}
+footer{flex-direction:column;align-items:stretch;gap:11px;padding:10px var(--pad) calc(14px + env(safe-area-inset-bottom))}
+.status{justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;gap:4px}
+#state{color:var(--green)}
+#state:before{vertical-align:1px}
+#warning:empty,[hidden]{display:none!important}
+.stats>div+div{text-align:right}
+.stats>div+div .label{justify-content:flex-end}
+#watch,#total{font-weight:750;line-height:1.2;font-size:clamp(27px,8.5vw,35px)}
+#total{font-size:clamp(25px,7.8vw,32px)}
+.actions{gap:12px}
+.actions button{flex:1;min-height:54px;font-size:18px}
+.primary{color:white;background:var(--green)}
+dialog{border:0;border-radius:22px;color:inherit;padding:22px;width:min(92vw,440px);box-shadow:0 14px 54px #102d2340;max-height:94dvh}
+dialog::backdrop{background:#142b2580}
+h2{font-size:20px}
+dialog button{min-height:46px}
+dialog .row{gap:10px}
+dialog p{font-size:14px;color:var(--muted);margin:13px 0;line-height:1.65}
+select{display:block;padding:9px 12px;width:100%;margin-top:5px;color:#234934;background:#f1f5ef}
+label{display:block;font-weight:bold;margin:13px 0}
+#close{width:46px;border-radius:50%}
+dialog .actions button{font-size:16px}
+@media(min-width:760px){
+ header{padding:12px 26px}footer{display:grid;grid-template-columns:1fr 1fr;gap:10px 6vw;padding:12px 4vw 18px}
+ .status{grid-column:1/-1}.card{width:194px}.stats{gap:28px}#north{top:190px}
+}
+@media(max-width:359px),(max-height:690px){
+ header{padding-block:4px}h1{gap:4px}#sim{padding:0 8px;font-size:13px;gap:4px}
+ .card{padding:8px 10px;border-radius:13px}.label{font-size:13px}.value{font-size:27px}
+ #alt{margin-bottom:3px;padding-bottom:2px}.bearing{margin-top:4px;font-size:14px}#arrow{width:36px;height:36px}
+ #acc{font-size:16px}#north,#warning{top:133px}#warning{font-size:12px;max-width:65%;padding:6px 8px}
+ footer{gap:6px;padding-block:7px}.actions button{font-size:16px;min-height:48px}.status{font-size:12px}
+ #tools{gap:6px}#tools button,.zoom{width:44px;min-height:44px}
+}
+@media(max-height:595px) and (orientation:portrait){
+ #tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
+}
+@media(orientation:landscape) and (max-height:560px){
+ main{min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) clamp(184px,29vw,255px);grid-template-rows:auto 1fr}
+ #map{grid-column:1;grid-row:1/3;--in:8px}
+ header,footer{grid-column:2;display:flex;flex-direction:column;padding:7px 11px;gap:4px}
+ h1{font-size:16px}h1 svg{width:23px}
+ .stats,.status{flex-direction:column;align-items:start;gap:3px}.stats>div+div .label{justify-content:start}
+ .stats>div+div{text-align:left}.actions{gap:5px;flex-direction:column}.actions button{width:100%;font-size:15px;min-height:44px}
+ #watch,#total{font-size:23px}.card{max-width:150px;width:45%;padding:6px 9px}
+ #north,#warning{top:124px}.cards{gap:5px}#tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
+}
+@media(orientation:landscape) and (max-height:370px){
+ h1{display:none}.stats .label{font-size:12px}.stats .label svg{display:none}footer{padding-top:0}#watch,#total{font-size:20px}
+}
+.card{position:relative;pointer-events:auto;cursor:pointer;text-align:left}
+.card:focus-visible{outline:3px solid #176ed0}
+.card .more{width:14px;height:14px;color:#5c7967}
+#detail{width:min(94vw,460px);padding:18px}
+#chart{position:static;width:100%;height:auto;touch-action:auto;cursor:default;margin:10px 0;background:#f5f8f1;border-radius:12px}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted)}
+#numbers b{color:#173c2b;font-size:18px;float:right}
+#scrub{width:100%;height:44px;accent-color:var(--green);margin:0}
+#panel .actions{position:sticky;bottom:0;background:white;padding-top:6px}
+#panel label{margin:9px 0}#panel p{margin:8px 0;font-size:13px}
+@media(max-width:359px){.card .more{width:10px}.card .label{gap:3px}}
+#sim.live{background:#e6f1ff;color:#174f89}
+.check{display:flex;align-items:center;gap:9px;font-size:15px;min-height:44px}
+.check input{width:21px;height:21px;accent-color:#28593f}
+.tip{background:#edf4ee;padding:10px;border-radius:10px}
+#deviceInfo{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#warning{z-index:1;text-align:center}
+#sim.live #rate{display:none}
+dialog{overscroll-behavior:contain}
+dialog :focus-visible{outline:2px solid #275d9e}
+</style>
+<main>
+<header><h1><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg>キノコ探索ナビ</h1>
+<button id="sim" aria-haspopup="dialog"><span id="modeName">合成GPS</span> <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button></header>
+<section id="map" aria-label="架空の森の地図。北が上">
+<canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
+<div class="cards">
+<div class="card" role="button" aria-label="標高推移を見る" tabindex="0" id="heights"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg>現在の標高<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
+<div class="card" role="button" aria-label="経路を逆順で見る" tabindex="0" id="review"><div class="label">出発地点まで<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
+</div>
+<div id="north">N<svg viewBox="0 0 28 32"><path d="M14 1 26 30 14 23 2 30Z"/></svg></div>
+<div id="scale"></div><div id="warning" role="status"></div>
+<div id="tools">
+<div class="zoom"><button id="in" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="out" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<button id="fit" title="経路全体" aria-label="経路全体"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m6 15 4-5 4 4 4-6"/></svg></button>
+<button id="center" aria-label="現在地に戻る" title="現在地に戻る"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg></button></div>
+</section>
+<footer>
+<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span></div>
+<div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
+<div><div class="label"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/></svg>移動距離</div><div id="total">0.00 <small>km</small></div></div></div>
+<div class="row actions"><button id="toggle" class="primary">探索開始</button><button id="end" class="primary" hidden>探索終了</button></div>
+</footer>
+</main>
+<dialog id="panel"><div class="row"><h2>探索設定</h2><button id="close" aria-label="閉じる">✕</button></div>
+<label>測位モード<select id="choice"><option value="demo">合成GPS（架空の森）</option><option value="live">実GPS（端末の位置情報）</option></select></label>
+<section id="realSettings" hidden>
+<p class="tip">「探索開始」後の確認画面で許可すると、現在地と歩いた経路を表示します。実測はこのページのメモリだけに保持し、履歴には保存しません。端末の測位サービスが通信する場合があります。</p>
+<div id="layers"></div>
+<label class="check"><input id="keep" type="checkbox">画面を点灯したままにする</label>
+<p>電池消費が増えます。非表示になると自動で一時停止します。再開は手動です。</p>
+<p id="deviceInfo"></p>
+</section>
+<div id="demoSettings"><label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>
+<label>シミュレーション<select id="scenario"><option value="normal">通常歩行・測位復帰</option><option value="bad">精度悪化</option><option value="lost">信号消失</option><option value="noalt">標高なし</option><option value="jump">異常な位置飛び</option><option value="still">長時間の静止</option></select></label>
+<label>注意表示のテスト<select id="alertMode"><option value="">オフ</option><option value="far">直線で200 m以上</option><option value="sun">日没まで20分（仮）</option><option value="low">電池残量15%（仮）</option></select></label>
+<p>注意表示は試験用の仮の基準です。山での安全を保証しません。</p>
+<p>架空の森を朝8時から歩きます。実際の位置情報は使いません。設定中はシミュレーションを止めます。</p>
+</div><p>地図は北が上。青い点の細い円が精度半径で、薄い光彩は目印です。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
+<p>一時停止中は時間・移動・測位を停止します。精度不良や信号消失の区間はつながず、移動距離に含めません。</p>
+<div class="row actions"><button id="reset">リセット</button><button class="primary" id="apply">設定を反映</button></div></dialog>
+<dialog id="detail"><div class="row"><h2 id="title"></h2><button id="dismiss" aria-label="詳細を閉じる">✕</button></div>
+<p id="summary"></p><canvas id="chart" width="720" height="360"></canvas>
+<div id="numbers"></div>
+<div id="back"><div class="row"><span>最後の記録</span><span>出発地点</span></div><input type="range" id="scrub" aria-label="過去の記録を逆順でたどる" min="0" value="0"><b id="moment"></b></div>
+<p id="note"></p></dialog>
+<dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), R=6371008.8, rad=Math.PI/180;
+const bearingNames=['北','北東','東','南東','南','南西','西','北西'];
+// Synthetic local east/south metres around a fictional origin. No device sensors.
+function point(x,y){
+  return {x,y,lat:-y/R/rad,lon:x/R/rad};
+}
+function vector(a,b){
+  const u=a.lat*rad,v=b.lat*rad,l=(b.lon-a.lon)*rad;
+  const h=Math.sin((v-u)/2)**2+Math.cos(u)*Math.cos(v)*Math.sin(l/2)**2;
+  const d=2*R*Math.asin(Math.sqrt(Math.min(1,h)));
+  const deg=(Math.atan2(Math.sin(l)*Math.cos(v),Math.cos(u)*Math.sin(v)-Math.sin(u)*Math.cos(v)*Math.cos(l))/rad+360)%360;
+  return {d,deg,name:bearingNames[Math.round(deg/45)%8]};
+}
+const waypoints=[[0,0],[33,-35],[41,-56],[20,-95],[27,-110],[100,-146],[92,-192],[95,-208],[154,-247],[141,-300],[151,-315],[209,-342],[235,-295],[219,-231],[244,-195],[302,-184],[346,-215],[361,-271],[401,-307],[416,-357],[389,-410],[312,-435],[269,-404],[218,-429],[183,-471],[113,-454],[65,-418],[33,-356],[-18,-332],[-53,-273],[-41,-224],[-75,-182],[-91,-133],[-66,-105],[-76,-61],[-55,-29],[0,0]];
+// Interpolate the sample trail once, then travel by arc length.
+const course=[];
+for(let i=0;i<waypoints.length-1;i++){
+ const p=waypoints[Math.max(0,i-1)],a=waypoints[i],b=waypoints[i+1],q=waypoints[Math.min(i+2,waypoints.length-1)];
+ for(let j=0;j<16;j++){
+  const t=j/16;
+  course.push(a.map((v,k)=>v+0.5*t*(b[k]-p[k]+t*(2*p[k]-5*v+4*b[k]-q[k]+t*(3*v-p[k]-3*b[k]+q[k])))));
+ }
+}
+course.push([0,0]);
+let lengthM=0;
+course.forEach(([x,y],i)=>{if(i)lengthM+=Math.hypot(x-course[i-1][0],y-course[i-1][1]);course[i].push(lengthM)});
+function position(s){
+ const i=course.findIndex(v=>v[2]>=s);
+ if(i<=0)return point(0,0);
+ const a=course[i-1],b=course[i],k=(s-a[2])/(b[2]-a[2]);
+ return point(a[0]+k*(b[0]-a[0]),a[1]+k*(b[1]-a[1]));
+}
+function level(x,y){return 786+x*.104-y*.122+12*Math.sin((x+1.2*y)/135)+9*Math.cos((y-.6*x)/82)}
+const source={
+ sample(s,t,mode){
+  const p=position(s);
+  if(mode==='lost')return null;
+  const jitter=mode==='still'?point(p.x+1.2*Math.cos(t),p.y+1.2*Math.sin(t)):p;
+  return {...(mode==='jump'?point(p.x+1350,p.y-800):jitter),time:t,
+   alt:mode==='noalt'?null:Math.round(level(p.x,p.y)),accuracy:mode==='bad'?85:Math.round(9+3*Math.sin(t/19)+Math.cos(t/7))};
+ }
+};
+let elevations,alertMode,phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
+function reset(){
+ clearLive();resetExtras();
+ elevations=[];alertMode='';phase='ready';mode='normal';speed=20;elapsed=metres=walked=lastSample=0;
+ fix=live?null:source.sample(0,0,mode);start=null;segments=[];gap=false;problem='';view='auto';cam=null;
+ render();
+}
+function record(f,t){
+ const prev=fix;
+ if(!f||f.accuracy>35||!Number.isFinite(f.accuracy)||
+   (!live&&prev&&vector(prev,f).d>Math.max(12,3*(t-prev.time)))){
+   problem=!f?'信号消失':f.accuracy>35?'精度低下':'位置飛び';
+   gap=true;return;
+ }
+ problem='';fix=f;
+ if(!start)start=f;
+ if(gap||!segments.length){segments.push([f]);gap=false;return}
+ const seg=segments.at(-1),d=vector(seg.at(-1),f).d;
+ if(d>=(live?Math.max(4,0.85*Math.max(f.accuracy,seg.at(-1).accuracy)):Math.max(3,f.accuracy*.35))){metres+=d;seg.push(f)}
+}
+function sample(){
+ const v=elevations.at(-1);
+ if(!v||v[0]!==lastSample)elevations.push([lastSample,null]);
+ else v[1]=null;
+ const f=source.sample(walked,lastSample,mode);
+ // Keep rejecting a sustained artificial jump even after a long outage.
+ if(mode==='jump'&&(!fix||vector(fix,f).d>1000)){problem='位置飛び';gap=true;return}
+ record(f,lastSample);
+ if(!problem)elevations.at(-1)[1]=f.alt;
+}
+function advance(seconds){
+ if(live||phase!=='running')return;
+ elapsed+=seconds;
+ while(lastSample+1<=elapsed){
+  lastSample++;
+  if(start&&mode!=='still')walked=Math.min(lengthM,walked+1.15);
+  sample();
+  if(walked>=lengthM){elapsed=lastSample;phase='done';view='auto';break}
+ }
+ render();
+}
+function clock(t){return [Math.floor(t/3600),Math.floor(t/60)%60,Math.floor(t)%60].map(n=>String(n).padStart(2,'0')).join(':')}
+const icon=d=>'<svg viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><path d="'+d+'"/></svg>';
+function render(){
+ const ready=phase==='ready',run=phase==='running',done=phase==='done',v=start&&fix?vector(fix,start):null;
+ $('alt').innerHTML=problem||!fix||fix.alt==null?'未取得':fix.alt+' <small>m</small>';
+ $('acc').textContent=problem?(problem==='精度低下'?'± '+(live?poor:85)+' m':'測位不可'):fix?'± '+Math.ceil(fix.accuracy)+' m':'未測位';
+ $('distance').innerHTML=!v||problem?'—':Math.round(v.d)+' <small>m</small>';
+ const direction=v&&!problem&&v.d>=1;
+ $('dir').textContent=direction?v.name:problem?'測位待ち':ready?'開始前':'出発地点';
+ $('degrees').textContent=direction?Math.round(v.deg)%360+'°・直線':'直線距離';
+ $('arrow').classList.toggle('off',!direction);
+ $('arrow').style.transform='rotate('+(v?.deg||0)+'deg)';
+ $('watch').textContent=clock(elapsed);
+ $('total').innerHTML=metres<100?Math.round(metres)+' <small>m</small>':(metres/1000).toFixed(2)+' <small>km</small>';
+ $('state').textContent=({ready:'開始前',paused:'一時停止中',done:'探索終了',running:problem||'GPS良好'})[phase];
+ $('last').textContent='最終測位 '+(fix?fixTime(fix):'—');
+ $('rate').textContent=live?'':'×'+speed;
+ $('modeName').textContent=live?'実GPS':'合成GPS';
+ $('sim').classList.toggle('live',live);
+ $('map').setAttribute('aria-label',live?'実測・北が上':'架空の森・北が上');
+ $('warning').style.top=(topPad||165)+'px';
+ renderExtras();
+ document.documentElement.style.setProperty('--dot',problem?'#c6661a':run?'#288456':'#728477');
+ $('acc').style.color=problem?'#963e0c':'';
+ const notice=alertMode==='far'&&v?.d>=200?'直線で200 m以上（仮）':alertMode==='low'?'電池残量15%（仮）':alertMode==='sun'?'日没まで20分（仮）':'';
+ const loss=['信号消失','測位待ち','時間切れ','測位不能'].includes(problem)&&lastSample-(fix?.time||0)>=60?'未測位1分以上':problem;
+ $('warning').textContent=problem?loss+'｜'+(fix?'最終位置を表示':'測位待ち'):notice||(segments.length>1?'欠測区間あり・距離に含まず':'');
+ $('toggle').className=ready||done?'primary':'';
+ const key=phase+live;
+ if($('toggle').dataset.state!==key){
+  $('toggle').dataset.state=key;
+  $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?'探索開始':done?'もう一度探索':'再開');
+ }
+ $('end').hidden=ready||done;
+ draw();
+}
+const terrain=$('terrain'),route=$('route'),bg=terrain.getContext('2d'),ctx=route.getContext('2d');
+let W,H,dpr,topPad,compact;
+function resize(){
+ W=route.clientWidth;H=route.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
+ for(const c of [terrain,route]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
+ topPad=document.querySelector('.cards').getBoundingClientRect().bottom-route.getBoundingClientRect().top+10;
+ compact=H<370;
+ if(view==='manual')view='auto';
+ cam=null;draw();
+}
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function frame(){
+ const p=fix||point(0,0);
+ let x=p.x,y=p.y,z=cam?.z||1;
+ const left=W>500?64:46,right=W-(compact||H<400?108:76),upper=topPad+($('warning').textContent?56:21),lower=H-(compact?38:54);
+ if(view==='auto'){
+  const list=[...segments.flat(),p],xs=list.map(v=>v.x),ys=list.map(v=>v.y);
+  let l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+  z=Math.min(1.85,Math.max(.12,(right-left)/Math.max(1,r-l)),Math.max(.1,(lower-upper)/Math.max(1,b-t)));
+  if(!start)z=1.1;
+  x=(l+r)/2;y=(t+b)/2;
+ }
+ if(view==='follow')return {x,y:y+(H-upper-lower)/2/z,z};
+ return {z,x:x+(W-left-right)/2/z,y:y+(H-upper-lower)/2/z};
+}
+function projection(x,y){return [(x-cam.x)*cam.z+W/2,(y-cam.y)*cam.z+H/2]}
+function path(c,points,color,width,dash=[]){
+ if(!points.length)return;
+ c.beginPath();for(const a of points)c.lineTo(...a);
+ c.lineCap=c.lineJoin='round';c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);
+}
+function disc(c,x,y,r,fill,stroke,width=1){
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=fill;c.fill();
+ if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}
+}
+function label(c,str,x,y,size,color,halo='#ebf3e3'){
+ c.font='bold '+size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=halo;c.lineWidth=3;c.strokeText(str,x,y);c.fillStyle=color;c.fillText(str,x,y)
+}
+function paintLand(){
+ if(live){realMap();return}
+ const c=bg,z=cam.z,west=cam.x-W/2/z,east=cam.x+W/2/z,north=cam.y-H/2/z,south=cam.y+H/2/z;
+ c.fillStyle='#dbe9d2';c.fillRect(0,0,W,H);
+ // Irregular stands of deciduous trees and conifers.
+ const hash=(a,b)=>{const n=Math.sin(a*17.11+b*23.327)*13493;return n-Math.floor(n)};
+ const tile=2**Math.round(Math.log2(210/z));
+ for(let i=Math.floor(west/tile)-1;i<=east/tile+1;i++)for(let j=Math.floor(north/tile)-1;j<=south/tile+1;j++){
+  const [x,y]=projection((i+.4*hash(i,j))*tile,(j+.6*hash(j,i))*tile);
+  c.fillStyle=hash(i,j)>.45?'#92bb8e36':'#f4f5d549';c.beginPath();
+  for(let k=0;k<56;k++){let a=k*Math.PI/28,r=tile*z*(.39+.06*Math.sin(a*3+i)+.04*Math.cos(a*5+j));c.lineTo(x+r*Math.cos(a),y+1.25*r*Math.sin(a))}c.closePath();c.fill();
+ }
+ // Contours from the same synthetic elevation field as the receiver.
+ const step=10/z,interval=z<.35?20:z<.8?10:5;
+ c.lineWidth=1;
+ for(let i=0;i<W+10;i+=10)for(let j=0;j<H+10;j+=10){
+  const x=west+i/z,y=north+j/z;
+  const h=[level(x,y),level(x+step,y),level(x+step,y+step),level(x,y+step)];
+  const pts=[[i,j],[i+10,j],[i+10,j+10],[i,j+10]];
+  for(let k=Math.ceil(Math.min(...h)/interval)*interval;k<=Math.max(...h);k+=interval){
+   const edge=[];
+   for(let n=0;n<4;n++){const m=(n+1)%4;
+    if((h[n]<k)!==(h[m]<k))edge.push(pts[n].map((v,a)=>v+(pts[m][a]-v)*(k-h[n])/(h[m]-h[n])));
+   }
+   if(edge.length>=2)path(c,edge,k%(5*interval)?'#8e9c7061':'#879469a6',k%(5*interval)?.9:1.35)
+  }
+ }
+ const cell=2**Math.round(Math.log2(44/z));
+ for(let i=Math.floor(west/cell)-1;i<=east/cell+1;i++)for(let j=Math.floor(north/cell)-1;j<=south/cell+1;j++){
+  const ran=hash(i,j);if(ran<.23)continue;
+  const [x,y]=projection((i+ran*.65)*cell,(j+hash(j,i)*.7)*cell);
+  c.save();c.translate(x,y);const k=.68+ran*.48;c.scale(k,k);
+  c.fillStyle='#739b754f';c.fill(new Path2D('M0 -10L-5 0H-3L-8 7H-1V10H1V7H8L3 0H5Z'));
+  if(ran>.76){c.translate(12,5);c.scale(.67,.67);c.fill(new Path2D('M0 -10L-7 6H7Z'))}c.restore()
+ }
+ const creek=[],trail=[],fork=[];
+ for(let ix=-10;ix<=W+10;ix+=5){
+  const x=west+ix/z;
+  creek.push(projection(x,154-x*.59+19*Math.sin(x/41)+7*Math.cos(x/13)));
+  trail.push(projection(x,-x*.91+24*Math.sin(x/59)-12*Math.sin(x/105)));
+  fork.push(projection(x,-365+.44*x+26*Math.sin(x/75)));
+ }
+ path(c,creek,'#9fc9ca',6);path(c,creek,'#c7e4e1',3);
+ path(c,fork,'#f8f5df',5);path(c,fork,'#aeaa8c',1.3,[4,6]);
+ path(c,trail,'#c5c7ac',14);path(c,trail,'#fffbed',12);path(c,trail,'#c1b99c',1.4,[6,7]);
+ for(const [x,y,name] of [[-83,-82,'こならの森'],[300,-80,'沢の小径'],[35,-282,'苔の丘'],[348,-351,'白樺峠'],[-186,164,'あおば沢'],[195,58,'みずき沢'],[-280,-266,'ひぐらし林']]){
+  if(z<.39&&x<100&&y>-200)continue;
+  const [u,v]=projection(x,y);
+  if(u<40||u>W-42||v<10||v>H-10||(u>W-148&&v>H-110)||(u>W-101&&v>H-226))continue;
+  label(c,name,u,v,13,name.endsWith('沢')?'#467f89':'#53734e');
+ }
+ const m=[5,10,20,50,100,200,500,1000].filter(n=>n*z<=85).pop()||5;
+ $('scale').style.width=m*z+'px';$('scale').textContent=m+' m';
+}
+function draw(){
+ if(!W)return;
+ const next=view==='manual'?cam:frame();
+ if(!cam||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}
+ ctx.clearRect(0,0,W,H);
+ const pos=p=>projection(p.x,p.y);
+ for(const seg of segments){
+  const line=seg.map(pos);
+  path(ctx,line,'#fffeff',9);path(ctx,line,'#28744e',5);
+  if(segments.length>1)for(const end of [line[0],line.at(-1)])disc(ctx,...end,4,'#fff','#267149',2)
+ }
+ drawPins();
+ if(!fix)return;
+ const [x,y]=pos(fix),[a,b]=pos(start||fix),sep=Math.hypot(x-a,y-b);
+ if(start&&sep>10&&!problem)path(ctx,[[x,y],[a,b]],'#a66220',2.6,[7,7]);
+ const r=fix.accuracy*cam.z;
+ if(!problem){
+  disc(ctx,x,y,Math.max(24,r),'#2984ef27');
+  disc(ctx,x,y,r,'#2984ef30','#2574c577');
+ }
+ if(sep>29&&start){
+  disc(ctx,a,b,15,'white','#355c3c',3);
+  ctx.fillStyle='#365d3e';ctx.fill(new Path2D('M'+(a-7)+' '+(b-1)+'l7 -6 7 6v8h-5v-5h-4v5h-5z'));
+ }
+ if(start||phase==='ready'){
+  const text=start?'出発地点':'出発予定地',width=start?78:94;
+  const nearScale=b>H-93&&a<115;
+  let lx=nearScale?a+width/2+21:Math.max(width/2+6,a),ly=nearScale?b:b+34;
+  if(ly>H-100&&lx+width/2>W-108){lx=a-width/2-20;ly=b}
+  if(lx<width/2+5){lx=a;ly=b-33}
+  if(ly<H-10&&lx+width/2<W-(ly>H-100?105:5)&&Math.hypot(lx-x,ly-y)>26){
+   ctx.beginPath();ctx.roundRect(lx-width/2,ly-13,width,26,7);ctx.fillStyle='#ffffffef';ctx.fill();
+   label(ctx,text,lx,ly,14,'#234e35','white')
+  }
+ }
+ ctx.shadowColor='#21372e55';ctx.shadowBlur=5;
+ disc(ctx,x,y,11,problem?'#697970':'#287eee','white',4);ctx.shadowBlur=0;
+ if(!problem&&r<13)disc(ctx,x,y,r,'transparent','#dceeffaa',1.2);
+}
+let stamp=performance.now();
+function tick(){
+ if(live){liveClock();return}
+ const now=performance.now();
+ if(phase==='running'&&!$('detail').open&&!$('panel').open&&!$('confirm').open&&!document.hidden){
+  const delta=(now-stamp)*speed/1000;
+  if(Math.floor(elapsed+delta)>lastSample)advance(delta);
+  else elapsed+=delta;
+ }
+ stamp=now;
+}
+const timer=setInterval(tick,100);
+document.addEventListener('visibilitychange',()=>{stamp=performance.now()});
+function begin(){
+ if(live){requestStart();return}
+ if(phase==='ready')view='auto';
+ phase='running';stamp=performance.now();
+ if(!start){fix=null;if(!lastSample)elevations=[]}
+ sample();render()
+}
+$('toggle').onclick=()=>{
+ tick();
+ if(phase==='done'&&live){requestStart();return}
+ if(phase==='done'){const keep=speed;reset();speed=keep}
+ if(phase==='running'){if(live)pauseLive();else{phase='paused';render()}}else begin()
+};
+function confirmAction(title,hint,ok,action){
+ $('question').textContent=title;$('hint').textContent=hint;$('ok').textContent=ok;
+ $('ok').onclick=()=>{$('confirm').close();action()};$('confirm').showModal()
+}
+function ask(ending){
+ confirmAction(ending?'探索を終了しますか？':'初期状態に戻しますか？',
+ ending?(live?'測位と地図通信を停止します。記録はこの画面でのみ確認できます。':'終了後も記録した経路を確認できます。'):'今回の記録を破棄し、合成GPSに戻ります。',
+ ending?'終了する':'リセット',()=>{
+ if(ending){if(live)pauseLive();phase='done';view='auto';render()}
+ else {live=false;reset()}
+ })
+}
+$('end').onclick=()=>{tick();ask(true)};
+$('cancel').onclick=()=>$('confirm').close();
+$('sim').onclick=()=>{
+ tick();showSettings();$('alertMode').value=alertMode;$('speed').value=String(speed);$('scenario').value=mode;
+ $('scenario').disabled=$('speed').disabled=phase==='done';
+ $('panel').showModal()
+};
+$('close').onclick=()=>$('panel').close();
+$('apply').onclick=()=>{
+ if(applySettings())return;
+ const previousMode=mode;alertMode=$('alertMode').value;speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
+ if(!live&&phase==='running'&&mode!==previousMode)sample();
+ if(phase==='ready'){
+  fix=null;elevations=[];problem='';gap=false;
+  if(['lost','jump','bad'].includes(mode))sample();
+  else fix=source.sample(0,0,mode)
+ }
+ render()
+};
+$('reset').onclick=()=>{$('panel').close();ask(false)};
+for(const modal of document.querySelectorAll('dialog'))modal.onclose=()=>{stamp=performance.now()};
+$('center').onclick=()=>{view='follow';draw()};
+$('fit').onclick=()=>{view='auto';draw()};
+function zoom(f,x=W/2,y=H/2){
+ const z=clamp(cam.z*f,.08,9);
+ cam.x+=(x-W/2)*(1/cam.z-1/z);cam.y+=(y-H/2)*(1/cam.z-1/z);
+ cam.z=z;view='manual';draw()
+}
+$('in').onclick=()=>zoom(1.45,W/2,(topPad+H)/2);
+$('out').onclick=()=>zoom(1/1.45,W/2,(topPad+H)/2);
+route.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.offsetX,e.offsetY)};
+const touches=new Map();
+route.onpointerdown=e=>{route.setPointerCapture(e.pointerId);touches.set(e.pointerId,[e.offsetX,e.offsetY])};
+route.onpointermove=e=>{
+ if(!touches.has(e.pointerId))return;
+ const old=touches.get(e.pointerId),cur=[e.offsetX,e.offsetY];
+ touches.set(e.pointerId,cur);
+ if(touches.size===2){
+  const other=[...touches.values()].find(p=>p!==cur);
+  const distance=p=>Math.hypot(other[0]-p[0],other[1]-p[1]);
+  if(distance(old)>2)zoom(distance(cur)/distance(old),(cur[0]+other[0])/2,(cur[1]+other[1])/2)
+ }else{
+  view='manual';cam.x-=(cur[0]-old[0])/cam.z;cam.y-=(cur[1]-old[1])/cam.z;draw()
+ }
+};
+route.onlostpointercapture=route.onpointercancel=route.onpointerup=e=>touches.delete(e.pointerId);
+// Detail sheets pause simulated time. Never bridge missing elevations or track gaps.
+const chart=$('chart'),plot=chart.getContext('2d');
+function profile(){
+ const data=elevations.filter(p=>p[1]!=null).map(p=>p[1]);
+ $('summary').textContent='現在の標高　'+$('alt').innerText;
+ $('note').textContent='横軸は探索時間です。未取得区間は空白にし、3 m未満の上下動は累積に加えません。すべて合成値です。';
+ const lo=data.reduce((a,b)=>Math.min(a,b),Infinity),hi=data.reduce((a,b)=>Math.max(a,b),-Infinity);
+ let anchor=null,up=0,down=0,line=[];
+ plot.clearRect(0,0,720,360);
+ if(data.length){
+  const bottom=lo-2,top=hi+2;
+  for(let i=0;i<3;i++){
+   const y=34+130*i;
+   path(plot,[[97,y],[695,y]],'#d4e1d2',2);
+   label(plot,Math.round(top-i*(top-bottom)/2)+' m',50,y,23,'#486654')
+  }
+  label(plot,'開始',110,330,22,'#496353');label(plot,clock(elapsed),637,330,22,'#496353');
+  for(const [t,h] of elevations){
+   if(h==null){path(plot,line,'#236947',6);line=[];anchor=null;continue}
+   if(anchor===null)anchor=h;
+   if(Math.abs(h-anchor)>=3){up+=Math.max(0,h-anchor);down+=Math.max(0,anchor-h);anchor=h}
+   const x=100+592*t/Math.max(elapsed,1),y=34+260*(top-h)/(top-bottom);
+   line.push([x,y]);if(line.length===1)disc(plot,x,y,5,'#236947')
+  }
+  path(plot,line,'#236947',6)
+ }else label(plot,'標高の記録はまだありません',360,180,30,'#496353');
+ $('numbers').innerHTML=['最高','最低','上昇','下降'].map((s,i)=>'<span>'+s+' <b>'+(data.length?[hi,lo,up,down][i]+' m':'—')+'</b></span>').join('')
+}
+function trace(){
+ plot.clearRect(0,0,720,360);
+ const list=segments.flat().reverse();
+ $('summary').textContent='記録した経路を最後の地点からさかのぼれます。';
+ $('note').textContent='緑が記録経路、橙が選択点です。欠測部分は飛ばします。直線の方角や安全に通れる帰路を示すものではありません。';
+ $('scrub').disabled=list.length<2;
+ $('scrub').max=Math.max(0,list.length-1);
+ if(!list.length){label(plot,'探索開始後に確認できます',360,180,29,'#496353');$('moment').textContent='';return}
+ const xs=list.map(p=>p.x),ys=list.map(p=>p.y);
+ const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+ const z=Math.min(550/Math.max(1,r-l),262/Math.max(1,b-t));
+ const xy=p=>[360+(p.x-(l+r)/2)*z,176+(p.y-(t+b)/2)*z];
+ for(const seg of segments){path(plot,seg.map(xy),'#347653',7);disc(plot,...xy(seg[0]),5,'#347653')}
+ const p=list[Number($('scrub').value)];
+ const [x,y]=xy(start);
+ disc(plot,x,y,16,'#245238','white',4);label(plot,'出発',x,y+30,22,'#245238');
+ disc(plot,...xy(p),13,'#dd6d16','white',4);
+ $('moment').textContent='記録時刻　'+fixTime(p)+'　'+(p.alt==null?'標高未取得':p.alt+' m');
+}
+$('scrub').oninput=trace;
+$('dismiss').onclick=()=>$('detail').close();
+for(const id of ['heights','review']){
+ const card=$(id),alt=id==='heights';
+ card.onclick=()=>{
+  tick();$('title').textContent=alt?'標高の推移':'来た道を確認';
+  $('back').hidden=alt;$('numbers').hidden=!alt;$('scrub').value=0;
+  if(alt)profile();else trace();
+  $('detail').showModal()
+ };
+ card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}
+}
+// Only a confirmed session can own a geolocation subscription.
+let live=false,watchId=null,generation=0,received=0,poor=null,origin=null,epoch=0,
+    wakeWanted=false,wake=null,latestTimestamp=0,monitorStart=0,wakeState='';
+function fixTime(p){return live?new Date(p.utc).toLocaleTimeString('ja-JP',{hour12:false}):clock(28800+p.time)}
+function clearLive(){
+ stopSensors();origin=null;poor=null;latestTimestamp=0;wakeWanted=false;wakeState='';clearMap();
+}
+function stopSensors(){
+ generation++;
+ if(watchId!==null){navigator.geolocation.clearWatch(watchId);watchId=null}
+ if(wake){wake.release().catch(()=>{});wake=null}
+ suspendMap()
+}
+async function stayAwake(){
+ if(!wakeWanted||!live||phase!=='running'||wake)return;
+ const g=generation;
+ try{
+  const w=await navigator.wakeLock.request('screen');
+  if(g!==generation||!wakeWanted||wake){await w.release();return}
+  wake=w;wakeState='点灯中';w.addEventListener('release',()=>{if(wake===w){wake=null;wakeState='点灯解除'}})
+ }catch{if(g===generation)wakeState='点灯不可'}
+}
+function pauseLive(){
+ if(phase==='running')syncTime();
+ stopSensors();phase='paused';gap=true;problem='';elevations.push([elapsed,null]);render()
+}
+function syncTime(){
+ elapsed=(performance.now()-epoch)/1000;lastSample=Math.floor(elapsed)
+}
+function liveClock(){
+ if(phase!=='running')return;
+ const before=lastSample;syncTime();
+ if(lastSample===before)return;
+ if(performance.now()-received>20000&&!problem)missing('信号消失');
+ else render()
+}
+function missing(msg){
+ problem=msg;gap=true;
+ if(elevations.at(-1)?.[1]!=null)elevations.push([elapsed,null]);
+ render()
+}
+function requestStart(){
+ if(!isSecureContext||!navigator.geolocation){
+  confirmAction('この環境では測位できません','AndroidのChromeで同梱手順のlocalhostをお試しください。','閉じる',()=>{});return
+ }
+ confirmAction(phase==='paused'?'実測を再開しますか？':'実GPSを開始しますか？',
+ (phase==='done'?'前の実測は破棄します。':'')+'現在地・標高・経路を表示します。記録はメモリ内のみ。端末の測位サービスが通信する場合があります。'+mapDisclosure()+'外部標高通信なし。一時停止・終了・非表示で測位を止めます。山での帰路判断には使用できません。','許可して開始',activate)
+}
+function activate(){
+ if(!live||document.hidden||phase==='running')return;
+ if(phase==='done'){const k=wakeWanted,layer=chosenLayer;reset();wakeWanted=k;chosenLayer=layer}
+ phase='running';epoch=performance.now()-elapsed*1000;
+ received=performance.now();monitorStart=Date.now();problem='測位待ち';gap=!!start;
+ const g=++generation;
+ const valid=()=>g===generation&&live&&phase==='running'&&!document.hidden;
+ const fail=err=>{
+  if(!valid())return;
+  syncTime();
+  if(err.code===1){pauseLive();missing('許可拒否')}
+  else missing(err.code===3?'時間切れ':'測位不能')
+ };
+ try{
+  watchId=navigator.geolocation.watchPosition(p=>{if(valid())acceptPosition(p)},fail,
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  stayAwake();render()
+ }catch{pauseLive();missing('測位不可')}
+}
+function acceptPosition({coords:c,timestamp:ts}){
+ syncTime();
+ if(!c||!Number.isFinite(ts)||ts<monitorStart-1000||ts<=latestTimestamp||ts>Date.now()+2000||Date.now()-ts>20000)return;
+ latestTimestamp=ts;
+ const {latitude:lat,longitude:lon,accuracy:a}=c;
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112878||Math.abs(lon)>180||!Number.isFinite(a)||a<=0){missing('測位不能');return}
+ if(a>35){poor=Math.ceil(a);missing('精度低下');return}
+ const p={lat,lon,utc:ts,time:elapsed,accuracy:a,alt:Number.isFinite(c.altitude)?Math.round(c.altitude):null,
+  vertical:Number.isFinite(c.altitudeAccuracy)&&c.altitudeAccuracy>=0?c.altitudeAccuracy:null};
+ if(fix){
+  const dt=(ts-fix.utc)/1000;
+  if(dt>20)missing('信号消失');
+  if(vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
+ }
+ projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt]);render()
+}
+function showSettings(){
+ $('choice').value=live?'live':'demo';$('keep').checked=wakeWanted;layerSettings();choose();
+ $('deviceInfo').textContent=live&&fix?'最終有効点（非公開） '+fix.lat.toFixed(6)+' / '+fix.lon.toFixed(6)+'　'+fixTime(fix):'';
+}
+function choose(){
+ const real=$('choice').value==='live';
+ $('realSettings').hidden=!real;$('demoSettings').hidden=real
+}
+$('choice').onchange=choose;
+function applySettings(){
+ const next=$('choice').value==='live';
+ if(!next&&!live)return false;
+ const keep=$('keep').checked,layer=readLayer();
+ $('panel').close();
+ function change(){
+  if(live!==next){live=next;reset()}
+  if(live){
+   wakeWanted=keep;
+   if(!keep&&wake){wake.release().catch(()=>{});wake=null}
+   if(!keep)wakeState='';
+   setLayer(layer);stayAwake()
+  }
+  render()
+ }
+ if(next!==live&&phase!=='ready')confirmAction('モードを切り替えますか？','今回の探索を終了して画面内の記録を破棄します。','破棄して変更',change);
+ else change();
+ return true
+}
+function interrupt(){if(live&&phase==='running')pauseLive()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
+window.addEventListener('pagehide',()=>{if(live){live=false;reset();for(const d of document.querySelectorAll('dialog[open]'))d.close()}});
+window.addEventListener('freeze',interrupt);
+let chosenLayer='';
+function clearMap(){chosenLayer=''}
+function suspendMap(){}
+function mapDisclosure(){return '地図通信なし。'}
+function setLayer(){}
+function layerSettings(){}
+function readLayer(){return ''}
+function realMap(){bg.fillStyle='#edf4ee';bg.fillRect(0,0,W,H);$('scale').textContent='地図なし'}
+function projectReal(p){
+ if(!origin)origin=p;
+ p.x=R*rad*(p.lon-origin.lon)*Math.cos(origin.lat*rad);
+ p.y=R*rad*(origin.lat-p.lat)
+}
+function drawPins(){}
+function resetExtras(){}
+function renderExtras(){}
+
+reset();resize();new ResizeObserver(resize).observe($('map'));
+</script>
+</html>
