@@ -1,0 +1,26 @@
+<section id="access">
+  <img width="68" height="68" alt="" src="/icon-192.png">
+  <small>個人用 · オフライン試験</small>
+  <h1>キノコ発生ナビ</h1>
+  <p>合成データで試せます。実際の日誌や個人情報は入力しないでください。</p>
+  <form id="enter" hidden>
+    <label>試験用の利用者<select id="profile">
+    <option value="family">家族 A（family）</option><option value="guest">家族 B（guest）</option><option value="manager">管理者（manager）</option>
+    </select></label>
+    <label>起動画面に表示されたコード<input id="code" type="password" required autocomplete="off" maxlength="10"></label>
+    <button>この端末で試す</button>
+  </form>
+  <p id="entry-note" role="status">初回はローカルサーバーへの接続が必要です。</p>
+</section>
+<nav id="labbar" hidden>
+  <span id="signal"></span><span id="revision"></span>
+  <details><summary>端末と更新</summary><div>
+    <p id="owner"></p><p id="shell-state">オフライン起動は準備が完了するまで利用できません。</p><p id="updates" role="status"></p>
+    <p>日誌はこのブラウザ内だけに保存します。端末変更前に日誌でバックアップしてください。</p>
+    <button id="refresh-pack">更新を確認</button>
+    <button id="apply-pack" hidden>資料を更新して開き直す</button>
+    <button id="manage" hidden>管理画面を開く</button>
+    <button id="leave">ログアウト</button>
+  </div></details>
+</nav>
+<p id="notice" role="alert" hidden></p>

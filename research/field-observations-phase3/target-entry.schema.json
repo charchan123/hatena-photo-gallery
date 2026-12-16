@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"Research-only forecast target inventory",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["target_id","taxon","guide_id","photography","quality","disclosure","evidence"],
+  "properties":{
+    "target_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,79}$"},
+    "taxon":{"type":"object","additionalProperties":false,"required":["scientific_name","japanese_name","scope","state"],
+      "properties":{"scientific_name":{"type":"string"},"japanese_name":{"type":["string","null"]},"scope":{"type":"string"},
+        "state":{"enum":["unreviewed","held","reviewed"]}}},
+    "guide_id":{"type":["string","null"]},
+    "photography":{"enum":["confirmed_blog_record","no_confirmed_blog_record","unknown"]},
+    "quality":{"enum":["unreviewed","low","qualified"]},
+    "disclosure":{"type":"object","additionalProperties":false,
+      "properties":{"identity":{"enum":["private","public"]},"season":{"enum":["private","public"]},
+        "habitat":{"enum":["private","public"]},"location":{"const":"private"},"image":{"enum":["private","public"]}}},
+    "evidence":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["kind","source","license","precision"],
+      "properties":{"kind":{"enum":["blog","preserved_specimen","external_observation","literature"]},
+        "source":{"type":"string"},"license":{"type":["string","null"]},"precision":{"enum":["day","month","season","unknown"]},
+        "coarse_region":{"type":["string","null"]},"season_months":{"type":"array","items":{"type":"integer","minimum":1,"maximum":12}},
+        "habitat":{"type":["string","null"]},"ecology":{"type":["string","null"]},"quality_note":{"type":["string","null"]}}}}
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>キノコ発生ナビ｜端末保護の試作</title><meta name="theme-color" content="#204f3d">
+<link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/panel.css"></head>
+<body>
+<main id="gate">
+<img src="/icon-192.png" width="60" height="60" alt="">
+<small>Ver.5.5　合成データ専用</small><h1>キノコ発生ナビ</h1>
+<p>初回は端末を登録します。試験用の合言葉を作ってください。普段のパスワードや個人情報は入力しないでください。</p>
+<form id="entry" autocomplete="off">
+<label>利用者<select id="who"><option value="family">家族 A　family</option><option value="guest">家族 B　guest</option><option value="manager">管理者　manager</option></select></label>
+<label>この端末の合言葉（16文字以上）<input id="pass" type="password" required minlength="16" maxlength="160" autocomplete="off"></label>
+<label>初回・再認証用コード<input id="code" type="password" autocomplete="off" placeholder="登録済みなら通常は空欄"></label>
+<p>起動した黒い画面で利用者名の右にあるコードを使います。圏外では登録済みの端末を合言葉で開けます。</p>
+<button id="enter">登録・ロック解除</button></form>
+<p id="error" role="alert"></p></main>
+<header hidden id="bar"><span id="signal"></span><button id="settings">端末と更新</button><button id="lock">ロック</button></header>
+<div id="notice" role="status"></div>
+<iframe hidden id="screen" title="発生ナビと探索日誌"></iframe>
+<dialog id="panel">
+<div class="head"><h2>端末と更新</h2><button id="close">閉じる</button></div>
+<p id="status"></p><p id="progress" role="status"></p>
+<button id="update">最新資料を確認</button>
+<h3>記録を守る</h3><p id="counts"></p>
+<p>日誌・予測・下書き・お気に入りを含みます。復旧キーとファイルは別々に保管してください。どちらを失っても復元できません。</p>
+<button id="export">暗号化バックアップを作成</button>
+<label hidden id="keybox">今回だけ表示できる復旧キー<input readonly id="recovery" type="password" autocomplete="off"><button id="show">表示を切り替える</button></label>
+<details><summary>別端末から復元・退避した記録</summary>
+<label>バックアップファイル<input type="file" id="file"></label>
+<label>復旧キー<input id="restoreKey" type="password" autocomplete="off"></label>
+<button id="restore">内容を確認して復元</button>
+<button class="plain" id="old">旧版の合成JSONを移行</button>
+<div id="branches"></div></details>
+<details><summary>端末の登録・紛失時の解除</summary>
+<p>この利用者の登録端末を確認できます。解除しても圏外の端末には期限まで資料が残ります。</p>
+<button id="list">登録端末を確認</button><div id="devices"></div>
+<label>新しい合言葉（16文字以上）<input id="next" type="password" autocomplete="off" maxlength="160"></label>
+<button id="change">合言葉を変更してロック</button>
+</details>
+<details id="admin" hidden><summary>管理者 · 合成資料の切り替え</summary>
+<button data-release="2">第2版</button><button data-release="1">第1版へ戻す</button><button data-release="0">配信停止</button></details>
+<button id="logout" class="plain">ログアウトして端末の記録を残す</button>
+</dialog><script type="module" src="/host.js"></script></body></html>
