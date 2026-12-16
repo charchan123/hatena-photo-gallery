@@ -50,7 +50,15 @@ def build(root):
     transform(shell/'vault.js', [('field-lab55','field-lab56')])
     host = shell/'host.js'
     host.write_text(host.read_text(encoding='utf8').replace('k55-logout','k56-logout'),encoding='utf8')
+    # A redundant, non-secret presence flag can be REMOVED even if an IDB write hits quota.
+    # It never grants access independently of the authenticated encrypted state.
     transform(host, [
+        ('function valid(s){', """function flag(vault){return "k56-logout-allow-"+vault.user;}
+function denyLocal(vault){try{localStorage.removeItem(flag(vault));}catch{}}
+function valid(s){"""),
+        ('dead=true;document.body.hidden=true;', 'if(logout)denyLocal(v);dead=true;document.body.hidden=true;'),
+        ('if(!valid(vault.state)){await vault.save', 'if(localStorage.getItem(flag(vault))!=="1"||!valid(vault.state)){await vault.save'),
+        ('{await vault.save({until:0});throw e;}', '{denyLocal(vault);await vault.save({until:0});throw e;}'),
         ('kinoko-55-', 'kinoko-56-'),
         ('"lab55"', '"lab56"'), ('"request55"', '"request56"'), ('"kinoko55"','"kinoko56"'),
         ('起動時のコード','最新のコード'),
@@ -61,12 +69,13 @@ def build(root):
         ('if(code){await retire();await authenticate(vault,code);}',
          '''if(code){
         await retire();
-        try{await authenticate(vault,code);}
+        try{await authenticate(vault,code);localStorage.setItem(flag(vault),"1");}
         catch(e){
-          if(vault.state.pair&&["401","403"].includes(e.message))await vault.save({until:0});
+          if(vault.state.pair&&["401","403"].includes(e.message)){denyLocal(vault);await vault.save({until:0});}
           throw e;
         }
       }''')])
+    transform(host,[('if(!confirm("この登録を解除しますか？', 'if(!confirm("登録番号 "+d.generation+" を解除しますか？')])
     assets = {'/'+p.relative_to(shell).as_posix(): digest(p.read_bytes())
               for p in sorted(shell.rglob('*')) if p.is_file() and p.name!='sw.js'}
     sw = (LAB/'worker.js').read_text(encoding='utf8').replace('/*FILES*/',json.dumps(assets))

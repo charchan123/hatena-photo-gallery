@@ -58,3 +58,32 @@ test("parallel writers, stale login, transaction abort and fail closed",t=>{
   assert.throws(()=>db.list(newer));
   db.close();concurrent.close();
 });
+
+import {execFile} from "node:child_process";
+import {promisify} from "node:util";
+test("fresh processes race for one epoch, then restart with a revoked identity",async t=>{
+  const {db,root}=setup(t),pub=key(),id=randomUUID();
+  db.register("guest",id,pub,0);
+  db.close();
+  const run=async op=>{
+    const src=`
+      import {Registry} from "${new URL("./registry.mjs",import.meta.url).href}";
+      const db=new Registry(${JSON.stringify(root)}),id="${id}";
+      try{
+        if("${op}"==="revoke"){
+          const d=db.get(id);
+          db.revoke({device:id,user:d.owner,generation:d.generation,epoch:d.epoch,until:d.expires},id);
+        }else db.register("guest",id,${JSON.stringify(pub)},1);
+        console.log("ok");
+      }catch(e){if(e.message!=="denied")throw e;console.log("denied");}
+      finally{db.close();}
+    `;
+    return (await promisify(execFile)(process.execPath,["--input-type=module","-e",src])).stdout.trim();
+  };
+  assert.deepEqual((await Promise.all([run("reauth"),run("reauth")])).sort(),["denied","ok"]);
+  assert.equal(await run("revoke"),"ok");
+  const fresh=new Registry(root);
+  assert.ok(fresh.get(id).revoked);
+  assert.throws(()=>fresh.register("guest",id,pub,fresh.get(id).epoch));
+  fresh.close();
+});

@@ -77,3 +77,30 @@ test("unknown device, rate limit and unavailable identity verifier",async t=>{
   assert.equal((await a.call("challenge",{code:"invalid"})).status,429);
   assert.equal((await a.call("proof")).status,401);
 });
+
+import {worker} from "./worker.mjs";
+test("isolated Worker requires Access subject AND action proof and checks after object read",async t=>{
+  const {app,access}=setup(t);
+  const a=await login(app);
+  let change=false,reads=0;
+  const fetch=worker({access,gate:app,allowed:()=>true,objects:{async read(user,revision){
+    reads++;if(change)access.rotate();return {user,revision};
+  }}});
+  const jwt=access.issue("family");
+  const request=(token,proof,extra={})=>fetch(new Request(origin+"/api/data",{
+    method:"POST",headers:{Cookie:"__Host-lab56="+a.session,Origin:origin,
+      "Content-Type":"application/json","Cf-Access-Jwt-Assertion":token,...extra},
+    body:JSON.stringify({user:"family",device:a.device,...proof})}));
+  const proof=await a.proof("data");
+  for(const tok of ["",jwt.slice(0,-4),access.issue("guest")])assert.equal((await request(tok,proof)).status,403);
+  assert.equal((await request(jwt,proof,{Origin:"https://wrong.invalid"})).status,403);
+  assert.equal((await request(jwt,{})).status,403);
+  assert.equal(reads,0);
+  const ok=await request(jwt,proof);
+  assert.equal(ok.headers.get("Cache-Control"),"private, no-store");
+  assert.deepEqual(await ok.json(),{user:"family",revision:1});
+  assert.equal((await request(jwt,proof)).status,403);
+  change=true;
+  assert.equal((await request(jwt,await a.proof("data"))).status,403);
+  assert.equal(reads,2);
+});

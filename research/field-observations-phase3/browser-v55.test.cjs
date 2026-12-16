@@ -2,6 +2,11 @@
 // Ephemeral local HTTPS with a pinned SPKI. No certificate, test code or key is written to the evidence.
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),
   assert=require("node:assert/strict"),{execFileSync:exec}=require("node:child_process"),crypto=require("node:crypto");
+const variant=process.argv[3]==="56"?"56":"55";
+function getDevices(){
+  return variant==="55"?lab.devices:lab.registry.read(()=>new Map(
+    lab.registry.db.prepare("SELECT id,revoked FROM devices ORDER BY generation").all().map(d=>[d.id,d])));
+}
 const shots=path.resolve(process.argv[2]);
 fs.mkdirSync(shots,{recursive:true});
 const temp=fs.mkdtempSync("/tmp/field55-");
@@ -18,6 +23,7 @@ async function start(w){
     const s=r.url()+(r.postData()||"");
     if(!r.url().startsWith(url)&&!r.url().startsWith("blob:")||s.includes(marker)||s.includes(phrase))problems.push("request");
   });
+  await p.addInitScript(name=>window.testDB=name,"field-lab"+variant);
   await p.goto(url);await p.waitForFunction(()=>navigator.serviceWorker.controller);
   return p;
 }
@@ -43,7 +49,7 @@ async function exercise(w){
   assert.ok(await post(p,"data")>=400);
   await snap(p,w,"lock");
   assert.ok(await login(p));
-  const device=Array.from(lab.devices.keys()).at(-1);
+  const device=Array.from(getDevices().keys()).at(-1);
   assert.equal(await post(p,"manage",{device,revision:2}),403);
   assert.equal(await post(p,"data",{device,user:"guest"}),403);
   assert.equal(await post(p,"data",{device}),403);
@@ -95,7 +101,7 @@ async function exercise(w){
 }
 async function scan(p,strings){
   assert.ok(await p.evaluate(async terms=>{
-    const db=await new Promise(resolve=>{const r=indexedDB.open("field-lab55");r.onsuccess=()=>resolve(r.result);});
+    const db=await new Promise(resolve=>{const r=indexedDB.open(window.testDB);r.onsuccess=()=>resolve(r.result);});
     const text=[JSON.stringify(localStorage),JSON.stringify(sessionStorage)];
     for(const name of db.objectStoreNames){
       const values=await new Promise(resolve=>{const r=db.transaction(name).objectStore(name).getAll();r.onsuccess=()=>resolve(r.result);});
@@ -159,7 +165,7 @@ async function recovery(source,file,key,old,device){
   await p.click("#settings");await p.locator("#panel summary").nth(1).click();await p.click("#list");
   p.once("dialog",d=>d.accept());await p.locator("#devices button").first().click();
   await p.waitForFunction(()=>document.querySelector("#progress").textContent.includes("解除"));
-  assert.ok(lab.devices.get(device).revoked&&![...lab.sessions.values()].some(x=>x.device===device));
+  assert.ok(getDevices().get(device).revoked&&![...lab.sessions.values()].some(x=>x.device===device));
   const next=secret();
   await p.fill("#next",next);
   await Promise.all([p.waitForEvent("load"),p.click("#change")]);
@@ -180,7 +186,7 @@ async function recovery(source,file,key,old,device){
 async function faults(){
   const p=await start(768),ctx=p.context();
   assert.ok(await login(p));
-  const device=Array.from(lab.devices.keys()).at(-1);
+  const device=Array.from(getDevices().keys()).at(-1);
   const other=await ctx.newPage();
   await other.goto(url);assert.ok(!await login(other,"family",false));await other.close();
   await p.frameLocator("#screen").locator("#diary-link").click();
@@ -225,7 +231,7 @@ async function faults(){
     const {openVault}=await import("/vault.js");
     window.openTest=openVault;
     window.changeState=async fn=>{
-      const db=await new Promise(ok=>{let r=indexedDB.open("field-lab55");r.onsuccess=()=>ok(r.result);});
+      const db=await new Promise(ok=>{let r=indexedDB.open(window.testDB);r.onsuccess=()=>ok(r.result);});
       await new Promise(ok=>{
         const t=db.transaction("state","readwrite"),s=t.objectStore("state"),r=s.get("family");
         r.onsuccess=()=>{const a=r.result;fn(a);s.put(a,"family");};t.oncomplete=ok;
@@ -273,19 +279,24 @@ async function faults(){
 (async()=>{
   try{
     const base=temp+"/site";
-    exec("python",["build_lab55.py",base]);
+    exec("python",["build_lab"+variant+".py",base]);
     exec("openssl",["req","-x509","-newkey","rsa:2048","-nodes","-days","1","-subj","/CN=127.0.0.1",
       "-addext","subjectAltName=IP:127.0.0.1","-keyout",temp+"/key","-out",temp+"/cert"],{stdio:"ignore"});
     const tls={key:fs.readFileSync(temp+"/key"),cert:fs.readFileSync(temp+"/cert")};
     const pin=crypto.createHash("sha256").update(crypto.createPublicKey(tls.cert).export({type:"spki",format:"der"})).digest("base64");
-    lab=(await import(base+"/serve.mjs")).laboratory(tls);
+    lab=(await import(base+"/serve.mjs")).laboratory(tls,temp+"/ledger");
     await new Promise(ok=>lab.server.listen(0,"127.0.0.1",ok));
     url="https://127.0.0.1:"+lab.server.address().port+"/";
     browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--ignore-certificate-errors-spki-list="+pin]});
     for(const w of [390,320,768,1280])await exercise(w);
     await faults();
+    if(variant==="56")await require("./browser-v56.test.cjs")({
+      start,login,snap,url,base,tls,temp,get:()=>lab,set:x=>lab=x
+    });
     assert.deepEqual(problems,[]);
   }finally{
-    await browser?.close();lab?.server.close();fs.rmSync(temp,{recursive:true,force:true});
+    await browser?.close();
+    if(lab?.server.listening)await new Promise(ok=>lab.server.close(ok));
+    fs.rmSync(temp,{recursive:true,force:true});
   }
 })().catch(e=>{console.error(e.name,e.message.slice(0,170),e.stack.split("\n").filter(l=>l.includes("test.cjs:")).slice(-3));process.exitCode=1;});
