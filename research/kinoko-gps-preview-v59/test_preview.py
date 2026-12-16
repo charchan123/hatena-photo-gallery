@@ -23,7 +23,9 @@ with sync_playwright() as pw:
         def tap(name):
             page.locator('#'+name).tap()
         def shot(name):
-            page.screenshot(path=shots/f'{w}-{name}.png')
+            page.screenshot(path=shots/f'{w}-{name}.jpg',quality=88)
+            if name=='walk' and w in (390,1280):
+                page.screenshot(path=shots/f'{w}-{name}.png')
         def layout():
             check('document.documentElement.scrollWidth<=innerWidth && document.body.scrollHeight<=innerHeight')
             check('document.querySelector(".card").getBoundingClientRect().right < document.querySelector(".card+div").getBoundingClientRect().left')
@@ -37,13 +39,29 @@ with sync_playwright() as pw:
             check('Math.abs(vector(point(0,0),point(100,0)).d-100)<1e-6')
             check('[point(0,-10),point(10,0),point(0,10),point(-10,0)].map(p=>vector(point(0,0),p).name).join(",")==="北,東,南,西"')
             check('vector(point(10,-10),point(0,0)).name==="南西"')
-        E('clearInterval(timer);reset();begin();advance(485)')
+        E('clearInterval(timer);reset();begin();advance(485);window.tick=()=>{}')
         layout()
         shot('walk')
         check('Math.round(vector(fix,start).d)===375 && Math.round(vector(fix,start).deg)===219 && metres>550 && metres<559')
         if w!=390:
             page.close()
             continue
+        tap('heights')
+        assert "794 m" in page.inner_text("#numbers") and "845 m" in page.inner_text("#numbers")
+        shot('altitude')
+        tap('dismiss')
+        tap('review')
+        E('document.getElementById("scrub").value=30;trace()')
+        shot('return')
+        E('document.getElementById("scrub").value=9999;trace()')
+        check('document.getElementById("moment").innerText.includes("08:00:00")')
+        tap('dismiss')
+        for flag,msg in [('sun','日没'),('low','電池'),('far','200'),('','')]:
+            tap('sim')
+            page.select_option('#alertMode',flag)
+            tap('apply')
+            assert msg in page.inner_text('#warning')
+            if flag=='sun':shot('sunset')
         E('stamp=performance.now()')
         tap('toggle')
         check('phase==="paused"')
@@ -111,6 +129,7 @@ with sync_playwright() as pw:
         tap('toggle')
         E('advance(60)')
         check('!start && !fix && metres===0')
+        check('document.getElementById("warning").innerText.includes("1分以上")')
         scenario('normal')
         E('advance(5000)')
         check('phase==="done" && metres>1500 && vector(fix,start).d<1')
