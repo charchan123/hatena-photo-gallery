@@ -72,7 +72,7 @@ try:
     stop();c.set_offline(True);manager(t);tap(t,'mPlanTab');t.select_option('#mSource','file');t.set_input_files('#mFile',str(pack))
     wait(t,"mSourceInfo.textContent.includes('富士山')");check(t,'mSave.disabled')
     t.check('#mRights');wait(t,'!mSave.disabled');assert '119枚' in t.locator('#mEstimate').inner_text()
-    shot(t,'gps59421-prepare');tap(t,'mSave')
+    shot(t,'gps59421-prepare');t.locator('#mSave').scroll_into_view_if_needed();shot(t,'gps59421-estimate');tap(t,'mSave')
     wait(t,"MapStore.list().then(r=>r.length===1&&r[0].active?.status==='complete'&&!r[0].job)",60000)
     wait(t,'!kinokoMapBusy');shot(t,'gps59421-saved');button(t,'整合性確認');wait(t,'!kinokoMapBusy')
     button(t,'探索で使う');wait(t,"MapRender.stats().decoded>0 && mapStatus.textContent.includes('実地形＋合成GPS')")

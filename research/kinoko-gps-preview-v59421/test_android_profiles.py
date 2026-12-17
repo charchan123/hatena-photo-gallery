@@ -41,6 +41,11 @@ try:
     assert t.evaluate('heights.getBoundingClientRect().right<review.getBoundingClientRect().left')
    t.set_viewport_size({'width':w,'height':h});t.on('dialog',lambda d:d.accept())
    t.locator('#mapManagerOpen').tap();t.locator('#mPlanTab').tap()
+   t.select_option('#mSource','file');t.set_input_files('#mFile',str(ROOT/'fuji-terrain-demo.kmap'))
+   for _ in range(100):
+    if '富士山' in t.locator('#mSourceInfo').inner_text():break
+    t.wait_for_timeout(100)
+   t.check('#mRights')
    t.evaluate("mRadius.value=300;mRadius.dispatchEvent(new Event('input'))")
    t.select_option('#mMin','15');t.select_option('#mMax','16')
    for _ in range(80):
@@ -62,7 +67,7 @@ try:
    assert t.evaluate("MapRender.stats().decoded>0"),t.evaluate("[mapStatus.textContent,MapRender.stats(),cam]")
    t.locator('#toggle').tap();assert t.evaluate("phase==='running'&&!live")
    t.locator('#north').tap();assert t.evaluate("headUp&&MapRender.stats().decoded<=24")
-   t.screenshot(path=SHOTS/f'gps5942-{tag}.jpg',quality=85)
+   t.screenshot(path=SHOTS/f'gps59421-{tag}.jpg',quality=85)
    c.close()
-   print(f'PASS Android {osversion} {browser}-like UA/touch/portrait/landscape / offline map + fresh Chromium context (not Android OS/browser)')
+   print(f'PASS Android {osversion} {browser}-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)')
 finally:stop()

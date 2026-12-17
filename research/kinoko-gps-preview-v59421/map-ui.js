@@ -64,7 +64,7 @@
    previewSpan=s.kind==='sample'?4200/S.WORLD:Math.max(s.bounds[2]-s.bounds[0],(s.bounds[3]-s.bounds[1])*16/9)*1.05;
    if(editing===null)el('mName').value=s.kind==='sample'?'こならの森（合成）':s.title.slice(0,40);
    const available=Math.min((s.bounds[2]-s.bounds[0]),(s.bounds[3]-s.bounds[1]))*S.WORLD*Math.cos(S.latlon(...center)[0]*Math.PI/180)/2;
-   el('mRadius').value=String(s.demoRadius||Math.max(100,Math.min(1000,Math.floor(available/200)*100)));
+   el('mRadius').value=String((s.demoRadius?Math.floor(s.demoRadius/100)*100:0)||Math.max(100,Math.min(1000,Math.floor(available/200)*100)));
   }
   setZoomOptions(reset);drawPlanner();queuePlan()
  }

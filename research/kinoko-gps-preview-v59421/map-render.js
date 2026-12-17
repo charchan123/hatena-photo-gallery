@@ -134,8 +134,8 @@
   const inside=within(v,p),problem=v.status==='damaged'||visible.some(t=>failed.has(t.item.key));
   status.textContent=!inside?'保存範囲外・相対表示':problem?'地図欠損・相対表示併用':!visible.length?'保存縮尺外・相対表示':count<visible.length?'保存地図 読込中':result.reason==='limit'?'表示上限・一部相対表示':'オフライン地図 · z'+result.zoom+(result.wanted!==result.zoom?'（拡縮）':'');
   if(!inside&&count)status.textContent='保存範囲外・地図境界を表示';
-  if(!live&&v.source.demoAnchor)status.textContent='実地形＋合成GPS｜'+status.textContent;
-  if(count){credit.hidden=false;credit.textContent=v.source.kind==='sample'||v.source.kind==='pack-synthetic'?'架空地図・実地図ではない':'出典：'+v.source.attribution;credit.removeAttribute('href');credit.title=v.source.attribution;if(v.source.demoAnchor)credit.textContent+=' · 等高線 '+(result.zoom<=14?100:result.zoom<=16?50:20)+'m';credit.style.cursor='default'}
+  if(!live&&v.source.demoAnchor){const statusText=status.textContent;if(!inside||problem)status.textContent=statusText+'｜実地形＋合成';else status.textContent=W<350?'実地形＋合成｜'+statusText.replace('オフライン地図','オフライン'):'実地形＋合成GPS｜'+statusText;}
+  if(count){credit.hidden=false;credit.textContent=v.source.kind==='sample'||v.source.kind==='pack-synthetic'?'架空地図・実地図ではない':'出典：'+v.source.attribution;credit.removeAttribute('href');credit.title=v.source.attribution;if(v.source.demoAnchor){const interval=result.zoom<=14?100:result.zoom<=16?50:20;if(W<500&&v.source.attribution==='NASA/NGA SRTM・USGS EROS / GeoVista資料（加工）')credit.textContent=W<350?'SRTM · USGS':'SRTM · USGS/NASA/NGA';else credit.textContent+=' · 等高線 '+interval+'m';}credit.style.cursor='default'}
  }
  window.MapRender=Object.freeze({sampleCanvas,sampleBlob,sourceBlob,install,paint,matchesMode,selected:()=>selected,release,normalPoint,demoOrigin,stats:()=>({visible:visible.length,decoded:cache.size,pending:pending.size,failed:failed.size})});
 })();

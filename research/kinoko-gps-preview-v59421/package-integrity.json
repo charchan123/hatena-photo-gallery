@@ -1,6 +1,6 @@
 {
   "version": "5.9 Preview 4.2.1",
-  "build": "368e09ef3c145a07671e3769",
+  "build": "c7697c5e1e024caaf33b4244",
   "files": {
     "index.html": {
       "bytes": 81254,
@@ -23,12 +23,12 @@
       "sha256": "fca0e5621ccd8eacb900ea696eb56494836bcfb4288042ce575901fa6faca9c0"
     },
     "map-render.js": {
-      "bytes": 9257,
-      "sha256": "eca7c3591c040e265e5a09308c4eb9ffbcd668803691cc92ff742afe9a64a0d1"
+      "bytes": 9641,
+      "sha256": "b37eaa19bc215b325236f9d9cfd74537468ddd0cf49509a88698f7824998be87"
     },
     "map-ui.js": {
-      "bytes": 21295,
-      "sha256": "05fc375b895b45a1392f22d06c6ef7f7b10b18f172e8931f86975365e9edd307"
+      "bytes": 21332,
+      "sha256": "e5ee47e9d2f893bd611ea6e705e1ab299740a05e7d182173703b425ea54e5193"
     },
     "manifest.webmanifest": {
       "bytes": 658,
@@ -48,7 +48,7 @@
     },
     "sw.js": {
       "bytes": 6904,
-      "sha256": "b0f714957a585139da10b843b9bb3da4462feb0eb3101eb545c65c464f0ea091"
+      "sha256": "cf900440996525081351236299ebb256c4786b84a6040f50b64b1a964e05b8ed"
     }
   }
 }
