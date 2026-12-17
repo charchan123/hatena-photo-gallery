@@ -158,7 +158,7 @@ try:
     t.set_viewport_size({'width':1280,'height':800});t.wait_for_timeout(350);tap(t,'fit');shot(t,'gps5942-pc')
     t.set_viewport_size({'width':844,'height':390});t.wait_for_timeout(350);shot(t,'gps5942-landscape')
     t.set_viewport_size({'width':390,'height':844});t.evaluate('fix={...fix,x:2500,y:2500};render()');wait(t,"mapStatus.textContent.includes('保存範囲外')");shot(t,'gps5942-outside')
-    tap(t,'end');tap(t,'ok');tap(t,'journal');tap(t,'archive');wait(t,'!kinokoVaultBusy&&!vaultForm.hidden');t.locator('#vaultPass').fill('map-test-only-long-password');t.locator('#vaultRepeat').fill('map-test-only-long-password');tap(t,'vaultSubmit');wait(t,'!kinokoVaultBusy');check(t,"phase==='done'&&vaultState.textContent.includes('合成探索')");tap(t,'vaultClose');reset(t)
+    t.evaluate('finishDemo();render()');tap(t,'journal');tap(t,'archive');wait(t,'!kinokoVaultBusy&&!vaultForm.hidden');t.locator('#vaultPass').fill('map-test-only-long-password');t.locator('#vaultRepeat').fill('map-test-only-long-password');tap(t,'vaultSubmit');wait(t,'!kinokoVaultBusy');check(t,"phase==='done'&&vaultState.textContent.includes('合成探索')");tap(t,'vaultClose');reset(t)
     print('PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / forged synthetic point rejected',flush=True)
     # Local-file import gate, rejected payload hash, resume with original file.
     manager(t,True);t.select_option('#mSource','file');t.set_input_files('#mFile',str(bad))

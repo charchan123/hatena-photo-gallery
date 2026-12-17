@@ -1,7 +1,10 @@
-# キノコ探索ナビ Ver.5.9 Preview 4.2.1
-非公開・Draft専用PWA試作。Preview 4.2 HEAD 5c01f3a759f3dfbc2d2aede89e7914cf0550fa87から分離。**富士山の公開SRTM実標高から作成した等高線・陰影図（道路・登山道なし）をオフライン表示し、合成GPSを重ねて操作できます。** 実GPS測位は開発・試験で取得せず、模擬入力のみ。地理院タイル取得は事前一括保存の条件未確定につき無効のまま。
-- Windows：ZIPを新規フォルダへすべて展開 → start-pwa.cmd → Chromeで http://127.0.0.1:8641/kinoko-pwa/ （Node.js LTS必要）。HTML直接開きではPWA不可。既存配信を停止。同じURL・同じブラウザで更新。
-- スマホ：ANDROID-INSTALL.mdのADB初回/更新手順。**fuji-terrain-demo.kmap** を端末のDownloads等にコピーし、地図→地図準備→手元の地図ファイル→選択→権利確認→保存→探索で使う。詳しくはMAP-GUIDE.md。サンプル用にはPython不要。
-- .kmapはシェルと別のIndexedDB。サンプルは試験用の公開地域・合成GPS（標高も合成）。実GPS履歴の永続保存は禁止。機密の探索範囲を未暗号化状態で保存しない。地図・直線帰還支援は遭難防止・安全を保証しない。
-- 適法なローカルラスターMBTilesのGUI変換・ローカルWGS84 GeoTIFF標高からの変換は任意。MAP-LICENSE-RESEARCH.md、SOURCE-LICENSE.md、MAP-CAPACITY.md、MAP-DESIGN.md。ローカルGeoTIFFからの生成はPython/追加パッケージが必要、Windows GUIは実行未検証。
-- TEST-RESULTS.txtとANDROID-CHECKLIST.mdで検証状態を確認。4.2・4.2.1はAndroid実機待ち。既存 #222 の保留コメントを維持。今回の #223 はDraft未マージ未公開、既存PR・main・gh-pagesに変更なし。
+# キノコ探索ナビ Ver.5.9 Preview 4.3
+非公開・Draft専用PWA試作。基準 #223 / 80ca965f0acdb882bb2e2e5bc78d149fa5210a59。独立 #224。
+**合成GPSの終了記録1件を暗号化して保存・ロック・復元・削除できます。実GPSの永続保存は無効のままです。**
+- Windows: ZIPを新規フォルダへすべて展開 → start-pwa.cmd → Chromeの http://127.0.0.1:8641/kinoko-pwa/ （Node.js LTS必要）。HTML直接開きではPWA不可。旧配信を停止し、同じURL・同じブラウザで更新。
+- Android: ANDROID-INSTALL.mdの初回/更新手順。PC接続解除後のPWA起動は4.1でユーザー確認済み。4.2/4.2.1/4.3は実機未検証。4.3の試験は合成GPSに限定。
+- 保存: 合成探索→終了→記録→記録を保存→専用パスフレーズ16〜256文字・確認→暗号化して保存。再起動後、記録→保存済み記録→解除して復元。復元は閲覧専用。再保存は旧1件を確認して置換。
+- ロック: 記録→ロックする。またはアプリ非表示、5分間操作なし、ページ離脱。リセットでも表示を消去。実写真・実地点・個人情報を入力しない。
+- 旧版の平文合成履歴は自動移行せず、存在を警告し希望時だけ明示削除。地図の名称・範囲・画像は未暗号化。復旧鍵・バックアップ・同期は未実装。サイトデータ消去、端末故障、パスフレーズ紛失で失われ得る。
+- 公開富士山の実標高由来等高線サンプル .kmap は維持（道路・登山道なし、GPSは合成）。MAP-GUIDE.md。地理院直接取得なし。地図と帰還支援は安全を保証しない。
+- 操作手順 VAULT-GUIDE.md、設計 VAULT-DESIGN.md、鍵管理 KEY-MANAGEMENT.md、セキュリティ SECURITY43.md、試験 TEST-RESULTS.txt、ANDROID-CHECKLIST.md。

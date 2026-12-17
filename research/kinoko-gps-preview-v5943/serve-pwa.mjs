@@ -7,7 +7,7 @@ const read=name=>readFileSync(new URL(name,import.meta.url));
 const integrity=JSON.parse(read('package-integrity.json'));
 const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',webmanifest:'application/manifest+json; charset=utf-8',png:'image/png'};
 const files=new Map();
-const allowed=['index.html','pwa.css','pwa.js','maps.css','map-store.js','map-render.js','map-ui.js','vault.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','sw.js'];
+const allowed=['index.html','navigation.js','pwa.css','pwa.js','maps.css','map-store.js','map-render.js','map-ui.js','vault.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','sw.js'];
 for(const name of allowed){
  const b=read(name),v=integrity.files[name];
  if(!v||v.bytes!==b.length||v.sha256!==createHash('sha256').update(b).digest('hex'))throw Error('Package integrity failure: '+name);

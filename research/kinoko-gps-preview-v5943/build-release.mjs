@@ -5,7 +5,7 @@ const dir=new URL('./',import.meta.url);
 const read=name=>readFileSync(new URL(name,dir));
 const write=(name,data)=>writeFileSync(new URL(name,dir),data);
 const sha=buf=>createHash('sha256').update(buf).digest('hex');
-const files=['index.html','pwa.css','pwa.js','maps.css','map-store.js','map-render.js','map-ui.js','vault.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
+const files=['index.html','navigation.js','pwa.css','pwa.js','maps.css','map-store.js','map-render.js','map-ui.js','vault.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png'];
 const assets=Object.fromEntries(files.map(name=>{const b=read(name);return [name,{bytes:b.length,sha256:sha(b)}]}));
 const version=process.argv[2]||'5.9 Preview 4.3';
 const changes=process.argv[3]||'合成探索記録1件の端末内暗号化保存・復元。実GPS保存は引き続き禁止。';
