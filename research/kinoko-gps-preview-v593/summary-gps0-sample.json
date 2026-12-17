@@ -1,0 +1,36 @@
+{
+  "schema": "photo-scan-summary-v1",
+  "complete": true,
+  "total_photos": 37,
+  "jpeg": 7,
+  "raw": 30,
+  "parsed": 37,
+  "gps": 0,
+  "gps_percent": 0.0,
+  "altitude": 0,
+  "altitude_percent": 0.0,
+  "capture_time": 37,
+  "capture_time_percent": 100.0,
+  "offset_time": 37,
+  "exif_missing": 0,
+  "exact_duplicate_extra_files": 0,
+  "exact_duplicate_groups": 0,
+  "raw_jpeg_candidate_groups": 1,
+  "analysis_errors": 0,
+  "metadata_warnings": 0,
+  "unprocessed": 0,
+  "skipped_links_or_special": 0,
+  "directory_errors": 0,
+  "year_month": {
+    "2025-10": 37
+  },
+  "camera_models": [
+    {
+      "model": "Mock Camera",
+      "photos": 37,
+      "gps": 0,
+      "gps_percent": 0.0
+    }
+  ],
+  "synthetic_sample": true
+}

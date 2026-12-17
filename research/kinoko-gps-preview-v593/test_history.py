@@ -49,6 +49,7 @@ with sync_playwright() as pw:
         t.close()
     t,errs,req=page(b,390,844)
     ck(t,"sessions.some(s=>groupPos(s).some(o=>o.pos.type==='C'))")
+    ck(t,"(()=>{let p=photos.get('syn-003'),log=clone(D.track);if(!trackCandidate(p,log))return false;log[1].paused=true;if(trackCandidate(p,log))return false;log[1].paused=false;log[1].segment=2;if(trackCandidate(p,log))return false;log[1].segment=1;log[1].accuracy=80;return !trackCandidate(p,log)})()")
     ck(t,"sessions.some(s=>groupPos(s).some(o=>o.pos.type==='E'))")
     ck(t,"groupPos(sessions.find(s=>s.ids.includes('syn-002'))).find(o=>o.p.id==='syn-002').p.alt===null")
     # reimport and filters

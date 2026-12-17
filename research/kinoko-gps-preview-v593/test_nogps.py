@@ -36,7 +36,6 @@ with sync_playwright() as pw:
  ck("!gps(photos.get('nogps-001'))&&gps(photos.get('nogps-001').manual)&&groupPos(current).find(o=>o.p.id==='nogps-001').pos.type==='F'&&counts().points===1")
  t.locator('#back').click();t.locator('#save').click();t.locator('#noGpsDemo').click();ck("scenario==='standard'&&photos.size===25");t.locator('#noGpsDemo').click();ck("scenario==='noGPS'&&counts().observations===2&&counts().points===1")
  # candidate grouping requires same series AND sequence continuity AND time; no confirmed obs
- t.evaluate("""()=>{let p=getMock=(i)=>({id:'private'+i,category:'未分類',date:'2025-10-12T09:01:00',offset:'+09:00',subsec:String(i),series:'same',sequence:i,camera:'MOCK',kind:'RAW',names:[]});}""") if False else None
  ck("""(()=>{const before=captureGroups.length;for(let i=0;i<3;i++)photos.set('x'+i,{id:'x'+i,date:'2025-10-12T09:01:00',offset:'+09:00',subsec:String(i),series:'mock',sequence:i,camera:'MOCK',kind:'RAW',category:'未分類',names:[]});maybeGroups(['x0','x1','x2']);let g=captureGroups.at(-1);return captureGroups.length===before+1&&!g.confirmed&&g.ids.length===3&&counts().observations===2})()""")
  # Actual private payload remains nonpersistent even if group candidate fields are present.
  assert not errors and not req,(errors,req)

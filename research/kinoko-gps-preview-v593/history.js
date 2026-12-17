@@ -10,11 +10,16 @@ function instant(p){let w=wall(p);if(w===null||!p.offset)return null;let s=p.off
 const localDay=p=>wall(p)===null?'日時不明':new Date(wall(p)).toISOString().slice(0,10);
 function dist(a,b){let r=Math.PI/180, dlat=(b.lat-a.lat)*r,dlon=(b.lon-a.lon)*r,u=Math.sin(dlat/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dlon/2)**2;return 12742000*Math.asin(Math.sqrt(Math.min(1,u)))}
 function timeDiff(a,b){const x=instant(a),y=instant(b);if(x!==null&&y!==null)return Math.abs(x-y);if(wall(a)!==null&&wall(b)!==null&&a.camera===b.camera&&!a.offset&&!b.offset)return Math.abs(wall(a)-wall(b));return Infinity}
+function trackCandidate(p,log){
+ const t=instant(p);if(t===null)return null;
+ for(let i=1;i<log.length;i++){let a=log[i-1],b=log[i],x=instant(a),y=instant(b);
+  if(x!==null&&y!==null&&x<=t&&t<=y&&y>x&&y-x<=120000&&gps(a)&&gps(b)&&finite(a.accuracy)&&finite(b.accuracy)&&Math.max(a.accuracy,b.accuracy)<=35&&a.segment!=null&&a.segment===b.segment&&!a.paused&&!b.paused&&dist(a,b)<300){let f=(t-x)/(y-x);return{type:'B',lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,why:'合成GPSログの前後点で時刻照合。未確認の推定候補。'}}
+ }return null
+}
 function calcPosition(p,group){
  if(gps(p.manual))return {type:'F',lat:p.manual.lat,lon:p.manual.lon,why:'本人が位置を確認して手動登録。Exifの元位置は変更しません。'};
  if(gps(p))return {type:'A',lat:p.lat,lon:p.lon,why:'写真に記録された緯度経度。精度は不明な場合があります。'};
- let t=instant(p);
- if(mode==='demo'&&scenario==='standard'&&t!==null){const log=D.track;for(let i=1;i<log.length;i++){let a=log[i-1],b=log[i],x=instant(a),y=instant(b);if(x<=t&&t<=y&&y>x&&y-x<=120000&&dist(a,b)<300){let f=(t-x)/(y-x);return{type:'B',lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f,why:'合成GPSログの前後点で時刻照合。未確認の推定候補。'}}}}
+ if(mode==='demo'&&scenario==='standard'){let b=trackCandidate(p,D.track);if(b)return b}
  // Group-local candidate search, never across unaligned clocks. Nearby Exif samples disagree => no candidate.
  let best=null,delta=90001,other=null;
  for(const q of group){if(!gps(q)||q.id===p.id)continue;let d=timeDiff(p,q);if(d<=90000){if(d<delta){other=best;best=q;delta=d}else if(!other||d<timeDiff(p,other))other=q}}
@@ -169,9 +174,9 @@ function editPhoto(p){
  let cat=select('写真の分類',categories,p.category||'未分類'),role=select('写真の役割',['元写真','合成完成写真'],p.role||'元写真');modal('写真の分類・情報を確認',f,()=>{p.names=[...new Set(n.value.split(/[、,，]/).map(x=>x.trim()).filter(Boolean))].slice(0,8).map(n=>n.slice(0,50));p.candidate=c.value.trim();p.region=r.value.trim();p.article=a.value.trim();p.posted=/^\d{4}-\d{2}-\d{2}$/.test(post.value)?post.value:'';p.category=cat.value;p.role=role.value;renderDetail()})
 }
 function manualPoint(p){
- let f=el('div',null,'form');f.append(el('p','本人が地図などで確認した緯度経度だけを入力してください。地域名しか不明な写真には登録しないでください。合成試作には架空の数値のみ。','notice'));f.firstChild.className='notice full';
+ let f=el('div',null,'form');f.append(el('p','本人が地図などで確認した緯度経度だけを入力してください。地域名しか不明な写真には登録しないでください。合成試作は架空の範囲（緯度0.5～1.5・経度1.5～2.5）のみ。','notice'));f.firstChild.className='notice full';
  let a=field(f,'緯度（不明なら空欄）',p.manual?.lat===undefined?'':String(p.manual.lat)),b=field(f,'経度（不明なら空欄）',p.manual?.lon===undefined?'':String(p.manual.lon));
- modal('手動発見地点（F）',f,()=>{if(!a.value.trim()&&!b.value.trim()){delete p.manual;renderDetail();return}let q={lat:Number(a.value),lon:Number(b.value)};if(!a.value.trim()||!b.value.trim()||!gps(q)){alert('有効な緯度・経度の両方を入力してください。');return false}p.manual=q;renderDetail()})
+ modal('手動発見地点（F）',f,()=>{if(!a.value.trim()&&!b.value.trim()){delete p.manual;renderDetail();return}let q={lat:Number(a.value),lon:Number(b.value)};if(!a.value.trim()||!b.value.trim()||!gps(q)){alert('有効な緯度・経度の両方を入力してください。');return false}if(mode==='demo'&&(q.lat<.5||q.lat>1.5||q.lon<1.5||q.lon>2.5)){alert('合成試作は架空の緯度0.5〜1.5・経度1.5〜2.5の範囲だけを使用します。実位置を入力しないでください。');return false}p.manual=q;renderDetail()})
 }
 function renderGroupInfo(s){
  let root=$('groupInfo'),ids=new Set(s.ids),groups=captureGroups.filter(g=>g.ids.some(id=>ids.has(id))),obs=activeObs(s);root.hidden=s.kind==='gps';root.replaceChildren();

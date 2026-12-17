@@ -42,7 +42,7 @@ for gi,(day,region,lat,lon,n) in enumerate(groups):
 photos.append(dict(id='syn-025',kind='JPEG',date=None,offset=None,lat=None,lon=None,alt=None,camera='模擬カメラ B',region='',names=[],candidate='未同定',thumbKey=3))
 # one missing GPS with known region, one not known at all; B is a mock recorded log near syn-003.
 photos[4]['region']='架空・森の小径';photos[2]['region']='';photos[10]['region']='';photos[10]['date']='2025-10-12T13:10:45'
-log=[dict(date='2025-10-12T09:14:40',offset='+09:00',lat=1.00022,lon=2.00031),dict(date='2025-10-12T09:15:20',offset='+09:00',lat=1.00027,lon=2.00035)]
+log=[dict(date='2025-10-12T09:14:40',offset='+09:00',lat=1.00022,lon=2.00031,accuracy=6,segment=1,paused=False),dict(date='2025-10-12T09:15:20',offset='+09:00',lat=1.00027,lon=2.00035,accuracy=6,segment=1,paused=False)]
 (P/'synthetic-photos.json').write_text(json.dumps(dict(schema='kinoko-photo-review-v1',synthetic=True,photos=photos,track=log,thumbnails=[data(art(i)) for i in range(4)]),ensure_ascii=False,separators=(',',':')),encoding='utf8')
 # write sample summary from actual scanner with entirely synthetic files and mocked metadata
 from photo_scan import run,parse_meta
