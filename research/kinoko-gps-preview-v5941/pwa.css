@@ -1,0 +1,17 @@
+#pwaOpen{background:transparent;min-height:44px;padding:0;justify-content:flex-start;text-align:left;gap:6px;font-size:inherit;letter-spacing:inherit;}
+#pwaOpen>span{display:flex;flex-direction:column;line-height:1.15;}
+#pwaBadge{display:block;color:#496356;font-size:11px;line-height:1.4;letter-spacing:0;font-weight:650;margin-top:3px;}
+#pwaBadge[data-ready="true"]{color:#1c6b42;}
+#pwaDialog{max-width:440px;max-height:90vh;max-height:90dvh;overflow:auto}
+#pwaClose{width:44px;min-width:44px;padding:0;border-radius:50%}
+#pwaState{padding:11px 13px;background:#eef3ea;border:1px solid #d5e3d5;border-radius:12px;font-weight:800;}
+#pwaState[data-ready="true"]{background:#e2f2e5;color:#215435;border-color:#b3d4b8;}
+#pwaState[data-ready="false"]{background:#fff3dc;color:#82461c;border-color:#f0d3a1;}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.pwa-actions button{flex:1 1 auto;white-space:normal;min-width:120px;}
+.pwa-actions button:disabled{opacity:.48;cursor:not-allowed;}
+.pwa-version{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+#pwaBuild{font-size:12px;color:#526b59;}
+.pwa-update{border-top:1px solid #d7e3d7;margin-top:15px;padding-top:14px}
+@media(max-width:359px){#pwaOpen>svg{width:25px!important;height:25px!important}#pwaOpen{font-size:16px;gap:3px}#pwaBadge{font-size:10px}}
+@media(orientation:landscape) and (max-height:560px){#pwaOpen{min-height:44px}}
