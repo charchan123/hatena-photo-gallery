@@ -237,7 +237,7 @@
   else{el('mSource').value='file';el('mFileBlock').hidden=false;el('mRights').checked=false;setSource(null,false);message('新しい版の適法な .kmap ファイルを選択してください。旧地図は完成まで保持します。')}
   tab('plan');if(source){el('mMin').value=String(v.min);el('mMax').value=String(v.max)}queuePlan();drawPlanner()
  }
- setZoomOptions(true);
+ setSource(source,false);
  S.pref('selected').then(async id=>{selectedId=id||null;await reloadSelected()}).catch(()=>{});
  window.KinokoMaps=Object.freeze({open,refreshList,selected:()=>selectedId});
 })();

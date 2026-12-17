@@ -129,7 +129,7 @@
   const inside=within(v,p),problem=v.status==='damaged'||visible.some(t=>failed.has(t.item.key));
   status.textContent=!inside?'保存範囲外・相対表示':problem?'地図欠損・相対表示併用':!visible.length?'保存縮尺外・相対表示':count<visible.length?'保存地図 読込中':result.reason==='limit'?'表示上限・一部相対表示':'オフライン地図 · z'+result.zoom+(result.wanted!==result.zoom?'（拡縮）':'');
   if(!inside&&count)status.textContent='保存範囲外・地図境界を表示';
-  if(count){credit.hidden=false;credit.textContent=v.source.kind==='sample'||v.source.kind==='pack-synthetic'?'架空地形（実地図ではありません）':'出典：'+v.source.attribution;credit.removeAttribute('href');credit.title=v.source.attribution;credit.style.cursor='default'}
+  if(count){credit.hidden=false;credit.textContent=v.source.kind==='sample'||v.source.kind==='pack-synthetic'?'架空地図・実地図ではない':'出典：'+v.source.attribution;credit.removeAttribute('href');credit.title=v.source.attribution;credit.style.cursor='default'}
  }
  window.MapRender=Object.freeze({sampleCanvas,sampleBlob,sourceBlob,install,paint,matchesMode,selected:()=>selected,release,stats:()=>({visible:visible.length,decoded:cache.size,pending:pending.size,failed:failed.size})});
 })();

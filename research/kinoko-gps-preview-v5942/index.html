@@ -294,7 +294,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
  </section>
  <section id="mPlan" hidden>
   <label>地図の種類<select id="mSource"><option value="topo">合成等高線地図（試験用）</option><option value="pale">合成淡色地図（試験用）</option><option value="file">手元の地図パッケージ（.kmap）</option></select></label>
-  <div id="mFileBlock" hidden><label>地図ファイル<input id="mFile" type="file" accept=".kmap,application/octet-stream"></label><label class="check"><input id="mRights" type="checkbox">提供元の利用条件・私的保存の権利を確認済み</label><p>実地図は、適法に入手したラスターMBTiles等をPCで変換したファイルのみ。ファイルは端末内で読み、座標・範囲は送信しません。</p></div>
+  <div id="mFileBlock" hidden><label>地図ファイル<input id="mFile" type="file" accept=".kmap,application/octet-stream"></label><label class="check"><input id="mRights" type="checkbox">提供元の利用条件・私的保存の権利を確認済み</label><p>実地図は、適法に入手したラスターMBTiles等をPCで変換したファイルのみ。ファイルは端末内で読み、座標・範囲は送信しません。保存地域名・地図範囲は未暗号化のため、機密地点は保存しないでください。</p></div>
   <div id="mSourceInfo"></div>
   <label>保存地域名<input id="mName" type="text" maxlength="40" value="こならの森（合成）"></label>
   <div class="m-planner"><canvas id="mCanvas" width="640" height="360" aria-label="地図をタップして保存中心を指定"></canvas><div class="m-preview-controls"><button id="mPrevOut" type="button" aria-label="プレビュー縮小">−</button><button id="mPrevIn" type="button" aria-label="プレビュー拡大">＋</button></div><span id="mPreviewLabel">中心地点をタップ</span></div>

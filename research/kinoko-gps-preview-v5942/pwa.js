@@ -110,7 +110,9 @@
  navigator.serviceWorker.addEventListener('controllerchange',()=>{
   if(previousController&&previousController!==navigator.serviceWorker.controller&&activationPending){activationPending=false;window.kinokoPwaUpdateLock=false}
   previousController=navigator.serviceWorker.controller;
+  // The new worker may still be activating; a status message can race activation.
   inspect();
+  for(const delay of [1000,3000,7500])setTimeout(()=>{if(active?.build===initialBuild||!active?.ready||$p('pwaBadge').dataset.ready!=='true')inspect()},delay);
  });
  navigator.serviceWorker.register('./sw.js',{scope,updateViaCache:'none'}).then(async r=>{
   registration=r;
