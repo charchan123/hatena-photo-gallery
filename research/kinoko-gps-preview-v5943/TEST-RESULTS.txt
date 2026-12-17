@@ -1,6 +1,6 @@
 Preview 4.3 / 2026-12-18 JST
 Desktop Chromium headless, Playwright. Android-like UA/touch/viewport only; not Android OS or device. All GPS from generator/stub; no live device sensors. Public DEM package pre-existing #223; no new external map downloads.
-test_vault.py — full final source revision, 10 PASS groups
+test_vault.py — full final source revision, 9 PASS groups
 PASS shell cache/Android 11 UA (desktop Chromium)
 PASS passphrase confirmation, encrypted-only IDB envelope, no plaintext memo in local/session storage
 PASS offline browser process restart, wrong password refusal, exact restore (full decrypted record including save timestamps; original pre-save data fields unchanged), lock clears UI/RAM
@@ -10,7 +10,7 @@ PASS competing IDB revision rejected by atomic compare-and-swap
 PASS mocked real GPS cannot access persistence (no real device API)
 PASS app cache / map DB independence, PC & landscape, confirmed permanent delete
 PASS zero page JavaScript errors; zero unexpected external requests
-test_maps.py --baseline ../v59421 — 9 PASS groups, actual prior 4.2.1 to 4.3, then staged test update at same origin; map/record intact. Final CSP source also used for staged update.
+test_maps.py --baseline ../v59421 — 9 PASS groups, actual prior 4.2.1 to 4.3, then staged test update at same origin; map/record intact. Final CSP source rerun also passed all 9 groups.
 PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
 PASS real 4.2.1 -> 4.3 shell update at same origin
 PASS 6 layout widths/orientations (desktop Chromium)
