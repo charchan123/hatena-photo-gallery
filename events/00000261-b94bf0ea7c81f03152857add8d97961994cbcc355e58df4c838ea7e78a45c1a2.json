@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "seq": 261,
+  "previous": "a3740b80c67f05919c6b5823efedf0a02c9c44a802c6457dbf5c2923b5f43c05",
+  "event": {
+    "kind": "fetch",
+    "at": "2026-12-17T05:15:26.062728+00:00",
+    "run_id": "actions:49982030770:attempt:1",
+    "independent_id": "actions:49982030770",
+    "baseline": "50aec9608c3ff6f0d0a3d47877a91416031baf15653d9c60a08a68223938a101",
+    "baseline_commit": "3518f05ddfa7076165e667a1bceb5f9eacd74cf0",
+    "protection": "c60c33b3def4eb6dd99c92a9979b15693505677f6a9cfc35c6235281307a50aa",
+    "source_sha256": "5fdee13d1461fd539a4dcfecea4561a891865f579d676ce414cf749cc5dba998",
+    "healthy": true,
+    "error_code": null,
+    "candidates": {},
+    "findings": []
+  },
+  "sha256": "b94bf0ea7c81f03152857add8d97961994cbcc355e58df4c838ea7e78a45c1a2"
+}
