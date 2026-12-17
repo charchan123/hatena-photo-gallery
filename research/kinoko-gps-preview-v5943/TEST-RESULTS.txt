@@ -1,0 +1,27 @@
+Preview 4.2.1 検証結果（2026-12-18 JST）
+環境：Linux上のChromium Headless Shell / Playwright、Node.js、Python。実Android OS/Chrome/Edge/WebAPKではない。外部通信はテストのルーティングで拒否。位置情報は全て合成またはstubで、実GPS取得・実写真取得なし。実地形は公開USGS SRTM標高由来。出典SOURCE-LICENSE.md。道路/登山道はなく、位置合わせは投影式・合成/模擬点検証（現地測量ではない）。
+テスト：
+  python test_terrain.py [--dem <公開GeoTIFF>] （この環境では --dem 指定）
+  python test_android_profiles.py
+  python test_maps.py --baseline <4.2 展開フォルダ>
+結果ログ：
+PASS public DEM package: 119 JPEG decode + SHA256 + center tile at z14–17
+PASS real DEM georeferencing / summit location and sampled elevation plausibility (not field survey)
+PASS real terrain import while server OFF, storage/credit, synthetic geometry/route/pin, rotation, zoom, 4 layouts, bounds, graph/return, full offline restart
+PASS same real terrain / mocked Geolocation coordinate alignment, explicit consent, zero real-history persistence
+PASS no JS errors or external network requests
+PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+PASS Android 16 Edge-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
+PASS real 4.2 -> 4.2.1 shell update at same origin
+PASS 6 layout widths/orientations (desktop Chromium)
+PASS region limits / simulated quota shortage / pause / offline resume after server stop / 88 tiles
+PASS multiple regions / dedup / rename / shared deletion / cancel staged update / atomic replacement
+PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / history
+PASS mock imported raster / consent / corrupt-file retry / mock GPS overlay / no real-data persistence
+PASS persistent map after full Chromium process restart / offline / no PC server
+PASS shell update preserves maps / all map deletion / offline app still starts / zero JS errors and external requests
+
+注：初回テスト待機APIがページのCSPにより文字列evalを使えず停止したため、テスト側をポーリング方式へ修正して再実行。アプリ側のCSP緩和なし。スマートフォン390/320px、横画面、1280pxを目視確認し、出典の小画面短縮と範囲外注意の順序を修正後再実行済み。Windows GUIはPython構文チェックのみで実動作未検証。
+未検証：Android実機（両端末の4.2/4.2.1）、OS再起動・ホーム画面インストール（4.2.1）、長時間・電池・実メモリ、実GPS位置/標高/測位精度、GSI標準/淡色の実タイルと利用条件、現地地形との測量一致、実用登山道/道路地図、正式GSI原データのGIS変換、実地図の長期保存保持。
+Preview 4.1の両端末9/9はユーザー報告済み。4.2実機待ちはPR #222のコメント維持。
