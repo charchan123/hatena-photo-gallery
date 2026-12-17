@@ -51,11 +51,15 @@ try:
     if t.evaluate("MapStore.list().then(r=>r[0]?.active?.status==='complete')"):break
     t.wait_for_timeout(150)
    t.get_by_role('button',name='探索で使う',exact=True).tap()
+   for _ in range(100):
+    if t.evaluate("!mapManager.open && MapRender.stats().decoded>0"):break
+    t.wait_for_timeout(100)
+   assert t.evaluate("MapStore.pref('selected').then(v=>!!v)") and t.evaluate("MapRender.stats().decoded>0"),t.evaluate("[mapStatus.textContent,MapRender.stats(),cam]")
    c.close();stop();c=launch();c.set_offline(True);t=c.pages[0];t.goto(URL);wait_ready(t)
    for _ in range(100):
     if t.evaluate("MapRender.stats().decoded>0"):break
     t.wait_for_timeout(100)
-   assert t.evaluate("MapRender.stats().decoded>0")
+   assert t.evaluate("MapRender.stats().decoded>0"),t.evaluate("[mapStatus.textContent,MapRender.stats(),cam]")
    t.locator('#toggle').tap();assert t.evaluate("phase==='running'&&!live")
    t.locator('#north').tap();assert t.evaluate("headUp&&MapRender.stats().decoded<=24")
    t.screenshot(path=SHOTS/f'gps5942-{tag}.jpg',quality=85)
