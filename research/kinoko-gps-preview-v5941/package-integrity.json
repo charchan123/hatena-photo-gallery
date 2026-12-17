@@ -1,0 +1,38 @@
+{
+  "version": "5.9 Preview 4.1",
+  "build": "6934116f3b7a340a76783c0f",
+  "files": {
+    "index.html": {
+      "bytes": 81484,
+      "sha256": "39b6ffe49ad1049574cf5e6466f02b98cfaa7732feaa5bcaa40e298f6f70f8b5"
+    },
+    "pwa.css": {
+      "bytes": 1393,
+      "sha256": "cd849dd49011ba5804beeb0170785a294498fc8a44a3de23fba2d81acb4f3126"
+    },
+    "pwa.js": {
+      "bytes": 8635,
+      "sha256": "1d97bd80f814b8b992d64d1c79c622c97a8c7db7dbf60f65ae85bb08bf1295a7"
+    },
+    "manifest.webmanifest": {
+      "bytes": 658,
+      "sha256": "f4e50b1cbee1399298a2d18387cf67bfc8c50073e688a6d35cd1a5e33501fd1f"
+    },
+    "icon-192.png": {
+      "bytes": 9524,
+      "sha256": "ef2708cbb0e2f04929a0d0be54b6913cc85927e7c716617ee1804823758949a5"
+    },
+    "icon-512.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "icon-maskable.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "sw.js": {
+      "bytes": 6469,
+      "sha256": "57aebd12b5784d0b387a4c773ef8a9c86e6d053dc65c07eb29746ed80f4c1425"
+    }
+  }
+}
