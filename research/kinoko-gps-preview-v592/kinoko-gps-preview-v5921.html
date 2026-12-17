@@ -1204,7 +1204,7 @@ function observeDirection(p,broken,courseHeading,sensor){
  if(broken){directionBreak()}
  const t=live?p.utc/1000:p.time;
  if(!Number.isFinite(t)||!Number.isFinite(p.accuracy)||p.accuracy>15||
-   (!live&&mode==='still')){directionBreak();return}
+   (!live&&mode==='still')||(live&&Number.isFinite(sensor?.speed)&&sensor.speed>=0&&sensor.speed<.35)){directionBreak();return}
  if(!headingAnchor){headingAnchor=p;return}
  const dt=t-(live?headingAnchor.utc/1000:headingAnchor.time);
  if(dt<=0)return;
@@ -1270,11 +1270,11 @@ function animateTurn(now){
   draw();
   if($('detail').open&&$('detail').dataset.kind==='review')trace()
  }
- if(Math.abs(shortTurn(angle,targetAngle()))>.01)turnFrame=requestAnimationFrame(animateTurn);
+ if(angle!==targetAngle())turnFrame=requestAnimationFrame(animateTurn);
  else turnAt=0
 }
 function requestTurn(){
- if(!turnFrame&&Math.abs(shortTurn(angle,targetAngle()))>.01)
+ if(!turnFrame&&angle!==targetAngle())
   turnFrame=requestAnimationFrame(animateTurn)
 }
 $('north').onclick=()=>{
