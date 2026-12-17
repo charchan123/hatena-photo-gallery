@@ -1,5 +1,5 @@
 """Read-only local photo inventory. Python 3.10+ / ExifTool. No networking."""
-import argparse, collections, datetime as dt, hashlib, json, math, os, pathlib, re, shutil, sqlite3, stat, subprocess, sys, tempfile, threading, time
+import argparse, html, datetime as dt, hashlib, json, math, os, pathlib, re, shutil, sqlite3, stat, subprocess, sys, tempfile, threading, time
 P=pathlib.Path
 JPEG={'.jpg','.jpeg','.jpe'}
 RAW={'.arw','.cr2','.cr3','.nef','.nrw','.raf','.rw2','.orf','.dng','.pef','.srw','.raw','.rwl','.3fr','.iiq','.mrw','.sr2','.x3f'}
@@ -50,12 +50,16 @@ def parse_meta(m):
     except (TypeError,ValueError):pass
     offset=tag(m,'OffsetTimeOriginal',{'ExifIFD','IFD0'})
     if not isinstance(offset,str) or not re.fullmatch(r'[+-](?:0\d|1[0-4]):[0-5]\d',offset) or (offset[1:3]=='14' and offset[4:]!='00'):offset=None
-    return dict(lat=lat,lon=lon,alt=alt,date=date,offset=offset,model=clean_model(tag(m,'Model',{'IFD0','ExifIFD'})),format=str(tag(m,'FileType',{'File'}) or '')[:20],
+    subsec=tag(m,'SubSecTimeOriginal',{'ExifIFD','IFD0'})
+    subsec=str(subsec) if subsec is not None and re.fullmatch(r'\d{1,9}',str(subsec)) else None
+    # MakerNote flags are hints only; numerical values vary by camera, never infer focus automatically.
+    hints={k.split(':')[-1]:str(v)[:30] for k,v in m.items() if k.split(':')[-1] in ('DriveMode','BurstMode','SequenceNumber','FocusBracket','FocusBracketing','FocusBracketStep','FocusBracketCount') and isinstance(v,(int,float,str))}
+    return dict(lat=lat,lon=lon,alt=alt,date=date,offset=offset,subsec=subsec,hints=json.dumps(hints,ensure_ascii=False),model=clean_model(tag(m,'Model',{'IFD0','ExifIFD'})),format=str(tag(m,'FileType',{'File'}) or '')[:20],
                 exif=any(k.split(':')[0] in ('GPS','ExifIFD','IFD0') for k in m),
                 warning=bool(tag(m,'Warning')),error=bool(tag(m,'Error')) or not bool(tag(m,'FileType',{'File'})))
 def exif_batch(exe,paths,stop):
     # ExifTool read-only arguments, no shell, no assignment/write tags, no network.
-    args=['-j','-n','-G1','-charset','filename=UTF8','-FileType','-Error','-Warning','-EXIF:Model','-EXIF:DateTimeOriginal','-EXIF:OffsetTimeOriginal','-EXIF:GPSLatitude','-EXIF:GPSLatitudeRef','-EXIF:GPSLongitude','-EXIF:GPSLongitudeRef','-EXIF:GPSAltitude','-EXIF:GPSAltitudeRef','-@','-']
+    args=['-j','-n','-G1','-charset','filename=UTF8','-FileType','-Error','-Warning','-EXIF:Model','-EXIF:DateTimeOriginal','-EXIF:OffsetTimeOriginal','-EXIF:SubSecTimeOriginal','-DriveMode','-BurstMode','-SequenceNumber','-FocusBracket','-FocusBracketing','-FocusBracketStep','-FocusBracketCount','-EXIF:GPSLatitude','-EXIF:GPSLatitudeRef','-EXIF:GPSLongitude','-EXIF:GPSLongitudeRef','-EXIF:GPSAltitude','-EXIF:GPSAltitudeRef','-@','-']
     # ExifTool argfile input, each absolute name a separate line. Newlines refused at inventory.
     data=('\n'.join(str(p).replace('\\','/') for p in paths)+'\n').encode('utf-8')
     proc=subprocess.Popen([str(exe),*args],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
@@ -89,6 +93,10 @@ def open_db(root,out):
     db.execute('PRAGMA journal_mode=DELETE')
     db.execute('CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY,v TEXT)')
     db.execute('CREATE TABLE IF NOT EXISTS photos(path TEXT PRIMARY KEY, stem TEXT NOT NULL,kind TEXT NOT NULL,size INTEGER,mtime INTEGER,seen INTEGER,status TEXT,sha TEXT,lat REAL,lon REAL,alt REAL,date TEXT,offset TEXT,model TEXT,format TEXT,exif INTEGER,warning INTEGER)')
+    cols={r[1] for r in db.execute('PRAGMA table_info(photos)')}
+    for col in ('subsec','hints'):
+        if col not in cols:
+            db.execute('ALTER TABLE photos ADD COLUMN '+col+' TEXT');db.execute("UPDATE photos SET status='pending'")
     db.execute('CREATE INDEX IF NOT EXISTS photo_sha ON photos(sha)')
     db.execute('CREATE INDEX IF NOT EXISTS photo_stem ON photos(stem,kind)')
     row=db.execute("SELECT v FROM settings WHERE k='root'").fetchone()
@@ -139,20 +147,37 @@ def summary(db,generation,total,skipped,scan_errors,complete):
     pct=lambda n:round(100*n/total,2) if total else 0
     cams=[dict(model=m,photos=n,gps=g,gps_percent=round(100*g/n,2)) for m,n,g in q(f'SELECT model,COUNT(*),COUNT(lat) FROM photos WHERE {where} GROUP BY model ORDER BY COUNT(*) DESC')]
     return dict(schema='photo-scan-summary-v1',complete=complete,total_photos=total,jpeg=counts.get('JPEG',0),raw=counts.get('RAW',0),parsed=ok,gps=gps,gps_percent=pct(gps),altitude=alt,altitude_percent=pct(alt),capture_time=date,capture_time_percent=pct(date),offset_time=off,exif_missing=ok-exif,exact_duplicate_extra_files=dup[0],exact_duplicate_groups=dup[1],raw_jpeg_candidate_groups=pairs,analysis_errors=errors,metadata_warnings=warnings,unprocessed=total-ok-errors,skipped_links_or_special=skipped,directory_errors=scan_errors,year_month=dict(q(f"SELECT substr(date,1,7),COUNT(*) FROM photos WHERE {where} AND date IS NOT NULL GROUP BY substr(date,1,7) ORDER BY 1")),camera_models=cams)
+def write_summary(out,r):
+    atomic_json(out/'summary-shareable.json',r)
+    def esc(x):return html.escape(str(x),quote=True)
+    rows=[('写真総数',r['total_photos']),('JPEG',r['jpeg']),('RAW',r['raw']),('解析済み',r['parsed']),('GPS情報あり',f"{r['gps']} 枚（{r['gps_percent']}%）"),('標高あり',f"{r['altitude']} 枚（{r['altitude_percent']}%）"),('撮影日時あり',f"{r['capture_time']} 枚（{r['capture_time_percent']}%）"),('時差情報あり',r['offset_time']),('Exif欠損候補',r['exif_missing']),('完全一致の追加ファイル数',r['exact_duplicate_extra_files']),('完全一致グループ数',r['exact_duplicate_groups']),('RAW/JPEG同名候補グループ',r['raw_jpeg_candidate_groups']),('解析エラー',r['analysis_errors']),('メタデータ警告',r['metadata_warnings']),('未処理',r['unprocessed']),('読み取り不可ディレクトリ',r['directory_errors'])]
+    def table(head,body):
+        return '<table><thead><tr>'+''.join('<th>'+esc(x)+'</th>' for x in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+esc(x)+'</td>' for x in row)+'</tr>' for row in body)+'</tbody></table>'
+    h="""<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>写真調査・集計結果</title><style>body{max-width:800px;margin:24px auto;padding:0 14px;font:16px system-ui;color:#284438;background:#f6f7f1}table{width:100%;border-collapse:collapse;background:white}th,td{padding:9px;border:1px solid #d8e3d7;text-align:left}th{background:#e7efe5}h1{font-size:25px}h2{font-size:19px}p{line-height:1.5}</style><h1>写真GPS調査・集計結果</h1><p>"""+('調査完了（エラー件数も確認してください）' if r['complete'] else '中断・部分集計です。')+'</p><p>写真ごとの座標・パス・時刻は含みません。共有前にカメラ名称等を確認してください。</p><h2>全体集計</h2>'+table(['項目','結果'],rows)+'<h2>年月別の写真枚数</h2>'+table(['年月','枚数'],r['year_month'].items())+'<h2>機種別のGPS保有率</h2>'+table(['機種','写真枚数','GPSあり','割合'],[(c['model'],c['photos'],c['gps'],str(c['gps_percent'])+'%') for c in r['camera_models']])+'</html>'
+    path=out/'summary-shareable.html';fd,tmp=tempfile.mkstemp(dir=out,prefix='.summary-')
+    try:
+        with os.fdopen(fd,'w',encoding='utf-8') as f:f.write(h)
+        os.replace(tmp,path)
+    finally:
+        if os.path.exists(tmp):os.unlink(tmp)
 def export_private(db,generation,out,stop):
     # Private PC-only manifest: capped to keep browser memory bounded. No paths, hashes or coordinates in shared summary.
     # Whole SHA used as stable id; exact byte duplicates collapsed; RAW/JPEG remain candidates.
-    rows=db.execute("""SELECT sha,kind,lat,lon,alt,date,offset,model FROM photos WHERE seen=? AND status='ok' AND sha IS NOT NULL
+    rows=db.execute("""SELECT sha,kind,lat,lon,alt,date,offset,model,subsec,hints,stem FROM photos WHERE seen=? AND status='ok' AND sha IS NOT NULL
     GROUP BY sha ORDER BY date IS NULL,date,sha LIMIT 20001""",(generation,))
     target=out/'PRIVATE-review.json';fd,tmp=tempfile.mkstemp(dir=out,prefix='.private-')
     try:
         with os.fdopen(fd,'w',encoding='utf-8') as f:
             f.write('{"schema":"kinoko-photo-review-v1","synthetic":false,"photos":[');n=0
-            for sha,kind,lat,lon,alt,date,offset,model in rows:
+            for sha,kind,lat,lon,alt,date,offset,model,subsec,hints,stem in rows:
                 if stop.is_set():raise Cancelled()
                 if n==20000:raise SafeError('復元用出力は20,000枚までです。集計は完了済み。小分けのフォルダで再調査してください。')
                 if n:f.write(',')
-                json.dump(dict(id=sha,kind=kind,lat=lat,lon=lon,alt=alt,date=date,offset=offset,camera=model),f,ensure_ascii=False);n+=1
+                m=re.match(r'^(.*?)(\d{1,12})$',stem)
+                series=hashlib.sha256(m[1].encode()).hexdigest() if m else None
+                seq=int(m[2]) if m else None
+                json.dump(dict(id=sha,kind=kind,lat=lat,lon=lon,alt=alt,date=date,offset=offset,camera=model,
+                    subsec=subsec,series=series,sequence=seq,series_hint=bool(hints and hints!='{}'),focus_hint=bool(hints and 'FocusBracket' in hints)),f,ensure_ascii=False);n+=1
             f.write(']}')
         os.replace(tmp,target)
     finally:
@@ -203,14 +228,14 @@ def run_locked(root,out,exe,stop,progress,private,reader):
                         if linked(f) or s.st_size!=size or s.st_mtime_ns!=mtime:raise OSError()
                         if m['error']:raise OSError()
                     except OSError:bad.append(rel);continue
-                    db.execute("""UPDATE photos SET status='ok',sha=?,lat=?,lon=?,alt=?,date=?,offset=?,model=?,format=?,exif=?,warning=? WHERE path=?""",
-                        (sha,m['lat'],m['lon'],m['alt'],m['date'],m['offset'],m['model'],m['format'],int(m['exif']),int(m['warning']),rel))
+                    db.execute("""UPDATE photos SET status='ok',sha=?,lat=?,lon=?,alt=?,date=?,offset=?,model=?,format=?,exif=?,warning=?,subsec=?,hints=? WHERE path=?""",
+                        (sha,m['lat'],m['lon'],m['alt'],m['date'],m['offset'],m['model'],m['format'],int(m['exif']),int(m['warning']),m.get('subsec'),m.get('hints'),rel))
                 db.executemany("UPDATE photos SET status='error',sha=NULL WHERE path=?",[(x,) for x in bad])
                 db.commit();done+=len(batch);progress(f'処理 {done:,} / {total:,} 枚')
         except Cancelled:
-            atomic_json(out/'summary-shareable.json',summary(db,gen,total,skipped,scan_errors,False));raise
+            write_summary(out,summary(db,gen,total,skipped,scan_errors,False));raise
         result=summary(db,gen,total,skipped,scan_errors,not bool(scan_errors))
-        atomic_json(out/'summary-shareable.json',result)
+        write_summary(out,result)
         if private:export_private(db,gen,out,stop)
         return result
     finally:db.close()
@@ -234,7 +259,7 @@ def gui():
     row('2. 別の空フォルダ（再開時は前回の保存先）',dst,lambda:filedialog.askdirectory())
     row('3. ExifTool実行ファイル',exe,lambda:filedialog.askopenfilename())
     ttk.Checkbutton(box,text='PC専用の復元用JSONも出力する（座標を含む非公開・平文ファイル）',variable=priv).pack(anchor='w',pady=6)
-    ttk.Label(box,text='共有用は summary-shareable.json だけ。共有前に内容を確認。\nprivate.sqlite3 と PRIVATE-review.json は絶対にアップロードしないでください。',wraplength=680).pack(anchor='w',pady=6)
+    ttk.Label(box,text='閲覧用 summary-shareable.html、共有用 summary-shareable.json。共有前に確認。\nprivate.sqlite3 と PRIVATE-review.json は絶対にアップロードしないでください。',wraplength=680).pack(anchor='w',pady=6)
     queue_=queue.Queue();stop=threading.Event();active=False
     def start():
         nonlocal active

@@ -59,4 +59,5 @@ with tempfile.TemporaryDirectory() as t:
         return result
     r=run(root,out,'mock',reader=reader,progress=lambda _:None)
     r['synthetic_sample']=True
+    (P/'summary-shareable-sample.html').write_text((out/'summary-shareable.html').read_text(encoding='utf8').replace('<h1>写真GPS調査・集計結果</h1>','<h1>写真GPS調査・集計結果（合成サンプル）</h1><p>実写真・実位置ではありません。</p>'),encoding='utf8')
     (P/'summary-shareable-sample.json').write_text(json.dumps(r,ensure_ascii=False,indent=2),encoding='utf8')

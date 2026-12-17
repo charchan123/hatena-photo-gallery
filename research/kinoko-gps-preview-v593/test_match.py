@@ -16,5 +16,6 @@ with tempfile.TemporaryDirectory() as t:
  assert any(x['id']=='resized' and not x['exact'] for x in r)
  assert any(x['id']=='burst' and not x['exact'] for x in r)
  assert not any(x['id']=='different' for x in r)
- print('Candidates:',r)
+ amb=candidates(q,{n:signature(p/(n+'.jpg')) for n in ['resized','burst']});assert all(x['confidence']=='曖昧・複数候補' for x in amb)
+ print('Candidates:',r);print('Ambiguous:',amb)
  print('PASS exact, resize/compression, near-burst ambiguity; crop result is a candidate only if threshold passes.')

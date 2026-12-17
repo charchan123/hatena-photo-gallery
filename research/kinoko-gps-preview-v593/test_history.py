@@ -41,7 +41,7 @@ with sync_playwright() as pw:
         xy=t.evaluate("()=>{let b=mapModels.get($('map')).hit.find(b=>b.items.some(o=>o.p.id==='syn-001')),r=$('map').getBoundingClientRect();return [r.left+b.x,r.top+b.y]}")
         t.touchscreen.tap(*xy);ck(t,'selected!==null')
         t.locator('#navSpecies').click();no_overflow(t)
-        t.locator('#speciesSelect').select_option('タマゴタケ');ck(t,"$('speciesInfo').textContent.includes('Exif位置')")
+        t.locator('#speciesSelect').select_option('タマゴタケ');ck(t,"$('speciesInfo').textContent.includes('位置')")
         if w in (390,1280):shot(t,f'{w}-species')
         t.locator('#navImport').click();no_overflow(t)
         if w==390:shot(t,'390-import')

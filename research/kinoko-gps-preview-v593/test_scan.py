@@ -31,7 +31,7 @@ class Scan(unittest.TestCase):
             r=run(root,out,'fake',reader=reader,private=True,progress=lambda _:None)
             self.assertEqual((r['total_photos'],r['jpeg'],r['raw'],r['gps'],r['altitude'],r['capture_time'],r['analysis_errors'],r['exact_duplicate_extra_files'],r['raw_jpeg_candidate_groups']),(6,5,1,3,3,4,1,1,1))
             self.assertEqual(len(json.loads((out/'PRIVATE-review.json').read_text())['photos']),4)
-            share=(out/'summary-shareable.json').read_text()
+            share=(out/'summary-shareable.json').read_text()+(out/'summary-shareable.html').read_text()
             for secret in ['GPSLatitude','-1.25','-2.5','無位置','private.sqlite3','jpeg1',str(root)]:self.assertNotIn(secret,share)
             seen.clear();run(root,out,'fake',reader=reader,progress=lambda _:None)
             self.assertEqual(len(seen),1) # failures retried; completed files resumed
@@ -53,6 +53,27 @@ class Scan(unittest.TestCase):
             self.assertEqual(json.loads((out/'summary-shareable.json').read_text())['parsed'],24)
             r=run(root,out,'fake',reader=reader,progress=lambda _:None)
             self.assertEqual((r['parsed'],r['unprocessed']),(1200,0))
+    def test_synthetic_jpeg_exif(self):
+        # Actual JPEG with invented Exif GPS, not an actual photo. Validate metadata conversion.
+        try:
+            from PIL import Image, TiffImagePlugin, ExifTags
+        except ImportError:self.skipTest("Pillow unavailable")
+        with tempfile.TemporaryDirectory() as t:
+            p=P(t)/'synthetic.jpg';im=Image.new('RGB',(16,16),'green');e=Image.Exif()
+            e[272]='SYNTH-CAMERA'
+            e[34665]={36867:'2025:10:12 09:00:00',36881:'+09:00'}
+            R=TiffImagePlugin.IFDRational
+            e[34853]={1:'S',2:(R(1),R(15),R(0)),3:'W',4:(R(2),R(30),R(0)),5:0,6:R(0)}
+            im.save(p,exif=e)
+            with Image.open(p) as photo:
+                x=photo.getexif();g=x.get_ifd(34853);times=x.get_ifd(34665)
+                degrees=lambda v:float(v[0])+float(v[1])/60+float(v[2])/3600
+                m=parse_meta({'File:FileType':'JPEG','IFD0:Model':x[272],
+                    'GPS:GPSLatitude':degrees(g[2]),'GPS:GPSLatitudeRef':g[1],
+                    'GPS:GPSLongitude':degrees(g[4]),'GPS:GPSLongitudeRef':g[3],
+                    'GPS:GPSAltitude':float(g[6]),'GPS:GPSAltitudeRef':g[5][0] if isinstance(g[5],bytes) else g[5],
+                    'ExifIFD:DateTimeOriginal':times[36867],'ExifIFD:OffsetTimeOriginal':times[36881]})
+            self.assertEqual((m['lat'],m['lon'],m['alt'],m['offset']),(-1.25,-2.5,0,'+09:00'))
     @unittest.skipIf(os.name=='nt','POSIX executable protocol test')
     def test_exif_subprocess(self):
         with tempfile.TemporaryDirectory() as t:
