@@ -8,3 +8,5 @@ PASS explicit update / other window protected / no forced reload / old cache cle
 PASS no unexpected network requests / JS errors / 6 layouts
 PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline fresh Chromium context (not Android OS/browser)
 PASS Android 16 Edge-like UA/touch/portrait/landscape / offline fresh Chromium context (not Android OS/browser)
+PASS extracted ZIP: exact files, runtime SHA/size, fixed host/path/method allowlist, server stopped + offline synthetic launch
+PASS both ZIP CRC checks (21 package items, 7 screenshots)
