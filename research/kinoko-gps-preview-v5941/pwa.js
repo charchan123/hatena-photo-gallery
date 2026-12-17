@@ -25,6 +25,7 @@
   if(!idle()&&!activationPending)$p('pwaUpdateText').textContent='探索・記録閲覧中は更新できません。記録を確認し、設定から明示的にリセットした後に操作してください。';
   else if(activationPending)$p('pwaUpdateText').textContent='更新の切り替えを待っています。';
   else if(!$p('pwaReload').hidden)$p('pwaUpdateText').textContent='更新済み。探索前に明示的に再起動してください。自動再読み込みはしません。';
+  else if($p('pwaUpdateText').dataset.error){}
   else if(waiting)$p('pwaUpdateText').textContent=waiting.version+' · '+waiting.changes+(waiting.ready?'（適用できます）':'（不足あり）');
   else if(!$p('pwaUpdateText').dataset.error)$p('pwaUpdateText').textContent='新しい版はPC配信に再接続して確認できます。';
  }
@@ -92,7 +93,7 @@
  };
  $p('pwaApply').onclick=async()=>{
   if(!idle()||checking||!registration?.waiting||!waiting?.ready)return;
-  window.kinokoPwaUpdateLock=true;activationPending=true;controls();
+  delete $p('pwaUpdateText').dataset.error;window.kinokoPwaUpdateLock=true;activationPending=true;controls();
   try{
    const result=await send(registration.waiting,'ACTIVATE');
    if(!result.ok)throw Error(result.reason||'切り替え失敗');

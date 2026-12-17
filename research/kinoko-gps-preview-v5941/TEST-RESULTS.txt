@@ -1,0 +1,10 @@
+MANIFEST http://127.0.0.1:8641/kinoko-pwa/manifest.webmanifest 0
+INSTALLABILITY (desktop CDP): {'installabilityErrors': []}
+PASS server stopped / offline reload / full Chromium context restart / app shell integrity
+PASS synthetic regression / mock explicit GPS permission / pause-resume / no real persistence or external tile
+PASS missing file: offline recovery page, exact-release online repair
+PASS corrupted update rejected; old shell still valid
+PASS explicit update / other window protected / no forced reload / old cache cleanup / history preserved
+PASS no unexpected network requests / JS errors / 6 layouts
+PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline fresh Chromium context (not Android OS/browser)
+PASS Android 16 Edge-like UA/touch/portrait/landscape / offline fresh Chromium context (not Android OS/browser)

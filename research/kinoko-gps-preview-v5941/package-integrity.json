@@ -1,6 +1,6 @@
 {
   "version": "5.9 Preview 4.1",
-  "build": "6934116f3b7a340a76783c0f",
+  "build": "1f4b61babe36713670132414",
   "files": {
     "index.html": {
       "bytes": 81484,
@@ -11,8 +11,8 @@
       "sha256": "cd849dd49011ba5804beeb0170785a294498fc8a44a3de23fba2d81acb4f3126"
     },
     "pwa.js": {
-      "bytes": 8635,
-      "sha256": "1d97bd80f814b8b992d64d1c79c622c97a8c7db7dbf60f65ae85bb08bf1295a7"
+      "bytes": 8723,
+      "sha256": "4bc5a46c4de34ff6e3a31b1180c234195401d228c79b0e564b15866e6481a651"
     },
     "manifest.webmanifest": {
       "bytes": 658,
@@ -32,7 +32,7 @@
     },
     "sw.js": {
       "bytes": 6469,
-      "sha256": "57aebd12b5784d0b387a4c773ef8a9c86e6d053dc65c07eb29746ed80f4c1425"
+      "sha256": "ea8c24e84f03eb5d261b392db182aa47fd7e9b18a8e9dc57bae79cad98579c02"
     }
   }
 }
