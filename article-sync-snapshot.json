@@ -1,7 +1,7 @@
 {
   "payload": {
     "version": 1,
-    "last_success_at": "2026-12-17T05:15:28.494644+00:00",
+    "last_success_at": "2026-12-18T04:42:25.608975+00:00",
     "articles": {
       "a232fbe92c9c730206908cf61359bbc9c3719d7f935e6f742661b2e3b41e40bb": {
         "updated_hash": "9e5c992d54ac9ef0e5e89c323b7a7deca5ede357b1d08415b5bb2ce4110120ed",
@@ -9316,7 +9316,7 @@
         "sha256": "1767879599368ac0d6795cc38c38b3c4c19c591c5c66a4094afb367ba2474ce3"
       }
     ],
-    "deletion_history_head": "f5cfd881a64e036eca15012d5e077a189664a9df4d9dbff177dd8cadf9d8bfd1"
+    "deletion_history_head": "396d6fab85df7c663cbce850fedea343fa3bbf6de1ef40cea6772e1be81fd08e"
   },
-  "sha256": "9c3f1dbcbed04fdc79222935302d962baf5f3da53ede8a2681d84361c9a92ebe"
+  "sha256": "354f93f2880e96a41b07b598fac525bb6379066165de9a385153599b54221b05"
 }
