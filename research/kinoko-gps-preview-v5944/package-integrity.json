@@ -1,0 +1,70 @@
+{
+  "version": "5.9 Preview 4.4",
+  "build": "b0e1046eedf28d27ff5b9f3f",
+  "files": {
+    "index.html": {
+      "bytes": 33896,
+      "sha256": "10532961480912f83d2147f495339f977728c31f92c6303fdffceb10652e35d7"
+    },
+    "navigation.js": {
+      "bytes": 52199,
+      "sha256": "53c61cacfd58dbe7c9b206ed0a2b2d86a349bffe7b54bd79874233de410c7526"
+    },
+    "pwa.css": {
+      "bytes": 1393,
+      "sha256": "cd849dd49011ba5804beeb0170785a294498fc8a44a3de23fba2d81acb4f3126"
+    },
+    "pwa.js": {
+      "bytes": 9043,
+      "sha256": "86ebd7bbc1186cfd5435fadff8cc7b500680f3af494b3ec588c6d45bca8ba1f4"
+    },
+    "maps.css": {
+      "bytes": 3924,
+      "sha256": "07d7b00aa99f115aa025b8be33c22c25dddccc69f29e3d438d7f52295a27eb61"
+    },
+    "map-store.js": {
+      "bytes": 15501,
+      "sha256": "fca0e5621ccd8eacb900ea696eb56494836bcfb4288042ce575901fa6faca9c0"
+    },
+    "map-render.js": {
+      "bytes": 9641,
+      "sha256": "b37eaa19bc215b325236f9d9cfd74537468ddd0cf49509a88698f7824998be87"
+    },
+    "map-ui.js": {
+      "bytes": 21332,
+      "sha256": "e5ee47e9d2f893bd611ea6e705e1ab299740a05e7d182173703b425ea54e5193"
+    },
+    "replay.js": {
+      "bytes": 7144,
+      "sha256": "e262c337538e6e435024af8df54f173e0eab8d1b077b195ae384f86be8cfb0a4"
+    },
+    "history.css": {
+      "bytes": 2828,
+      "sha256": "ca2bb5b252bb5a1b3d9d98c8ab11a1d07738275724088528768eae5c84d8574b"
+    },
+    "vault.js": {
+      "bytes": 27845,
+      "sha256": "23f2213c6668779fc9b4cb4785a0f4ee01b384b6f750ab570811681bd54d0416"
+    },
+    "manifest.webmanifest": {
+      "bytes": 658,
+      "sha256": "f4e50b1cbee1399298a2d18387cf67bfc8c50073e688a6d35cd1a5e33501fd1f"
+    },
+    "icon-192.png": {
+      "bytes": 9524,
+      "sha256": "ef2708cbb0e2f04929a0d0be54b6913cc85927e7c716617ee1804823758949a5"
+    },
+    "icon-512.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "icon-maskable.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "sw.js": {
+      "bytes": 7303,
+      "sha256": "9f32bc1cba2f15ef732035f9be03d97de7f70b6c77058adcd2da2807f67b7eb1"
+    }
+  }
+}

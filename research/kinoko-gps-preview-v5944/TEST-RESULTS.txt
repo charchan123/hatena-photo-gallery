@@ -1,0 +1,47 @@
+Preview 4.4 最終自動検証 2026-12-18 JST
+Desktop Chromium + mock/合成GPS only; 4.3実アプリ→4.4同一origin更新。Android実機未検証。
+
+[test_vault.py --baseline <4.3>] 13/13 grouped checks (exit 0)
+PASS actual 4.3 app produced encrypted synthetic record
+PASS same-origin PWA update; migration wrong key rejected, verified ALL fields, idempotent and old ciphertext unchanged
+PASS three independent encrypted histories; previous ciphertext unchanged; unique nonces; no plaintext index/storage content
+PASS search, seek, paused time, missing fix, discovery highlight, altitude/distance synchronization, 1/2/5/10x, immutable source, responsive screens
+PASS explicit lock during replay removes decrypted UI and stops playback
+PASS offline after browser process restart and PC server shutdown; all three records restored; wrong passphrase blocked
+PASS record / index tamper and unknown format fail closed; healthy individual record remains readable
+PASS quota and interrupted add transaction protect all saved histories and unsaved draft
+PASS interrupted deletion and stale CAS (second IDB connection) protect existing records
+PASS mock real GPS and forged visible mode cannot persist
+PASS pagehide locks playback; confirmed per-record deletion; old encrypted data retained; old plaintext never auto-imported
+PASS five-minute inactivity callback mocked and verified; no search text retained
+PASS zero page JS errors and unexpected external requests
+
+[test_maps.py] 8/8 grouped checks (exit 0)
+PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
+PASS 6 layout widths/orientations (desktop Chromium)
+PASS region limits / simulated quota shortage / pause / offline resume after server stop / 88 tiles
+PASS multiple regions / dedup / rename / shared deletion / cancel staged update / atomic replacement
+PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / forged synthetic point rejected
+PASS mock imported raster / consent / corrupt-file retry / mock GPS overlay / no real-data persistence
+PASS persistent map after full Chromium process restart / offline / no PC server
+PASS shell update preserves maps AND encrypted record / all map deletion / offline app + vault still start / zero JS errors and external requests
+
+[test_terrain.py] 4/4 grouped checks (exit 0)
+PASS public DEM package: 119 JPEG decode + SHA256 + center tile at z14–17
+PASS real terrain import while server OFF, storage/credit, synthetic geometry/route/pin, rotation, zoom, 4 layouts, bounds, graph/return, full offline restart
+PASS same real terrain / mocked Geolocation coordinate alignment, explicit consent, zero real-history persistence
+PASS no JS errors or external network requests
+
+[test_android_profiles.py] 2/2 grouped checks (exit 0)
+PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+PASS Android 16 Edge-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+
+[test_history_limits.py] 4/4 grouped checks (exit 0)
+PASS 15 histories accepted; 16th refused and unchanged ciphertexts
+PASS all filters; one KDF for unlock + 15 summaries + selected-record decryption; graph seek
+PASS second-tab/visibility lifecycle clears replay (synthetic visibility fallback in headless)
+PASS XSS text-only rendering, no altitude, no external requests or errors
+
+合計 31/31 検証グループ成功。個別assertは各script参照。
+旧4.3実アプリを用いた移行、実ブラウザプロセス再起動（PCサーバー終了＋オフライン）、模擬GPSを含む。容量不足・取引中断・古い行を別IDB接続で変更してCAS競合を再現。5分無操作はタイマーコールバックを模擬、画面非表示は2タブ試験にイベント模擬フォールバック。実機の電源断、OSプロセス終了、最大8MiB記録・16MiB総容量の低性能端末負荷、実際のセンサー・長時間バッテリー、ブラウザサイトデータ消失の復元は未検証。
+最初の境界試験では折りたたみ入力を開かずテストがタイムアウトしたため、試験操作を修正し再実行、全項目成功。アプリ実装変更なし。
