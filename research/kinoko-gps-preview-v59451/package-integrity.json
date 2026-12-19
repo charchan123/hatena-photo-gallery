@@ -1,6 +1,6 @@
 {
   "version": "5.9 Preview 4.5.1",
-  "build": "0b4ed80bf2b6f3686619e499",
+  "build": "d920ba5cd9d73a8037834d78",
   "files": {
     "index.html": {
       "bytes": 39825,
@@ -15,8 +15,8 @@
       "sha256": "cd849dd49011ba5804beeb0170785a294498fc8a44a3de23fba2d81acb4f3126"
     },
     "pwa.js": {
-      "bytes": 9049,
-      "sha256": "d3027f2084721ac991e34bc3d3e6b91dcee755164f8b4935165dda7ff9a48a3e"
+      "bytes": 9089,
+      "sha256": "900dabd554e2dc06ba733f0c6c995463e59ca4d1e02a164c686edf42204445e9"
     },
     "maps.css": {
       "bytes": 3924,
@@ -31,8 +31,8 @@
       "sha256": "b37eaa19bc215b325236f9d9cfd74537468ddd0cf49509a88698f7824998be87"
     },
     "map-ui.js": {
-      "bytes": 22077,
-      "sha256": "68b684a18b496857711dfdd33364ce9346d4ece673151f5c16a9c210a3935678"
+      "bytes": 22202,
+      "sha256": "b96bd8b9a120ce9bc1fda5467cc553ee5b5cf82a61ac6c801ab5dc4163f0661a"
     },
     "replay.js": {
       "bytes": 7144,
@@ -43,24 +43,24 @@
       "sha256": "ca2bb5b252bb5a1b3d9d98c8ab11a1d07738275724088528768eae5c84d8574b"
     },
     "vault.js": {
-      "bytes": 30751,
-      "sha256": "4749b70f6d67e9d5afb0c06470f8274c6dfff9e9f4208fa4bc9628115e65e186"
+      "bytes": 30847,
+      "sha256": "43ac220fb4ace7093b75f0dad624372bd9a4bdeef73f157c0aa23e950242ef90"
     },
     "search.js": {
       "bytes": 2412,
       "sha256": "cb360f6737a37634b6b79abc1f6f2b04515f723aa4565e4e0f36633392330426"
     },
     "voice.js": {
-      "bytes": 10683,
-      "sha256": "ac933c451700e331c9e2e6aa001c2e4602655ef547fdac0e1d37c7cc4f9a5324"
+      "bytes": 11161,
+      "sha256": "1036dbc221ca226de74900ffd77371b4e78f2b041acaced39a70856383f8cf84"
     },
     "ui451.js": {
-      "bytes": 1966,
-      "sha256": "ac116574a46138813e7d69a43fa85b241f256ad49d7eb27fca8f0e349a7c10b2"
+      "bytes": 1942,
+      "sha256": "28faf11555ba12a3fcf959eb9ac1444a8b68a521cbec30e5172d9afd0bbf2d75"
     },
     "improvements.css": {
-      "bytes": 5965,
-      "sha256": "ffd6d67a282319c62d509b9d1c4ceeb830f85dee470b59169171d5df2e5242f9"
+      "bytes": 6587,
+      "sha256": "15b365079b55cc4f094579fa0fdb37ec422378b2785531ddc76f079c0c3357c8"
     },
     "manifest.webmanifest": {
       "bytes": 760,
@@ -80,7 +80,7 @@
     },
     "sw.js": {
       "bytes": 7705,
-      "sha256": "01ac21874129e59478a16b29a177330709066dfc1f0b842c2bded5af0b2ee322"
+      "sha256": "00e9c2cbcfae2eb92f2733b016422fc9b62be76d3e75f2e1e78b6b55c8eb1f6b"
     }
   }
 }

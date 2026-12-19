@@ -2,7 +2,7 @@
 // Fail closed: no cloud fallback, no automatic recording or download.
 (() => {
  const PREF='kinoko.preview.voicePriority.v1',options={langs:['ja-JP'],processLocally:true};
- let preference='keyboard',run=null,serial=0,proposal=null,diagnosticSerial=0,lastAvailability=null,preparing=false,appliedRaw='';
+ let preference='keyboard',run=null,serial=0,proposal=null,diagnosticSerial=0,lastAvailability=null,preparing=false,appliedRaw='',autoCategory=null;
  const status=$('voiceStatus'),editor=$('editor'),raw=$('voiceRaw');
  try{if(localStorage.getItem(PREF)==='voice')preference='voice'}catch{}
  $('voicePriority').value=preference;
@@ -29,6 +29,7 @@
  $('voiceCheck').onclick=diagnose;
  $('voicePrepare').onclick=async()=>{
   const A=api();if(preparing||!A||typeof A.install!=='function'||lastAvailability!=='downloadable'||document.hidden)return;
+  if(phase!=='ready'){diagnosis.textContent='言語パックの準備は探索開始前に行ってください。';return}
   if(!confirm('日本語言語パックをブラウザがダウンロードします。Wi-Fi接続を確認してください。音声や発話は送信しません。準備を開始しますか？'))return;
   preparing=true;$('voicePrepare').disabled=$('voiceCheck').disabled=true;
   diagnosis.textContent='日本語言語パックを準備中…（ブラウザによる通信）';
@@ -72,13 +73,14 @@
   $('voiceUse').hidden=false;
  }
  raw.addEventListener('input',clearProposal);
+ $('category').addEventListener('change',()=>{autoCategory=null});
  $('voiceSplit').onclick=propose;
  $('voiceUse').onclick=()=>{
   if(!proposal||!editor.open)return;
   const {name,memo,unknown}=proposal,n=$('mushroom'),m=$('memo');
   // Keep existing nonempty fields unless the user explicitly confirms replacing.
   if((n.value&&n.value!==name||m.value&&m.value!==memo)&&!confirm('入力済みの名前・メモを候補で置き換えますか？ キャンセルすると現在の入力を保持します。'))return;
-  n.value=name;m.value=memo;if(unknown)$('category').value='不明・候補名';n.dispatchEvent(new Event('input',{bubbles:true}));m.dispatchEvent(new Event('input',{bubbles:true}));
+  n.value=name;m.value=memo;const cat=$('category');if(unknown&&cat.value!=='不明・候補名'){autoCategory=cat.value;cat.value='不明・候補名'}else if(!unknown&&autoCategory!==null&&cat.value==='不明・候補名'){cat.value=autoCategory;autoCategory=null;}n.dispatchEvent(new Event('input',{bubbles:true}));m.dispatchEvent(new Event('input',{bubbles:true}));
   appliedRaw=raw.value;clearProposal();say('候補を反映しました。名前・メモを確認・編集してから登録してください。');
  };
  const fallback='通信による認識は行いません。通信OFFで標準キーボードのマイクを使うか、手入力してください。';
@@ -114,12 +116,12 @@
  $('voiceStop').onclick=()=>{cancel();say('音声入力を中止しました。入力済みの内容は残っています。')};
  $('voiceBoth').onclick=()=>listen('voiceRaw');$('voiceName').onclick=()=>listen('mushroom');$('voiceMemo').onclick=()=>listen('memo');
  $('voiceKeyboard').onclick=()=>{cancel();raw.focus();say('原文欄でキーボードのマイクを利用する場合は、Wi-Fi・モバイル通信をOFFにしてください。')};
- editor.addEventListener('close',()=>{if(!editor.open){cancel();raw.value='';appliedRaw='';clearProposal();say('')}});
+ editor.addEventListener('close',()=>{if(!editor.open){cancel();raw.value='';appliedRaw='';autoCategory=null;clearProposal();say('')}});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();if(editor.open)say('音声入力を中止しました。')}});
  window.addEventListener('pagehide',cancel);
- window.KinokoVoice=Object.freeze({cancel,open(fresh){cancel();raw.value='';appliedRaw='';clearProposal();say('入力待機中。マイクを押すと端末内認識を確認します。');if(fresh&&preference==='voice')$('voiceBoth').focus()},
+ window.KinokoVoice=Object.freeze({cancel,open(fresh){cancel();raw.value='';appliedRaw='';autoCategory=null;clearProposal();say('入力待機中。マイクを押すと端末内認識を確認します。');if(fresh&&preference==='voice')$('voiceBoth').focus()},
   reloadPreference(){$('voicePriority').value=preference},
-  applyPreference(){preference=$('voicePriority').value==='voice'?'voice':'keyboard';try{localStorage.setItem(PREF,preference)}catch{diagnosis.textContent='設定を保存できません。再起動後は以前の設定になります。'}},
+  applyPreference(){const next=$('voicePriority').value==='voice'?'voice':'keyboard';if(next===preference)return;try{localStorage.setItem(PREF,next);preference=next}catch{preference=next;window.alert('設定を保存できません。再起動後は以前の設定になります。')}},
   confirmUnapplied(){return !raw.value.trim()||raw.value===appliedRaw||confirm('一括入力原文が未反映です。名前・メモの入力欄だけで登録しますか？')},
   split
  });

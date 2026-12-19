@@ -84,3 +84,15 @@ dialog.dialog-shell[open]{
 .voice-diagnosis button{font-size:14px;margin:3px 0;width:100%}
 #storageSummary,#mUsage{white-space:pre-line;overflow-wrap:anywhere;font-size:13px;line-height:1.55}
 @media(max-width:359px),(max-height:420px){.dialog-shell .dialog-head{padding:5px 11px}.dialog-shell .dialog-body{padding:9px 11px 13px}.dialog-shell .dialog-head h2{font-size:16px}}
+
+.dialog-shell .dialog-head h2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* Keep app/update settings accessible in very short landscape, with icon-only
+   affordance and its existing accessible label rather than hiding the control. */
+@media(orientation:landscape) and (max-height:370px){
+ header{flex-direction:row;gap:4px;padding:4px 7px}
+ header h1{display:flex;flex:none}
+ #pwaOpen{width:44px;height:44px;justify-content:center}
+ #pwaOpen>span{display:none}
+ #sim{flex:1;min-width:0;font-size:12px;padding:0 4px;gap:3px;white-space:nowrap}
+ #sim svg{width:16px;flex:none}
+}

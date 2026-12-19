@@ -24,5 +24,5 @@
   }catch{node.textContent='保存容量を確認できません。既存データは変更していません。'}
  }
  $('pwaOpen').addEventListener('click',refresh);
- $('pwaPersist').addEventListener('click',()=>setTimeout(refresh,800));
+ window.KinokoStorage=Object.freeze({refresh});
 })();

@@ -1,3 +1,9 @@
 # Preview 4.5.1 チェックポイント
-基準 #226 f0e71028c0893bdc97a6273ce327a9737f7c26a8。元ZIP SHA一致、OPPO 60/68（音声以外59/59）。
-固定ヘッダー9画面・音声一括候補/個別/診断/明示パック準備・設定値保持・地図32地域256MiB・履歴30件32MiBとページ分割を実装。従来DB・暗号形式・URL・manifest維持。未試験、配布不可。次: Chromium実更新試験（3地図4履歴5h）、低容量/競合/大件数/音声mock/8画面、資料整備。実機未確認。再開: node build-release.mjs、Python Playwright、CHROMIUM=/usr/bin/chromium、基準4.5 ZIPを別ディレクトリへ展開。main/gh-pages未変更。
+2026-12-19 JST。基準: PR #226 f0e71028c0893bdc97a6273ce327a9737f7c26a8。配布4.5 ZIP SHA-256 46f2cf80b07d05af4a7628b370ec77919660dc11c4b6f92b55cca7d06ad4ccc7。PRコメント7860842256/7861083569/7861133834/7861320899確認。OPPO報告 60/68（独自音声1/9、他59/59）、旧地図3/履歴4（5h1）。AQUOS4.1。実データに未接触。
+## 01 設計・独立Draft
+PR #227 branch draft/kinoko-gps-preview-v59451。checkpoint f363208d42998218e7ff02f9f45d4c057d29a732。既存PRは変更しない。
+## 02 実装
+checkpoint f2918bfd23c81a8ffa68ebe18e6e803fb21c39e3。9ダイアログ共通固定ヘッダー/閉じる、音声UI・診断・明示準備・手入力/原文候補、設定保存、地図32/256MiB、履歴30/32MiB、ページング。旧暗号形式/DB/manifest/origin維持。
+## 03 主要試験・追加修正
+実4.5の保存3地図/4履歴（5h1）を生成し、更新失敗/正常更新で全暗号文・地図タイルSHA・復号全項目一致。32地域/30履歴（5h3）まで実保存、上限超過拒否。固定ヘッダー9サイズ、模擬音声・完全オフライン再起動。小型横画面のPWAボタン、ロック時ページ情報消去等を修正。4.5.1実機未実施。
+再開: node build-release.mjs; Python Playwright + Chromium で python test_preview451.py --baseline <展開4.5>。旧版回帰は TEST-RESULTS451.md に従う。同一ポート8641のため順次。残りは最終回帰・配布/CRC・GitHub/Library。

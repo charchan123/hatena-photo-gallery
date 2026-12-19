@@ -73,7 +73,7 @@
   try{
    const granted=!!navigator.storage?.persist&&await navigator.storage.persist();
    $p('pwaInstallHelp').textContent=granted?'ブラウザが永続ストレージの申請を許可しました。手動消去・OSの制約は残ります。':'保存維持は許可されませんでした。オフライン起動を実機で確認してください。';
-  }catch{$p('pwaInstallHelp').textContent='この環境では保存維持の申請を利用できません。'}
+  }catch{$p('pwaInstallHelp').textContent='この環境では保存維持の申請を利用できません。'}finally{window.KinokoStorage?.refresh()}
  };
  $p('pwaUpdate').onclick=async()=>{
   if(!idle()||checking||!registration)return;

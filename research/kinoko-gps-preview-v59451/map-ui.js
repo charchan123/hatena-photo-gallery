@@ -148,10 +148,10 @@
     const p=S.plan(source,center,...[Number(el('mRadius').value),Number(el('mMin').value),Number(el('mMax').value)]);
     if(p.over){el('mEstimate').textContent='保存上限超過：'+p.count+'枚以上';el('mEstimateHint').textContent='範囲・縮尺を小さくしてください。';return}
     if(p.missing){el('mEstimate').textContent=p.count+'枚中 '+p.missing+'枚が元地図にありません';el('mEstimateHint').textContent='全タイルが揃う範囲・縮尺を指定してください。';return}
-    const c=await S.capacity(p.items);if(seq!==planning)return;plan=p;capacity=c;
+    const [c,regions]=await Promise.all([S.capacity(p.items),S.list()]);if(seq!==planning)return;plan=p;capacity=c;const full=!editing&&regions.length>=L.regions;
     el('mEstimate').textContent=p.count+'枚 ｜ '+(source.kind==='sample'?'新規保存上限 ':'追加見込み ')+fmt(c.required);
-    el('mEstimateHint').textContent='保存済み '+fmt(c.used)+'／256 MiB・ブラウザ推定残り '+(c.available==null?'取得不能':fmt(c.available))+'。'+(c.ok?'':' 容量不足。')+(source.kind==='sample'?' 地図画像は生成時に圧縮します。':' 元ファイル内の画像サイズから算定。');
-    el('mSave').disabled=!c.ok||!canWrite()||(source.kind!=='sample'&&!el('mRights').checked);
+    el('mEstimateHint').textContent='保存済み '+fmt(c.used)+'／256 MiB・ブラウザ推定残り '+(c.available==null?'取得不能':fmt(c.available))+'。'+(c.ok?'':' 容量不足。')+(full?' 地域数上限です。':'')+(source.kind==='sample'?' 地図画像は生成時に圧縮します。':' 元ファイル内の画像サイズから算定。');
+    el('mSave').disabled=full||!c.ok||!canWrite()||(source.kind!=='sample'&&!el('mRights').checked);
     el('mSave').textContent=editing?'更新を保存（旧版を保持）':'この範囲を保存';
    }catch(e){if(seq!==planning)return;el('mEstimate').textContent=explain[e.code]||'保存容量を確認できません。'}
   },100)

@@ -48,7 +48,7 @@ def run(p,tmp,baseline):
  for i in range(2):
   select(t,i);assert t.evaluate('restoredRecord')==raw_before[i];tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden')
  tap(t,'historyLock');assert row(t)==before and maps_snapshot(t)==maps
- report('4.4 -> 4.5 actual SW update: byte-identical vault/map records and tile SHA, decrypted ALL fields, stable app ID, new short_name')
+ report('4.4 -> 4.5.1 actual SW update: byte-identical vault/map records and tile SHA, decrypted ALL fields, stable app ID, new short_name')
  layouts(t,'ready');tap(t,'toggle');t.evaluate('clearInterval(timer);advance(55)');check(t,"view==='follow'&&center.getAttribute('aria-pressed')==='true'");layouts(t,'running')
  tap(t,'in');check(t,"view==='follow'");tap(t,'north');t.wait_for_timeout(600);check(t,"view==='follow'")
  box=t.locator('#route').bounding_box();x=box['x']+box['width']/2;y=box['y']+box['height']*.64
@@ -57,9 +57,9 @@ def run(p,tmp,baseline):
  t.evaluate("mode='bad';advance(5)");check(t,"problem==='精度低下'");tap(t,'pinAdd');check(t,'!editor.open&&pins.length===0');t.evaluate("mode='normal';advance(20);window.pressedFix=JSON.stringify(demoEvidence.copy(fix))")
  tap(t,'pinAdd');check(t,'JSON.stringify(draft.p)===pressedFix');shot(t,'gps5945-voice-editor')
  mock_voice(t);t.locator('#mushroom').fill('し先');tap(t,'voiceName');wait(t,"mushroom.value.includes('シイタケ')");check(t,'voiceCalls===1&&JSON.stringify(draft.p)===pressedFix')
- t.locator('#mushroom').fill('シイタケ');t.locator('#memo').fill('ｼｲ しい シイ AＢ <img src=x>');t.evaluate("voiceMode='deny'");tap(t,'voiceMemo');wait(t,"voiceStatus.textContent.includes('できません')");check(t,"memo.value.includes('ｼｲ')")
+ t.locator('#mushroom').fill('シイタケ');t.locator('#memo').fill('ｼｲ しい シイ AＢ <img src=x>');t.evaluate("voiceMode='deny'");tap(t,'voiceMemo');wait(t,"voiceStatus.textContent.includes('拒否')");check(t,"memo.value.includes('ｼｲ')")
  t.evaluate("voiceMode='wait'");tap(t,'voiceMemo');wait(t,'!voiceStop.hidden&&voiceCalls===3');tap(t,'voiceStop');check(t,"memo.value.includes('ｼｲ')&&voiceStop.hidden")
- t.evaluate("voiceAvailability='downloadable'");tap(t,'voiceMemo');wait(t,"voiceStatus.textContent.includes('利用できません')");check(t,'voiceCalls===3')
+ t.evaluate("voiceAvailability='downloadable'");tap(t,'voiceMemo');wait(t,"voiceStatus.textContent.includes('未準備')");check(t,'voiceCalls===3')
  t.evaluate("Object.defineProperty(window,'SpeechRecognition',{value:undefined,configurable:true});Object.defineProperty(window,'webkitSpeechRecognition',{value:undefined,configurable:true})");tap(t,'voiceMemo');check(t,"voiceStatus.textContent.includes('対応していません')&&voiceCalls===3")
  tap(t,'writePin');tap(t,'pinDetail [data-close]');check(t,"markers.length===1&&Math.hypot(markers[0].x-projection(pins[0].p.x,pins[0].p.y)[0],markers[0].y-projection(pins[0].p.x,pins[0].p.y)[1])<1e-6")
  shot(t,'gps5945-pin-exact');tap(t,'north');t.wait_for_timeout(700);check(t,"Math.hypot(markers[0].x-projection(pins[0].p.x,pins[0].p.y)[0],markers[0].y-projection(pins[0].p.x,pins[0].p.y)[1])<1e-6")

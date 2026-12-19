@@ -181,7 +181,7 @@
  function formError(msg,field=pass){$('vaultError').textContent=msg;$('vaultError').hidden=false;field.setAttribute('aria-invalid','true');field.focus()}
  for(const field of [pass,repeat])field.addEventListener('input',clearError);
  function clearList(){
-  $('historyRows').replaceChildren();$('vaultCount').textContent='';$('historyPages').hidden=true;$('historyPage').textContent='';historyPage=0;HistorySearch.clear();clearError();
+  $('historyRows').replaceChildren();$('vaultCount').textContent='';$('historyPages').hidden=true;delete $('historyPages').dataset.pages;$('historyPrev').disabled=$('historyNext').disabled=true;$('historyPage').textContent='';historyPage=0;HistorySearch.clear();clearError();
   $('historyFilters').open=false;$('migrationStatus').textContent='';$('migrationBox').hidden=true;$('vaultUnlocked').hidden=true;
  }
  function setBusy(v){

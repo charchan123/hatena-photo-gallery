@@ -2,12 +2,12 @@
 from test_vault import *
 def run(p,tmp):
  c=context(p,tmp/'profile');t=c.pages[0];t.goto(URL);ready(t)
- for i in range(15):
+ for i in range(30):
   tap(t,'toggle');t.evaluate('clearInterval(timer);advance(9)');tap(t,'end');tap(t,'ok');open_save(t);password(t,new=i==0)
   check(t,"phase==='ready'");assert len(row(t)['records'])==i+1
- stored=row(t);assert len({b['nonce'] for b in [stored['index'],*stored['records']]})==16
- tap(t,'toggle');t.evaluate('advance(9)');tap(t,'end');tap(t,'ok');open_save(t);password(t);assert '15件' in state(t);assert row(t)==stored
- tap(t,'vaultClose');reset(t);report('15 histories accepted; 16th refused and unchanged ciphertexts')
+ stored=row(t);assert len({b['nonce'] for b in [stored['index'],*stored['records']]})==31
+ tap(t,'toggle');t.evaluate('advance(9)');tap(t,'end');tap(t,'ok');open_save(t);password(t);assert '30件' in state(t);assert row(t)==stored
+ tap(t,'vaultClose');reset(t);report('30 histories accepted; 31st refused and unchanged ciphertexts')
  t.evaluate("""()=>{window.kdfCalls=0;const f=SubtleCrypto.prototype.deriveKey;SubtleCrypto.prototype.deriveKey=function(...a){kdfCalls++;return f.apply(this,a)}}""")
  unlock(t);assert t.locator('.history-open').count()==15;check(t,'kdfCalls===1')
  t.locator('#historyFilters summary').click();t.locator('#historyDate').fill('2000-01-01');assert t.locator('.history-open').count()==0
@@ -17,7 +17,7 @@ def run(p,tmp):
  t.locator('#historyMinDist').fill('');assert t.locator('.history-open').count()==15
  select(t);check(t,'kdfCalls===1')
  rect=t.locator('#replayChart').bounding_box();t.locator('#replayChart').click(position={'x':rect['width']*0.5,'y':rect['height']/2});check(t,'+replaySeek.value>2&&+replaySeek.value<7')
- report('all filters; one KDF for unlock + 15 summaries + selected-record decryption; graph seek')
+ report('all filters; one KDF for unlock + 30 summaries + selected-record decryption; graph seek')
  # Browser hidden event induced by controlled second tab; if Chromium does not hide, simulate.
  other=c.new_page();other.goto(URL);ready(other);other.bring_to_front()
  # actual new tab can legitimately trigger visibility; explicitly dispatch hidden on headless if not.
