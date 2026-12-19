@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>キノコ探索ナビ｜Ver.5.9 Preview 4.5</title>
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#28593f">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./pwa.css">
+<link rel="stylesheet" href="./maps.css">
+<link rel="stylesheet" href="./history.css">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font:15px/1.4 "Segoe UI",Arial,"Hiragino Sans","Yu Gothic UI",sans-serif;color:#19372c;--green:#28593f;--muted:#496356;--pad:clamp(12px,4vw,24px);--shadow:0 2px 8px #1835231f,0 0 0 1px #304a3220}
+body{margin:0;background:#fff;font-variant-numeric:tabular-nums}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:500px}
+header,footer,.row,button,.label,.bearing,.status{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header{padding:calc(9px + env(safe-area-inset-top)) var(--pad) 9px;gap:6px}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;gap:8px;font-size:clamp(17px,5.2vw,22px);letter-spacing:.02em}
+button,select{color:inherit;font:inherit;font-weight:700;border:0;cursor:pointer;background:#eef3ea;min-height:46px;border-radius:12px}
+button{justify-content:center;gap:7px;touch-action:manipulation;padding:0 14px;white-space:nowrap}
+button:active,.card:active{filter:brightness(.90)}
+button:focus-visible,select:focus-visible{outline:3px solid #1269cd;outline-offset:1px}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#sim{border-radius:24px;background:#edf3e9;color:var(--green);font-size:14px;min-height:44px;padding:0 12px}
+#sim svg{width:17px}
+#map{position:relative;isolation:isolate;overflow:hidden;flex:1;min-height:250px;background:#dcead3;border-block:1px solid #cfdcc9;--in:clamp(10px,3.5vw,22px)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.cards{position:absolute;inset:var(--in) var(--in) auto;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.card{width: min(45vw,181px);border-radius:16px;background:#fffffff7;box-shadow:var(--shadow);padding:12px 15px}
+.label{font-size:14px;color:var(--muted);gap:6px;font-weight:600}
+.label svg{width:18px;height:18px}
+.value{font-size:clamp(29px,8.8vw,37px);font-weight:750;line-height:1.28;letter-spacing:-.02em}
+small{font-size:.55em;letter-spacing:0}
+#alt{border-bottom:1px solid #dce5da;margin-bottom:6px;padding-bottom:4px}
+#acc{font-weight:700;font-size:18px;color:#206343}
+#acc:before,#state:before{content:'';display:inline-block;width:9px;height:9px;background:var(--dot,#358a57);border-radius:50%;margin-right:7px;vertical-align:2px}
+.card+div{text-align:center}
+.card+div .label,.bearing{justify-content:center}
+.bearing{gap:8px;margin-top:6px;font-size:15px;font-weight:700}
+.bearing span{display:flex;flex-direction:column}
+#degrees{font-size:13px;color:var(--muted)}
+#arrow{background:#edf3e8;width:42px;height:42px;border:1px solid #d6e1d0;border-radius:50%;padding:6px;color:#2a6243;stroke:none;fill:currentColor}
+#arrow.off{visibility:hidden;width:0;padding:0}
+#tools{position:absolute;right:var(--in);bottom:var(--in);display:grid;gap:9px}
+#tools button,.zoom{border-radius:50%;padding:0;background:white;box-shadow:var(--shadow);width:48px;min-height:48px;color:var(--green)}
+.zoom{border-radius:24px;overflow:hidden}
+#tools .zoom button{box-shadow:none;border-radius:0}
+.zoom button+button{border-top:1px solid #d9e4d7}
+#tools #center{color:#1d67bb}
+#center svg{width:27px;height:27px}
+#north{position:absolute;left:var(--in);top:174px;text-align:center;font-size:14px;font-weight:800;text-shadow:0 0 3px #fff;pointer-events:none}
+#north svg{fill:#274c38;stroke:white;width:26px;height:29px}
+#scale{position:absolute;left:var(--in);bottom:var(--in);font-size:13px;font-weight:bold;text-align:center;border:solid #254735;border-width:0 2px 2px;background:#ffffffab;pointer-events:none}
+#warning{position:absolute;top:169px;left:50%;transform:translateX(-50%);font-weight:bold;color:#803809;background:#fff5d9;padding:8px 12px;border-radius:10px;max-width:70%;width:max-content;box-shadow:var(--shadow);font-size:14px;pointer-events:none}
+footer{flex-direction:column;align-items:stretch;gap:11px;padding:10px var(--pad) calc(14px + env(safe-area-inset-bottom))}
+.status{justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600;gap:4px}
+#state{color:var(--green)}
+#state:before{vertical-align:1px}
+#warning:empty,[hidden]{display:none!important}
+.stats>div+div{text-align:right}
+.stats>div+div .label{justify-content:flex-end}
+#watch,#total{font-weight:750;line-height:1.2;font-size:clamp(27px,8.5vw,35px)}
+#total{font-size:clamp(25px,7.8vw,32px)}
+.actions{gap:12px}
+.actions button{flex:1;min-height:54px;font-size:18px}
+.primary{color:white;background:var(--green)}
+dialog{border:0;border-radius:22px;color:inherit;padding:22px;width:min(92vw,440px);box-shadow:0 14px 54px #102d2340;max-height:94dvh}
+dialog::backdrop{background:#142b2580}
+h2{font-size:20px}
+dialog button{min-height:46px}
+dialog .row{gap:10px}
+dialog p{font-size:14px;color:var(--muted);margin:13px 0;line-height:1.65}
+select{display:block;padding:9px 12px;width:100%;margin-top:5px;color:#234934;background:#f1f5ef}
+label{display:block;font-weight:bold;margin:13px 0}
+#close{width:46px;border-radius:50%}
+dialog .actions button{font-size:16px}
+@media(min-width:760px){
+ header{padding:12px 26px}footer{display:grid;grid-template-columns:1fr 1fr;gap:10px 6vw;padding:12px 4vw 18px}
+ .status{grid-column:1/-1}.card{width:194px}.stats{gap:28px}#north{top:190px}
+}
+@media(max-width:359px),(max-height:690px){
+ header{padding-block:4px}h1{gap:4px}#sim{padding:0 8px;font-size:13px;gap:4px}
+ .card{padding:8px 10px;border-radius:13px}.label{font-size:13px}.value{font-size:27px}
+ #alt{margin-bottom:3px;padding-bottom:2px}.bearing{margin-top:4px;font-size:14px}#arrow{width:36px;height:36px}
+ #acc{font-size:16px}#north,#warning{top:133px}#warning{font-size:12px;max-width:65%;padding:6px 8px}
+ footer{gap:6px;padding-block:7px}.actions button{font-size:16px;min-height:48px}.status{font-size:12px}
+ #tools{gap:6px}#tools button,.zoom{width:44px;min-height:44px}
+}
+@media(max-height:595px) and (orientation:portrait){
+ #tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
+}
+@media(orientation:landscape) and (max-height:560px){
+ main{min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) clamp(184px,29vw,255px);grid-template-rows:auto 1fr}
+ #map{grid-column:1;grid-row:1/3;--in:8px}
+ header,footer{grid-column:2;display:flex;flex-direction:column;padding:7px 11px;gap:4px}
+ h1{font-size:16px}h1 svg{width:23px}
+ .stats,.status{flex-direction:column;align-items:start;gap:3px}.stats>div+div .label{justify-content:start}
+ .stats>div+div{text-align:left}.actions{gap:5px;flex-direction:column}.actions button{width:100%;font-size:15px;min-height:44px}
+ #watch,#total{font-size:23px}.card{max-width:150px;width:45%;padding:6px 9px}
+ #north,#warning{top:124px}.cards{gap:5px}#tools{grid-template-columns:44px 44px}.zoom{display:flex;grid-column:1/3;width:auto;justify-content:space-between}.zoom button+button{border:0}
+}
+@media(orientation:landscape) and (max-height:370px){
+ h1{display:none}.stats .label{font-size:12px}.stats .label svg{display:none}footer{padding-top:0}#watch,#total{font-size:20px}
+}
+.card{position:relative;pointer-events:auto;cursor:pointer;text-align:left}
+.card:focus-visible{outline:3px solid #176ed0}
+.card .more{width:14px;height:14px;color:#5c7967}
+#detail{width:min(94vw,460px);padding:18px}
+#chart{position:static;width:100%;height:auto;touch-action:auto;cursor:default;margin:10px 0;background:#f5f8f1;border-radius:12px}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted)}
+#numbers b{color:#173c2b;font-size:18px;float:right}
+#scrub{width:100%;height:44px;accent-color:var(--green);margin:0}
+#panel .actions{position:sticky;bottom:0;background:white;padding-top:6px}
+#panel label{margin:9px 0}#panel p{margin:8px 0;font-size:13px}
+@media(max-width:359px){.card .more{width:10px}.card .label{gap:3px}}
+#sim.live{background:#e6f1ff;color:#174f89}
+.check{display:flex;align-items:center;gap:9px;font-size:15px;min-height:44px}
+.check input{width:21px;height:21px;accent-color:#28593f}
+.tip{background:#edf4ee;padding:10px;border-radius:10px}
+#deviceInfo{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#warning{z-index:1;text-align:center}
+#sim.live #rate{display:none}
+dialog{overscroll-behavior:contain}
+dialog :focus-visible{outline:2px solid #275d9e}
+#mapStatus,#credit{position:absolute;background:#fffffff0;padding:3px 7px;color:#264b37;font-weight:bold;font-size:12px;border-radius:6px;z-index:1}
+#mapStatus{left:var(--in);bottom:calc(var(--in) + 25px);pointer-events:none}
+#credit{bottom:var(--in);left:calc(var(--in) + 97px);max-width:calc(100% - 184px);overflow-wrap:anywhere;font-size:10px;pointer-events:none}
+#stopMap{width:100%;font-size:14px;color:#853617;background:#fff1e4}
+#layers{border:1px solid #cadbce;border-radius:12px;padding:4px 12px}
+#panel .check{display:flex;margin:4px 0}
+#panel select:disabled{opacity:.6}
+#panel .row.actions{box-shadow:0 16px 0 white}
+@media(max-height:400px){#mapStatus,#credit{font-size:11px;padding:2px 4px}}
+#journal{font-size:14px;min-height:44px;padding:0 10px;gap:5px;border-radius:12px;background:#eff5ea;color:#28593f}
+#journal svg{width:17px}
+#pinAdd{background:#fff5e5;border:1px solid #e6cfa7;color:#81420d;gap:4px}
+#pinAdd:disabled{background:#f1f3ef;border-color:#e1e7db;color:#5e715f;cursor:default}
+#pinAdd svg{width:20px}
+footer .actions button{padding:0 7px;font-size:clamp(15px,4.2vw,18px)}
+footer .actions{gap:8px}
+.status{margin-block:-4px}
+#entries{display:grid;gap:9px;margin:12px 0}
+#entries button,.wide{width:100%;white-space:normal;overflow-wrap:anywhere}
+#entries button{justify-content:flex-start;text-align:left;gap:12px;padding:10px 12px;background:#f2f6ef}
+#entries .delete{width:auto;align-self:center;background:white;color:#9e3824;font-size:14px}
+#entries .row{display:grid;grid-template-columns:1fr auto;gap:4px}
+#entries small{display:block;font-size:13px;font-weight:500;color:#425d4f}
+.mini{position:static;touch-action:auto;cursor:pointer;width:70px;height:56px;border-radius:8px;flex-shrink:0;background:#dcead6}
+#entries .pinNo{flex:none;display:grid;place-items:center;background:#ad501a;color:#fff;border-radius:30px;min-width:29px;height:29px}
+.nav button{flex:1;padding:0 8px}
+.nav button.active{background:var(--green);color:#fff}
+dialog{overflow-wrap:anywhere}
+dialog .wide{margin:10px 0}
+dialog button[data-close]{min-width:46px;padding:0;border-radius:50%}
+dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;width:100%;border:1px solid #b3c6b8;border-radius:9px;padding:10px;margin-top:6px;font:16px/1.45 inherit;font-family:inherit;font-size:16px;color:#19372c}
+#suggestions{display:flex;gap:6px;flex-wrap:wrap}
+#suggestions button{font-size:14px;padding:0 12px}
+#guideStatus,#pinNotice{font-size:13px}
+#pinMemo{white-space:pre-wrap}
+#related a{display:block;background:#e8f1e9;padding:12px;color:#245836;border-radius:10px;text-align:center;font-weight:bold;text-decoration:none}
+.danger{color:#943b24;background:#fff0ea}
+@media(max-width:359px){.actions button svg{width:16px}footer .actions button{gap:3px;font-size:14px;padding:0 4px}#journal{font-size:13px;padding:0 7px}.status{font-size:11px}}
+@media(orientation:landscape) and (max-height:560px){
+ .status{margin:0;display:grid;grid-template-columns:1fr auto;align-items:center;font-size:11px;gap:0}
+ #journal{grid-column:2;grid-row:1/3;padding:0 7px;font-size:12px}#journal svg{display:none}
+ footer .actions{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ footer .actions button{font-size:14px;padding:0 3px;gap:3px}
+ #toggle{grid-column:1/-1}#pinAdd:first-child{grid-column:1/-1}
+ .actions button svg{display:none}
+ footer{gap:3px}
+}
+#journal{min-width:44px}
+#north{display:flex;flex-direction:column;justify-content:center;gap:1px;pointer-events:auto;top:var(--north-top,174px);background:#fffffff5;padding:3px 4px 5px;min-width:56px;min-height:62px;border-radius:16px;box-shadow:var(--shadow);text-shadow:none;font-size:11px;line-height:1;z-index:2}
+#north svg{width:42px;height:42px;fill:none;stroke:none}
+#north.heading-up{background:#e9f2ff;color:#174f89;box-shadow:0 0 0 1px #97bbde,var(--shadow)}
+#northMode{white-space:nowrap}
+@media(max-height:400px){#north{min-height:48px;min-width:54px;padding:2px 3px 4px}#north svg{width:32px;height:32px}}
+#warning{max-width:calc(100% - 144px)}
+@media(min-width:600px){#warning{max-width:65%}}
+</style>
+<link rel="stylesheet" href="./improvements.css">
+<main>
+<header><h1><button id="pwaOpen" type="button" aria-haspopup="dialog" aria-label="アプリ・オフライン設定"><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg><span>キノコ探索ナビ<small id="pwaBadge">4.5 · 準備を確認中</small></span></button></h1>
+<button id="sim" aria-haspopup="dialog"><span id="modeName">合成GPS</span> <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button></header>
+<section id="map" aria-label="架空の森の地図。北が上">
+<canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
+<div class="cards">
+<div class="card" role="button" aria-label="標高推移を見る" tabindex="0" id="heights"><div class="label"><svg viewBox="0 0 24 24"><path d="M2 20 10 4l4 8 3-5 6 13ZM7 11l3 2 3-2"/></svg><span id="heightLabel">現在の標高</span><svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div class="value" id="alt">—</div><div class="label">GPS精度</div><div id="acc">未測位</div></div>
+<div class="card" role="button" aria-label="経路を逆順で見る" tabindex="0" id="review"><div class="label">出発地点まで<svg class="more" viewBox="0 0 16 16"><path d="M5 2l6 6-6 6"/></svg></div><div id="distance" class="value">—</div><div class="bearing"><svg id="arrow" class="off" viewBox="0 0 28 28"><path d="M14 1 25 26 14 21 3 26Z"/></svg><span><b id="dir">開始前</b><span id="degrees">直線距離</span></span></div></div>
+</div>
+<button id="north" type="button" aria-pressed="false" aria-label="北固定・押すと進行方向固定">
+ <svg id="northNeedle" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#fff" stroke="#d5e1d7"/><text x="24" y="12" text-anchor="middle" font-size="10" font-weight="800" fill="#ad4a37" stroke="none">N</text><path d="M24 14 32 32 24 28 16 32Z" fill="#ad4a37" stroke="none"/><path d="M24 41 16 32 24 35 32 32Z" fill="#82988a" stroke="none"/></svg>
+ <span id="northMode">北固定</span></button>
+<button id="mapManagerOpen" type="button" aria-haspopup="dialog" aria-label="オフライン地図を開く"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>地図</button><span hidden id="mapStatus"></span><span id="credit" hidden></span><div id="scale"></div><div id="warning" role="status"></div>
+<div id="tools">
+<div class="zoom"><button id="in" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button><button id="out" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button></div>
+<button id="fit" title="経路全体" aria-label="経路全体"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m6 15 4-5 4 4 4-6"/></svg></button>
+<button id="center" aria-pressed="false" aria-label="現在地に戻る" title="現在地に戻る"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg><span id="followLabel">追従OFF</span></button></div>
+</section>
+<footer>
+<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span><button id="journal"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg><span id="journalLabel">記録</span></button></div>
+<div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
+<div><div class="label"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/></svg>移動距離</div><div id="total">0.00 <small>km</small></div></div></div>
+<div class="row actions" id="exploreActions"><button id="toggle" class="primary">探索開始</button><button id="pinAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z M9 9h6m-3-3v6"/></svg>発見！</button><button id="end" class="primary" hidden>探索終了</button><button id="saveMain" class="primary" hidden>探索を保存</button><button id="historyMain" hidden>履歴</button></div>
+<div id="longStatus" hidden></div><section id="replayControls" hidden aria-label="探索履歴の再生">
+ <div class="replaybar"><b id="replayState">再生</b><span id="replayTime"></span><button id="replayHistory" type="button">履歴</button><button id="replayLock" type="button">ロック</button></div>
+ <canvas id="replayChart" width="720" height="180" aria-label="標高グラフ、横軸をタップして時刻を選択"></canvas>
+ <input type="range" id="replaySeek" min="0" max="1" step="0.1" value="0" aria-label="再生時刻">
+ <div class="replaybar"><button id="replayFirst" type="button" aria-label="最初">⏮</button><button class="primary" id="replayPlay" type="button">▶ 再生</button><button id="replayLast" type="button" aria-label="最後">⏭</button><select id="replaySpeed" aria-label="再生速度"><option value="1">1倍</option><option value="2">2倍</option><option value="5">5倍</option><option value="10">10倍</option></select></div>
+ <div id="replayPin" class="replay-pin" aria-live="off"></div>
+</section>
+</footer>
+</main>
+<dialog id="pwaDialog" aria-labelledby="pwaTitle">
+ <div class="row"><h2 id="pwaTitle">アプリ・オフライン設定</h2><button id="pwaClose" type="button" aria-label="閉じる">✕</button></div>
+ <p class="pwa-version"><strong>Ver.5.9 Preview 4.5</strong> <span id="pwaBuild"></span></p>
+ <div id="pwaState" role="status" aria-live="polite">オフライン起動準備を確認中</div>
+ <p id="pwaMessage">初回はPC配信に接続してください。</p>
+ <div class="pwa-actions">
+  <button id="pwaCheck" type="button">準備完了を確認</button>
+  <button id="pwaInstall" type="button" hidden>ホーム画面に追加</button>
+  <button id="pwaPersist" type="button">保存維持を申請</button>
+  <button id="pwaMaps" type="button">オフライン地図</button>
+ </div>
+ <p id="pwaInstallHelp">Chrome / Edge のメニューから「ホーム画面に追加」または「アプリをインストール」を選択してください。表示されない場合は導入手順を確認してください。</p>
+ <div class="pwa-update">
+  <h2>アプリ更新</h2><p id="pwaUpdateText">探索開始前の初期状態でのみ更新できます。</p>
+  <div class="pwa-actions"><button id="pwaUpdate" type="button">更新を確認</button><button id="pwaApply" type="button" class="primary" hidden>更新を適用</button><button id="pwaReload" type="button" class="primary" hidden>明示的に再起動</button></div>
+ </div>
+ <p>実GPSはメモリ内のみ。地図保存は別領域。外部地図サービスへの自動通信はありません。ブラウザのデータ消去・OSによる領域整理でオフライン起動できなくなる場合があります。</p>
+</dialog>
+<dialog id="panel"><div class="row"><h2>探索設定</h2><button id="close" aria-label="閉じる">✕</button></div>
+<label>測位モード<select id="choice"><option value="demo">合成GPS（架空の森）</option><option value="live">実GPS（端末の位置情報）</option></select></label>
+<section id="realSettings" hidden>
+<p class="tip">「探索開始」後の確認画面で許可すると、現在地と歩いた経路を表示します。実測はこのページのメモリだけに保持し、履歴には保存しません。端末の測位サービスが通信する場合があります。</p>
+<div id="layers"><p class="tip">保存済み地図を使います。外部地図取得は行いません。「地図」ボタンから利用地域を選択できます。架空地形は実GPSモードでは表示しません。</p></div>
+<label class="check"><input id="keep" type="checkbox">画面を点灯したままにする</label>
+<p>電池消費が増えます。非表示になると自動で一時停止します。再開は手動です。</p>
+<p id="deviceInfo"></p>
+</section>
+<p id="headingStatus" class="tip" aria-live="off"></p><p>地図左上のコンパスで北固定・進行方向固定を切り替えます。GPS移動方向を使用し、電子コンパスは取得しません。停止・精度悪化時は最後の方角を維持します。</p><label>発見入力方式<select id="voicePriority"><option value="keyboard">キーボード優先</option><option value="voice">端末内音声優先（対応時のみ）</option></select></label><p>音声は端末内処理が確認できる場合のみ利用。非対応時は手入力してください。</p><div id="demoSettings"><label>探索時間の試験<select id="durationChoice"><option value="0">通常の1周</option><option value="3600">1時間</option><option value="10800">3時間</option><option value="18000">5時間</option></select></label><label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>
+<label>シミュレーション<select id="scenario"><option value="normal">通常歩行・測位復帰</option><option value="bad">精度悪化</option><option value="lost">信号消失</option><option value="noalt">標高なし</option><option value="jump">異常な位置飛び</option><option value="still">長時間の静止</option></select></label>
+<label>注意表示のテスト<select id="alertMode"><option value="">オフ</option><option value="far">直線で200 m以上</option><option value="sun">日没まで20分（仮）</option><option value="low">電池残量15%（仮）</option></select></label>
+<p>注意表示は試験用の仮の基準です。山での安全を保証しません。</p>
+<p>架空の森を朝8時から歩きます。実際の位置情報は使いません。設定中はシミュレーションを止めます。</p>
+</div><p>地図のNは地理的な北を示します。出発地点の方位は真北基準です。青い点の細い円が精度半径で、薄い光彩は目印です。緑線は記録した経路、茶色の破線と矢印は出発地点への直線と方角です。通行可能な帰り道を示すものではありません。</p>
+<p>一時停止中は時間・移動・測位を停止します。精度不良や信号消失の区間はつながず、移動距離に含めません。</p>
+<div class="row actions"><button id="reset">リセット</button><button class="primary" id="apply">設定を反映</button></div></dialog>
+<dialog id="detail"><div class="row"><h2 id="title"></h2><button id="dismiss" aria-label="詳細を閉じる">✕</button></div>
+<p id="summary"></p><canvas id="chart" width="720" height="360"></canvas>
+<div id="numbers"></div>
+<div id="back"><div class="row"><span>最後の記録</span><span>出発地点</span></div><input type="range" id="scrub" aria-label="過去の記録を逆順でたどる" min="0" value="0"><b id="moment"></b></div>
+<p id="note"></p></dialog>
+<dialog id="confirm"><h2 id="question"></h2><p id="hint"></p><div class="row actions"><button id="cancel">戻る</button><button class="primary" id="ok">終了する</button></div></dialog>
+<dialog id="book">
+ <div class="row"><h2 id="bookTitle">探索の記録</h2><button data-close="book" aria-label="記録を閉じる">✕</button></div>
+ <p id="bookStatus"></p>
+ <div class="row nav"><button id="currentTab">今回の発見</button><button id="pastTab">保存済み記録</button></div>
+ <div id="entries"></div>
+ <button id="archive" class="primary wide">探索を保存</button>
+ <button id="vaultLock" class="wide" hidden>ロックする</button>
+ <button id="article" class="wide">関連する模擬記事を読む</button>
+ <p id="storageInfo" role="status"></p>
+</dialog>
+<dialog id="vaultDialog">
+ <div class="row"><h2 id="vaultTitle">暗号化保存</h2><button id="vaultClose" aria-label="閉じる">✕</button></div>
+ <p id="vaultState" role="status" aria-live="polite"></p>
+ <p class="tip">合成探索専用・最大15記録。実GPSは保存しません。実在の場所や個人情報は入力しないでください。</p>
+ <form id="vaultForm" autocomplete="off">
+ <label id="vaultPassLabel">パスフレーズ<input id="vaultPass" type="password" maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+ <label id="vaultRepeatLabel" hidden>パスフレーズ（確認）<input id="vaultRepeat" type="password" maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+ <p id="vaultError" role="alert" hidden></p>
+ <button id="vaultSubmit" class="primary wide" type="submit">暗号化して保存</button>
+ </form>
+ <section id="vaultUnlocked" hidden>
+ <div class="row"><strong id="vaultCount"></strong><button id="historyLock" type="button">ロック</button></div>
+ <label>キーワード<input id="historyQuery" type="search" maxlength="100" autocomplete="off" placeholder="キノコ名・メモ・日付"></label>
+ <details id="historyFilters"><summary>絞り込み条件</summary>
+  <label>探索日<input id="historyDate" type="date" autocomplete="off"></label>
+  <label>区分<select id="historyKind"><option value="">すべて</option><option>キノコ</option><option>お気に入り</option><option>再訪候補</option><option>不明・候補名</option><option>目印</option></select></label>
+  <label>探索時間<select id="historyTimeRange"><option value="">すべて</option><option value="0,30">30分未満</option><option value="30,60">30分以上〜1時間未満</option><option value="60,120">1〜2時間未満</option><option value="120,180">2〜3時間未満</option><option value="180,">3時間以上</option><option value="custom">任意指定</option></select></label>
+ <div class="row" id="historyTimeCustom" hidden><label>分（以上）<input id="historyMinTime" type="number" min="0" max="400" step="any" inputmode="decimal"></label><label>分（未満）<input id="historyMaxTime" type="number" min="0" max="400" step="any" inputmode="decimal"></label></div>
+ <label>移動距離<select id="historyDistRange"><option value="">すべて</option><option value="0,500">500m未満</option><option value="500,1000">500m〜1km未満</option><option value="1000,3000">1〜3km未満</option><option value="3000,5000">3〜5km未満</option><option value="5000,">5km以上</option><option value="custom">任意指定</option></select></label>
+ <div class="row" id="historyDistCustom" hidden><label>m（以上）<input id="historyMinDist" type="number" min="0" max="100000" step="any" inputmode="decimal"></label><label>m（未満）<input id="historyMaxDist" type="number" min="0" max="100000" step="any" inputmode="decimal"></label></div>
+ <p id="historyFilterError" role="alert" hidden></p>
+ <button id="historyClear" class="wide" type="button">検索・絞り込みをクリア</button>
+ </details>
+ <div id="historyRows"></div>
+ <section id="migrationBox" hidden class="tip">
+  <strong>旧Preview 4.3の暗号化記録</strong><p id="migrationStatus"></p>
+  <form id="migrationForm" autocomplete="off"><label>旧4.3のパスフレーズ<input id="migrationPass" type="password" maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="off"></label><button id="migrationGo" type="submit" class="wide">旧記録を確認してコピー移行</button></form>
+ </section>
+</section>
+ <p>16文字以上の、この試作専用の長いパスフレーズを使用してください。忘れると復元できません。復旧鍵・バックアップは未実装です。</p>
+ <p>端末故障やサイトデータ削除で記録を失う場合があります。地図の名称・範囲・画像は未暗号化です。旧版の平文履歴は移行しません。新しい履歴の作成・閲覧には解除が必要です。</p>
+ <p id="vaultLegacy" hidden>旧版に平文履歴が残っています。この版は読み込みません。<button id="vaultLegacyErase" class="wide">旧版の平文履歴だけ削除</button></p>
+</dialog>
+<dialog id="editor">
+ <div class="row"><h2 id="editTitle">発見を記録</h2><button data-close="editor" aria-label="記録をやめる">✕</button></div>
+ <p class="tip" id="pinInfo"></p>
+ <form id="pinForm" autocomplete="off">
+ <label>記録区分<select id="category"><option>キノコ</option><option>お気に入り</option><option>再訪候補</option><option>不明・候補名</option><option>目印</option></select></label>
+ <label>キノコ名・目印（空欄なら不明）<input id="mushroom" autocomplete="off" maxlength="64" placeholder="例　まつたけ" spellcheck="false"></label>
+ <button id="voiceName" class="wide voice" type="button">キノコ名を音声入力</button><div id="suggestions"></div><p id="guideStatus"></p>
+ <label>観察メモ<textarea id="memo" rows="2" maxlength="320" placeholder="試験用の内容だけを入力" autocomplete="off" spellcheck="false"></textarea></label>
+ <button id="voiceMemo" class="wide voice" type="button">メモを音声入力</button><button id="voiceStop" class="wide voice" type="button" hidden>音声入力を中止（手入力へ）</button><p id="voiceStatus" role="status"></p><p id="pinNotice"></p>
+ <div class="row actions"><button type="button" data-close="editor">キャンセル</button><button class="primary" id="writePin">登録</button></div>
+ </form>
+</dialog>
+<dialog id="pinDetail">
+ <div class="row"><h2 id="pinTitle"></h2><button data-close="pinDetail" aria-label="詳細を閉じる">✕</button></div>
+ <p class="tip" id="pinFacts"></p><p id="pinMemo"></p><div id="related"></div>
+ <div class="row actions"><button id="dropPin" class="danger">削除</button><button id="editPin" class="primary">編集</button></div>
+</dialog>
+<dialog id="story">
+ <div class="row"><h2>模擬記事</h2><button data-close="story" aria-label="記事を閉じる">✕</button></div>
+ <h3>こならの森を歩いて</h3><p>沢の小径から苔の丘へ。木の根元や落ち葉の間を見ながら、ゆっくり歩きました。</p>
+ <p>合成履歴との連携を試すための例文です。公開ブログには接続しません。</p>
+</dialog>
+<dialog id="mapManager" aria-labelledby="mapTitle">
+ <div class="row"><h2 id="mapTitle">オフライン地図</h2><button id="mClose" type="button" aria-label="閉じる">✕</button></div>
+ <p class="m-note">地図は探索の補助です。遭難防止・安全な帰還を保証しません。外部地図通信は行いません。</p>
+ <div class="m-tabs"><button id="mListTab" type="button" aria-selected="true">保存済み地図</button><button id="mPlanTab" type="button" aria-selected="false">地図を準備</button></div>
+ <div id="mNotice" role="status" aria-live="polite"></div>
+ <section id="mList">
+  <div id="mUsage" class="m-usage">保存領域を確認中</div>
+  <div class="m-row"><button id="mNone" type="button">地図選択解除</button><button id="mReloadList" type="button">容量・一覧を更新</button></div>
+  <div id="mRegions"></div>
+  <div id="mSavedView" hidden><h3 id="mSavedTitle"></h3><canvas id="mSavedCanvas" width="640" height="360" aria-label="保存済み地図のプレビュー"></canvas><p id="mSavedMeta"></p><button id="mUse" class="primary" type="button">この地図で探索画面へ</button></div>
+ </section>
+ <section id="mPlan" hidden>
+  <label>地図の種類<select id="mSource"><option value="topo">合成等高線地図（試験用）</option><option value="pale">合成淡色地図（試験用）</option><option value="file">手元の地図パッケージ（.kmap）</option></select></label>
+  <div id="mFileBlock" hidden><label>地図ファイル<input id="mFile" type="file" accept=".kmap,application/octet-stream"></label><label class="check"><input id="mRights" type="checkbox">提供元の利用条件・私的保存の権利を確認済み</label><p>同梱の富士山サンプル、または適法に入手したラスターMBTiles等をPCで変換したファイルを選択してください。富士山サンプルは公開DEM由来の等高線・陰影のみで、登山道・道路はありません。合成GPSの標高や経路は地形の実測ではありません。ファイルは端末内で読み、座標・範囲は送信しません。保存地域名・地図範囲は未暗号化のため、機密地点は保存しないでください。</p></div>
+  <div id="mSourceInfo"></div>
+  <label>保存地域名<input id="mName" type="text" maxlength="40" value="こならの森（合成）"></label>
+  <div class="m-planner"><canvas id="mCanvas" width="640" height="360" aria-label="地図をタップして保存中心を指定"></canvas><div class="m-preview-controls"><button id="mPrevOut" type="button" aria-label="プレビュー縮小">−</button><button id="mPrevIn" type="button" aria-label="プレビュー拡大">＋</button></div><span id="mPreviewLabel">中心地点をタップ</span></div>
+  <p class="m-caption">緑の枠内を保存します。地図をタップして中心地点を変更できます。範囲は正方形です。</p>
+  <label>中心からの半径 <strong id="mRadiusValue">1.0 km</strong><input id="mRadius" type="range" min="100" max="5000" step="100" value="1000"></label>
+  <div class="m-row m-zoom"><label>最小ズーム<select id="mMin"></select></label><label>最大ズーム<select id="mMax"></select></label></div>
+  <div id="mEstimate" class="m-usage">保存サイズを計算中</div>
+  <p id="mEstimateHint" class="m-caption"></p>
+  <button id="mSave" type="button" class="primary" disabled>この範囲を保存</button>
+ </section>
+ <section id="mProgress" hidden><h3 id="mProgressTitle">地図データを保存中</h3><progress id="mBar" max="1" value="0"></progress><p id="mCounts"></p><button id="mPause" type="button">中断する</button></section>
+ <p class="m-caption">保存容量上限：全体64 MiB・1地域24 MiB・320タイル。端末の領域消去により地図が失われる可能性があります。</p>
+</dialog>
+<script src="./navigation.js" defer></script>
+
+<script src="./map-store.js" defer></script>
+<script src="./map-render.js" defer></script>
+<script src="./map-ui.js" defer></script>
+<script src="./replay.js" defer></script>
+<script src="./search.js" defer></script>
+<script src="./vault.js" defer></script>
+<script src="./voice.js" defer></script>
+<script src="./pwa.js" defer></script>
+</html>
