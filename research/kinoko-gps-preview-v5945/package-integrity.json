@@ -1,10 +1,10 @@
 {
   "version": "5.9 Preview 4.5",
-  "build": "b6cec1ec2f01398b1388bab8",
+  "build": "ea8ee7f52d71638707cf8275",
   "files": {
     "index.html": {
       "bytes": 36381,
-      "sha256": "e80af9bf30d1783b2b3d7b0815f54aafadf3c404777dc6d54ef75f7d8fca2d8a"
+      "sha256": "27d4e20d4d882b3db6a560874d95d7299593c41b6cba0635a7db8a56f1cfe455"
     },
     "navigation.js": {
       "bytes": 54529,
@@ -55,8 +55,8 @@
       "sha256": "29bd4c4a8bcba00c4758ed0f66beb964c316943010e247db81020ce49868a149"
     },
     "improvements.css": {
-      "bytes": 2463,
-      "sha256": "ac927e7db73d51b072a76f08dd33c47fcfa2445719c0829011087121e1a4f3af"
+      "bytes": 2935,
+      "sha256": "a334b78ecf359896cbdf2c15122a659cae25bb826b1831dc651e7a1c434f1de2"
     },
     "manifest.webmanifest": {
       "bytes": 760,
@@ -76,7 +76,7 @@
     },
     "sw.js": {
       "bytes": 7612,
-      "sha256": "fae41a33790edad4cfb1ea46a1b27b29a1a129deefb083a90584c2e34f51485d"
+      "sha256": "e78f626e9482d813985c41fb0b6686e055123bce0701403060b1c63ae2ad3773"
     }
   }
 }

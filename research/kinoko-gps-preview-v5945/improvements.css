@@ -41,3 +41,12 @@ body.replaying #map{min-height:215px}
  header,footer{padding-right:calc(9px + env(safe-area-inset-right))}
 }
 @media(orientation:landscape) and (max-height:370px){body.replaying #replayChart{height:46px}body.replaying .stats .label{font-size:10px}}
+
+#saveMain:disabled{opacity:.6;cursor:not-allowed}
+@media(orientation:landscape) and (max-height:560px){
+ body.replaying main{grid-template-columns:minmax(0,1fr) minmax(220px,35vw)}
+ body.replaying footer,body.replaying #replayControls{min-width:0}
+ body.replaying .replaybar{min-width:0;flex-wrap:wrap}
+ body.replaying .replaybar button,body.replaying .replaybar select{min-width:36px}
+ body.replaying #replayTime{white-space:normal;overflow-wrap:anywhere;min-width:0}
+}
