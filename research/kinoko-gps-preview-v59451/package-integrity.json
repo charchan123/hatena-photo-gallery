@@ -1,0 +1,86 @@
+{
+  "version": "5.9 Preview 4.5.1",
+  "build": "0b4ed80bf2b6f3686619e499",
+  "files": {
+    "index.html": {
+      "bytes": 39825,
+      "sha256": "9d53083b4850f0eac9e01b2f5d4db90afc8d8822ab1892757d5351a5daeebced"
+    },
+    "navigation.js": {
+      "bytes": 54661,
+      "sha256": "576ffbbd0bc92747ac7ba85131f070df9b977c3f3cc3c4ce382fafd76d4ada95"
+    },
+    "pwa.css": {
+      "bytes": 1393,
+      "sha256": "cd849dd49011ba5804beeb0170785a294498fc8a44a3de23fba2d81acb4f3126"
+    },
+    "pwa.js": {
+      "bytes": 9049,
+      "sha256": "d3027f2084721ac991e34bc3d3e6b91dcee755164f8b4935165dda7ff9a48a3e"
+    },
+    "maps.css": {
+      "bytes": 3924,
+      "sha256": "07d7b00aa99f115aa025b8be33c22c25dddccc69f29e3d438d7f52295a27eb61"
+    },
+    "map-store.js": {
+      "bytes": 15671,
+      "sha256": "c9632d9c9136d81a95ddb8f4d91c37bf5ee0d93b743d2ef274b015d10c8ae630"
+    },
+    "map-render.js": {
+      "bytes": 9641,
+      "sha256": "b37eaa19bc215b325236f9d9cfd74537468ddd0cf49509a88698f7824998be87"
+    },
+    "map-ui.js": {
+      "bytes": 22077,
+      "sha256": "68b684a18b496857711dfdd33364ce9346d4ece673151f5c16a9c210a3935678"
+    },
+    "replay.js": {
+      "bytes": 7144,
+      "sha256": "e262c337538e6e435024af8df54f173e0eab8d1b077b195ae384f86be8cfb0a4"
+    },
+    "history.css": {
+      "bytes": 2828,
+      "sha256": "ca2bb5b252bb5a1b3d9d98c8ab11a1d07738275724088528768eae5c84d8574b"
+    },
+    "vault.js": {
+      "bytes": 30751,
+      "sha256": "4749b70f6d67e9d5afb0c06470f8274c6dfff9e9f4208fa4bc9628115e65e186"
+    },
+    "search.js": {
+      "bytes": 2412,
+      "sha256": "cb360f6737a37634b6b79abc1f6f2b04515f723aa4565e4e0f36633392330426"
+    },
+    "voice.js": {
+      "bytes": 10683,
+      "sha256": "ac933c451700e331c9e2e6aa001c2e4602655ef547fdac0e1d37c7cc4f9a5324"
+    },
+    "ui451.js": {
+      "bytes": 1966,
+      "sha256": "ac116574a46138813e7d69a43fa85b241f256ad49d7eb27fca8f0e349a7c10b2"
+    },
+    "improvements.css": {
+      "bytes": 5965,
+      "sha256": "ffd6d67a282319c62d509b9d1c4ceeb830f85dee470b59169171d5df2e5242f9"
+    },
+    "manifest.webmanifest": {
+      "bytes": 760,
+      "sha256": "aebb553ce4ed41cf04e9223a04c48155963fcb64600d7337c32663ae1e3ed5ab"
+    },
+    "icon-192.png": {
+      "bytes": 9524,
+      "sha256": "ef2708cbb0e2f04929a0d0be54b6913cc85927e7c716617ee1804823758949a5"
+    },
+    "icon-512.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "icon-maskable.png": {
+      "bytes": 22504,
+      "sha256": "3a42a225e11f7531b22ef382415378a8debcf4f34172046c46d20f1490fc0d3d"
+    },
+    "sw.js": {
+      "bytes": 7705,
+      "sha256": "01ac21874129e59478a16b29a177330709066dfc1f0b842c2bded5af0b2ee322"
+    }
+  }
+}

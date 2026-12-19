@@ -1,0 +1,63 @@
+Preview 4.5 / 2026-12-19 JST
+基準Preview 4.4: cc15d4ac0679d83c60fc4fe80ee85f75cb714ca8（ZIPの52ソースとGit blob SHA一致）。
+Build ea8ee7f52d71638707cf8275。6本のスクリプトが正常終了、合計39 PASSグループ（各グループに複数assert；実機の項目数とは異なる）。
+Python Playwright + desktop Chromium headless shell、Node.jsループバック。開発実GPS・実マイク・実ユーザー写真不使用。外部要求はブロックし検出。実地形サンプルは以前の公開DEM由来ファイル。
+Android 11/16はUA・タッチ・縦横画面の模擬であり、本物のOS/WebAPK/センサー/電池/音声性能を検証したものではない。
+新規の8画面サイズ：320x568,360x640,390x844,390x690,768x1024,1280x800,844x390,568x320。初期・探索中・終了/未保存・再生状態。非常に小さい横画面では安全な縦スクロールを許容。
+新規音声：APIモックで available / 成功 / 権限拒否 / キャンセル / downloadable / 未対応。GPSスナップショットの不変性、入力済み内容保持。音声実認識・言語パックを検証していない。
+ピン：描画中心=投影点、回転後も一致、現在地重複のリング・追従ON/OFF/ズーム保持。近接ピンの個別選択は既存一覧を使用。
+検索：全角・半角・かな・複数ハイライト、XSS、選択範囲の数値境界とカスタム逆転エラー、ANDとクリア、ロッククリア。8発見/履歴の抜粋制限。
+長時間：5時間は18001のユニーク秒、2発見・休止区間・任意時刻標高同期・最後まで再生。1/3/5hは加速/一括進行で、実時間の長時間動作・電池・熱・Android鍵導出時間を検証していない。
+実機のOPPO報告4.4 83/85、累計219/222、別途長時間18保留。AQUOS4.2以降未試験。4.5のAndroid実機は両機未実施。
+留保：端末内日本語認識はAPIと言語パック次第、言語パック追加は未実装。ロック猶予は安全性優先で延期。ホーム名変更の反映は実機待ち。
+
+=== test-preview45-final ===
+PASS actual 4.4 baseline: two encrypted records, three map regions, SHA-256 for every tile
+PASS failed update with PC stopped retained original data
+PASS 4.4 -> 4.5 actual SW update: byte-identical vault/map records and tile SHA, decrypted ALL fields, stable app ID, new short_name
+PASS state-specific direct save / no duplicate / confirmation / wrong key focused / quota retains draft / actual commit
+PASS Unicode original-span multihighlight / XSS-safe / combined range filters / boundaries / clear / all-field restore / replay layout and lock
+PASS full 1/3/5-hour synthetic records captured and encrypted; sizes [(3600, 915473, 4134.136891630029), (10800, 2751112, 12405.915163053018), (18000, 4602815, 20676.042543469706)]
+PASS offline server-off browser restart: six records, three map regions, 5h replay
+PASS zero JS exceptions / external requests, no actual microphones or GPS sampled
+
+=== test-vault45 ===
+PASS actual 4.3 app produced encrypted synthetic record
+PASS same-origin PWA update; migration wrong key rejected, verified ALL fields, idempotent and old ciphertext unchanged
+PASS three independent encrypted histories; previous ciphertext unchanged; unique nonces; no plaintext index/storage content
+PASS search, seek, paused time, missing fix, discovery highlight, altitude/distance synchronization, 1/2/5/10x, immutable source, responsive screens
+PASS explicit lock during replay removes decrypted UI and stops playback
+PASS offline after browser process restart and PC server shutdown; all three records restored; wrong passphrase blocked
+PASS record / index tamper and unknown format fail closed; healthy individual record remains readable
+PASS quota and interrupted add transaction protect all saved histories and unsaved draft
+PASS interrupted deletion and stale CAS (second IDB connection) protect existing records
+PASS mock real GPS and forged visible mode cannot persist
+PASS pagehide locks playback; confirmed per-record deletion; old encrypted data retained; old plaintext never auto-imported
+PASS five-minute inactivity callback mocked and verified; no search text retained
+PASS zero page JS errors and unexpected external requests
+
+=== test-limits45 ===
+PASS 15 histories accepted; 16th refused and unchanged ciphertexts
+PASS all filters; one KDF for unlock + 15 summaries + selected-record decryption; graph seek
+PASS second-tab/visibility lifecycle clears replay (synthetic visibility fallback in headless)
+PASS XSS text-only rendering, no altitude, no external requests or errors
+
+=== test-maps45 ===
+PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
+PASS 6 layout widths/orientations (desktop Chromium)
+PASS region limits / simulated quota shortage / pause / offline resume after server stop / 88 tiles
+PASS multiple regions / dedup / rename / shared deletion / cancel staged update / atomic replacement
+PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / forged synthetic point rejected
+PASS mock imported raster / consent / corrupt-file retry / mock GPS overlay / no real-data persistence
+PASS persistent map after full Chromium process restart / offline / no PC server
+PASS shell update preserves maps AND encrypted record / all map deletion / offline app + vault still start / zero JS errors and external requests
+
+=== test-terrain45 ===
+PASS public DEM package: 119 JPEG decode + SHA256 + center tile at z14–17
+PASS real terrain import while server OFF, storage/credit, synthetic geometry/route/pin, rotation, zoom, 4 layouts, bounds, graph/return, full offline restart
+PASS same real terrain / mocked Geolocation coordinate alignment, explicit consent, zero real-history persistence
+PASS no JS errors or external network requests
+
+=== test-android45 ===
+PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+PASS Android 16 Edge-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
