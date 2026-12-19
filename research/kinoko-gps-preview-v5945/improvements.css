@@ -1,0 +1,43 @@
+/* Preserve the map-first layout; allow natural overflow only for very small
+   viewports or enlarged system text instead of clipping the controls. */
+main{min-height:0}
+header,footer{flex-shrink:0}
+#map{min-height:230px}
+#tools #center{flex-direction:column;gap:0;border-radius:16px;min-height:56px}
+#center svg{width:23px;height:23px}
+#followLabel{font-size:9px;line-height:1.1;white-space:nowrap}
+#center[aria-pressed=true]{background:#e1f0ff;outline:2px solid #2674c7}
+#saveMain{flex:2}
+#historyMain{flex:0 1 84px}
+#exploreActions.unsaved #toggle{font-size:12px;background:#eef3ea;color:var(--green);flex:1;white-space:normal}
+#longStatus{font-size:11px;color:#496356;grid-column:1/-1;text-align:center}
+#mapStatus{bottom:calc(var(--in) + 25px);max-width:calc(100% - 125px)}
+#credit{left:calc(var(--in) + 102px);right:calc(var(--in) + 55px);max-width:none;white-space:normal;line-height:1.15}
+#vaultError,#historyFilterError{color:#952d1d;font-weight:700;background:#fff0e9;border:1px solid #f2c6ba;padding:8px;border-radius:8px;margin:6px 0}
+#vaultPass[aria-invalid=true],#vaultRepeat[aria-invalid=true]{border-color:#b33625}
+.history-open mark{background:#ffe17e;color:#243329;font-weight:bold;border-radius:2px}
+.history-open .hit-detail{color:#344b3d;white-space:pre-wrap;margin-top:3px}
+#historyClear{margin-bottom:0}
+#editor .voice{min-height:44px;font-size:14px;margin:5px 0;color:#28593f}
+#voiceStatus{min-height:1em;margin:6px 0}
+body.replaying #map{min-height:215px}
+@media(max-height:730px) and (orientation:portrait){
+ footer{gap:5px;padding-top:6px;padding-bottom:calc(7px + env(safe-area-inset-bottom))}
+ .status{margin:0}.actions button{min-height:48px}
+ body.replaying footer{gap:3px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ body.replaying #replayChart{height:68px}
+ body.replaying #map{min-height:205px}
+}
+@media(max-height:595px) and (orientation:portrait),(orientation:landscape) and (max-height:560px){
+ #credit{right:calc(var(--in) + 96px)}
+ #tools #center{min-height:50px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ main{min-height:0}
+ #map,body.replaying #map{min-height:0}
+ #exploreActions.unsaved #toggle{grid-column:1/-1;min-height:36px}
+ #historyMain{width:100%}
+ #longStatus{font-size:10px}
+ header,footer{padding-right:calc(9px + env(safe-area-inset-right))}
+}
+@media(orientation:landscape) and (max-height:370px){body.replaying #replayChart{height:46px}body.replaying .stats .label{font-size:10px}}
