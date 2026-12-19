@@ -100,7 +100,7 @@ try:
     if args.baseline:
       start(args.baseline);c=ctx(p,profile);t=c.pages[0];t.goto(URL);ready(t);assert '4.3' in t.locator('#pwaBadge').inner_text()
       stop();start();update(t);assert '4.5' in t.locator('#pwaBadge').inner_text()
-      print('PASS real 4.3 -> 4.4 shell update at same origin',flush=True)
+      print('PASS real 4.3 baseline -> 4.5.1 shell update at same origin',flush=True)
     else:start();c=ctx(p,profile);t=c.pages[0];t.goto(URL);ready(t)
     check(t,"isSecureContext&&watches.length===0")
     for w,h in [(320,568),(390,844),(768,1024),(1280,800),(844,390),(568,320)]:

@@ -66,7 +66,7 @@ def run(p,tmp,base):
  t.set_viewport_size({'width':390,'height':844});tap(t,'pwaOpen');wait(t,"storageSummary.textContent.includes('暗号化履歴')");shot(t,'gps59451-storage-390');tap(t,'pwaClose')
  report('common header 4 operational dialogs × 9 viewports + 4 detail dialogs; no horizontal overflow, close reachable after scrolling')
  # Voice mock, explicit install/diagnostic (no network), preference persistence.
- mock(t);tap(t,'sim');t.locator('#voicePriority').select_option('voice');shot(t,'gps59451-voice-settings');t.evaluate("voiceAvailability='downloadable'");tap(t,'voiceCheck');wait(t,'!voicePrepare.hidden');check(t,'installCalls===0&&voiceCalls===0');shot(t,'gps59451-diagnosis');tap(t,'voicePrepare');wait(t,"voiceDiagnosis.textContent.includes('利用可能')&&!voiceCheck.disabled");check(t,'installCalls===1&&voiceCalls===0');tap(t,'apply')
+ mock(t);tap(t,'sim');t.locator('#voicePriority').select_option('voice');t.evaluate("panel.querySelector('.dialog-body').scrollTop=0");shot(t,'gps59451-voice-settings');t.evaluate("voiceAvailability='downloadable'");tap(t,'voiceCheck');wait(t,'!voicePrepare.hidden');check(t,'installCalls===0&&voiceCalls===0');shot(t,'gps59451-diagnosis');tap(t,'voicePrepare');wait(t,"voiceDiagnosis.textContent.includes('利用可能')&&!voiceCheck.disabled");check(t,'installCalls===1&&voiceCalls===0');tap(t,'apply')
  check(t,"localStorage.getItem('kinoko.preview.voicePriority.v1')==='voice'")
  tap(t,'toggle');t.evaluate('clearInterval(timer);advance(50)');tap(t,'pinAdd')
  check(t,"voiceCalls===0&&document.activeElement===voiceBoth");stamp0=t.evaluate('JSON.stringify([draft.p,draft.foundAt])')
