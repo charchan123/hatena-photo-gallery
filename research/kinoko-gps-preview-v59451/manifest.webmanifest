@@ -1,0 +1,33 @@
+{
+  "id": "/kinoko-pwa/",
+  "name": "キノコ探索ナビ",
+  "short_name": "探索ナビ",
+  "description": "探索ナビのオフライン起動試作。非公開・実測保存なし。",
+  "lang": "ja",
+  "start_url": "/kinoko-pwa/",
+  "scope": "/kinoko-pwa/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#ffffff",
+  "theme_color": "#28593f",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
