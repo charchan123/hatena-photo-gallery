@@ -1,3 +1,5 @@
+【旧版参考資料：Preview 4.4時点】4.5の導入は UPDATE45.md、実機検証は CHECKLIST-OPPO45.md / CHECKLIST-AQUOS45.md、今回の自動検証は TEST-RESULTS45.txt を参照。
+
 Preview 4.4 最終自動検証 2026-12-18 JST
 Desktop Chromium + mock/合成GPS only; 4.3実アプリ→4.4同一origin更新。Android実機未検証。
 

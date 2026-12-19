@@ -3,6 +3,9 @@ from test_vault import *
 import hashlib
 def maps_snapshot(t):
  return t.evaluate("""async()=>{const rows=await MapStore.list(),inv=await MapStore.inventory(),entries=[];for(const [key,meta] of inv.entries){const b=await MapStore.tile(key),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await b.blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');if(sha!==meta.hash)throw Error('tile checksum');entries.push([key,meta,sha])}return {rows,bytes:inv.bytes,selected:await MapStore.pref('selected'),entries:entries.sort((a,b)=>a[0].localeCompare(b[0]))}}""")
+def vault_fingerprint(t):
+ # Hash raw ciphertext in the browser instead of serializing millions of bytes across Playwright.
+ return t.evaluate("""async()=>{const d=await new Promise((r,j)=>{const q=indexedDB.open('kinoko-gps-v5944-vault',1);q.onsuccess=()=>r(q.result);q.onerror=j});try{const v=await new Promise((r,j)=>{const q=d.transaction('vault').objectStore('vault').get('catalog');q.onsuccess=()=>r(q.result);q.onerror=j});for(const b of [v.index,...v.records]){b.bytes=b.cipher.byteLength;b.cipher=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b.cipher)),x=>x.toString(16).padStart(2,'0')).join('')}return v}finally{d.close()}}""")
 def save_map(t,n):
  if not t.evaluate('mapManager.open'):tap(t,'mapManagerOpen')
  tap(t,'mPlanTab');t.locator('#mName').fill('合成地図'+str(n))
@@ -92,16 +95,22 @@ def run(p,tmp,baseline):
  record_sizes=[]
  for duration in [3600,10800,18000]:
   tap(t,'sim');t.locator('#durationChoice').select_option(str(duration));t.locator('#speed').select_option('120');shot(t,'gps5945-long-mode') if duration==18000 else None
-  tap(t,'apply');tap(t,'toggle');t.evaluate(f'clearInterval(timer);advance({duration})');check(t,f"phase==='done'&&elapsed==={duration}&&lastSample==={duration}")
-  data=t.evaluate('demoEvidence.capture()');assert len(data['samples'])==duration+1
+  tap(t,'apply');tap(t,'toggle')
+  if duration==18000:
+   t.evaluate('clearInterval(timer);advance(6000)');tap(t,'pinAdd');t.locator('#mushroom').fill('タマゴタケ');tap(t,'writePin');tap(t,'pinDetail [data-close]');tap(t,'toggle');t.wait_for_timeout(250);tap(t,'toggle')
+   t.evaluate('advance(6000)');tap(t,'pinAdd');t.locator('#mushroom').fill('シイタケ');tap(t,'writePin');tap(t,'pinDetail [data-close]');tap(t,'heights');check(t,'detail.open');tap(t,'dismiss');tap(t,'north');tap(t,'in');tap(t,'out');t.evaluate('advance(6001)')
+  else:t.evaluate(f'clearInterval(timer);advance({duration})')
+  check(t,f"phase==='done'&&elapsed==={duration}&&lastSample==={duration}")
+  data=t.evaluate('demoEvidence.capture()');assert len({p['time'] for p in data['samples']})==duration+1
+  if duration==18000:assert len(data['discoveries'])==2 and len(data['pauses'])==1
   record_sizes.append((duration,len(json.dumps(data,ensure_ascii=False).encode()),data['metres']))
   direct_save(t);check(t,"phase==='ready'&&savedNotice")
  report('full 1/3/5-hour synthetic records captured and encrypted; sizes '+repr(record_sizes))
- saved=row(t);assert len(saved['records'])==6
+ saved=vault_fingerprint(t);assert len(saved['records'])==6
  c.close();stop();c=context(p,profile,'Mozilla/5.0 (Linux; Android 16; Test) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/135.0.0.0 Mobile Safari/537.36');c.set_offline(True);t=c.pages[0];t.goto(URL);ready(t)
- assert row(t)==saved and maps_snapshot(t)==maps
+ assert vault_fingerprint(t)==saved and maps_snapshot(t)==maps
  unlock(t);assert t.locator('.history-open').count()==6
- select(t);check(t,'restoredRecord.elapsed===18000');tap(t,'replayLast');check(t,'elapsed===18000');tap(t,'replayLock')
+ select(t);check(t,'restoredRecord.elapsed===18000&&pins.length===2');seek(t,9000);check(t,'Math.abs(elapsed-9000)<2&&fix.alt===restoredRecord.altitudes.find(a=>a[0]===Math.floor(elapsed))[1]');tap(t,'replayLast');check(t,'elapsed===18000');tap(t,'replayLock')
  report('offline server-off browser restart: six records, three map regions, 5h replay')
  assert not errors,errors;assert not external,external;report('zero JS exceptions / external requests, no actual microphones or GPS sampled')
  c.close()

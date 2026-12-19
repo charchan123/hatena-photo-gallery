@@ -1,3 +1,5 @@
+【旧版参考資料：Preview 4.4時点】4.5の導入は UPDATE45.md、実機検証は CHECKLIST-OPPO45.md / CHECKLIST-AQUOS45.md、今回の自動検証は TEST-RESULTS45.txt を参照。
+
 # Android 実機検証チェックリスト
 ## ユーザー報告済み（2026-12-17/18、PR #221コメントに記録）
 |項目|AQUOS sense3 lite Android 11|OPPO A5 5G Android 16|
