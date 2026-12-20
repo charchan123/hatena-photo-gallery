@@ -44,7 +44,7 @@ const source=Object.freeze({
 let elevations,alertMode,phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
 let followAnchor=null,simLimit=0,simStarted=0,savedNotice=false;
 function reset(keepVault=false){
- window.FieldUI?.clear();window.KinokoVoice?.cancel();followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
+ window.FieldUI?.clear();window.KinokoVoice?.clear();touches.clear();downAt=null;followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
  window.KinokoReplay?.clear();if(restoredRecord&&!keepVault)window.KinokoVault?.dropSession();
  demoEvidence.reset();restoredRecord=null;
  clearLive();resetExtras();resetHeading();
@@ -135,6 +135,7 @@ function render(){
  $('end').hidden=ready||done;
 
  if(live&&wakeWanted&&run&&wakeState)$('state').textContent+='・'+wakeState;
+ if(live&&wakeWanted&&run&&wakeState&&wakeState!=='点灯中'&&!$('warning').textContent)$('warning').textContent=wakeState+'・消灯に注意';
  if(live&&run&&start&&!problem&&v.d>=200&&!$('warning').textContent)$('warning').textContent='出発から直線200 m以上（仮）';
  window.FieldUI?.sync();updateCompass();draw();requestTurn();
 }
@@ -143,8 +144,6 @@ let W,H,dpr,topPad,compact;
 function resize(){
  W=route.clientWidth;H=route.clientHeight;dpr=Math.min(devicePixelRatio||1,2);
  for(const c of [terrain,route]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)}
- topPad=document.querySelector('.cards').getBoundingClientRect().bottom-route.getBoundingClientRect().top+10;
- $('map').style.setProperty('--north-top',topPad+'px');
  compact=H<370;
  $('map').classList.toggle('tight',compact);
  $('map').classList.toggle('tiny',H<290);
@@ -154,7 +153,7 @@ function resize(){
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function mapWindow(){
- const edge=compact?62:76;
+ const edge=compact?66:80;
  const left=edge,right=W-edge;
  const upper=topPad+($('warning').offsetHeight||0)+18,lower=Math.max(upper+8,H-($('mapStatus').hidden?36:64));
  return {left,right,upper,lower}
@@ -170,7 +169,7 @@ function frame(){
   const xs=list.map(v=>v[0]),ys=list.map(v=>v[1]);
   const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
   z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.1,(lower-upper)/Math.max(1,b-t)));
-  if(!start)return {x:0,y:(H-upper-lower)/2/1.1,z:1.1};
+  if(!start){const [ax,ay]=inverseXY(0,(H-upper-lower)/2/1.1);return {x:ax,y:ay,z:1.1}}
   x=(l+r)/2;y=(t+b)/2;
  }
  const offsetX=view==='follow'?0:(W-left-right)/2/z;
@@ -259,9 +258,9 @@ function paintLand(){
 function draw(){
  if(!W)return;
  const next=view==='manual'&&cam?cam:frame();
- if(!cam||cam.mapAngle!==angle||live&&!!origin!==cam.hasOrigin||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&cam.realPhase!==phase){paintLand()}
+ if(!cam||cam.mapAngle!==angle||live&&!!origin!==cam.hasOrigin||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&(cam.realPhase!==phase||cam.sample!==fix)){paintLand()}
  cam.mapAngle=angle;
- if(live){cam.realPhase=phase;cam.hasOrigin=!!origin}
+ if(live){cam.realPhase=phase;cam.hasOrigin=!!origin;cam.sample=fix}
  updateCompass();
  $('center').setAttribute('aria-pressed',String(view==='follow'));$('followLabel').textContent=view==='follow'?'追従ON':'追従OFF';
  ctx.clearRect(0,0,W,H);
@@ -296,7 +295,7 @@ function draw(){
 
  }
  ctx.shadowColor='#21372e55';ctx.shadowBlur=5;
- if(heading!==null){
+ if(heading!==null&&!problem){
   ctx.save();ctx.translate(x,y);ctx.rotate((heading-angle)*rad);
   const arrow=new Path2D('M0 -16 L10 10 L0 5 L-10 10 Z');
   ctx.fillStyle=problem||heldDirection()?'#57778d':'#287eee';ctx.fill(arrow);
@@ -522,8 +521,12 @@ function activate(){
  }catch{pauseLive();missing('測位不可')}
 }
 function acceptPosition({coords:c,timestamp:ts}){
+ if(!live||phase!=='running'||document.hidden)return;
  syncTime();
- if(!c||!Number.isFinite(ts)||ts<monitorStart-1000||ts<=latestTimestamp||ts>Date.now()+2000||Date.now()-ts>20000)return;
+ if(!c||!Number.isFinite(ts)||ts<monitorStart-1000||ts>Date.now()+2000||Date.now()-ts>20000||ts<latestTimestamp){
+  missing('測位時刻異常');return
+ }
+ if(ts===latestTimestamp)return;
  latestTimestamp=ts;
  const {latitude:lat,longitude:lon,accuracy:a}=c;
  if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>85.05112878||Math.abs(lon)>180||!Number.isFinite(a)||a<=0){missing('測位不能');return}
@@ -533,7 +536,7 @@ function acceptPosition({coords:c,timestamp:ts}){
  if(fix){
   const dt=(ts-fix.utc)/1000;
   if(dt>20)missing('信号消失');
-  if((!gap||problem==='位置飛び'||dt<20&&problem!=='測位待ち')&&vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
+  if(vector(fix,p).d>Math.max(15,dt*3.5+Math.max(a,fix.accuracy))){missing('位置飛び');return}
  }
  projectReal(p);received=performance.now();record(p,elapsed);elevations.push([elapsed,p.alt,p.vertical,p.utc]);render()
 }
@@ -568,6 +571,7 @@ function applySettings(){
 function interrupt(){if(live&&phase==='running')pauseLive()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
 window.addEventListener('pagehide',()=>{if(live){live=false;reset();for(const d of document.querySelectorAll('dialog[open]'))d.close()}});
+document.addEventListener('freeze',interrupt);
 window.addEventListener('freeze',interrupt);
 // Normalized Mercator projection, kept from Preview 4.1. No external map fetch code.
 const merc=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2];
@@ -604,7 +608,7 @@ let pins,selected,draft,activeSession,day,dirty,markers=[],focusGuide=null;
 function resetExtras(){
  $('ok').onclick=null;
  pins=[];markers=[];selected=draft=focusGuide=null;activeSession=uid();day='';dirty=false;
- $('pinForm').reset();
+ $('pinForm').reset();$('pinNotice').textContent='';$('headingStatus').textContent='';
  for(const id of ['entries','related','suggestions','pinInfo','pinTitle','pinMemo','pinFacts','guideStatus','storageInfo','bookStatus'])$(id).replaceChildren()
 }
 function renderExtras(){
@@ -654,10 +658,12 @@ function lookup(){
  const input=$('mushroom'),q=keyText(input.value),cat=$('category').value;
  const list=$('suggestions');list.replaceChildren();focusGuide=null;
  if(cat!=='目印'&&cat!=='不明・候補名'){
+  const alias=window.KinokoVoice?.candidate(input.value);
   const matches=[...guide].filter(([id,name])=>q?name.includes(q):['マツタケ','タマゴタケ','シイタケ'].includes(name));
+  if(alias&&!matches.some(([,n])=>n===alias))matches.unshift([...guide].find(([,n])=>n===alias));
   focusGuide=matches.find(([id,name])=>name===q)?.[0]||null;
   for(const [id,name] of matches.slice(0,5)){
-   list.append(btn(name,()=>{input.value=name;lookup()}))
+   list.append(btn(alias===name?'候補　'+name:name,()=>{if(alias===name)window.KinokoVoice.remember(input.value);input.value=name;lookup()}))
   }
  }
  $('guideStatus').textContent=focusGuide?'図鑑と連携　'+guide.get(focusGuide):q?'仮名・目印として登録できます。':'ひらがな・カタカナで図鑑を検索'

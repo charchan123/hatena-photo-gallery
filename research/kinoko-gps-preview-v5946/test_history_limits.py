@@ -16,7 +16,7 @@ def run(p,tmp):
  t.locator('#historyMinTime').fill('');t.locator('#historyDistRange').select_option('custom');t.locator('#historyMinDist').fill('1000');assert t.locator('.history-open').count()==0
  t.locator('#historyMinDist').fill('');assert t.locator('.history-open').count()==15
  select(t);check(t,'kdfCalls===1')
- rect=t.locator('#replayChart').bounding_box();t.locator('#replayChart').click(position={'x':rect['width']*0.5,'y':rect['height']/2});check(t,'+replaySeek.value>2&&+replaySeek.value<7')
+ tap(t,"heights");rect=t.locator('#replayChart').bounding_box();t.locator('#replayChart').click(position={'x':rect['width']*0.5,'y':rect['height']/2});check(t,'+replaySeek.value>2&&+replaySeek.value<7')
  report('all filters; one KDF for unlock + 30 summaries + selected-record decryption; graph seek')
  # Browser hidden event induced by controlled second tab; if Chromium does not hide, simulate.
  other=c.new_page();other.goto(URL);ready(other);other.bring_to_front()

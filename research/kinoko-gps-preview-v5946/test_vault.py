@@ -36,7 +36,12 @@ def wait(t,expr,sec=25):
   if t.evaluate(expr):return
   t.wait_for_timeout(100)
  raise AssertionError(f'timeout: {expr}; {t.evaluate("[phase, vaultState.textContent, pwaBadge.textContent]")}')
-def tap(t,id):t.locator('#'+id).click(timeout=7000)
+def tap(t,id):
+ if id=='journal' and t.locator('#journal').is_hidden():
+  if t.locator('#graphClose').is_visible():t.locator('#graphClose').click()
+  else:t.locator('#handle').click()
+ t.locator('#'+id).click(timeout=7000)
+ if id=='sim' and t.locator('#drawer').is_visible():t.locator('#settingsOpen').click()
 def check(t,expr):assert t.evaluate(expr),expr
 def state(t):return t.locator('#vaultState').inner_text()+' '+t.locator('#vaultError').inner_text()
 def ready(t):wait(t,"pwaBadge.dataset.ready==='true'")

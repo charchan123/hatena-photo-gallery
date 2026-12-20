@@ -1,14 +1,14 @@
 {
   "version": "5.9 Preview 4.6",
-  "build": "9026fb3bf5b7d769e7a05cee",
+  "build": "f1ed507e06975ada44d76998",
   "files": {
     "index.html": {
-      "bytes": 41699,
-      "sha256": "7bb32909a854eaa5c305f49af09af59f8a1faafbb07df0539f658c05b1283f57"
+      "bytes": 41869,
+      "sha256": "d649ac7dca3ba4f5adf8678b0847a6b0ae1d471ffcf47256641392db02e5b6ee"
     },
     "navigation.js": {
-      "bytes": 53205,
-      "sha256": "cd4d02890a7b88e584a99d098ce0a299101e4cf40f24126365ee3cc477b84ebc"
+      "bytes": 53698,
+      "sha256": "811117cc7f3865bc4c3ce8ca17ed5b1e17a1541345a4f250262dd3a6cc1d6453"
     },
     "pwa.css": {
       "bytes": 1393,
@@ -23,16 +23,16 @@
       "sha256": "07d7b00aa99f115aa025b8be33c22c25dddccc69f29e3d438d7f52295a27eb61"
     },
     "map-store.js": {
-      "bytes": 15671,
-      "sha256": "c9632d9c9136d81a95ddb8f4d91c37bf5ee0d93b743d2ef274b015d10c8ae630"
+      "bytes": 16218,
+      "sha256": "04d4b34978952bcddc7009e8fc98872aeed1c3cc74083833d5e75163cad7a4ed"
     },
     "map-render.js": {
-      "bytes": 9641,
-      "sha256": "b37eaa19bc215b325236f9d9cfd74537468ddd0cf49509a88698f7824998be87"
+      "bytes": 9757,
+      "sha256": "17445a13fb7be219bf5315693cb6caf351d3416a5e1fbfdf9e1b468f4cd9ae63"
     },
     "map-ui.js": {
-      "bytes": 22202,
-      "sha256": "b96bd8b9a120ce9bc1fda5467cc553ee5b5cf82a61ac6c801ab5dc4163f0661a"
+      "bytes": 22294,
+      "sha256": "f8cd0845eb209c8ed9bacc23b104126a9198452de08cc1d37bc3d46a0417586c"
     },
     "replay.js": {
       "bytes": 7568,
@@ -43,16 +43,16 @@
       "sha256": "ca2bb5b252bb5a1b3d9d98c8ab11a1d07738275724088528768eae5c84d8574b"
     },
     "vault.js": {
-      "bytes": 30876,
-      "sha256": "771302d4f90f630719b66a7e203f48e22c3e8aceb4a3b522d1319e09bdc5ad8f"
+      "bytes": 31029,
+      "sha256": "6e50402851e8471e87be4b7abd7d530cd5679efb68f52c847a77e6489930a171"
     },
     "search.js": {
       "bytes": 2412,
       "sha256": "cb360f6737a37634b6b79abc1f6f2b04515f723aa4565e4e0f36633392330426"
     },
     "voice.js": {
-      "bytes": 11161,
-      "sha256": "1036dbc221ca226de74900ffd77371b4e78f2b041acaced39a70856383f8cf84"
+      "bytes": 12440,
+      "sha256": "f15013b30a45622d3c64ae89810532e2f6489e926b2ead3cbf24e8a65141831e"
     },
     "ui451.js": {
       "bytes": 1942,
@@ -63,8 +63,8 @@
       "sha256": "15b365079b55cc4f094579fa0fdb37ec422378b2785531ddc76f079c0c3357c8"
     },
     "field.js": {
-      "bytes": 4291,
-      "sha256": "88ed52a04e9ad45e63c686464e603dcc5cc26f6a66ff95e163151b132dce77c2"
+      "bytes": 4560,
+      "sha256": "9ab3940f5e09b7d145879d885f1edf4450bfb8ab66ff2c43576339422b6cfffe"
     },
     "field.css": {
       "bytes": 10264,
@@ -88,7 +88,7 @@
     },
     "sw.js": {
       "bytes": 7936,
-      "sha256": "06407fe149de4a876e2812603a04f822a78258778ab3f7b9b1f87982ad6f358e"
+      "sha256": "2689f6abffd91bb888af561e1cdcaed4c0e2e6a3f27aabfb9eb41fcf602d2c83"
     }
   }
 }

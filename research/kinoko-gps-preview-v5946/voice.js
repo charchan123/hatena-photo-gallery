@@ -41,6 +41,23 @@
  };
  // Conservative, local candidate extraction. The original transcript stays
  // editable. No inferred species is confirmed without the user's Apply action.
+ // Only known, whole-name alternatives. Prefix splitting is a separate opt-in preview.
+ const variants=[[/^(?:ペニ|ベニ|ぺに|べに)\s*(?:天狗|テング|てんぐ)\s*(?:岳|茸|タケ|たけ)/u,'ベニテングタケ'],
+  [/^(?:山取り|山鳥|ヤマドリ|やまどり)\s*(?:茸|タケ|たけ)\s*(?:もどき|モドキ)/u,'ヤマドリタケモドキ']];
+ function matchAlias(s,whole){
+  for(const [re,name] of variants){
+   const m=s.match(re);
+   if(m&&(!whole||m[0].length===s.length)&&[...guide.values()].includes(name))return {name,tail:s.slice(m[0].length)}
+  }
+ }
+ function candidate(value){
+  const s=value.trim().normalize('NFKC'),a=matchAlias(s,true);
+  return a&&keyText(s)!==a.name?a.name:null
+ }
+ function remember(value){
+  const e=$('heard');e.hidden=false;e.textContent+=(e.textContent?'\n':'')+'原文　'+value
+ }
+ function clear(){cancel();raw.value='';appliedRaw='';autoCategory=null;clearProposal();say('');$('combined').open=false;$('heard').hidden=true;$('heard').textContent=''}
  function split(value){
   const text=value.trim();if(!text)return null;
   const clean=s=>s.trim().replace(/^[、,。:：\s]+|[、,。:：\s]+$/g,'');
@@ -48,13 +65,18 @@
   const explicit=text.match(/^(?:キノコ名|名前)(?:は|[:：])\s*(.+?)(?:[、,。\s]*メモ(?:は|[:：])\s*(.*))?$/);
   if(explicit){name=clean(explicit[1]);memo=clean(explicit[2]||'')}
   else{
-   const missing=text.match(/^(?:名前不明|不明キノコ|不明)(?:[、,。:：\s]+(.*))?$/);
+   const missing=text.match(/^(?:名前\s*不明|不明キノコ|不明)(?:[、,。:：\s]+(.*))?$/);
    if(missing){unknown=true;memo=clean(missing[1]||'')}
    else{
     const names=[...guide.values()].sort((a,b)=>b.length-a.length);
     const normal=keyText(text);
     const nameMatch=names.find(n=>normal===keyText(n)||normal.startsWith(keyText(n))&&/^[、,。:：\s]/.test(normal.slice(keyText(n).length)));
-    if(!nameMatch)return null;
+    if(!nameMatch){
+     const a=matchAlias(text,false);
+     if(!a||!(/^[、,。:：\s]/.test(a.tail)||!a.tail||a.tail.startsWith('登北の近く')))return null;
+     const rest=a.tail.replace(/^[、,。:：\s]+/,'');
+     return rest.length<=320?{name:a.name,memo:rest,unknown:false}:null
+    }
     let cut=0;for(let i=1;i<=text.length;i++)if(keyText(text.slice(0,i))===keyText(nameMatch)){cut=i;break}
     if(!cut)return null;
     name=nameMatch;memo=clean(text.slice(cut));
@@ -88,12 +110,12 @@
   cancel();const token=serial,current=draft,field=$(id);
   const valid=()=>token===serial&&editor.open&&!document.hidden&&current===draft&&draft?.session===activeSession;
   const A=api();
-  if(!A){say('端末内音声認識に対応していません。'+fallback);return}
+  if(!A){field.focus();say('端末内音声認識に対応していません。'+fallback);return}
   say('端末内の日本語音声認識を確認中…');$('voiceStop').hidden=false;
   try{
    const v=await A.available(options);
    if(!valid())return;
-   if(v!=='available'){$('voiceStop').hidden=true;say((availabilityText[v]||'端末内認識の状態を特定できません。')+' '+fallback+(v==='downloadable'?' 探索設定から日本語パックを準備できます。':''));return}
+   if(v!=='available'){field.focus();$('voiceStop').hidden=true;say((availabilityText[v]||'端末内認識の状態を特定できません。')+' '+fallback+(v==='downloadable'?' 探索設定から日本語パックを準備できます。':''));return}
    const r=new A();r.processLocally=true;
    if(r.processLocally!==true){$('voiceStop').hidden=true;say('端末内処理を確認できません。'+fallback);return}
    r.lang='ja-JP';r.continuous=false;r.interimResults=false;r.maxAlternatives=1;run=r;
@@ -104,6 +126,7 @@
     if(!value){say('聞き取れませんでした。再試行または手入力してください。');return}
     const combined=[field.value,value].filter(Boolean).join(' ');
     if(combined.length>field.maxLength){say('文字数の上限を超えるため反映しません。既存の入力を保持しました。');return}
+    if(id!=='voiceRaw')remember(value);
     field.value=combined;field.dispatchEvent(new Event('input',{bubbles:true}));
     if(id==='voiceRaw'){propose();say('認識完了。原文と振り分け候補を確認してください。')}
     else say('認識完了。入力内容を確認してから登録してください。');
@@ -116,10 +139,10 @@
  $('voiceStop').onclick=()=>{cancel();say('音声入力を中止しました。入力済みの内容は残っています。')};
  $('voiceBoth').onclick=()=>listen('voiceRaw');$('voiceName').onclick=()=>listen('mushroom');$('voiceMemo').onclick=()=>listen('memo');
  $('voiceKeyboard').onclick=()=>{cancel();raw.focus();say('原文欄でキーボードのマイクを利用する場合は、Wi-Fi・モバイル通信をOFFにしてください。')};
- editor.addEventListener('close',()=>{if(!editor.open){cancel();raw.value='';appliedRaw='';autoCategory=null;clearProposal();say('')}});
+ editor.addEventListener('close',()=>{if(!editor.open)clear()});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancel();if(editor.open)say('音声入力を中止しました。')}});
  window.addEventListener('pagehide',cancel);
- window.KinokoVoice=Object.freeze({cancel,open(fresh){cancel();raw.value='';appliedRaw='';autoCategory=null;clearProposal();say('入力待機中。マイクを押すと端末内認識を確認します。');if(fresh&&preference==='voice')$('voiceBoth').focus()},
+ window.KinokoVoice=Object.freeze({cancel,clear,candidate,remember,open(fresh){clear();say('端末内認識が使えないときは、通信OFFでキーボードのマイクか手入力を使えます。');if(fresh&&preference==='voice')$('voiceName').focus()},
   reloadPreference(){$('voicePriority').value=preference},
   applyPreference(){const next=$('voicePriority').value==='voice'?'voice':'keyboard';if(next===preference)return;try{localStorage.setItem(PREF,next);preference=next}catch{preference=next;window.alert('設定を保存できません。再起動後は以前の設定になります。')}},
   confirmUnapplied(){return !raw.value.trim()||raw.value===appliedRaw||confirm('一括入力原文が未反映です。名前・メモの入力欄だけで登録しますか？')},

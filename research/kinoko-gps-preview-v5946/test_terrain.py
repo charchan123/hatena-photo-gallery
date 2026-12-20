@@ -61,7 +61,12 @@ def wait(t,e,ms=20000):
         t.wait_for_timeout(100)
     raise AssertionError("timeout: "+e+" : "+str(t.evaluate("[pwaBadge.textContent,mNotice.textContent,mapStatus.textContent,phase]")))
 def check(t,e):assert t.evaluate(e),e
-def tap(t,id):t.locator('#'+id).click()
+def tap(t,id):
+ if id=='journal' and t.locator('#journal').is_hidden():
+  if t.locator('#graphClose').is_visible():t.locator('#graphClose').click()
+  else:t.locator('#handle').click()
+ t.locator('#'+id).click(timeout=7000)
+ if id=='sim' and t.locator('#drawer').is_visible():t.locator('#settingsOpen').click()
 def shot(t,n):t.screenshot(path=SHOTS/(n+'.jpg'),quality=90)
 def ready(t):wait(t,"pwaBadge.dataset.ready==='true'");check(t,"!!navigator.serviceWorker.controller && watches.length===0")
 def manager(t):tap(t,'mapManagerOpen')
@@ -89,7 +94,7 @@ try:
     for w,hh,name in [(1280,800,'pc'),(844,390,'landscape'),(320,568,'small')]:
       t.set_viewport_size({'width':w,'height':hh});t.wait_for_timeout(250);tap(t,'fit');wait(t,'MapRender.stats().decoded>0')
       check(t,'document.documentElement.scrollWidth<=innerWidth&&MapRender.stats().decoded<=24&&MapRender.stats().pending<=3');shot(t,'gps59421-'+name)
-    t.set_viewport_size({'width':390,'height':844});tap(t,'heights');check(t,'detail.open');tap(t,'dismiss');tap(t,'review');check(t,'detail.open');tap(t,'dismiss')
+    t.set_viewport_size({'width':390,'height':844});tap(t,'heights');check(t,'sheet.dataset.level==="2"');tap(t,'handle');tap(t,'review');check(t,'detail.open');tap(t,'dismiss')
     t.evaluate('fix={...fix,x:5500,y:5500};render()');wait(t,"mapStatus.textContent.includes('保存範囲外')")
     shot(t,'gps59421-outside');tap(t,'end');tap(t,'ok');tap(t,'sim');tap(t,'reset');tap(t,'ok')
     saved=t.evaluate('MapStore.list()');c.close()

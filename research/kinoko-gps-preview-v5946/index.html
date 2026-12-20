@@ -259,12 +259,12 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
  </div></dialog>
 <dialog id="panel" class="dialog-shell"><div class="row dialog-head"><h2>探索設定</h2><button id="close" aria-label="閉じる">✕</button></div>
  <div class="dialog-body">
-<label>測位モード<select id="choice"><option value="demo">合成GPS（架空の森）</option><option value="live">実GPS（端末の位置情報）</option></select></label>
+<label>測位モード<select id="choice"><option value="demo">合成GPS（試験用）</option><option value="live">実GPS（端末の位置情報）</option></select></label>
 <section id="realSettings" hidden>
 <p class="tip">「探索開始」後の確認画面で許可すると、現在地と歩いた経路を表示します。実測はこのページのメモリだけに保持し、履歴には保存しません。端末の測位サービスが通信する場合があります。</p>
 <div id="layers"><p class="tip">保存済み地図を使います。外部地図取得は行いません。「地図」ボタンから利用地域を選択できます。架空地形は実GPSモードでは表示しません。</p></div>
 <label class="check"><input id="keep" type="checkbox">画面を点灯したままにする</label>
-<p>電池消費が増えます。非表示になると自動で一時停止します。再開は手動です。</p>
+<p>GPS高度はWGS84楕円体基準の仕様で、地形標高とは異なります。点灯維持は電池消費が増えます。画面消灯・バックグラウンドでは連続記録できない場合があります。非表示で自動停止します。再開は手動です。</p>
 <p id="deviceInfo"></p>
 </section>
 <p id="headingStatus" class="tip" aria-live="off"></p><p>地図左上のコンパスで北固定・進行方向固定を切り替えます。GPS移動方向を使用し、電子コンパスは取得しません。停止・精度悪化時は最後の方角を維持します。</p><label>発見入力方式<select id="voicePriority"><option value="keyboard">キーボード優先</option><option value="voice">端末内音声優先（対応時のみ）</option></select></label><p>音声優先でも自動録音はしません。発見画面のマイクを押してください。非対応時は標準キーボードのマイクをオフラインで利用できます。</p><div class="voice-diagnosis"><button id="voiceCheck" type="button">端末内日本語音声を確認</button><button id="voicePrepare" type="button" hidden>日本語パックを準備</button><p id="voiceDiagnosis" role="status">診断はマイクを使用しません。</p></div><div id="demoSettings"><label>探索時間の試験<select id="durationChoice"><option value="0">通常の1周</option><option value="3600">1時間</option><option value="10800">3時間</option><option value="18000">5時間</option></select></label><label>再生速度<select id="speed"><option value="1">等速</option><option value="5">5倍</option><option value="20" selected>20倍</option><option value="60">60倍</option><option value="120">120倍</option></select></label>

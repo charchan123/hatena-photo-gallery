@@ -75,6 +75,7 @@ def build(inp,out,lat,lon,radius,lo,hi,title,attribution,revision,demo=False):
         if len(b)>256*1024 or len(payload)+len(b)>24*1024**2:raise ValueError("Map byte limit")
         entries.append(dict(z=z,x=x,y=y,offset=len(payload),length=len(b),sha256=hashlib.sha256(b).hexdigest(),mime='image/jpeg'));payload.extend(b)
     h=dict(schema=1,kind='local',style='topo',title=title,attribution=attribution,revision=revision,tiles=entries)
+    if not demo:h.update(planCenter=[lat,lon],planRadius=radius)
     if demo:h['demoAnchor']=[lat,lon];h['demoRadius']=radius
     raw=json.dumps(h,separators=(',',':'),ensure_ascii=False).encode()
     with out.open('xb') as f:f.write(b'KNMAP42\n'+struct.pack('<I',len(raw))+raw+payload)

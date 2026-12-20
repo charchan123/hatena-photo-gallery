@@ -79,7 +79,16 @@
    demoAnchor=merc(...h.demoAnchor);demoRadius=h.demoRadius;
    if(demoAnchor.some((v,i)=>v<bounds[i]||v>bounds[i+2]))fail('FILE_INDEX');
   }
-  return {id:'pack-'+await sha(raw),kind:h.kind==='synthetic'?'pack-synthetic':'local',style:h.style,title:clean(h.title),attribution:clean(h.attribution,200),revision:clean(h.revision),min,max,bounds,index,file,base:12+len,...(demoAnchor?{demoAnchor,demoRadius}:{})};
+  // PC export hints are for the import planner only. They never enable synthetic overlay.
+  let hint={};
+  if(h.planCenter!==undefined||h.planRadius!==undefined){
+   if(h.kind!=='local'||demoAnchor||!Array.isArray(h.planCenter)||h.planCenter.length!==2||
+     !num(h.planCenter[0],-80,80)||!num(h.planCenter[1],-179,179)||!int(h.planRadius,100,5000))fail('FILE_INDEX');
+   const center=merc(...h.planCenter);
+   if(center.some((v,i)=>v<bounds[i]||v>bounds[i+2]))fail('FILE_INDEX');
+   hint={planCenter:center,planRadius:h.planRadius}
+  }
+  return {...hint,id:'pack-'+await sha(raw),kind:h.kind==='synthetic'?'pack-synthetic':'local',style:h.style,title:clean(h.title),attribution:clean(h.attribution,200),revision:clean(h.revision),min,max,bounds,index,file,base:12+len,...(demoAnchor?{demoAnchor,demoRadius}:{})};
  }
  async function packBlob(s,item){
   const e=s.index.get(coord(item.z,item.x,item.y));if(!e)fail('SOURCE_MISSING');

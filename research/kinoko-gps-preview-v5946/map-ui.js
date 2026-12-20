@@ -60,17 +60,17 @@
   if(!s){el('mSourceInfo').textContent='地図ファイルを選択してください。';drawPlanner();queuePlan();return}
   el('mSourceInfo').textContent=s.title+' ｜ '+s.attribution+' ｜ '+s.revision+(s.demoAnchor?' ｜ 合成GPS重ね合わせ可（実経路ではない）':'');
   if(reset){
-   center=s.demoAnchor?[...s.demoAnchor]:[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2];previewCenter=[...center];
+   center=s.planCenter?[...s.planCenter]:s.demoAnchor?[...s.demoAnchor]:[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2];previewCenter=[...center];
    previewSpan=s.kind==='sample'?4200/S.WORLD:Math.max(s.bounds[2]-s.bounds[0],(s.bounds[3]-s.bounds[1])*16/9)*1.05;
    if(editing===null)el('mName').value=s.kind==='sample'?'こならの森（合成）':s.title.slice(0,40);
    const available=Math.min((s.bounds[2]-s.bounds[0]),(s.bounds[3]-s.bounds[1]))*S.WORLD*Math.cos(S.latlon(...center)[0]*Math.PI/180)/2;
-   el('mRadius').value=String((s.demoRadius?Math.floor(s.demoRadius/100)*100:0)||Math.max(100,Math.min(1000,Math.floor(available/200)*100)));
+   el('mRadius').value=String((s.planRadius?Math.floor(s.planRadius/100)*100:s.demoRadius?Math.floor(s.demoRadius/100)*100:0)||Math.max(100,Math.min(1000,Math.floor(available/200)*100)));
   }
   setZoomOptions(reset);drawPlanner();queuePlan()
  }
  el('mSource').onchange=()=>{
   const opt=el('mSource').value;el('mFileBlock').hidden=opt!=='file';el('mRights').checked=false;
-  if(opt==='file')setSource(pack);else setSource(S.sample(opt));
+  if(opt==='file')setSource(pack);else setSource(S.sample(opt),editing===null);
  };
  el('mFile').onchange=async()=>{
   const f=el('mFile').files[0];pack=null;el('mRights').checked=false;filesVerified=false;message('ファイル索引を確認中…');

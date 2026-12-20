@@ -162,12 +162,13 @@
   })}finally{db.close()}
  }
  async function commit(expected,next,valid){
+  if(live)fail('source');
   const db=await dbOpen();
   try{return await new Promise((resolve,reject)=>{
    let tx;try{tx=db.transaction(STORE,'readwrite',{durability:'strict'})}catch{tx=db.transaction(STORE,'readwrite')}
    const store=tx.objectStore(STORE),q=store.get(ROOT);let reason;
    tx.oncomplete=()=>resolve();tx.onabort=()=>reject(reason||tx.error||Error('abort'));tx.onerror=()=>{};
-   q.onsuccess=()=>{try{if(!valid())fail('cancel');if(!equal(q.result??null,expected))fail('conflict');store.put(newHeader(next))}catch(e){reason=e;tx.abort()}};
+   q.onsuccess=()=>{try{if(live)fail('source');if(!valid())fail('cancel');if(!equal(q.result??null,expected))fail('conflict');store.put(newHeader(next))}catch(e){reason=e;tx.abort()}};
   })}finally{db.close()}
  }
  let session=null,observed=null,action='',epoch=0,busy=false,lockedTimer=0,channel=null,oldChannel=null,selecting=false,historyPage=0;
@@ -231,6 +232,7 @@
   }catch(e){if(id===epoch){$('migrationBox').hidden=false;$('migrationStatus').textContent='旧4.3の保存領域を確認できません。旧データは変更していません。'}}
  }
  async function add(s,r,valid,migration=false){
+  if(live||r?.source!=='built-in-simulation-v1'||(!migration&&!demoEvidence.eligible()))fail('source');
   validate(r);const hash=await recordHash(r),existing=s.idx.entries.find(m=>m.id===r.id),receipt=s.idx.migrations.find(m=>m.id===r.id);
   if(receipt&&migration){if(receipt.hash!==hash)fail('duplicate');if(existing){const old=await openRecord(s,existing);if(!equal(old,r))fail('duplicate')}return {duplicate:true,deleted:!existing}}
   if(existing&&(!migration||existing.hash!==hash))fail('duplicate');

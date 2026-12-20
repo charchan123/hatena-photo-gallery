@@ -21,7 +21,7 @@
  }
  function sync(){
   if(!level)return;
-  const span=restoredRecord?.elapsed??Math.floor(elapsed);
+  const span=restoredRecord?.elapsed??(live?elapsed:Math.floor(elapsed));
   const key=[activeSession,span,elevations.length,elevations.at(-1)?.[1],pins.length,level].join('/');
   if(key!==stampKey){
    stampKey=key;
@@ -35,6 +35,10 @@
    const m=n=>Number.isFinite(n)?n+' m':'—';
    $('rangeInfo').textContent='最高 '+m(hi)+'　最低 '+m(lo)+(level===2?'　発見 '+pins.length+'件':'');
    $('ascent').textContent='上昇 '+m(lo===Infinity?null:up)+'　下降 '+m(lo===Infinity?null:down)+(live?'　鉛直精度 '+(!problem&&fix?.alt!=null&&fix.vertical!=null?'±'+m(Math.ceil(fix.vertical)):'未取得'):'');
+   if(live){
+    const last=elevations.findLast(p=>p[1]!=null);
+    $('ascent').append(document.createElement('br'),'GPS高度 '+(last?new Date(last[3]).toLocaleTimeString('ja-JP',{hour12:false}):'未取得')+'・地形標高ではありません')
+   }
    if(level===2&&!restoredRecord)KinokoReplay.paintActive(elevations,elapsed);
   }
   if(level!==2)return;

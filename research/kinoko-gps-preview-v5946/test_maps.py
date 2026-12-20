@@ -47,7 +47,12 @@ def wait(t,expr,timeout=15000):
     raise AssertionError('timeout: '+expr+'; '+str(t.evaluate("[pwaBadge.textContent,pwaUpdateText.textContent,pwaMessage.textContent,document.getElementById('mNotice')?.textContent,phase,window.kinokoPwaUpdateLock]")))
 def check(t,expr):assert t.evaluate(expr),expr
 def ready(t):wait(t,"pwaBadge.dataset.ready==='true'",25000);check(t,'!!navigator.serviceWorker.controller')
-def tap(t,id):t.locator('#'+id).click()
+def tap(t,id):
+ if id=='journal' and t.locator('#journal').is_hidden():
+  if t.locator('#graphClose').is_visible():t.locator('#graphClose').click()
+  else:t.locator('#handle').click()
+ t.locator('#'+id).click(timeout=7000)
+ if id=='sim' and t.locator('#drawer').is_visible():t.locator('#settingsOpen').click()
 def shot(t,name):t.screenshot(path=SHOTS/(name+'.jpg'),quality=86)
 def manager(t,plan=False):
     if not t.evaluate('mapManager.open'):tap(t,'mapManagerOpen')
@@ -145,7 +150,7 @@ try:
     tap(t,'pinAdd');t.fill('#mushroom','まつたけ');t.fill('#memo','合成のみ');tap(t,'writePin');check(t,'pins.length===1');tap(t,'pinDetail [data-close]')
     tap(t,'fit');wait(t,'MapRender.stats().decoded>0');shot(t,'gps5942-mobile-heading')
     tap(t,'north');t.wait_for_timeout(700);shot(t,'gps5942-mobile-north')
-    tap(t,'heights');check(t,'detail.open');tap(t,'dismiss');tap(t,'review');check(t,'detail.open');tap(t,'dismiss')
+    tap(t,'heights');check(t,'sheet.dataset.level==="2"');tap(t,'handle');tap(t,'review');check(t,'detail.open');tap(t,'dismiss')
     # Rotation / zoom / drag / multi-touch.
     tap(t,'in');tap(t,'out');t.evaluate('window.oldCam=JSON.stringify(cam)');box=t.locator('#route').bounding_box()
     x=box['x']+box['width']/2;y=box['y']+box['height']*.63
