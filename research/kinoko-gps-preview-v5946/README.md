@@ -1,7 +1,7 @@
-# キノコ探索ナビ Ver.5.9 Preview 4.6
-2026年12月20日・非公開試験版 / [Draft PR #228](https://github.com/charchan123/hatena-photo-gallery/pull/228) / ビルド a141f9396601582285645d0e
+# キノコ探索ナビ Ver.5.9 Preview 4.6.1
+2026年12月20日・非公開試験版 / [Draft PR #228](https://github.com/charchan123/hatena-photo-gallery/pull/228) / ビルド 6fa6ba48696af45670f51d79
 
-**最初に UPDATE46.md を読んでください。** PCはZIPを新しいフォルダーに全展開し、Node.js LTSを入れた環境で start-pwa.cmd を起動。Chromeで http://127.0.0.1:8641/kinoko-pwa/ を開きます。Androidの既存アイコンを削除しないでください。PCと端末で記録は共有されません。
+**最初に FIX461.md と UPDATE46.md を読んでください。** PCはZIPを新しいフォルダーに全展開し、Node.js LTSを入れた環境で start-pwa.cmd を起動。Chromeで http://127.0.0.1:8641/kinoko-pwa/ を開きます。Androidの既存アイコンを削除しないでください。PCと端末で記録は共有されません。
 
 ## 地図の使い方
 - 緑のヘッダーの左側から更新と容量、右側から履歴・発見一覧・探索設定・地図を開けます。探索中は、履歴を開くための不用意な初期化を防ぎます。合成GPSではメニューを開いても進み、入力ダイアログ中は進行を保留します。
