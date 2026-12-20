@@ -301,7 +301,7 @@
   if(!hits.length){list.append(el('p',idx.entries.length?'条件に合う履歴がありません。':'探索履歴はありません。合成探索を終了して保存してください。'));return}
   for(const m of hits.slice(historyPage*HISTORY_PAGE_SIZE,(historyPage+1)*HISTORY_PAGE_SIZE)){
    const group=el('div','','history-row'),open=btn('',()=>select(m.slot),'history-open'),c=document.createElement('canvas');c.width=164;c.height=128;c.setAttribute('aria-hidden','true');renderThumb(c,m);
-   const txt=el('span','');txt.append(HistorySearch.mark(el('strong',''),m.day,q),el('small',clock(m.elapsed)+'・'+Math.round(m.metres)+' m・発見 '+m.discoveries.length+'件'),HistorySearch.mark(el('small',''),[...new Set(m.discoveries.map(d=>d.name))].join('、').slice(0,90)||'発見なし',q));
+   const txt=el('span','');txt.append(HistorySearch.mark(el('strong',''),m.day,q),el('span','　'+clock(m.elapsed)+'　発見 '+m.discoveries.length+'件','history-meta'),el('small',Math.round(m.metres)+' m'),HistorySearch.mark(el('small',''),[...new Set(m.discoveries.map(d=>d.name))].join('、').slice(0,90)||'発見なし',q));
    if(q){const matched=m.discoveries.filter(d=>[d.name,d.kind,d.memo].some(matches));for(const d of matched.slice(0,8))txt.append(HistorySearch.mark(el('small','','hit-detail'),d.name+'・'+d.kind+(d.memo?'：'+d.memo:''),q));if(matched.length>8)txt.append(el('small','ほか '+(matched.length-8)+'件（履歴詳細で確認）'))}
    open.append(c,txt);group.append(open,btn('削除',()=>remove(m.slot),'danger'));list.append(group);
   }

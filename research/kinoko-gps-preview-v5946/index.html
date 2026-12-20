@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>キノコ探索ナビ｜Ver.5.9 Preview 4.5.1</title>
+<title>キノコ探索ナビ｜Ver.5.9 Preview 4.6</title>
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#28593f">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -186,9 +186,10 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 @media(min-width:600px){#warning{max-width:65%}}
 </style>
 <link rel="stylesheet" href="./improvements.css">
+<link rel="stylesheet" href="./field.css">
 <main>
-<header><h1><button id="pwaOpen" type="button" aria-haspopup="dialog" aria-label="アプリ・オフライン設定"><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg><span>キノコ探索ナビ<small id="pwaBadge">4.5.1 · 準備を確認中</small></span></button></h1>
-<button id="sim" aria-haspopup="dialog"><span id="modeName">合成GPS</span> <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button></header>
+<header><h1><button id="pwaOpen" type="button" aria-haspopup="dialog" aria-label="アプリ・オフライン設定"><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg><span>キノコ探索ナビ<small id="pwaBadge">4.6 · 準備を確認中</small></span></button></h1>
+<button id="sim" aria-label="メニュー・探索設定" aria-haspopup="dialog"><span id="modeName">合成GPS</span> <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button><div id="reviewTop"><button id="replayHistory" type="button">履歴</button><button id="replayLock" type="button">ロック</button></div></header>
 <section id="map" aria-label="架空の森の地図。北が上">
 <canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
 <div class="cards">
@@ -204,24 +205,41 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <button id="fit" title="経路全体" aria-label="経路全体"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path d="m6 15 4-5 4 4 4-6"/></svg></button>
 <button id="center" aria-pressed="false" aria-label="現在地に戻る" title="現在地に戻る"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9"/><path d="M14 1v6m0 14v6M1 14h6m14 0h6"/><circle cx="14" cy="14" r="3" fill="currentColor"/></svg><span id="followLabel">追従OFF</span></button></div>
 </section>
-<footer>
-<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span><button id="journal"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg><span id="journalLabel">記録</span></button></div>
-<div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
+<footer id="sheet" data-level="0">
+<button type="button" id="handle" aria-expanded="false" aria-controls="extra"><span id="grip"></span><span id="handleText">詳細を開く</span></button>
+<section id="extra" hidden>
+ <div id="bottomInfo"><span id="rangeInfo"></span><button id="graphClose" type="button" aria-label="標高グラフを閉じる">×</button>
+ <div id="profileBox"> <canvas id="replayChart" width="720" height="180" aria-label="標高グラフ、横軸をタップして時刻を選択"></canvas>
+<div id="graphPins"></div></div>
+ </div>
+ <div id="quick"><button id="showProfile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M4 16l6-8 5 5 6-9"/></svg>標高グラフ</button><button id="journal"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg><span id="journalLabel">記録</span></button></div>
+ <div id="ascent"></div>
+</section>
+<div class="status"><span id="state">開始前</span><span id="last">最終測位 —</span></div>
+<div class="replaybar"><b id="replayState">再生</b><span id="replayTime"></span></div><div class="row stats"><div><div class="label"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m0 4v4l3 2m3-8 2-2"/></svg>探索時間</div><div id="watch">00:00:00</div></div>
 <div><div class="label"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 18h10a3 3 0 0 0 0-6H7a3 3 0 0 1 0-6h10"/></svg>移動距離</div><div id="total">0.00 <small>km</small></div></div></div>
 <div class="row actions" id="exploreActions"><button id="toggle" class="primary">探索開始</button><button id="pinAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z M9 9h6m-3-3v6"/></svg>発見！</button><button id="end" class="primary" hidden>探索終了</button><button id="saveMain" class="primary" hidden>探索を保存</button><button id="historyMain" hidden>履歴</button></div>
 <div id="longStatus" hidden></div><section id="replayControls" hidden aria-label="探索履歴の再生">
- <div class="replaybar"><b id="replayState">再生</b><span id="replayTime"></span><button id="replayHistory" type="button">履歴</button><button id="replayLock" type="button">ロック</button></div>
- <canvas id="replayChart" width="720" height="180" aria-label="標高グラフ、横軸をタップして時刻を選択"></canvas>
  <input type="range" id="replaySeek" min="0" max="1" step="0.1" value="0" aria-label="再生時刻">
  <div class="replaybar"><button id="replayFirst" type="button" aria-label="最初">⏮</button><button class="primary" id="replayPlay" type="button">▶ 再生</button><button id="replayLast" type="button" aria-label="最後">⏭</button><select id="replaySpeed" aria-label="再生速度"><option value="1">1倍</option><option value="2">2倍</option><option value="5">5倍</option><option value="10">10倍</option></select></div>
  <div id="replayPin" class="replay-pin" aria-live="off"></div>
 </section>
 </footer>
 </main>
+<dialog id="drawer" class="dialog-shell" aria-labelledby="menuTitle">
+ <div class="row dialog-head"><h2 id="menuTitle">メニュー</h2><button data-close="drawer" aria-label="閉じる">×</button></div>
+ <div class="dialog-body">
+ <button id="pastOpen"><svg viewBox="0 0 24 24"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 6v6l4 2"/></svg>探索履歴・振り返り</button>
+ <button id="findOpen"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg>発見地点一覧</button>
+ <button id="settingsOpen"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>探索設定・音声</button>
+ <button id="mapsOpen"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>オフライン地図</button>
+ <button id="updateOpen"><svg viewBox="0 0 24 24"><path d="M4 7a9 9 0 1 1-1 9M3 3v6h6M12 7v7m-3-3 3 3 3-3"/></svg>更新・保存容量</button>
+ <p id="menuHint"></p></div>
+</dialog>
 <dialog id="pwaDialog" aria-labelledby="pwaTitle" class="dialog-shell">
  <div class="row dialog-head"><h2 id="pwaTitle">アプリ・オフライン設定</h2><button id="pwaClose" type="button" aria-label="閉じる">✕</button></div>
  <div class="dialog-body">
- <p class="pwa-version"><strong>Ver.5.9 Preview 4.5.1</strong> <span id="pwaBuild"></span></p>
+ <p class="pwa-version"><strong>Ver.5.9 Preview 4.6</strong> <span id="pwaBuild"></span></p>
  <div id="pwaState" role="status" aria-live="polite">オフライン起動準備を確認中</div>
  <p id="pwaMessage">初回はPC配信に接続してください。</p>
  <div class="pwa-actions">
@@ -318,17 +336,19 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
  <div class="dialog-body">
  <p class="tip" id="pinInfo"></p>
  <form id="pinForm" autocomplete="off">
- <section class="voice-combined" aria-label="一括入力">
+ <label>記録区分<select id="category"><option>キノコ</option><option>お気に入り</option><option>再訪候補</option><option>不明・候補名</option><option>目印</option></select></label>
+ <label for="mushroom">キノコ名・目印（空欄なら不明）</label><div class="voice-field"><input id="mushroom" autocomplete="off" maxlength="64" placeholder="例　まつたけ" spellcheck="false"><button id="voiceName" class="mic-small" type="button" aria-label="キノコ名を音声入力"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg></button></div><div id="suggestions"></div><p id="guideStatus"></p>
+ <label for="memo">観察メモ</label><div class="voice-field"><textarea id="memo" rows="2" maxlength="320" placeholder="試験用の内容だけを入力" autocomplete="off" spellcheck="false"></textarea><button id="voiceMemo" class="mic-small" type="button" aria-label="メモを音声入力"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg></button></div><p id="pinNotice"></p>
+ <button id="voiceStop" class="wide voice" type="button" hidden>音声入力を中止</button><p id="voiceStatus" role="status"></p>
+<p id="heard" hidden></p>
+ <details id="combined"><summary>一括入力・原文の振り分け</summary> <section class="voice-combined" aria-label="一括入力">
  <div class="voice-combined-top"><button id="voiceBoth" class="mic-main" type="button" aria-label="キノコ名と観察メモを一括音声入力"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg></button><div><strong>名前とメモを一度に入力</strong><small>マイクを押して話す、または原文欄に入力</small></div></div>
  <label for="voiceRaw">一括入力原文</label><textarea id="voiceRaw" rows="2" maxlength="512" autocomplete="off" spellcheck="false" placeholder="例：ベニテングタケ、倒木の近くに3本"></textarea>
  <div class="voice-actions"><button id="voiceSplit" type="button">名前・メモに振り分け</button><button id="voiceKeyboard" type="button">キーボードで入力</button></div>
  <p id="voicePreview" role="status" hidden></p><button id="voiceUse" class="primary wide" type="button" hidden>候補を入力欄へ反映</button>
- <button id="voiceStop" class="wide voice" type="button" hidden>音声入力を中止</button><p id="voiceStatus" role="status"></p>
  <p class="voice-help">標準キーボードの音声は通信OFFで利用してください。アプリから直接マイクを起動できず、通信の有無も保証できません。</p>
  </section>
- <label>記録区分<select id="category"><option>キノコ</option><option>お気に入り</option><option>再訪候補</option><option>不明・候補名</option><option>目印</option></select></label>
- <label for="mushroom">キノコ名・目印（空欄なら不明）</label><div class="voice-field"><input id="mushroom" autocomplete="off" maxlength="64" placeholder="例　まつたけ" spellcheck="false"><button id="voiceName" class="mic-small" type="button" aria-label="キノコ名を音声入力"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg></button></div><div id="suggestions"></div><p id="guideStatus"></p>
- <label for="memo">観察メモ</label><div class="voice-field"><textarea id="memo" rows="2" maxlength="320" placeholder="試験用の内容だけを入力" autocomplete="off" spellcheck="false"></textarea><button id="voiceMemo" class="mic-small" type="button" aria-label="メモを音声入力"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-4 0h8"/></svg></button></div><p id="pinNotice"></p>
+</details>
  <div class="row actions"><button type="button" data-close="editor">キャンセル</button><button class="primary" id="writePin">登録</button></div>
  </form>
 
@@ -386,5 +406,6 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <script src="./vault.js" defer></script>
 <script src="./voice.js" defer></script>
 <script src="./ui451.js" defer></script>
+<script src="./field.js" defer></script>
 <script src="./pwa.js" defer></script>
 </html>

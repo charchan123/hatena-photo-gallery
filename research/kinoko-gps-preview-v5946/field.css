@@ -1,0 +1,166 @@
+/* Shared exploration and replay viewport. The map occupies its own grid cell. */
+body{background:#e1ecdc}
+body main,body.replaying main{display:flex;min-height:0;flex-direction:column}
+header{background:#24573f;color:white;padding:calc(4px + env(safe-area-inset-top)) var(--pad) 5px;flex-direction:row}
+header #pwaOpen{color:white}
+header #pwaBadge,header #pwaBadge[data-ready=true]{color:#dbf1df}
+header #sim,header #reviewTop button{color:#fff;background:#ffffff13;border:1px solid #ffffff66;min-height:44px}
+header #sim.live{background:#e3f1ff;color:#145187}
+#reviewTop,body:not(.replaying) #sheet>.replaybar,body.replaying .status{display:none}
+body.replaying #reviewTop{display:flex;gap:4px}
+header #reviewTop button{font-size:14px;padding:0 9px}
+body #map,body.replaying #map{min-height:0;border:none;--in:clamp(8px,2.5vw,16px)}
+.cards{gap:8px;align-items:flex-start}
+.cards .card{width:auto;min-width:clamp(136px,40%,178px);padding:8px 12px;border-radius:15px;max-width:49%;font-size:14px}
+.cards .label{font-size:13px;gap:4px}
+.cards .value{font-size:clamp(26px,7.6vw,33px);line-height:1.15;margin:3px 0}
+.cards #alt{padding-bottom:4px}
+.cards #alt+.label{display:inline-flex;font-size:11px}
+.cards #acc{display:inline;font-size:14px}
+#acc:before{width:7px;height:7px;margin:0 4px;vertical-align:1px}
+.cards .bearing{font-size:13px;gap:3px;margin:2px 0 0;line-height:1.25}
+.bearing #arrow:not(.off){height:30px;width:30px;padding:4px}
+.bearing #degrees{font-size:11px}
+#tools{bottom:calc(var(--in) + 4px);gap:8px;grid-template-columns:1fr}
+#tools .zoom{display:block;grid-column:auto;width:fit-content}
+#tools .zoom button+button{border-top:1px solid #dce5dc}
+#tools #center{min-height:55px}
+#tools #followLabel{font-size:10px}
+#map #mapStatus,#map #credit{font-size:11px;line-height:1.2;margin:0;white-space:normal;overflow-wrap:anywhere;max-width:calc(100% - 84px)}
+#map #mapStatus{bottom:calc(var(--in) + 24px)}
+#map #credit{left:calc(var(--in) + 94px);right:calc(var(--in) + 52px);bottom:var(--in);max-height:38px;overflow:auto}
+#mapStatus:is([data-alert]){background:#fff2cc;color:#853800}
+#map #warning{padding:5px 7px;font-size:12px;max-width:calc(100% - 136px)}
+#map #mapManagerOpen{left:var(--in);bottom:calc(var(--in) + 57px)}
+#map.tight #north{min-width:44px;min-height:48px;padding:2px;font-size:10px}
+#map.tight #north svg{width:32px;height:32px}
+#map.tight #tools{gap:5px}
+#map.tight #tools button{width:44px;min-height:44px}
+#map.tight #mapManagerOpen{width:44px;flex-direction:column;gap:0;padding:4px;font-size:11px}
+#map.tight .card{padding:5px 8px}
+#map.tight .value{font-size:24px;margin:1px 0}
+#map.tight .bearing span{flex-direction:row;gap:3px;align-items:center}
+#map.tight .bearing #arrow:not(.off){width:20px;height:20px;padding:2px}
+#map.tiny #tools{grid-template-columns:44px 44px;bottom:calc(var(--in) + 44px)}
+#map.tiny .zoom{grid-column:1/3;display:flex}
+#map.tiny .cards{justify-content:flex-start}
+#map.tiny #north{top:calc(var(--north-top) - 5px)}
+#map.tiny #mapManagerOpen{bottom:48px}
+#map.tiny #credit{right:6px}
+#map.tiny #mapStatus{max-width:96%}
+#map.tiny #warning{left:57px;transform:none;max-width:calc(100% - 165px)}
+#sheet{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:0 var(--pad) calc(10px + env(safe-area-inset-bottom));border-radius:21px 21px 0 0;background:#fff;box-shadow:0 -3px 12px #133f291a;position:relative;z-index:3;margin-top:-5px}
+#sheet>*{flex:none;width:100%}
+#sheet #handle{position:relative;padding:8px 0 0;min-height:39px;font-size:13px;touch-action:none;background:none;color:#315e49;cursor:ns-resize;user-select:none}
+#grip{width:44px;height:4px;border-radius:6px;position:absolute;top:5px;background:#aab9ac}
+#sheet .status,#sheet>.replaybar{display:flex;justify-content:space-between;pointer-events:none;font-size:12px;line-height:1.2;position:absolute;top:17px;left:var(--pad);width:calc(100% - 2 * var(--pad));margin:0;flex-direction:row}
+body:not(.replaying) #sheet>.replaybar,body.replaying #sheet .status{display:none}
+#state{max-width:34%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#last,#replayTime{font-size:11px}
+#sheet .stats{align-items:center;align-self:auto;gap:2px;flex-direction:row}
+#sheet .stats>div{display:flex;align-items:center;gap:6px}
+#sheet .stats .label{font-size:12px;gap:3px;line-height:1.1}
+#sheet .stats .label svg{display:block;width:17px;height:17px}
+#sheet #watch,#sheet #total{font-size:clamp(20px,5.6vw,26px);letter-spacing:-.02em}
+#sheet #exploreActions{display:flex;gap:6px;flex-direction:row;margin-top:3px}
+#sheet #exploreActions button{padding:0 6px;min-height:50px;gap:3px;font-size:clamp(14px,4vw,18px)}
+#sheet #exploreActions #end{background:#f4f1e9;color:#913c24}
+#sheet #exploreActions #pinAdd:enabled{background:#116340;color:#fff;border:0;flex:1.18}
+#sheet #exploreActions.unsaved #toggle{font-size:13px}
+#sheet #exploreActions.unsaved #historyMain{flex:0 1 58px}
+#sheet #extra{max-height:min(33dvh,250px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#quick{display:flex;gap:7px;margin:6px 0}
+#quick button{flex:1;min-height:44px;font-size:14px;padding:0 5px;border-radius:11px;color:#235438}
+#bottomInfo{text-align:center;font-weight:700;background:#f3f7f2;border-radius:14px;position:relative;font-size:14px}
+#rangeInfo{display:block;line-height:36px}
+#sheet[data-level="2"] #rangeInfo{padding-right:32px;line-height:40px;font-size:13px}
+#graphClose{position:absolute;top:0;right:0;background:radial-gradient(circle,#fff 45%,transparent 48%);width:44px;height:44px;min-height:44px;font-size:23px;z-index:1}
+#profileBox{position:relative;padding:0 6px 4px}
+#graphPins:not(:empty){height:38px}
+#graphPins{position:relative;order:-1}
+#profileBox{display:flex;flex-direction:column}
+#graphPins button{position:absolute;transform:translateX(-50%);min-height:38px;width:36px;background:radial-gradient(circle,#a5501e 49%,transparent 51%);padding:0;color:white;font-size:13px}
+#sheet #replayChart{height:clamp(76px,12dvh,130px);border:0;width:100%;touch-action:pan-y}
+#ascent{text-align:center;font-size:12px;color:#466754;margin:3px 0 5px}
+#sheet #replayControls{gap:1px;padding:0}
+#sheet #replaySeek{height:34px;margin:0;padding:0}
+#sheet .replaybar button,#sheet .replaybar select{min-height:44px;min-width:44px;font-size:15px}
+#replayPin:empty{display:none}
+#drawer[open],#vaultDialog[open],#panel[open],#mapManager[open],#pwaDialog[open]{margin-right:0;height:var(--dialog-vh,100dvh);max-height:var(--dialog-vh,100dvh);border-radius:18px 0 0 18px}
+#drawer{width:max-content;max-width:96vw}
+#drawer .dialog-body{padding:10px}
+#drawer .dialog-body button{width:100%;justify-content:flex-start;padding:0 11px;background:#f1f6f0;color:#225338;font-size:15px;min-height:52px;margin-bottom:8px}
+#drawer .dialog-body button:disabled{color:#68766b;background:#f3f3f3}
+#drawer p{max-width:0;min-width:100%;font-size:13px;padding:4px;color:var(--muted)}
+#vaultDialog{width:min(96vw,344px)}
+#vaultDialog .dialog-body{padding:10px 12px}
+.history-row{position:relative;display:block}
+.history-open{display:block;width:100%;font-size:14px;padding:2px}
+.history-open canvas{width:54px;height:38px;float:left;margin:25px 8px 0 0}
+.history-open strong{margin-left:-62px}
+.history-meta{font-size:13px;white-space:normal}
+.history-open small{margin-right:48px}
+.history-row .danger{position:absolute;bottom:5px;right:5px;min-width:44px}
+#editor .mic-small,#editor #mushroom{height:48px}
+#editor .mic-small{width:48px}
+#editor .mic-small svg{width:27px;height:27px}
+#combined summary{color:#28593f;cursor:pointer;font-weight:bold;padding:10px 0}
+#heard{font-size:13px;white-space:pre-wrap}
+@media(max-width:359px){
+ #sheet .stats .label{font-size:11px}
+ #sheet .stats>div{gap:3px}
+ #sheet #handle,#sheet .status,#sheet #last,#sheet #replayTime{font-size:10px}
+ #sheet[data-level="2"] #rangeInfo{font-size:11px}
+ #sheet #exploreActions button{font-size:14px;padding:0 3px}
+ #sheet #exploreActions button svg{width:15px}
+ .cards .label{font-size:12px}
+ .cards .card{padding:6px 8px}
+ header #sim{padding:0 6px;font-size:12px;gap:4px}
+}
+@media(max-height:720px){
+ #sheet{padding-bottom:calc(6px + env(safe-area-inset-bottom));gap:3px}
+ #sheet #extra{max-height:min(29dvh,195px)}
+ #sheet #exploreActions button{min-height:46px}
+}
+@media(min-width:850px) and (min-height:561px){
+ #sheet{--pad:max(20px,calc((100vw - 680px)/2))}
+ #sheet #replayChart{height:130px}
+}
+@media(orientation:landscape) and (max-height:560px){
+ body main,body.replaying main{display:grid;grid-template-columns:minmax(0,1fr) clamp(245px,36vw,350px);grid-template-rows:auto 1fr}
+ #map{grid-column:1;grid-row:1/3}
+ header,#sheet{grid-column:2;--pad:9px;margin:0;border-radius:0}
+ header h1{display:flex}
+ #pwaOpen>span{display:none}
+ #sheet{justify-content:center;gap:3px;min-height:0}
+ #sheet #extra{flex:0 1 auto;min-height:0;max-height:none}
+ #sheet .status,#sheet>.replaybar{position:static;width:100%}
+ #sheet .stats>div{display:block}
+ #sheet #handle{min-height:32px}
+ #sheet #exploreActions button{font-size:13px;white-space:normal;padding:0 3px;min-height:44px}
+ #sheet #replayChart{height:70px}
+ #sheet .stats .label{font-size:11px}
+ #sheet[data-level="2"] #rangeInfo{font-size:11px}
+ #sheet #exploreActions button svg{display:none}
+}
+#map:not(.tiny) #mapManagerOpen{width:48px;min-height:52px;padding:3px;flex-direction:column;gap:0;font-size:12px}
+#map.tight:not(.tiny) #mapManagerOpen{width:44px;min-height:44px}
+#map.tiny #tools{bottom:6px;grid-template-columns:44px}
+#map.tiny #tools .zoom{grid-column:1;display:block}
+#map.tiny .cards{right:56px;gap:4px}
+#map.tiny .card{min-width:0;max-width:none;padding:4px 5px;flex:1}
+#map.tiny .card .label{font-size:11px;gap:2px}
+#map.tiny #acc{font-size:12px}
+#map.tiny #north{top:var(--north-top)}
+#map.tiny #mapManagerOpen{bottom:46px}
+#map.tiny #credit{right:52px}
+#map.tiny #mapStatus{max-width:calc(100% - 60px);font-size:10px}
+#map.tiny #warning{max-width:calc(100% - 114px)}
+@media(max-height:620px) and (orientation:portrait){
+ #sheet #extra{max-height:30dvh}
+ #sheet #replayChart{height:65px}
+ #sheet #ascent{margin:0;font-size:11px}
+ #sheet #graphPins:not(:empty){height:33px}
+ #sheet #graphPins button{min-height:33px}
+ #sheet #exploreActions button{min-height:44px}
+}

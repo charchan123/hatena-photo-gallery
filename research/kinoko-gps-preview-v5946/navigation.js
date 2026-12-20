@@ -44,7 +44,7 @@ const source=Object.freeze({
 let elevations,alertMode,phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
 let followAnchor=null,simLimit=0,simStarted=0,savedNotice=false;
 function reset(keepVault=false){
- window.KinokoVoice?.cancel();followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
+ window.FieldUI?.clear();window.KinokoVoice?.cancel();followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
  window.KinokoReplay?.clear();if(restoredRecord&&!keepVault)window.KinokoVault?.dropSession();
  demoEvidence.reset();restoredRecord=null;
  clearLive();resetExtras();resetHeading();
@@ -127,16 +127,16 @@ function render(){
  $('historyMain').hidden=live||!ready&&!done||!!restoredRecord;
  $('longStatus').hidden=live||!simLimit||ready||!!restoredRecord;
  if(simLimit&&simStarted)$('longStatus').textContent='長時間試験 '+clock(elapsed)+' / '+clock(simLimit)+'（実経過 '+clock((Date.now()-simStarted)/1000)+'）';
- if(live&&run&&!problem&&fix&&fix.accuracy>15)$('state').textContent='精度に注意';
+ if(live&&run&&!problem&&fix&&fix.accuracy>15){$('state').textContent='精度に注意';$('warning').textContent='GPS精度に注意 ±'+Math.ceil(fix.accuracy)+' m'}
  if($('toggle').dataset.state!==key){
   $('toggle').dataset.state=key;
   $('toggle').innerHTML=run?icon('M6 4h4v16H6zm8 0h4v16h-4z')+'一時停止':icon('M6 3 21 12 6 21Z')+(ready?(savedNotice?'新しい探索':'探索開始'):done?'新しい探索':'再開');
  }
  $('end').hidden=ready||done;
- if(live&&$('detail').open&&$('detail').dataset.kind==='heights')profile();
+
  if(live&&wakeWanted&&run&&wakeState)$('state').textContent+='・'+wakeState;
  if(live&&run&&start&&!problem&&v.d>=200&&!$('warning').textContent)$('warning').textContent='出発から直線200 m以上（仮）';
- updateCompass();draw();requestTurn();
+ window.FieldUI?.sync();updateCompass();draw();requestTurn();
 }
 const terrain=$('terrain'),route=$('route'),bg=terrain.getContext('2d'),ctx=route.getContext('2d');
 let W,H,dpr,topPad,compact;
@@ -146,21 +146,31 @@ function resize(){
  topPad=document.querySelector('.cards').getBoundingClientRect().bottom-route.getBoundingClientRect().top+10;
  $('map').style.setProperty('--north-top',topPad+'px');
  compact=H<370;
- if(view!=='manual')cam=cam||null;draw();
+ $('map').classList.toggle('tight',compact);
+ $('map').classList.toggle('tiny',H<290);
+ topPad=document.querySelector('.cards').getBoundingClientRect().bottom-route.getBoundingClientRect().top+7;
+ $('map').style.setProperty('--north-top',topPad+'px');$('warning').style.top=topPad+'px';
+ if(cam)cam.mapAngle=null;draw();
 }
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function mapWindow(){
+ const edge=compact?62:76;
+ const left=edge,right=W-edge;
+ const upper=topPad+($('warning').offsetHeight||0)+18,lower=Math.max(upper+8,H-($('mapStatus').hidden?36:64));
+ return {left,right,upper,lower}
+}
 function frame(){
  const current=fix||point(0,0);
  if(view==='follow'&&fix&&!problem&&(!followAnchor||restoredRecord||vector(followAnchor,fix).d>=Math.max(2,Math.min(8,fix.accuracy*.35))))followAnchor=fix;
  const p=view==='follow'?(followAnchor||current):current;
  let [x,y]=rotateXY(p.x,p.y),z=cam?.z||1;
- const left=W>500?64:46,right=W-(compact||H<400?108:76),upper=topPad+($('warning').textContent?56:21),lower=H-(compact?38:54);
+ const box=mapWindow(),{left,right,upper,lower}=box;
  if(view==='auto'){
-  const list=[...segments.flat(),...pins.map(pin=>pin.p),p].map(v=>rotateXY(v.x,v.y));
+  const list=[...segments.flat(),...pins.map(pin=>pin.p),...(fix?[p]:[])].map(v=>rotateXY(v.x,v.y));
   const xs=list.map(v=>v[0]),ys=list.map(v=>v[1]);
   const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
   z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.1,(lower-upper)/Math.max(1,b-t)));
-  if(!start)z=1.1;
+  if(!start)return {x:0,y:(H-upper-lower)/2/1.1,z:1.1};
   x=(l+r)/2;y=(t+b)/2;
  }
  const offsetX=view==='follow'?0:(W-left-right)/2/z;
@@ -248,7 +258,7 @@ function paintLand(){
 }
 function draw(){
  if(!W)return;
- const next=view==='manual'?cam:frame();
+ const next=view==='manual'&&cam?cam:frame();
  if(!cam||cam.mapAngle!==angle||live&&!!origin!==cam.hasOrigin||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&cam.realPhase!==phase){paintLand()}
  cam.mapAngle=angle;
  if(live){cam.realPhase=phase;cam.hasOrigin=!!origin}
@@ -281,7 +291,7 @@ function draw(){
   const text=start?'出発地点':'出発予定地',width=start?78:94;
   const base=route.getBoundingClientRect(),obstacles=['.cards','#north','#mapManagerOpen','#mapStatus','#credit','#scale','#tools','#warning'].map(k=>document.querySelector(k)).filter(n=>n.getClientRects().length).map(n=>{const q=n.getBoundingClientRect();return [q.left-base.left,q.top-base.top,q.right-base.left,q.bottom-base.top]});
   const fits=(lx,ly)=>lx-width/2>=4&&lx+width/2<=W-4&&ly>=13&&ly<=H-13&&Math.hypot(lx-x,ly-y)>26&&!obstacles.some(([l,t,r,b])=>lx+width/2+3>l&&lx-width/2-3<r&&ly+16>t&&ly-16<b);
-  const candidate=[[a,b+34],[a,b-34],[a+width/2+22,b],[a-width/2-22,b]].find(([lx,ly])=>fits(lx,ly));
+  const candidate=[[a,b+34],[a,b-34],[a+width/2+22,b],[a-width/2-22,b]].find(([lx,ly])=>fits(lx,ly)&&!pins.some(pin=>{const [px,py]=pos(pin.p);return Math.abs(lx-px)<width/2+16&&Math.abs(ly-py)<31}));
   if(candidate){const [lx,ly]=candidate;ctx.beginPath();ctx.roundRect(lx-width/2,ly-13,width,26,7);ctx.fillStyle='#ffffffef';ctx.fill();label(ctx,text,lx,ly,14,'#234e35','white')}
 
  }
@@ -300,7 +310,7 @@ let stamp=performance.now();
 function tick(){
  if(live){liveClock();return}
  const now=performance.now();
- if(phase==='running'&&!document.querySelector('dialog[open]')&&!document.hidden){
+ if(phase==='running'&&!document.querySelector('dialog[open]:not(#drawer)')&&!document.hidden){
   const delta=(now-stamp)*speed/1000;
   if(Math.floor(elapsed+delta)>lastSample)advance(delta);
   else elapsed+=delta;
@@ -343,7 +353,7 @@ $('end').onclick=()=>{tick();ask(true)};
  $('saveMain').onclick=()=>window.KinokoVault?.openSave();
  $('historyMain').onclick=()=>$('pastTab').click();
 $('cancel').onclick=()=>$('confirm').close();
-$('sim').onclick=()=>{
+$('settingsOpen').onclick=()=>{
  tick();updateCompass();showSettings();window.KinokoVoice?.reloadPreference();$('alertMode').value=alertMode;$('speed').value=String(speed);$('scenario').value=mode;
  $('scenario').disabled=$('speed').disabled=phase==='done';$('durationChoice').value=String(simLimit);$('durationChoice').disabled=phase!=='ready';
  $('panel').showModal()
@@ -363,7 +373,7 @@ $('apply').onclick=()=>{
  render()
 };
 $('reset').onclick=()=>{$('panel').close();ask(false)};
-for(const modal of document.querySelectorAll('dialog'))modal.onclose=()=>{stamp=performance.now()};
+for(const modal of document.querySelectorAll('dialog:not(#drawer)'))modal.onclose=()=>{stamp=performance.now()};
 $('center').onclick=()=>{view='follow';followAnchor=null;draw()};
 $('fit').onclick=()=>{view='auto';draw()};
 function zoom(f,x=W/2,y=H/2){
@@ -401,38 +411,6 @@ route.onpointermove=e=>{
 route.onlostpointercapture=route.onpointercancel=route.onpointerup=e=>touches.delete(e.pointerId);
 // Detail sheets pause simulated time. Never bridge missing elevations or track gaps.
 const chart=$('chart'),plot=chart.getContext('2d');
-function profile(){
- const data=elevations.filter(p=>p[1]!=null).map(p=>p[1]);
- $('summary').textContent=(live?'端末の高さ　':'現在の標高　')+$('alt').innerText+
- (live?'　鉛直精度 '+(fix?.alt!=null&&fix?.vertical!=null&&!problem?'±'+Math.ceil(fix.vertical)+' m':'未取得')+'　最終有効点 '+(fix?fixTime(fix):'—'):'');
- $('note').textContent='横軸は探索時間です。未取得区間は空白にし、3 m未満の上下動は累積に加えません。すべて合成値です。';
- if(live){
-  const validHeight=elevations.findLast(v=>v[1]!=null);
-  const at=validHeight?new Date(validHeight[3]).toLocaleTimeString('ja-JP',{hour12:false}):'未取得';
-  $('note').textContent='端末高度の最終取得 '+at+'。仕様上はWGS84楕円体基準。地理院標高は未取得です。空白は欠測。上下動は5 mと鉛直精度（不明なら10 m）の大きい方を目安に集計します。'
- }
- const lo=data.reduce((a,b)=>Math.min(a,b),Infinity),hi=data.reduce((a,b)=>Math.max(a,b),-Infinity);
- let anchor=null,up=0,down=0,line=[];
- plot.clearRect(0,0,720,360);
- if(data.length){
-  const bottom=lo-2,top=hi+2;
-  for(let i=0;i<3;i++){
-   const y=34+130*i;
-   path(plot,[[97,y],[695,y]],'#d4e1d2',2);
-   label(plot,Math.round(top-i*(top-bottom)/2)+' m',50,y,23,'#486654')
-  }
-  label(plot,'開始',110,330,22,'#496353');label(plot,clock(restoredRecord?restoredRecord.elapsed:elapsed),637,330,22,'#496353');
-  for(const [t,h,precision] of elevations){
-   if(h==null){path(plot,line,'#236947',6);line=[];anchor=null;continue}
-   if(anchor===null)anchor=h;
-   if(Math.abs(h-anchor)>=(live?Math.max(5,precision??10):3)){up+=Math.max(0,h-anchor);down+=Math.max(0,anchor-h);anchor=h}
-   const x=100+592*t/Math.max(restoredRecord?restoredRecord.elapsed:elapsed,1),y=34+260*(top-h)/(top-bottom);
-   line.push([x,y]);if(line.length===1)disc(plot,x,y,5,'#236947')
-  }
-  path(plot,line,'#236947',6)
- }else label(plot,'標高の記録はまだありません',360,180,30,'#496353');
- $('numbers').innerHTML=['最高','最低','上昇','下降'].map((s,i)=>'<span>'+s+' <b>'+(data.length?[hi,lo,up,down][i]+' m':'—')+'</b></span>').join('')
-}
 function trace(){
  plot.clearRect(0,0,720,360);
  const list=segments.flat().reverse();
@@ -461,11 +439,12 @@ $('dismiss').onclick=()=>$('detail').close();
 for(const id of ['heights','review']){
  const card=$(id),alt=id==='heights';
  card.onclick=()=>{
+  if(alt){window.FieldUI.show(2);return}
   if(restoredRecord)window.KinokoReplay?.pause();
   tick();$('title').textContent=alt?'標高の推移':'来た道を確認';
   $('back').hidden=alt;$('numbers').hidden=!alt;$('scrub').value=0;
   $('detail').dataset.kind=id;
-  if(alt)profile();else trace();
+  trace();
   $('detail').showModal()
  };
  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}}
@@ -631,7 +610,7 @@ function resetExtras(){
 function renderExtras(){
  $('pinAdd').hidden=phase!=='running'&&phase!=='paused';
  $('pinAdd').disabled=phase!=='running';
- $('journalLabel').textContent=restoredRecord?'発見 '+pins.length:pins.length?'記録 '+pins.length:'記録';
+ $('journalLabel').textContent='発見一覧 '+pins.length;
  $('sim').hidden=!!restoredRecord;$('exploreActions').hidden=!!restoredRecord;
 }
 function drawPins(){
@@ -874,7 +853,7 @@ function updateCompass(){
  button.setAttribute('aria-label',button.title);
  $('headingStatus').textContent=(headUp?'進行方向固定':'北固定')+'・'+directionStatus()+
   (heading===null?'':' '+Math.round(heading)%360+'°');
- $('map').setAttribute('aria-label',(live?'実測':'架空の森')+'・'+(headUp?'進行方向固定':'北固定'));
+ $('map').setAttribute('aria-label',(live?'実GPS':window.MapRender?.selected()?.active?.source.demoAnchor?'実地形・合成GPS':'架空の森')+'・'+(headUp?'進行方向固定':'北固定'));
  const v=fix&&start?vector(fix,start):null;
  $('arrow').style.transform='rotate('+((v?.deg||0)-angle)+'deg)';
 }

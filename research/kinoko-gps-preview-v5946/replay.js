@@ -36,17 +36,17 @@
   const d=m.distances[upper(m.distances,active,v=>v.time)-1]?.metres||0;
   return {active,paused,fix:fixNow,height:height??null,metres:ended?m.r.metres:d,ended};
  }
- function chartBase(){
-  const m=model,c=document.createElement('canvas');c.width=720;c.height=180;const x=c.getContext('2d');
+ function chartBase(m=model){
+  const c=document.createElement('canvas');c.width=720;c.height=180;const x=c.getContext('2d');
   x.fillStyle='#f7faf6';x.fillRect(0,0,720,180);
   const hs=m.heights.map(a=>a[1]).filter(Number.isFinite),lo=hs.length?Math.min(...hs):0,hi=hs.length?Math.max(...hs):1;
-  const low=lo-2,high=hi+2,tx=t=>54+650*t/Math.max(m.total,0.001),ty=h=>16+142*(high-h)/(high-low);
-  for(const v of [high,(high+low)/2,low]){const y=ty(v);path(x,[[54,y],[704,y]],'#dce6db',1);label(x,Math.round(v)+'m',27,y,18,'#526c58','#f7faf6')}
+  const low=lo-1,high=hi+1,tx=t=>54+650*t/Math.max(m.total,0.001),ty=h=>16+142*(high-h)/(high-low);
+  for(const v of hs.length?(hi-lo>3?[hi,(hi+lo)/2,lo]:[hi]):[]){const y=ty(v);path(x,[[54,y],[704,y]],'#dce6db',1);label(x,Math.round(v)+'m',27,y,21,'#526c58','#f7faf6')}
   for(const p of m.pauses){x.fillStyle='#e8e0c788';x.fillRect(tx(p.from),10,Math.max(1,tx(p.to)-tx(p.from)),150)}
   let line=[],last=-1;
   const flush=()=>{path(x,line,'#28744e',3);if(line.length===1)disc(x,line[0][0],line[0][1],2,'#28744e');line=[]};
   for(const [t,h] of m.heights){
-   if(h===null||last>=0&&(t-last>1.01||m.pauses.some(p=>p.active>last&&p.active<=t))){flush()}
+   if(h===null||last>=0&&(t-last>(m.gapLimit||1.01)||m.pauses.some(p=>p.active>last&&p.active<=t))){flush()}
    if(h!==null){line.push([tx(m.timeline(t)),ty(h)]);last=t}else last=-1;
   }
   flush();
@@ -98,5 +98,14 @@
  $('replayPlay').onclick=play;$('replayFirst').onclick=()=>{pause();go(0)};$('replayLast').onclick=()=>{pause();go(model?.total||0)};
  $('replayHistory').onclick=()=>window.KinokoVault?.returnList();$('replayLock').onclick=()=>window.KinokoVault?.lock();
  // No record or key is returned by this interface.
- window.KinokoReplay=Object.freeze({start,clear,pause,active:()=>!!model,highlight});
+ function paintActive(heights,total){
+  if(model)return;
+  const background=chartBase({heights,total,pauses:[],timeline:t=>t,gapLimit:live?20:1.01});
+  g.drawImage(background.c,0,0)
+ }
+ function fraction(t,duration){
+  return (model?base.tx(model.timeline(t)):54+650*t/Math.max(.001,duration))/720
+ }
+ function visit(t){if(model){pause();go(model.timeline(t))}}
+ window.KinokoReplay=Object.freeze({start,clear,pause,active:()=>!!model,highlight,paintActive,fraction,visit});
 })();
