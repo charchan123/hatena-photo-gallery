@@ -1,0 +1,50 @@
+test_preview46.py
+PASS actual 4.5.1 baseline 3 maps + 5 histories including 5h, failed update retained byte-identical encrypted rows and map hashes
+PASS actual 4.5.1→4.6 SW update: full encrypted envelope + map hashes + every decrypted field match, old passphrase and manifest unchanged
+PASS common header 4 operational dialogs × 9 viewports + 4 detail dialogs; no horizontal overflow, close reachable after scrolling
+PASS advisory vault quota shortage refused addition; prior encrypted envelope unchanged and unsaved draft retained
+PASS voice mock available / explicit install / denial / no speech / cancel / downloadable/downloading/unavailable/unsupported / raw fallback split & confirmation / snapshot position/time / no automatic recording; 9 editor viewports
+PASS 32 actual map regions incl 8/9/30, shared small tiles; 33rd refused; page list + fixed close. unique tile bytes=1897790 elapsed_s=1.42
+PASS 30 encrypted histories, 15/16/30 accepted, 31 refused unchanged; three complete 5h; pagination/search/seek/lock; ciphertext_bytes=12704370 elapsed_s=23.19
+PASS full Chromium restart & loopback server stopped, offline, maps and history fingerprints unchanged, preference retained; no JS errors/unexpected external requests
+
+test_field46.py
+AREA [[[320, 568, 320, 348, 54438, 30], [360, 640, 360, 416, 87196, 37.8], [390, 844, 390, 585, 150591, 45.8], [768, 1024, 768, 816, 534735, 68], [1280, 800, 1280, 592, 658819, 64.3], [844, 390, 599, 388, 167732, 51], [568, 320, 384, 318, 64823, 35.7]], [[320, 568, 320, 400, 79554, 43.8], [360, 640, 360, 465, 114477, 49.7], [390, 844, 390, 655, 197485, 60], [768, 1024, 768, 830, 563304, 71.6], [1280, 800, 1280, 606, 692189, 67.6], [844, 390, 633, 390, 183518, 55.8], [568, 320, 384, 320, 79658, 43.8]]]
+PASS sheet drag/tap/fit/manual/follow, 7 viewports, edit, A/B/C voice, wrong password, history highlights, replay markers/gap/lock
+PASS explicit reset + stale callback; cache contents, map hashes, encrypted vault and web storage unchanged; no console output
+PASS mock-only WGS84/terrain: consent/denial, jitter, low accuracy, jump, stale/reversed time, signal break/recovery, null altitude/heading, rotation, bounds return, freeze/hidden/pagehide; zero storage writes
+
+test_maps.py
+PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
+PASS 6 layout widths/orientations (desktop Chromium)
+PASS region limits / simulated quota shortage / pause / offline resume after server stop / 88 tiles
+PASS multiple regions / dedup / rename / shared deletion / cancel staged update / atomic replacement
+PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / forged synthetic point rejected
+PASS mock imported raster / consent / corrupt-file retry / mock GPS overlay / no real-data persistence
+PASS persistent map after full Chromium process restart / offline / no PC server
+PASS shell update preserves maps AND encrypted record / all map deletion / offline app + vault still start / zero JS errors and external requests
+
+test_terrain.py
+PASS public DEM package: 119 JPEG decode + SHA256 + center tile at z14–17
+PASS real terrain import while server OFF, storage/credit, synthetic geometry/route/pin, rotation, zoom, 4 layouts, bounds, graph/return, full offline restart
+PASS same real terrain / mocked Geolocation coordinate alignment, explicit consent, zero real-history persistence
+PASS no JS errors or external network requests
+
+test_android_profiles.py
+PASS Android 11 Chrome-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+PASS Android 16 Edge-like UA/touch/portrait/landscape / offline real terrain + fresh Chromium context (not Android OS/browser)
+
+test_history_limits.py
+PASS 30 histories accepted; 31st refused and unchanged ciphertexts
+PASS all filters; one KDF for unlock + 30 summaries + selected-record decryption; graph seek
+PASS second-tab/visibility lifecycle clears replay (synthetic visibility fallback in headless)
+PASS XSS text-only rendering, no altitude, no external requests or errors
+
+test_protection46.py
+PASS synthetic GeoTIFF -> local KMAP -> UI: exact center, extent, no synthetic overlay permission
+PASS source, extra position field, live add/commit, live transition before put rejected; vault remains empty
+
+test_distribution46.py
+PASS ZIP checksums and unpacked Node server; Android 11 UA 4.5.1 -> 4.6, 2 maps + 5 histories identical, decrypted all five
+PASS server-off browser restart, offline replay, cancel delete and delete one, other ciphertexts and maps unchanged
+

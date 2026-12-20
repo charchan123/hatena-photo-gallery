@@ -1,0 +1,48 @@
+Preview 4.6.1 / 6fa6ba48696af45670f51d79 / headless Chromium 151 (not an Android installation)
+
+===layout.log
+PASS baseline clipped under simulated visual-height mismatch {'visible': False, 'hits': [True, True, True, True, True], 'rect': [15.71875, 792, 287.28125, 842], 'visual': [393, 774], 'enabled': True, 'scroll': 0}
+Browser display mode: browser (standalone geometry simulated)
+PASS oppo-bars start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-safe-text start/running/paused/ended × 3 levels, real taps and observation
+PASS aquos start/running/paused/ended × 3 levels, real taps and observation
+PASS narrow start/running/paused/ended × 3 levels, real taps and observation
+PASS keyboard-sized start/running/paused/ended × 3 levels, real taps and observation
+PASS landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS short-landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS tablet start/running/paused/ended × 3 levels, real taps and observation
+PASS desktop start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-bars replay × 3 levels, play/pause/seek/first/last
+PASS oppo-safe-text replay × 3 levels, play/pause/seek/first/last
+PASS aquos replay × 3 levels, play/pause/seek/first/last
+PASS narrow replay × 3 levels, play/pause/seek/first/last
+PASS keyboard-sized replay × 3 levels, play/pause/seek/first/last
+PASS landscape replay × 3 levels, play/pause/seek/first/last
+PASS short-landscape replay × 3 levels, play/pause/seek/first/last
+PASS tablet replay × 3 levels, play/pause/seek/first/last
+PASS desktop replay × 3 levels, play/pause/seek/first/last
+
+===regression461.log
+PASS sheet drag/tap/fit/manual/follow, 7 viewports, edit, A/B/C voice, wrong password, history highlights, replay markers/gap/lock
+PASS explicit reset + stale callback; cache contents, map hashes, encrypted vault and web storage unchanged; no console output
+PASS mock-only WGS84/terrain: consent/denial, jitter, low accuracy, jump, stale/reversed time, signal break/recovery, null altitude/heading, rotation, bounds return, freeze/hidden/pagehide; zero storage writes
+
+===upgrade3.log
+PASS ZIP checksums and unpacked Node server; 3 maps + 5 histories (one 5h), failed update safe, 4.6 -> 4.6.1 old passphrase, exact manifest, decrypted all five and identical ciphertext/map fingerprints
+PASS server-off browser restart, offline replay, cancel delete and delete one, other ciphertexts and maps unchanged
+
+===upgrade2.log
+PASS ZIP checksums and unpacked Node server; 2 maps + 5 histories (one 5h), failed update safe, 4.6 -> 4.6.1 old passphrase, exact manifest, decrypted all five and identical ciphertext/map fingerprints
+PASS server-off browser restart, offline replay, cancel delete and delete one, other ciphertexts and maps unchanged
+
+===protection46.log
+6 tiles; 10628 image bytes; package 11710 bytes
+5.9 Preview 4.6.1 / ccefcd70f85a426ee98c1f9a
+PASS synthetic GeoTIFF -> local KMAP -> UI: exact center, extent, no synthetic overlay permission
+PASS source, extra position field, live add/commit, live transition before put rejected; vault remains empty
+
+===history_limits.log
+PASS 30 histories accepted; 31st refused and unchanged ciphertexts
+PASS all filters; one KDF for unlock + 30 summaries + selected-record decryption; graph seek
+PASS second-tab/visibility lifecycle clears replay (synthetic visibility fallback in headless)
+PASS XSS text-only rendering, no altitude, no external requests or errors

@@ -1,0 +1,77 @@
+Preview 4.6.2 / synthetic and mock tests only
+
+=== bind3.log ===
+PASS actual 4.6.1 → extracted 4.6.2: 3 maps + 5 old histories, 5h, all plaintext digests / all ciphertexts / map hashes / preferences / manifest unchanged; unknown grid, failed update safe
+PASS 3 maps: legacy one-record explicit link (index only), cancellation and temporary choice unchanged, normal preference restored, other legacy records unknown
+PASS 3 maps: new A/B/C distinct start-map link; mid-exploration view switch retained A; plot/time/elevation, missing altitude, detail/seek, temporary reset and preference pass
+PASS 3 maps: rename, delete, route-only, exact reacquisition, ambiguity, explicit override, changed scope same ID, offline restart; old/new record boxes unchanged, no external requests/JS errors
+
+=== bind2.log ===
+PASS actual 4.5.1 → extracted 4.6.2: 2 maps + 5 old histories, 5h, all plaintext digests / all ciphertexts / map hashes / preferences / manifest unchanged; unknown grid, failed update safe
+PASS 2 maps: legacy one-record explicit link (index only), cancellation and temporary choice unchanged, normal preference restored, other legacy records unknown
+PASS 2 maps: new A/B distinct start-map link; mid-exploration view switch retained A; plot/time/elevation, missing altitude, detail/seek, temporary reset and preference pass
+PASS 2 maps: rename, delete, route-only, exact reacquisition, ambiguity, explicit override, changed scope same ID, offline restart; old/new record boxes unchanged, no external requests/JS errors
+
+=== graph462.log ===
+PASS identical synthetic route 390×844: [map height, chart+marker area, marker layer] 4.6.1=[448, 143, 38], 4.6.2=[473, 114, 110]; exact plot centres and clustered list detail
+
+=== layout462.log ===
+PASS 4.6.1 baseline visible under simulated visual-height mismatch {'visible': True, 'hits': [True, True, True, True, True], 'rect': [15.71875, 720, 287.28125, 764], 'visual': [393, 774], 'enabled': True, 'scroll': 0}
+Browser display mode: browser (standalone geometry simulated)
+PASS oppo-bars start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-safe-text start/running/paused/ended × 3 levels, real taps and observation
+PASS aquos start/running/paused/ended × 3 levels, real taps and observation
+PASS narrow start/running/paused/ended × 3 levels, real taps and observation
+PASS keyboard-sized start/running/paused/ended × 3 levels, real taps and observation
+PASS landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS short-landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS tablet start/running/paused/ended × 3 levels, real taps and observation
+PASS desktop start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-bars replay × 3 levels, play/pause/seek/first/last
+PASS oppo-safe-text replay × 3 levels, play/pause/seek/first/last
+PASS aquos replay × 3 levels, play/pause/seek/first/last
+PASS narrow replay × 3 levels, play/pause/seek/first/last
+PASS keyboard-sized replay × 3 levels, play/pause/seek/first/last
+PASS landscape replay × 3 levels, play/pause/seek/first/last
+PASS short-landscape replay × 3 levels, play/pause/seek/first/last
+PASS tablet replay × 3 levels, play/pause/seek/first/last
+PASS desktop replay × 3 levels, play/pause/seek/first/last
+
+=== orientation462.log ===
+PASS phone conditional orientation, denial fallback operation: ['portrait-primary']
+PASS phone-landscape conditional orientation, denial fallback operation: ['portrait-primary']
+PASS tablet conditional orientation, denial fallback operation: []
+PASS browser conditional orientation, denial fallback operation: []
+
+=== field462.log ===
+PASS sheet drag/tap/fit/manual/follow, 7 viewports, edit, A/B/C voice, wrong password, history highlights, replay markers/gap/lock
+PASS explicit reset + stale callback; cache contents, map hashes, encrypted vault and web storage unchanged; no console output
+PASS mock-only WGS84/terrain: consent/denial, jitter, low accuracy, jump, stale/reversed time, signal break/recovery, null altitude/heading, rotation, bounds return, freeze/hidden/pagehide; zero storage writes
+
+=== guard462.log ===
+6 tiles; 10628 image bytes; package 11710 bytes
+5.9 Preview 4.6.2 / e4c70cbead84e4813d639f29
+PASS synthetic GeoTIFF -> local KMAP -> UI: exact center, extent, no synthetic overlay permission
+PASS source, extra position field, live add/commit, live transition before put rejected; vault remains empty
+
+=== limits462.log ===
+PASS 30 histories accepted; 31st refused and unchanged ciphertexts
+PASS all filters; one KDF for unlock + 30 summaries + selected-record decryption; graph seek
+PASS second-tab/visibility lifecycle clears replay (synthetic visibility fallback in headless)
+PASS XSS text-only rendering, no altitude, no external requests or errors
+
+=== maps462.log ===
+PASS MBTiles conversion / TMS inversion / 75 SHA / original unchanged
+PASS 6 layout widths/orientations (desktop Chromium)
+PASS region limits / simulated quota shortage / pause / offline resume after server stop / 88 tiles
+PASS multiple regions / dedup / rename / shared deletion / cancel staged update / atomic replacement
+PASS corrupt/missing tile audit & repair / local offline rendering / heading / observation pin / graph / return / pan / pinch / bounds / forged synthetic point rejected
+PASS mock imported raster / consent / corrupt-file retry / mock GPS overlay / no real-data persistence
+PASS persistent map after full Chromium process restart / offline / no PC server
+PASS shell update preserves maps AND encrypted record / all map deletion / offline app + vault still start / zero JS errors and external requests
+
+=== terrain462.log ===
+PASS public DEM package: 119 JPEG decode + SHA256 + center tile at z14–17
+PASS real terrain import while server OFF, storage/credit, synthetic geometry/route/pin, rotation, zoom, 4 layouts, bounds, graph/return, full offline restart
+PASS same real terrain / mocked Geolocation coordinate alignment, explicit consent, zero real-history persistence
+PASS no JS errors or external network requests
