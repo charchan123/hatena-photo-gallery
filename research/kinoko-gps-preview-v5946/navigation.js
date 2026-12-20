@@ -165,9 +165,12 @@ function frame(){
  let [x,y]=rotateXY(p.x,p.y),z=cam?.z||1;
  const box=mapWindow(),{left,right,upper,lower}=box;
  if(view==='auto'){
-  const list=[...segments.flat(),...pins.map(pin=>pin.p),...(fix?[p]:[])].map(v=>rotateXY(v.x,v.y));
-  const xs=list.map(v=>v[0]),ys=list.map(v=>v[1]);
-  const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
+  // Avoid flattening the entire track or spreading a long recording as arguments.
+  let l=Infinity,r=-Infinity,t=Infinity,b=-Infinity;
+  const include=q=>{const [u,v]=rotateXY(q.x,q.y);l=Math.min(l,u);r=Math.max(r,u);t=Math.min(t,v);b=Math.max(b,v)};
+  for(const seg of segments)for(const q of seg)include(q);
+  for(const pin of pins)include(pin.p);
+  if(fix)include(p);
   z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.025,(lower-upper)/Math.max(1,b-t)));
   if(!start){const [ax,ay]=inverseXY(0,(H-upper-lower)/2/1.1);return {x:ax,y:ay,z:1.1}}
   x=(l+r)/2;y=(t+b)/2;
@@ -203,7 +206,9 @@ function label(c,str,x,y,size,color,halo='#ebf3e3'){
 }
 function paintLand(){
  if(live||window.MapRender?.matchesMode(false)){if(window.MapRender)MapRender.paint();else drawGrid();return}
- $('mapStatus').hidden=true;$('credit').hidden=true;
+ $('mapStatus').hidden=false;$('credit').hidden=true;
+ $('mapStatus').removeAttribute('data-alert');
+ $('mapStatus').textContent=window.MapRender?.selected()?'架空地図・選択地域は実GPS用':'架空地図・合成GPS';
  const c=bg,z=cam.z,[west,east,north,south]=viewBounds();
  c.fillStyle='#dbe9d2';c.fillRect(0,0,W,H);
  // Irregular stands of deciduous trees and conifers.
@@ -269,7 +274,8 @@ function draw(){
   const line=seg.map(pos);
   if(window.KinokoReplay?.active()){
    path(ctx,line,'#fff',6);path(ctx,line,'#8b9d8a',3);
-   const passed=seg.filter(p=>p.time<=elapsed).map(pos);path(ctx,passed,'#fff',9);path(ctx,passed,'#28744e',5);
+   let end=0;while(end<seg.length&&seg[end].time<=elapsed)end++;
+   const passed=end===seg.length?line:line.slice(0,end);path(ctx,passed,'#fff',9);path(ctx,passed,'#28744e',5);
    if(passed.length===1)disc(ctx,...passed[0],3,'#28744e')
   }else{path(ctx,line,'#fffeff',9);path(ctx,line,'#28744e',5)}
   if(segments.length>1)for(const end of [line[0],line.at(-1)])disc(ctx,...end,4,'#fff','#267149',2)

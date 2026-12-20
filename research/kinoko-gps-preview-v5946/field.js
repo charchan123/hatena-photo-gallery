@@ -43,7 +43,7 @@
   }
   if(level!==2)return;
   const w=chart.clientWidth;
-  const pk=[activeSession,w,span,pins.map(p=>p.id).join(),!!restoredRecord].join('/');
+  const pk=[activeSession,w,$('rangeInfo').offsetHeight,span,pins.map(p=>p.id).join(),!!restoredRecord].join('/');
   if(pk===pinKey)return;
   pinKey=pk;
   const layer=$('graphPins');layer.replaceChildren();
@@ -53,6 +53,9 @@
    const cx=clamp(x,18,w-18),last=groups.at(-1);
    if(last&&cx-last.x<37)last.ids.push(i);else groups.push({x:cx,ids:[i]})
   });
+  // Keep the last pin's hit area clear of the 44px close control even on short screens.
+  const clearance=groups.at(-1)?.x>w-60?Math.max(0,$('graphClose').offsetHeight-$('rangeInfo').offsetHeight):0;
+  layer.style.marginTop=clearance+'px';
   for(const {x,ids} of groups){
    const i=ids[0],item=btn(ids.length>1?'×'+ids.length:String(i+1),()=>{
     if(ids.length>1){book();return}

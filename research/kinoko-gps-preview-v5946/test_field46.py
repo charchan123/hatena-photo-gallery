@@ -62,7 +62,13 @@ def field(t):
   assert t.input_value('#mushroom')==spoken
   t.locator('#suggestions button').first.click();assert t.input_value('#mushroom')==expected and t.input_value('#memo')=='記述は保持' and spoken in t.inner_text('#heard')
  check(t,"KinokoVoice.split('ペニ天狗岳登北の近くに3本発生').memo==='登北の近くに3本発生'&&KinokoVoice.split('山取りたけもどき 傘の直径は約8cm').name==='ヤマドリタケモドキ'&&KinokoVoice.split('名前 不明 白い小さなキノコが群生').unknown")
+ check(t,"KinokoVoice.split('ペニ天狗岳切り株の脇に2本').memo==='切り株の脇に2本'&&!KinokoVoice.split('ペニ天狗岳モドキ')")
  t.fill('#mushroom','タマゴタケ');t.fill('#memo','林道の脇に1本');tap(t,'writePin');snap(t,'06-observation');tap(t,'editPin');t.fill('#memo','林道の脇に2本');tap(t,'writePin');check(t,"pins.length===3&&pins[2].memo.endsWith('2本')");tap(t,'pinDetail [data-close]')
+ tap(t,'heights')
+ for w,h in [(320,568),(390,844)]:
+  t.set_viewport_size(dict(width=w,height=h));t.wait_for_timeout(180)
+  check(t,"graphPins.lastElementChild.getBoundingClientRect().top>=graphClose.getBoundingClientRect().bottom-1")
+ drag(t,80)
  t.evaluate("mode='bad';advance(4)");snap(t,'13-accuracy');check(t,"!!warning.offsetHeight&&problem==='精度低下'")
  t.evaluate("mode='normal';advance(210)");check(t,"segments.length===2")
  tap(t,'toggle');tap(t,'toggle');t.evaluate('advance(250)');tap(t,'end');tap(t,'cancel');check(t,"phase==='running'");tap(t,'end');tap(t,'ok')

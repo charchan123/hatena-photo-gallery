@@ -73,7 +73,7 @@
     const nameMatch=names.find(n=>normal===keyText(n)||normal.startsWith(keyText(n))&&/^[、,。:：\s]/.test(normal.slice(keyText(n).length)));
     if(!nameMatch){
      const a=matchAlias(text,false);
-     if(!a||!(/^[、,。:：\s]/.test(a.tail)||!a.tail||a.tail.startsWith('登北の近く')))return null;
+     if(!a||!(/^[、,。:：\s]/.test(a.tail)||!a.tail||/^[一-龥ぁ-んァ-ヶ]{1,10}の(?:近く|そば|下|脇|根元|周辺)(?:に|で|から)/u.test(a.tail)))return null;
      const rest=a.tail.replace(/^[、,。:：\s]+/,'');
      return rest.length<=320?{name:a.name,memo:rest,unknown:false}:null
     }
