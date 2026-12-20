@@ -1,0 +1,27 @@
+#vaultDialog{width:min(94vw,540px);padding:18px}
+#historyRows{display:grid;gap:9px;margin:14px 0}
+.history-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;background:#f2f6ef;border:1px solid #dce5dc;border-radius:14px;padding:7px}
+.history-open{min-width:0;display:flex;text-align:left;justify-content:flex-start;white-space:normal;background:transparent;padding:5px;gap:9px}
+.history-open canvas{position:static;width:82px;height:64px;flex:none;background:#e1ebd9;border-radius:8px;touch-action:auto}
+.history-open span{min-width:0;overflow-wrap:anywhere}.history-open small{display:block;font-size:12px;color:#496356;font-weight:500}
+.history-row .danger{font-size:12px;padding:0 8px;min-height:44px}
+#historyFilters{border:1px solid #d7e4d8;border-radius:10px;padding:10px}#historyFilters summary{font-weight:bold;cursor:pointer;min-height:28px}#historyFilters .row label{min-width:0;flex:1}
+#historyCount{font-size:14px}#historyLock{min-height:44px}
+#replayControls{display:grid;gap:4px;grid-column:1/-1;padding:3px 0}
+.replaybar{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.replaybar button,.replaybar select{min-height:40px;font-size:13px;line-height:1;padding:0 8px;margin:0;width:auto}
+.replaybar #replayPlay{flex:1}
+#replayTime{font-size:12px;color:#486654;font-weight:700}
+#replayState{font-size:13px;color:#28593f}
+#replayChart{position:static;width:100%;height:88px;border:1px solid #dce5d9;border-radius:8px;touch-action:pan-y;cursor:pointer;background:#f7faf6}
+#replaySeek{width:100%;height:24px;accent-color:#28593f;margin:0;touch-action:pan-y}
+.replay-pin{font-size:12px;height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ad501a;font-weight:bold}
+body.replaying footer{gap:4px;padding-top:6px;padding-bottom:7px}
+body.replaying .stats{gap:6px}
+body.replaying #watch,body.replaying #total{font-size:23px}
+body.replaying #journal{min-height:36px;font-size:12px}
+body.replaying .status{font-size:11px;margin:0}
+body.replaying #map{min-height:260px}
+@media(min-width:760px) and (min-height:561px){body.replaying #replayControls{grid-column:2;grid-row:2/4}body.replaying .stats{grid-column:1;align-self:start}body.replaying #replayChart{height:100px}}
+@media(orientation:landscape) and (max-height:560px){body.replaying #replayControls{padding:0;gap:2px}body.replaying #replayChart{height:62px}body.replaying .replaybar button,body.replaying .replaybar select{min-height:34px;font-size:12px}body.replaying #map{min-height:0}body.replaying #replaySeek{height:22px}body.replaying #replayTime{font-size:10px}body.replaying .replay-pin{height:14px;font-size:11px}}
+@media(max-width:359px){#vaultDialog{padding:12px}.history-open canvas{width:60px;height:51px}.replaybar button{padding:0 6px}.replaybar #replayTime{font-size:10px}}
