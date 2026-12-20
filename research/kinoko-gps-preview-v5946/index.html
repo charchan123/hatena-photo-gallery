@@ -221,7 +221,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <div class="row actions" id="exploreActions"><button id="toggle" class="primary">探索開始</button><button id="pinAdd" hidden><svg viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z M9 9h6m-3-3v6"/></svg>発見！</button><button id="end" class="primary" hidden>探索終了</button><button id="saveMain" class="primary" hidden>探索を保存</button><button id="historyMain" hidden>履歴</button></div>
 <div id="longStatus" hidden></div><section id="replayControls" hidden aria-label="探索履歴の再生">
  <input type="range" id="replaySeek" min="0" max="1" step="0.1" value="0" aria-label="再生時刻">
- <div class="replaybar"><button id="replayFirst" type="button" aria-label="最初">⏮</button><button class="primary" id="replayPlay" type="button">▶ 再生</button><button id="replayLast" type="button" aria-label="最後">⏭</button><select id="replaySpeed" aria-label="再生速度"><option value="1">1倍</option><option value="2">2倍</option><option value="5">5倍</option><option value="10">10倍</option></select></div>
+ <div class="replaybar"><button id="replayFirst" type="button" aria-label="最初"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 4 8 12l11 8Z"/></svg></button><button class="primary" id="replayPlay" type="button">▶ 再生</button><button id="replayLast" type="button" aria-label="最後"><svg viewBox="0 0 24 24"><path d="M19 4v16M5 4l11 8-11 8Z"/></svg></button><select id="replaySpeed" aria-label="再生速度"><option value="1">1倍</option><option value="2">2倍</option><option value="5">5倍</option><option value="10">10倍</option></select></div>
  <div id="replayPin" class="replay-pin" aria-live="off"></div>
 </section>
 </footer>

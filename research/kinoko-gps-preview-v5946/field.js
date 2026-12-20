@@ -69,11 +69,19 @@
   const dy=e.clientY-drag.y;drag=null;
   show(Math.abs(dy)<15?(level?0:1):dy<0?(level||1):0)
  };
+ const stats=sheet.querySelector('.stats');
+ let anchor=null;
+ stats.onpointerdown=e=>{if(e.button===0){anchor=e.clientY;stats.setPointerCapture(e.pointerId)}};
+ stats.onpointercancel=()=>{anchor=null};
+ stats.onpointerup=e=>{
+  if(anchor!==null&&Math.abs(e.clientY-anchor)>=20)show(e.clientY>anchor?0:level||1);
+  anchor=null
+ };
  handle.onclick=e=>{if(e.detail===0)show(level?0:1)};
  $('showProfile').onclick=()=>show(2);$('graphClose').onclick=()=>show(1);
  $('sim').onclick=()=>{
   $('pastOpen').disabled=live||phase==='running'||phase==='paused';
-  $('menuHint').textContent=live?'実GPSは画面内のみ。非表示で測位を停止します。':$('pastOpen').disabled?'探索終了後に履歴を開けます。':'合成GPSの記録だけを暗号化して保存します。';
+  $('menuHint').textContent=live?'実GPSは画面内のみ。非表示で測位を停止します。':$('pastOpen').disabled?'履歴は探索終了後に開けます。':'合成GPSの記録だけを暗号化して保存します。';
   drawer.showModal()
  };
  drawer.addEventListener('click',e=>{
@@ -84,5 +92,6 @@
   if(target)$(target).click()
  },true);
  new ResizeObserver(sync).observe(chart);
- window.FieldUI=Object.freeze({show,sync,clear});show(0)
+ window.FieldUI=Object.freeze({show,sync,clear});show(0);
+ new ResizeObserver(()=>{if(W)resize()}).observe(document.querySelector('.cards'))
 })();

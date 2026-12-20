@@ -155,7 +155,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 function mapWindow(){
  const edge=compact?66:80;
  const left=edge,right=W-edge;
- const upper=topPad+($('warning').offsetHeight||0)+18,lower=Math.max(upper+8,H-($('mapStatus').hidden?36:64));
+ const upper=topPad+($('warning').offsetHeight||0)+(H<290?14:20),lower=Math.max(upper+8,H-($('mapStatus').hidden?42:Math.max(66,H+route.getBoundingClientRect().top-$('mapStatus').getBoundingClientRect().top+20)));
  return {left,right,upper,lower}
 }
 function frame(){
@@ -168,7 +168,7 @@ function frame(){
   const list=[...segments.flat(),...pins.map(pin=>pin.p),...(fix?[p]:[])].map(v=>rotateXY(v.x,v.y));
   const xs=list.map(v=>v[0]),ys=list.map(v=>v[1]);
   const l=Math.min(...xs),r=Math.max(...xs),t=Math.min(...ys),b=Math.max(...ys);
-  z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.1,(lower-upper)/Math.max(1,b-t)));
+  z=Math.min(1.85,Math.max(live?.0001:.12,(right-left)/Math.max(1,r-l)),Math.max(live?.0001:.025,(lower-upper)/Math.max(1,b-t)));
   if(!start){const [ax,ay]=inverseXY(0,(H-upper-lower)/2/1.1);return {x:ax,y:ay,z:1.1}}
   x=(l+r)/2;y=(t+b)/2;
  }
@@ -279,7 +279,7 @@ function draw(){
  if(start&&sep>10&&!problem)path(ctx,[[x,y],[a,b]],'#a66220',2.6,[7,7]);
  const r=fix.accuracy*cam.z;
  if(!problem){
-  disc(ctx,x,y,Math.max(24,r),'#2984ef27');
+  if(!live)disc(ctx,x,y,Math.max(24,r),'#2984ef27');
   disc(ctx,x,y,r,'#2984ef30','#2574c577');
  }
  if(sep>29&&start){
@@ -629,7 +629,7 @@ function drawPins(){
  }
  for(const m of markers){
   const {x,y,ax,ay,ids}=m;
-  if(fix&&Math.hypot(...projection(fix.x,fix.y).map((v,i)=>v-[x,y][i]))<20)disc(ctx,x,y,20,'#dceeff','#287eee',3);
+  if(!problem&&fix&&Math.hypot(...projection(fix.x,fix.y).map((v,i)=>v-[x,y][i]))<20)disc(ctx,x,y,20,'#dceeff','#287eee',3);
   const active=window.KinokoReplay?.active()&&ids.some(i=>window.KinokoReplay.highlight(pins[i].p.time));
   const visited=!window.KinokoReplay?.active()||ids.some(i=>pins[i].p.time<=elapsed);
   if(active)disc(ctx,x,y,23,'#ffe5a9','#de951b',3);

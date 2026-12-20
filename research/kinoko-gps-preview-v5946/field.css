@@ -164,3 +164,76 @@ body:not(.replaying) #sheet>.replaybar,body.replaying #sheet .status{display:non
  #sheet #graphPins button{min-height:33px}
  #sheet #exploreActions button{min-height:44px}
 }
+/* Keep the credit and map warning on separate rows. */
+#map #credit{max-height:30px;font-size:10px;line-height:12px;padding:2px 4px;pointer-events:auto}
+#map #mapStatus{bottom:calc(var(--in) + 31px)}
+#map #mapManagerOpen{bottom:calc(var(--in) + 58px)}
+#map.tiny #mapManagerOpen{bottom:54px}
+#map.tiny #north{top:calc(var(--north-top) - 2px)}
+#map.tiny .cards .value{font-size:21px}
+#map.tiny .cards #alt+.label{font-size:10px}
+#map.tiny .cards .label svg:not(.more){width:15px;height:15px}
+#map.tiny .bearing #degrees{font-size:10px}
+#map.tiny .bearing{font-size:11px}
+#map.tiny #credit{max-height:23px;line-height:10px}
+#map.tiny #mapStatus{bottom:30px}
+#drawer p{line-break:strict}
+#sheet #replayControls .replaybar button svg{width:18px;height:18px}
+#vaultDialog:has(#vaultUnlocked:not([hidden])){width:min(96vw,304px)}
+#vaultDialog:has(#vaultUnlocked:not([hidden])) .dialog-body>p:not(#vaultState){display:none}
+#vaultCount{font-size:12px}
+.history-open small{overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:560px){
+ body:not(.replaying) main:has(#sheet[data-level="0"]){grid-template-columns:minmax(0,1fr) clamp(184px,25vw,224px)}
+ #sheet[data-level="0"] #exploreActions{display:grid;grid-template-columns:1fr 1fr}
+ #sheet[data-level="0"] #exploreActions #toggle{grid-column:1/-1}
+ #sheet[data-level="0"] #historyMain{grid-column:1/-1}
+ #sheet[data-level="0"] .stats{flex-direction:column;align-items:stretch}
+ #sheet[data-level="0"] .stats>div{display:flex;justify-content:space-between}
+ #sheet[data-level="0"] .stats .label svg{display:none}
+ #sheet #state{font-size:11px;max-width:42%}
+}
+#scale{white-space:nowrap;line-height:1.15}
+#map.tight #scale{font-size:11px}
+#map.tiny #scale{bottom:6px}
+#map.tiny #north{top:var(--north-top)}
+#map.tiny #mapManagerOpen{top:calc(var(--north-top) + 53px);bottom:auto}
+#map.tiny #tools{bottom:8px}
+#map.tiny #tools #center{min-height:45px}
+#map.tiny .bearing #arrow.off{display:none}
+#map.tiny .cards .label{white-space:nowrap}
+#map.tiny .cards #acc{white-space:nowrap}
+#map.tiny #warning{font-size:11px;padding:3px 4px}
+#sheet .stats{touch-action:pan-x;user-select:none}
+#sheet #graphPins button::after{content:'';height:6px;border-left:1px solid #985327;position:absolute;bottom:0}
+#sheet #handle{min-height:42px}
+#sheet #handleText{font-size:12px}
+@media(max-height:620px) and (orientation:portrait){
+ #sheet #handle{min-height:37px}
+ #sheet #handleText{font-size:11px}
+ #sheet #graphPins:not(:empty){height:31px}
+ #sheet #graphPins button{min-height:31px}
+ #sheet[data-level="2"] #rangeInfo{line-height:33px}
+ #sheet[data-level="2"] #ascent{display:none}
+ #sheet #replayChart{height:62px}
+ #sheet #extra{max-height:min(25dvh,151px)}
+ #sheet #replaySeek{height:32px}
+ #sheet .status,#sheet>.replaybar{top:14px}
+ #sheet #replayState{font-size:11px}
+ #sheet #replayTime{font-size:10px}
+}
+@media(max-height:520px) and (orientation:portrait){
+ #sheet #extra{max-height:max(62px,calc(100dvh - 440px))}
+}
+@media(orientation:landscape) and (max-height:560px){
+ #sheet #handle{min-height:33px}
+ #sheet[data-level="2"] #rangeInfo{line-height:33px}
+ #sheet #graphPins:not(:empty){height:32px}
+ #sheet #graphPins button{min-height:32px}
+ #sheet #extra{scroll-padding:4px}
+ #sheet[data-level="2"] #ascent{display:none}
+ #sheet[data-level="2"] .stats>div{display:flex}
+ #sheet[data-level="2"] .stats .label{display:none}
+ #sheet[data-level="2"] .stats>div::before{font-size:11px;content:'時間'}
+ #sheet[data-level="2"] .stats>div+div::before{content:'距離'}
+}

@@ -1,14 +1,14 @@
 {
   "version": "5.9 Preview 4.6",
-  "build": "f1ed507e06975ada44d76998",
+  "build": "148e0969eee4e273d3f525fc",
   "files": {
     "index.html": {
-      "bytes": 41869,
-      "sha256": "d649ac7dca3ba4f5adf8678b0847a6b0ae1d471ffcf47256641392db02e5b6ee"
+      "bytes": 41995,
+      "sha256": "016af44f922b000b710880038e486545fc996854b962885e3cbcfbd1249f4004"
     },
     "navigation.js": {
-      "bytes": 53698,
-      "sha256": "811117cc7f3865bc4c3ce8ca17ed5b1e17a1541345a4f250262dd3a6cc1d6453"
+      "bytes": 53822,
+      "sha256": "0393995b728f5c31d6affe24c4ff1826054ebd68267a872f74aa19c6a9a61707"
     },
     "pwa.css": {
       "bytes": 1393,
@@ -63,12 +63,12 @@
       "sha256": "15b365079b55cc4f094579fa0fdb37ec422378b2785531ddc76f079c0c3357c8"
     },
     "field.js": {
-      "bytes": 4560,
-      "sha256": "9ab3940f5e09b7d145879d885f1edf4450bfb8ab66ff2c43576339422b6cfffe"
+      "bytes": 4975,
+      "sha256": "43647dab31698b804584dcc9bbe950629d5f3a1f324502f5daaf62cad2e70fe4"
     },
     "field.css": {
-      "bytes": 10264,
-      "sha256": "bce70ccee689d6bfadbb1a3f8a839162322a050489ac4bb62365b72e80b1da40"
+      "bytes": 13788,
+      "sha256": "36e05145c1c83600c6804f4da64842f76d1af9fd4193bc56b22a9afdac327614"
     },
     "manifest.webmanifest": {
       "bytes": 760,
@@ -88,7 +88,7 @@
     },
     "sw.js": {
       "bytes": 7936,
-      "sha256": "2689f6abffd91bb888af561e1cdcaed4c0e2e6a3f27aabfb9eb41fcf602d2c83"
+      "sha256": "4812c8c72999c7f468b57761db654fe62e61721a511c63f01dc0351a5efdee6a"
     }
   }
 }
