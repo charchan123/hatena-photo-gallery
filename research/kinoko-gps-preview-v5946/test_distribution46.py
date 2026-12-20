@@ -23,19 +23,26 @@ def run(p,tmp,base,dest):
     for i in (1,2):save_map(t,i)
     before=vault_fingerprint(t);maps=maps_snapshot(t)
     assert len(before['records'])==5 and len(maps['rows'])==2
+    expected=[]
+    unlock(t)
+    for i in range(5):
+        select(t,i);expected.append(digest(t,'restoredRecord'))
+        tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden')
+    tap(t,'historyLock')
     stop();start(dist);update(t)
     assert t.locator('#pwaBadge').inner_text().startswith('4.6 ·')
     assert vault_fingerprint(t)==before and maps_snapshot(t)==maps
     unlock(t)
     for i in range(5):
-        select(t,i);tap(t,'replayLast');check(t,"elapsed===14-"+str(i)+"&&pins.length===1")
+        select(t,i);tap(t,'replayLast');check(t,"elapsed===restoredRecord.elapsed&&pins.length===1")
+        assert digest(t,'restoredRecord')==expected[i]
         tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden')
     tap(t,'historyLock')
     c.close();stop()
     report('ZIP checksums and unpacked Node server; Android 11 UA 4.5.1 -> 4.6, 2 maps + 5 histories identical, decrypted all five')
     c=context(p,profile,UA11);c.set_offline(True);t=c.pages[0];t.goto(URL);ready(t)
     assert vault_fingerprint(t)==before and maps_snapshot(t)==maps
-    unlock(t);select(t);tap(t,'replayLast');check(t,'elapsed===14');tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden')
+    unlock(t);select(t);tap(t,'replayLast');check(t,'elapsed===restoredRecord.elapsed');assert digest(t,'restoredRecord')==expected[0];tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden')
     # Exercise deletion exclusively in the disposable synthetic profile after comparison.
     t.evaluate("window.originalConfirm=window.confirm;window.confirm=()=>false")
     t.locator('#historyRows .danger').first.click()

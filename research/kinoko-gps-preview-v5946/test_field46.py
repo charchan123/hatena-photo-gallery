@@ -89,7 +89,24 @@ def field(t):
  t.evaluate("()=>{const f=window.setTimeout;window.setTimeout=(fn,d,...a)=>f(fn,d===300000?800:d,...a)}")
  select(t);wait(t,'!restoredRecord&&!kinokoVaultUnlocked',5);check(t,"!historyRows.children.length&&!graphPins.children.length&&!pinMemo.textContent")
  report('sheet drag/tap/fit/manual/follow, 7 viewports, edit, A/B/C voice, wrong password, history highlights, replay markers/gap/lock')
+def storage_snapshot(t):
+ cache=t.evaluate("""async()=>{
+  const files=[];
+  for(const id of await caches.keys()){
+   const c=await caches.open(id);
+   for(const r of await c.keys()){
+    const sha=await crypto.subtle.digest('SHA-256',await (await c.match(r)).arrayBuffer());
+    files.push([id,r.url,Array.from(new Uint8Array(sha))]);
+   }
+  }
+  return [files.sort(),JSON.stringify(localStorage),JSON.stringify(sessionStorage)]
+ }""")
+ assert cache[0] and all(url.startswith(URL) and '?' not in url for _,url,_ in cache[0])
+ return cache,maps_snapshot(t),vault_fingerprint(t)
+
 def live_test(t):
+ before=storage_snapshot(t)
+ t.evaluate("""()=>{window.logCalls=0;for(const k of ['log','debug','info','warn','error','trace','table'])console[k]=()=>logCalls++}""")
  raw=(ROOT/'fuji-terrain-demo.kmap').read_bytes();lat,lon=json.loads(raw[12:12+struct.unpack_from('<I',raw,8)[0]])['demoAnchor']
  # Independent coordinate reference, not a call to MapStore.merc.
  u=lon/360+.5;v=.5-math.log(math.tan(math.pi/4+math.radians(lat)/2))/(2*math.pi)
@@ -122,7 +139,11 @@ def live_test(t):
  check(t,"phase==='paused'");tap(t,'end');tap(t,'ok');t.evaluate("KinokoVault.openSave()")
  check(t,"!vaultDialog.open&&saveMain.hidden&&!demoEvidence.eligible()&&!sinks.length")
  t.evaluate("window.dispatchEvent(new Event('pagehide'));emit(18)");check(t,"!live&&phase==='ready'&&!origin&&!start&&!pins.length&&!elevations.length&&!segments.length&&fix.utc===undefined&&!sinks.length&&!deviceInfo.textContent&&!graphPins.children.length")
- assert t.url==URL
+ tap(t,'sim');t.select_option('#choice','live');tap(t,'apply');tap(t,'toggle');tap(t,'ok');t.evaluate('emit(19)')
+ check(t,"live&&!!origin&&!!start");tap(t,'sim');tap(t,'reset');tap(t,'ok');t.evaluate('emit(20)')
+ check(t,"!live&&!origin&&!start&&!pins.length&&!segments.length&&!elevations.length&&!sinks.length&&!logCalls&&fix.utc===undefined")
+ assert t.url==URL and storage_snapshot(t)==before
+ report('explicit reset + stale callback; cache contents, map hashes, encrypted vault and web storage unchanged; no console output')
  report('mock-only WGS84/terrain: consent/denial, jitter, low accuracy, jump, stale/reversed time, signal break/recovery, null altitude/heading, rotation, bounds return, freeze/hidden/pagehide; zero storage writes')
 def run(p,tmp,base):
  start(base);c=context(p,tmp/'old');t=c.pages[0];t.goto(URL);ready(t);terrain(t);route_demo(t);before=area(t,'00-before');c.close();stop()
