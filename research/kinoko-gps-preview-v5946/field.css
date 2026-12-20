@@ -237,3 +237,57 @@ body:not(.replaying) #sheet>.replaybar,body.replaying #sheet .status{display:non
  #sheet[data-level="2"] .stats>div::before{font-size:11px;content:'時間'}
  #sheet[data-level="2"] .stats>div+div::before{content:'距離'}
 }
+
+/* 4.6.1: Keep actions inside the reported visible viewport. The optional
+   section gives up space before the status/stats/actions; no page scrolling
+   or fixed-position action overlay on the map. */
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body main,body.replaying main{
+ height:var(--app-vh,100vh);
+ height:min(100dvh,var(--app-vh,100vh));
+ position:relative;top:var(--app-top,0px);
+ padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+ box-sizing:border-box;min-height:0;
+}
+body main>header{flex:none;min-width:0}
+body main>#map{flex:1 1 0;min-height:0;min-width:0}
+#sheet{
+ flex:0 1 auto;min-height:0;min-width:0;
+ justify-content:flex-start;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+}
+#sheet>#extra{flex:0 1 auto;min-height:0;overflow-y:auto}
+#sheet>#exploreActions,#sheet>#replayControls{flex:none;min-width:0}
+#sheet #exploreActions button{
+ min-width:0;white-space:normal;overflow-wrap:anywhere;
+ min-height:44px;flex-shrink:1;
+}
+#sheet #exploreActions #historyMain{min-width:44px}
+#sheet #replayControls .replaybar{min-width:0;flex-wrap:nowrap}
+#sheet #replayControls .replaybar>*{min-width:44px}
+#sheet #replayControls .replaybar button{white-space:normal;padding-inline:5px}
+#sheet #replayControls #replayPlay{min-width:0;overflow-wrap:anywhere}
+#sheet #replayControls #replaySeek{min-height:34px}
+#sheet .stats>div{min-width:0;flex-wrap:wrap}
+#sheet .stats .label{overflow-wrap:anywhere}
+#sheet #longStatus{overflow-wrap:anywhere}
+@media(max-height:720px){#sheet{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}}
+@media(orientation:landscape) and (max-height:560px){
+ body main,body.replaying main{grid-template-rows:auto minmax(0,1fr)}
+ body main>header{padding-top:calc(4px + env(safe-area-inset-top,0px));padding-right:9px}
+ #sheet{justify-content:center;padding-right:9px}
+ #sheet #extra{flex:0 1 auto}
+}
+/* At very small visible heights (e.g. system UI / text enlargement), the
+   ordinary map can become tiny. Keep the primary controls in normal flow;
+   trim optional graph height, and compact the status without hiding it. */
+body[data-app-short] #sheet{gap:2px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+body[data-app-short] #sheet>#extra{max-height:65px}
+body[data-app-short] #sheet #replayPin:not(:empty){height:auto;max-height:18px}
+body[data-app-short] #sheet #handle{min-height:33px}
+body[data-app-short] #sheet #watch,body[data-app-short] #sheet #total{font-size:20px}
+@media(orientation:landscape) and (max-height:560px){
+ #sheet[data-level="0"] #exploreActions.unsaved #historyMain{grid-column:auto;width:auto}
+ body[data-app-short] #sheet[data-level="0"] .stats{flex-direction:row;align-items:center}
+ body[data-app-short] #sheet[data-level="0"] .stats>div{display:block}
+}

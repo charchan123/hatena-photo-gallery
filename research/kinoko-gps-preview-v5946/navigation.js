@@ -619,7 +619,7 @@ function resetExtras(){
 }
 function renderExtras(){
  $('pinAdd').hidden=phase!=='running'&&phase!=='paused';
- $('pinAdd').disabled=phase!=='running';
+ $('pinAdd').disabled=false;
  $('journalLabel').textContent='発見一覧 '+pins.length;
  $('sim').hidden=!!restoredRecord;$('exploreActions').hidden=!!restoredRecord;
 }
@@ -685,7 +685,10 @@ function edit(pin=null){
  $('category').value=pin?.kind||'キノコ';$('mushroom').value=pin?.name||'';$('memo').value=pin?.memo||'';
  $('writePin').textContent=pin?'変更する':'登録';lookup();$('editor').showModal();window.KinokoVoice?.open(!pin)
 }
-$('pinAdd').onclick=()=>edit();
+$('pinAdd').onclick=()=>{
+ if(phase==='paused'){window.alert('一時停止中です。再開して有効な測位を確認してから発見を登録してください。');return}
+ edit()
+};
 $('pinForm').onsubmit=e=>{
  e.preventDefault();
  if(restoredRecord||!draft||draft.session!==activeSession||draft.synthetic===live)return;

@@ -6,12 +6,35 @@
  function viewport(){
   const v=window.visualViewport;
   const h=v?.height||innerHeight,top=v?.offsetTop||0;
+  // Android standalone windows can report different layout and visual heights.
+  // Bound the app to the smaller measured height (and CSS dvh), even if the
+  // shell gets its resize after first paint. Do not reflow on user pinch zoom.
+  const unzoomed=!v||Math.abs(v.scale-1)<.01;
+  const candidates=[innerHeight,root.clientHeight,unzoomed?v?.height:undefined].filter(n=>Number.isFinite(n)&&n>0);
+  const usable=Math.floor(Math.min(...candidates));
+  if(Number.isFinite(usable)){
+   root.style.setProperty('--app-vh',usable+'px');
+   root.style.setProperty('--app-top',(unzoomed?Math.max(0,Math.min(top,innerHeight-usable)):0)+'px');
+   document.body.toggleAttribute('data-app-short',usable<400);
+  }
   root.style.setProperty('--dialog-vh',h+'px');
   root.style.setProperty('--dialog-top',top+'px');
   root.style.setProperty('--dialog-bottom',Math.max(0,innerHeight-top-h)+'px');
  }
  viewport();window.addEventListener('resize',viewport);
  window.visualViewport?.addEventListener('resize',viewport);window.visualViewport?.addEventListener('scroll',viewport);
+ window.addEventListener('pageshow',viewport);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)viewport()});
+ // Diagnostic is on-device only, contains no location and is never stored.
+ $('pwaOpen').addEventListener('click',()=>{
+  viewport();
+  const r=$('sheet').getBoundingClientRect(),a=$('replayControls').hidden?$('exploreActions'):$('replayControls');
+  const q=a.getBoundingClientRect();
+  $('displayInfo').textContent=(matchMedia('(display-mode: standalone)').matches?'standalone':'browser')+
+   ' / layout '+innerWidth+'×'+innerHeight+' / visual '+Math.round(vpWidth())+'×'+Math.round(window.visualViewport?.height||innerHeight)+
+   ' / panel bottom '+Math.round(r.bottom)+' / actions '+Math.round(q.top)+'–'+Math.round(q.bottom);
+ });
+ function vpWidth(){return window.visualViewport?.width||innerWidth}
  const MiB=1024**2,fmt=n=>Number.isFinite(n)?(n/MiB).toFixed(2)+' MiB':'取得不能';
  async function refresh(){
   const node=$('storageSummary');
