@@ -101,8 +101,11 @@
   return {slot:b.slot,nonce:b.nonce,revision:b.revision,id:r.id,hash,day:r.day,startedAt:r.startedAt,elapsed:r.elapsed,metres:r.metres,
    discoveries:r.discoveries.map(d=>({name:d.name,kind:d.kind,memo:d.memo})),thumbnail:thumb(r)};
  }
+ function baseMeta(m){const {mapStart,mapChoice,...base}=m;return base}
  function metaOK(m){
-  return keys(m,['slot','nonce','revision','id','hash','day','startedAt','elapsed','metres','discoveries','thumbnail'])&&
+  if(!m||typeof m!=='object')return false;
+  if(Object.hasOwn(m,'mapStart')&&!MapStore.referenceOK(m.mapStart)||Object.hasOwn(m,'mapChoice')&&!MapStore.referenceOK(m.mapChoice))return false;
+  return keys(baseMeta(m),['slot','nonce','revision','id','hash','day','startedAt','elapsed','metres','discoveries','thumbnail'])&&
    hexOK(m.slot,32)&&hexOK(m.nonce,24)&&hexOK(m.revision,32)&&ident(m.id)&&hexOK(m.hash,64)&&str(m.day,64)&&time(m.startedAt)&&
    finite(m.elapsed,0,20001)&&finite(m.metres,0,100000)&&list(m.discoveries,2000,d=>keys(d,['name','kind','memo'])&&str(d.name,64)&&str(d.memo,320)&&['キノコ','お気に入り','再訪候補','不明・候補名','目印'].includes(d.kind))&&
    list(m.thumbnail,16,s=>list(s,8,p=>Array.isArray(p)&&p.length===2&&p.every(n=>finite(n,-1000,1000)))&&s.length)&&m.thumbnail.length;
@@ -123,7 +126,7 @@
   const wrapper=await unseal(box,session.key,session.row.salt);
   if(!keys(wrapper,['record','sha256'])||wrapper.sha256!==meta.hash)fail('format');
   const r=validate(wrapper.record),hash=await recordHash(r);
-  if(hash!==meta.hash||!equal(summary(r,box,hash),meta))fail('format');
+  if(hash!==meta.hash||!equal(summary(r,box,hash),baseMeta(meta)))fail('format');
   return r;
  }
  async function makeRow(s,idx,records){
@@ -242,7 +245,7 @@
   if(!existing){
    const slot=random(16);if(records.some(b=>b.slot===slot))fail('random');
    const b=await seal({record:r,sha256:hash},s.key,s.row.salt,slot,idx.used,LIMIT);
-   const m=summary(r,b,hash);idx.entries.push(m);records.push(b);
+   const m=summary(r,b,hash);if(!migration)m.mapStart=demoEvidence.mapStart();idx.entries.push(m);records.push(b);
    const verified=await openRecord({row:{...s.row,records},key:s.key},m);if(!equal(verified,r))fail('format');
   }
   if(migration)idx.migrations.push({id:r.id,hash});
@@ -319,14 +322,37 @@
   setBusy(true);status.textContent='記録を復号中…';
   try{
    const r=await openRecord(s,m);
+   const mapReview=await KinokoMaps.prepareReview(m);
    if(id!==epoch||!dialog.open||!guard())fail('cancel');
    if(!equal(await read(),s.row)||id!==epoch||!guard())fail('conflict');
    // First show restored source exactly; then initialize read-only playback from its beginning.
-   selecting=true;dialog.close();clearList();restoreVaultRecord(r);
+   selecting=true;dialog.close();clearList();restoreVaultRecord(r,mapReview);
    try{window.KinokoReplay.start(r)}catch(e){lockVaultRecord(true);throw e}
    arm();
   }catch(e){if(id===epoch){if(!dialog.open){dialog.showModal();$('vaultUnlocked').hidden=false;renderList()}status.textContent=error(e)}}
   finally{selecting=false;setBusy(false)}
+ }
+ // Explicit reassociation modifies only one entry in the authenticated catalog.
+ // Existing entry ciphertexts, historical mapStart and migration receipts stay byte-identical.
+ async function bindMap(){
+  if(busy||!session||!guard()||!restoredRecord||!$('mapManager').open)return false;
+  const s=session,id=epoch,r=restoredRecord,ref=KinokoMaps.bindingCandidate();
+  if(ref===undefined||!MapStore.referenceOK(ref))return false;
+  if(!confirm('この探索履歴1件の地図の紐づけを変更しますか？ 元の探索記録・他の履歴・通常の探索地図は変更しません。'))return false;
+  const idx=structuredClone(s.idx),m=idx.entries.find(m=>m.id===r.id);
+  if(!m)return false;
+  m.mapChoice=ref;
+  const valid=()=>id===epoch&&session===s&&guard()&&restoredRecord===r&&$('mapManager').open&&equal(ref,KinokoMaps.bindingCandidate());
+  setBusy(true);
+  try{
+   const next=await makeRow(s,idx,s.row.records.slice());
+   let available=null;try{const v=await navigator.storage?.estimate?.();if(Number.isFinite(v?.usage)&&Number.isFinite(v?.quota))available=Math.max(0,v.quota-v.usage)}catch{}
+   if(available!==null&&available<byteSize(next)+8*1024*1024)fail('size');
+   if(!valid())fail('cancel');await commit(s.row,next,valid);channel?.postMessage('changed');
+   if(id===epoch&&session===s){session={key:s.key,row:next,idx,expected:next};KinokoMaps.bindingChanged(m);arm();return true}
+   return false
+  }catch(e){if(id===epoch)$('mNotice').textContent=error(e);return false}
+  finally{setBusy(false)}
  }
  function returnList(){
   if(!session||busy)return;
@@ -360,5 +386,5 @@
   finally{password='';setBusy(false);clearInputs()}
  };
  $('vaultLegacyErase').onclick=()=>{if(busy||!confirm('旧版の平文履歴だけを削除しますか？ 復元できません。'))return;try{localStorage.removeItem(LEGACY);$('vaultLegacy').hidden=true}catch{status.textContent='旧版の平文履歴を削除できません。'}};
- window.KinokoVault=Object.freeze({openSave:()=>open('save'),openRestore:()=>open('restore'),lock,dropSession,returnList,limits:Object.freeze({records:MAX_RECORDS,total:MAX_BYTES,record:LIMIT}),storageUsage:async()=>{const row=await read();if(row)newHeader(row);return {bytes:byteSize(row)}}});
+ window.KinokoVault=Object.freeze({bindMap,openSave:()=>open('save'),openRestore:()=>open('restore'),lock,dropSession,returnList,limits:Object.freeze({records:MAX_RECORDS,total:MAX_BYTES,record:LIMIT}),storageUsage:async()=>{const row=await read();if(row)newHeader(row);return {bytes:byteSize(row)}}});
 })();

@@ -37,7 +37,9 @@
   if(window.kinokoPwaUpdateLock)return;
   if(el('pwaDialog').open)el('pwaDialog').close();
   if(!dlg.open){mapPage=0;dlg.showModal();}
-  message(phase==='ready'?'':'探索中・記録表示中は地図の保存や変更を一部制限します。');
+  message(restoredRecord?'振り返り中の選択は一時表示です。紐づけ変更は専用ボタンで確定してください。':phase==='ready'?'':'探索開始時の地図が保存記録に紐づきます。途中の切替は表示にのみ反映します。');showBinding();
+  el('mNone').textContent=review?'地図を外す（今回のみ）':'地図選択解除';
+  el('mUse').textContent=review?'この地図を一時表示':'この地図で探索画面へ';
   tab(which)
  }
  el('mapManagerOpen').onclick=()=>open();
@@ -176,12 +178,52 @@
   try{
    const result=await S.run(id,s,M.sourceBlob,progress=>{const total=progress.total||progress.done+progress.failed;el('mBar').max=Math.max(1,total);el('mBar').value=progress.done;el('mCounts').textContent='成功 '+progress.done+'／'+total+' 枚　失敗 '+progress.failed+'　'+fmt(progress.bytes)},()=>paused);
    if(result.job){message(result.job.status==='paused'?'保存を中断しました。保存済み一覧から再開できます。':('保存失敗：'+(explain[result.job.error]||'再開してください。')))}
-   else{message('保存完了・すべてのタイルの整合性を確認しました。');if(result.id===selectedId)M.install(result)}
+   else{message('保存完了・すべてのタイルの整合性を確認しました。');if(result.id===selectedId){normalRegion=result;M.install(result)}}
   }catch(e){err(e)}
   finally{busy(false);tab('list')}
  }
  el('mPause').onclick=()=>{paused=true;el('mPause').disabled=true;el('mProgressTitle').textContent='中断処理中…'};
  async function resume(r){if(!modeGuard())return;const s=await findSource(r);if(s)await run(r.id,s)}
+ let review=null,normalRegion=null,selectionEpoch=0;
+ // No decrypted map reference is stored in preferences. Normal selection remains separate.
+ const bindingRef=m=>Object.hasOwn(m,'mapChoice')?m.mapChoice:m.mapStart;
+ const reviewLabels={unknown:'記録地図不明・経路のみ',missing:'記録地図なし／変更済み・経路のみ',ambiguous:'同一地図が複数・確認が必要',builtin:'内蔵架空地図',recorded:'記録地図',reacquired:'同一地図を再連携',temporary:'地図一時変更',temporaryGrid:'一時的に地図なし・経路のみ'};
+ function reviewNotice(){return reviewLabels[review?.kind]||''}
+ function showBinding(){
+  const box=el('mReviewBinding');box.hidden=!review;if(!review)return;
+  const original=review.ref===undefined?'不明':review.ref===null?'内蔵架空地図':review.ref.name;
+  const initial=review.start===undefined?'不明':review.start===null?'内蔵架空地図':review.start.name;
+  el('mBindingInfo').textContent='紐づけ：'+original+(review.override?'（手動設定・開始時：'+initial+'）':'')+' ／ 表示：'+reviewNotice()+(M.selected()?'「'+M.selected().name+'」':'')+'。地図選択は今回の振り返りだけに適用します。';
+  el('mBindCurrent').disabled=bindingCandidate()===undefined||window.kinokoVaultBusy;
+ }
+ function bindingCandidate(){
+  if(!review||!restoredRecord)return undefined;
+  const r=M.selected();
+  if(!r||r.active?.status!=='complete'||!M.matchesMode(false))return undefined;
+  return S.reference(r)||undefined
+ }
+ async function prepareReview(meta){
+  const ref=bindingRef(meta);
+  let result;try{result=S.resolveReference(ref,await S.list())}catch{result={kind:'missing',region:null}}
+  return {...result,ref,start:meta.mapStart,override:Object.hasOwn(meta,'mapChoice')}
+ }
+ function enterReview(value){
+  selectionEpoch++;review=value||{kind:'unknown',region:null,ref:undefined,start:undefined,override:false};M.install(review.region);showBinding()
+ }
+ function leaveReview(){
+  selectionEpoch++;review=null;el('mReviewBinding').hidden=true;el('mBindingInfo').textContent='';el('mNotice').textContent='';el('mSavedView').hidden=true;opened=null;savedToken++;listToken++;el('mRegions').replaceChildren();M.install(normalRegion)
+ }
+ function bindingChanged(m){
+  if(!review)return;review={...review,ref:bindingRef(m),start:m.mapStart,override:true,kind:'recorded',region:M.selected()};showBinding();paintLand();draw()
+ }
+ el('mBindCurrent').onclick=async()=>{if(!review||window.kinokoVaultBusy)return;el('mBindCurrent').disabled=true;
+  const ok=await window.KinokoVault?.bindMap();if(review&&dlg.open){showBinding();if(ok)message('この履歴だけの地図紐づけを変更しました。開始時の情報は保持しています。')}
+ };
+ el('mReturnRecorded').onclick=async()=>{
+  if(!review||window.kinokoVaultBusy)return;const prev=review,token=++selectionEpoch;
+  let result;try{result=S.resolveReference(prev.ref,await S.list())}catch{result={kind:'missing',region:null}}
+  if(review!==prev||token!==selectionEpoch||!dlg.open)return;review={...prev,...result};M.install(result.region);showBinding();refreshList()
+ };
  let listToken=0,savedToken=0,mapPage=0;const MAP_PAGE_SIZE=10;
  el('mPrevPage').onclick=()=>{mapPage=Math.max(0,mapPage-1);refreshList()};
  el('mNextPage').onclick=()=>{mapPage++;refreshList()};
@@ -194,7 +236,7 @@
    if(!rows.length)list.append(node('p','保存済みの地図はまだありません。「地図を準備」から合成等高線地図を保存してみましょう。','m-caption'));
    const pages=Math.max(1,Math.ceil(rows.length/MAP_PAGE_SIZE));mapPage=Math.min(mapPage,pages-1);el('mPages').hidden=pages<=1;el('mPage').textContent=(mapPage+1)+' / '+pages+'ページ';el('mPrevPage').disabled=mapPage===0;el('mNextPage').disabled=mapPage>=pages-1;
    for(const r of rows.slice(mapPage*MAP_PAGE_SIZE,(mapPage+1)*MAP_PAGE_SIZE)){
-    const a=r.active,j=r.job,ver=a||j,card=node('article','','m-region');card.dataset.region=r.id;card.dataset.selected=String(selectedId===r.id);
+    const a=r.active,j=r.job,ver=a||j,card=node('article','','m-region');card.dataset.region=r.id;card.dataset.selected=String((review?M.selected()?.id:selectedId)===r.id);
     const header=node('div','','m-region-head'),title=node('strong',r.name),state=node('span',j?(j.status==='failed'?'保存失敗・再開可':'保存途中・再開可'):a?.status==='complete'?'保存完了':a?'欠損あり':'未保存','m-state');state.dataset.bad=String(!!j||a?.status!=='complete');header.append(title,state);
     const regionLabel=ver.source.kind==='local'?S.latlon(...ver.center).map(n=>n.toFixed(4)).join(' / '):'架空地域';
     card.append(header,node('p',ver.source.title+' ｜ '+regionLabel+' ｜ '+(ver.radius*2/1000).toFixed(1)+' km 四方\n縮尺 z'+ver.min+'–'+ver.max+' ｜ '+(a?fmt(a.bytes):'未完了')+' ｜ '+(a?a.done+'/'+a.items.length:0)+'枚\n保存：'+date(a?.saved)+'　更新：'+date(a?.updated)+'\n'+(a?.status==='complete'?'オフライン利用可能（確認時点）':'整合性確認または修復が必要')+(j?' ／ 作業 '+j.done+'/'+j.items.length+'枚':'')+'\n出典：'+ver.source.attribution));
@@ -202,8 +244,9 @@
     const buttons=node('div','','m-row');card.append(buttons);
     if(a){
      buttons.append(btn('開く',()=>showSaved(r),'primary'));
-     const use=btn(selectedId===r.id?'選択中':'探索で使う',()=>selectRegion(r,true));use.disabled=selectedId===r.id;buttons.append(use);
-     const check=btn('整合性確認',async()=>{if(!modeGuard())return;busy(true);el('mProgressTitle').textContent='地図の整合性を確認中';el('mPause').disabled=true;try{const v=await S.audit(r.id,p=>{el('mCounts').textContent='正常 '+p.done+' 枚・不良 '+p.failed+' 枚';el('mBar').max=Math.max(1,a.items.length);el('mBar').value=p.done+p.failed});if(selectedId===r.id)M.install(v);message(v.active.failed?'不足・破損 '+v.active.failed+' 枚を検出しました。':'全タイルの整合性を確認しました。')}catch(e){err(e)}finally{busy(false);tab('list')}});check.disabled=!canWrite();buttons.append(check)
+     const current=(review?M.selected()?.id:selectedId)===r.id;
+     const use=btn(current?'選択中':review?'一時表示':'探索で使う',()=>selectRegion(r,!review));use.disabled=current||!!review&&!S.reference(r);buttons.append(use);
+     const check=btn('整合性確認',async()=>{if(!modeGuard())return;busy(true);el('mProgressTitle').textContent='地図の整合性を確認中';el('mPause').disabled=true;try{const v=await S.audit(r.id,p=>{el('mCounts').textContent='正常 '+p.done+' 枚・不良 '+p.failed+' 枚';el('mBar').max=Math.max(1,a.items.length);el('mBar').value=p.done+p.failed});if(selectedId===r.id){normalRegion=v;M.install(v)};message(v.active.failed?'不足・破損 '+v.active.failed+' 枚を検出しました。':'全タイルの整合性を確認しました。')}catch(e){err(e)}finally{busy(false);tab('list')}});check.disabled=!canWrite();buttons.append(check)
     }
     if(j){
      const b=btn('再開・再試行',()=>resume(r));b.disabled=!canWrite();buttons.append(b);
@@ -219,13 +262,26 @@
   }catch(e){err(e)}
  }
  async function selectRegion(r,close){
-  if(window.kinokoMapBusy)return;
-  try{if(r){r=await S.region(r.id);if(!r?.active)throw Object.assign(Error('missing'),{code:'REGION_MISSING'})}selectedId=r?.id||null;await S.setPref('selected',selectedId);M.install(r);
+  if(window.kinokoMapBusy||window.kinokoVaultBusy)return;
+  const prev=review,token=++selectionEpoch;
+  try{
+   if(r){r=await S.region(r.id);if(!r?.active)throw Object.assign(Error('missing'),{code:'REGION_MISSING'})}
+   if(token!==selectionEpoch||review!==prev)return;
+   if(prev){
+    if(r&&!S.reference(r)){message('合成GPSに対応しない地図は表示できません。');return}
+    review={...prev,kind:r?'temporary':'temporaryGrid',region:r};M.install(r);showBinding();message('一時表示を変更しました。紐づけは変更していません。');
+   }else{
+    const id=r?.id||null;await S.setPref('selected',id);
+    if(token!==selectionEpoch||review!==prev)return;
+    selectedId=id;normalRegion=r;M.install(r);
+   }
    if(close){dlg.close();if(r&&!M.matchesMode(live)){el('mapStatus').hidden=false;el('mapStatus').textContent='地図は別モード用・切替は探索設定から'}}else refreshList()
   }catch(e){err(e)}
  }
- async function reloadSelected(){if(selectedId){const r=await S.region(selectedId);if(r?.active)M.install(r);else await selectRegion(null,false)}}
- el('mNone').onclick=()=>selectRegion(null,true);el('mReloadList').onclick=refreshList;
+ async function reloadSelected(){
+  if(selectedId){const r=await S.region(selectedId);if(r?.active){normalRegion=r;if(!review)M.install(r)}else if(!review)await selectRegion(null,false)}
+ }
+ el('mNone').onclick=()=>selectRegion(null,!review);el('mReloadList').onclick=refreshList;
  async function showSaved(r){
   opened=r;el('mSavedView').hidden=false;el('mSavedTitle').textContent=r.name;el('mSavedMeta').textContent='保存地図プレビュー（現在地は使用しません）｜ '+r.active.source.attribution;
   const c=el('mSavedCanvas'),v=r.active,geo=rectFor(c,v.center,Math.max(v.bounds[2]-v.bounds[0],(v.bounds[3]-v.bounds[1])*16/9)*1.08),token=++savedToken;
@@ -233,7 +289,7 @@
   await preview(c,{...v.source,min:v.min,max:v.max},geo,token,t=>t===savedToken,(z,x,y)=>idx.get(S.coord(z,x,y)));
   if(token!==savedToken)return;overlay(c,c.getContext('2d'),geo,v.bounds);el('mSavedView').scrollIntoView({block:'nearest'});
  }
- el('mUse').onclick=()=>{if(opened)selectRegion(opened,true)};
+ el('mUse').onclick=()=>{if(opened)selectRegion(opened,!review)};
  function edit(r){
   if(!modeGuard())return;editing=r.id;const v=r.active;editingZoom=[v.min,v.max];el('mName').value=r.name;center=[...v.center];previewCenter=[...center];previewSpan=Math.max(v.bounds[2]-v.bounds[0],(v.bounds[3]-v.bounds[1])*16/9)*1.25;el('mRadius').value=String(v.radius);
   if(v.source.kind==='sample'){el('mSource').value=v.source.style;el('mFileBlock').hidden=true;setSource(S.sample(v.source.style),false)}
@@ -242,5 +298,5 @@
  }
  setSource(source,false);
  S.pref('selected').then(async id=>{selectedId=id||null;await reloadSelected()}).catch(()=>{});
- window.KinokoMaps=Object.freeze({open,refreshList,selected:()=>selectedId});
+ window.KinokoMaps=Object.freeze({open,refreshList,selected:()=>selectedId,prepareReview,enterReview,leaveReview,bindingCandidate,bindingChanged,gridReview:()=>!!review&&!review.region&&review.kind!=='builtin',reviewNotice});
 })();

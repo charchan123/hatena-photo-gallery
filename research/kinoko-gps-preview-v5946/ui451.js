@@ -35,6 +35,22 @@
    ' / panel bottom '+Math.round(r.bottom)+' / actions '+Math.round(q.top)+'–'+Math.round(q.bottom);
  });
  function vpWidth(){return window.visualViewport?.width||innerWidth}
+ // Existing installations run this on shell update; manifest stays flexible for PC/tablets.
+ // Avoid forcing fullscreen or changing the device's rotation setting.
+ let orientationLocked=false,orientationPending=false,orientationAttempt=-Infinity;
+ async function preferPortrait(){
+  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  const phone=(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<=600;
+  const o=screen.orientation;
+  if(!standalone||!phone||document.hidden||!o?.lock){if(orientationLocked&&(!standalone||!phone)){try{o?.unlock();}catch{}orientationLocked=false}return}
+  if(orientationPending||orientationLocked||performance.now()-orientationAttempt<2000)return;
+  orientationPending=true;orientationAttempt=performance.now();
+  try{await o.lock('portrait-primary');orientationLocked=true}catch{/* denied: responsive layout remains usable */}
+  finally{orientationPending=false}
+ }
+ window.addEventListener('pageshow',preferPortrait);document.addEventListener('visibilitychange',()=>{if(!document.hidden){orientationLocked=false;orientationAttempt=-Infinity;preferPortrait()}});
+ window.addEventListener('resize',preferPortrait);document.addEventListener('pointerdown',preferPortrait,{passive:true});
+ preferPortrait();
  const MiB=1024**2,fmt=n=>Number.isFinite(n)?(n/MiB).toFixed(2)+' MiB':'取得不能';
  async function refresh(){
   const node=$('storageSummary');

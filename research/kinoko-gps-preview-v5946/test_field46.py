@@ -67,7 +67,7 @@ def field(t):
  tap(t,'heights')
  for w,h in [(320,568),(390,844)]:
   t.set_viewport_size(dict(width=w,height=h));t.wait_for_timeout(180)
-  check(t,"graphPins.lastElementChild.getBoundingClientRect().top>=graphClose.getBoundingClientRect().bottom-1")
+  check(t,"[...graphPins.children].every(b=>{const a=b.getBoundingClientRect(),c=graphClose.getBoundingClientRect();return a.top>=c.bottom-1||a.right<=c.left+1||a.left>=c.right-1})")
  drag(t,80)
  t.evaluate("mode='bad';advance(4)");snap(t,'13-accuracy');check(t,"!!warning.offsetHeight&&problem==='精度低下'")
  t.evaluate("mode='normal';advance(210)");check(t,"segments.length===2")

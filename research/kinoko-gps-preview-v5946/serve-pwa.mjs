@@ -20,5 +20,5 @@ const server=createServer((req,res)=>{
  res.end(file&&req.method==='GET'?file.b:undefined);
 });
 server.on('error',()=>{console.error('8641番ポートを使用できません。起動済みの配信を確認してください。');process.exitCode=1});
-server.listen(port,host,()=>console.log('Preview 4.6.1 / '+integrity.build+'\nhttp://127.0.0.1:8641/kinoko-pwa/\nPCのウィンドウは初回準備が済むまで閉じないでください。Ctrl+Cで終了。'));
+server.listen(port,host,()=>console.log('Preview 4.6.2 / '+integrity.build+'\nhttp://127.0.0.1:8641/kinoko-pwa/\nPCのウィンドウは初回準備が済むまで閉じないでください。Ctrl+Cで終了。'));
 for(const sig of ['SIGINT','SIGTERM'])process.on(sig,()=>server.close());

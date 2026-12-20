@@ -14,7 +14,7 @@
  }
  function clear(){
   stampKey=pinKey='';$('rangeInfo').textContent=$('ascent').textContent='';
-  $('graphPins').replaceChildren();g.clearRect(0,0,720,180);
+  $('graphPins').replaceChildren();$('graphUnknown').hidden=true;g.clearRect(0,0,720,180);
   $('extra').hidden=true;level=0;sheet.dataset.level='0';handle.setAttribute('aria-expanded','false');
   $('handleText').textContent='詳細を開く ▴';drag=null;
   if(drawer.open)drawer.close()
@@ -42,28 +42,32 @@
    if(level===2&&!restoredRecord)KinokoReplay.paintActive(elevations,elapsed);
   }
   if(level!==2)return;
-  const w=chart.clientWidth;
-  const pk=[activeSession,w,$('rangeInfo').offsetHeight,span,pins.map(p=>p.id).join(),!!restoredRecord].join('/');
+  const w=chart.clientWidth,h=chart.clientHeight;
+  const pk=[stampKey,w,h,pins.map(p=>[p.id,p.p.time,p.p.alt].join(':')).join(),!!restoredRecord].join('/');
   if(pk===pinKey)return;
   pinKey=pk;
   const layer=$('graphPins');layer.replaceChildren();
-  // A collision is a display cluster only. Never merge observations.
-  const groups=[];
-  pins.map((p,i)=>({i,x:KinokoReplay.fraction(p.p.time,elapsed)*w})).sort((a,b)=>a.x-b.x).forEach(({x,i})=>{
-   const cx=clamp(x,18,w-18),last=groups.at(-1);
-   if(last&&cx-last.x<37)last.ids.push(i);else groups.push({x:cx,ids:[i]})
-  });
-  // Keep the last pin's hit area clear of the 44px close control even on short screens.
-  const clearance=groups.at(-1)?.x>w-60?Math.max(0,$('graphClose').offsetHeight-$('rangeInfo').offsetHeight):0;
-  layer.style.marginTop=clearance+'px';
-  for(const {x,ids} of groups){
+  // Only collision grouping, never merge or shift a discovery's graph coordinate.
+  // The group badge is anchored on its first actual plotted discovery.
+  const groups=[],unknown=[];
+  const points=pins.map((p,i)=>({i,point:KinokoReplay.markerPoint(p.p)}));
+  for(const {i,point} of points){
+   if(!point){unknown.push(i);continue}
+   const x=point.x*w,y=point.y*h;
+   const hit=groups.find(a=>Math.abs(x-a.x)<40&&Math.abs(y-a.y)<40);
+   if(hit)hit.ids.push(i);else groups.push({x,y,ids:[i]})
+  }
+  for(const {x,y,ids} of groups){
    const i=ids[0],item=btn(ids.length>1?'×'+ids.length:String(i+1),()=>{
     if(ids.length>1){book();return}
     if(restoredRecord)KinokoReplay.visit(pins[i].p.time);
     details(pins[i])
    });
-   item.style.left=x+'px';item.setAttribute('aria-label',ids.length>1?'近接する発見の一覧':'発見 '+(i+1)+' の詳細');layer.append(item)
+   item.style.left=x+'px';item.style.top=y+'px';
+   item.dataset.indices=ids.join(',');item.setAttribute('aria-label',ids.length>1?'近接する発見 '+ids.length+'件の一覧':'発見 '+(i+1)+' の詳細');layer.append(item)
   }
+  $('graphUnknown').hidden=!unknown.length;
+  $('graphUnknown').textContent='標高位置なし '+unknown.length+'件（一覧）';
  }
  handle.onpointerdown=e=>{if(e.button!==0)return;handle.setPointerCapture(e.pointerId);drag={id:e.pointerId,y:e.clientY}};
  handle.onpointercancel=handle.onlostpointercapture=()=>{drag=null};
@@ -81,6 +85,7 @@
   anchor=null
  };
  handle.onclick=e=>{if(e.detail===0)show(level?0:1)};
+ $('graphUnknown').onclick=book;
  $('showProfile').onclick=()=>show(2);$('graphClose').onclick=()=>show(1);
  $('sim').onclick=()=>{
   $('pastOpen').disabled=live||phase==='running'||phase==='paused';

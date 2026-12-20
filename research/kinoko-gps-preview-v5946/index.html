@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>キノコ探索ナビ｜Ver.5.9 Preview 4.6.1</title>
+<title>キノコ探索ナビ｜Ver.5.9 Preview 4.6.2</title>
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#28593f">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -188,7 +188,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <link rel="stylesheet" href="./improvements.css">
 <link rel="stylesheet" href="./field.css">
 <main>
-<header><h1><button id="pwaOpen" type="button" aria-haspopup="dialog" aria-label="アプリ・オフライン設定"><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg><span>キノコ探索ナビ<small id="pwaBadge">4.6.1 · 準備を確認中</small></span></button></h1>
+<header><h1><button id="pwaOpen" type="button" aria-haspopup="dialog" aria-label="アプリ・オフライン設定"><svg viewBox="0 0 32 32" style="width:31px;height:31px"><path d="M12 15Q13 21 10 26Q15 31 22 26Q19 21 20 15Z" fill="#fff2d6"/><path d="M2 16C2 10 9 3 16 3S30 10 30 16Q16 20 2 16Z" fill="#337052"/><path stroke="#fff" d="M9 12l1-1m6-3h1m5 4h1"/></svg><span>キノコ探索ナビ<small id="pwaBadge">4.6.2 · 準備を確認中</small></span></button></h1>
 <button id="sim" aria-label="メニュー・探索設定" aria-haspopup="dialog"><span id="modeName">合成GPS</span> <span id="rate">×20</span><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></button><div id="reviewTop"><button id="replayHistory" type="button">履歴</button><button id="replayLock" type="button">ロック</button></div></header>
 <section id="map" aria-label="架空の森の地図。北が上">
 <canvas id="terrain"></canvas><canvas id="route" aria-label="緑が記録経路、茶色の破線は出発地点との直線。帰路ではありません"></canvas>
@@ -210,7 +210,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <section id="extra" hidden>
  <div id="bottomInfo"><span id="rangeInfo"></span><button id="graphClose" type="button" aria-label="標高グラフを閉じる">×</button>
  <div id="profileBox"> <canvas id="replayChart" width="720" height="180" aria-label="標高グラフ、横軸をタップして時刻を選択"></canvas>
-<div id="graphPins"></div></div>
+<div id="graphPins"></div></div><button id="graphUnknown" type="button" hidden></button>
  </div>
  <div id="quick"><button id="showProfile"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M4 16l6-8 5 5 6-9"/></svg>標高グラフ</button><button id="journal"><svg viewBox="0 0 24 24"><path d="M5 3h15v18H5zM9 3v18M3 7h4M3 12h4M3 17h4"/></svg><span id="journalLabel">記録</span></button></div>
  <div id="ascent"></div>
@@ -239,7 +239,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
 <dialog id="pwaDialog" aria-labelledby="pwaTitle" class="dialog-shell">
  <div class="row dialog-head"><h2 id="pwaTitle">アプリ・オフライン設定</h2><button id="pwaClose" type="button" aria-label="閉じる">✕</button></div>
  <div class="dialog-body">
- <p class="pwa-version"><strong>Ver.5.9 Preview 4.6.1</strong> <span id="pwaBuild"></span></p>
+ <p class="pwa-version"><strong>Ver.5.9 Preview 4.6.2</strong> <span id="pwaBuild"></span></p>
  <div id="pwaState" role="status" aria-live="polite">オフライン起動準備を確認中</div>
  <p id="pwaMessage">初回はPC配信に接続してください。</p>
  <div class="pwa-actions">
@@ -375,6 +375,7 @@ dialog input:not([type=checkbox],[type=range]),dialog textarea{display:block;wid
  <div class="m-tabs"><button id="mListTab" type="button" aria-selected="true">保存済み地図</button><button id="mPlanTab" type="button" aria-selected="false">地図を準備</button></div>
  <div id="mNotice" role="status" aria-live="polite"></div>
  <section id="mList">
+  <div id="mReviewBinding" class="m-note" hidden><p id="mBindingInfo"></p><div class="m-row"><button id="mBindCurrent" type="button" class="primary">この履歴に紐づける</button><button id="mReturnRecorded" type="button">記録地図に戻す</button></div></div>
   <div id="mUsage" class="m-usage">保存領域を確認中</div>
   <div class="m-row"><button id="mNone" type="button">地図選択解除</button><button id="mReloadList" type="button">容量・一覧を更新</button></div>
   <div id="mRegions"></div><div id="mPages" class="page-controls" hidden><button id="mPrevPage" type="button">前へ</button><span id="mPage"></span><button id="mNextPage" type="button">次へ</button></div>

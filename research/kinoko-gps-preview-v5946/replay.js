@@ -2,7 +2,7 @@
 // Read-only playback: the source record is not modified; no GPS or storage calls.
 (() => {
  const controls=$('replayControls'), graph=$('replayChart'), seek=$('replaySeek'), g=graph.getContext('2d');
- let model=null,at=0,running=false,interval=0,stamp=0,base=null,current=null;
+ let model=null,at=0,running=false,interval=0,stamp=0,base=null,current=null,activeBase=null;
  const upper=(a,v,get=x=>x)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(get(a[m])<=v)lo=m+1;else hi=m}return lo};
  const fmt=t=>clock(Math.max(0,t));
  function build(r){
@@ -40,9 +40,9 @@
   const c=document.createElement('canvas');c.width=720;c.height=180;const x=c.getContext('2d');
   x.fillStyle='#f7faf6';x.fillRect(0,0,720,180);
   const hs=m.heights.map(a=>a[1]).filter(Number.isFinite),lo=hs.length?Math.min(...hs):0,hi=hs.length?Math.max(...hs):1;
-  const low=lo-1,high=hi+1,tx=t=>54+650*t/Math.max(m.total,0.001),ty=h=>16+142*(high-h)/(high-low);
-  for(const v of hs.length?(hi-lo>3?[hi,(hi+lo)/2,lo]:[hi]):[]){const y=ty(v);path(x,[[54,y],[704,y]],'#dce6db',1);label(x,Math.round(v)+'m',27,y,21,'#526c58','#f7faf6')}
-  for(const p of m.pauses){x.fillStyle='#e8e0c788';x.fillRect(tx(p.from),10,Math.max(1,tx(p.to)-tx(p.from)),150)}
+  const low=lo-1,high=hi+1,tx=t=>64+592*t/Math.max(m.total,0.001),ty=h=>35+107*(high-h)/(high-low);
+  for(const v of hs.length?(hi-lo>3?[hi,(hi+lo)/2,lo]:[hi]):[]){const y=ty(v);path(x,[[64,y],[656,y]],'#dce6db',1);label(x,Math.round(v)+'m',27,y,21,'#526c58','#f7faf6')}
+  for(const p of m.pauses){x.fillStyle='#e8e0c788';x.fillRect(tx(p.from),30,Math.max(1,tx(p.to)-tx(p.from)),116)}
   let line=[],last=-1;
   const flush=()=>{path(x,line,'#28744e',3);if(line.length===1)disc(x,line[0][0],line[0][1],2,'#28744e');line=[]};
   for(const [t,h] of m.heights){
@@ -51,8 +51,8 @@
   }
   flush();
   if(!hs.length)label(x,'標高の記録なし',360,84,22,'#526c58','#f7faf6');
-  label(x,'開始',74,171,16,'#526c58','#f7faf6');label(x,fmt(m.total),655,171,16,'#526c58','#f7faf6');
-  return {c,tx,ty};
+  label(x,'開始',82,168,16,'#526c58','#f7faf6');label(x,fmt(m.total),655,168,16,'#526c58','#f7faf6');
+  return {c,tx,ty,samples:new Set(m.heights.filter(a=>a[1]!=null).map(a=>a[0]+"/"+a[1])),timeline:m.timeline,total:m.total};
  }
  function update(){
   if(!model||!restoredRecord)return;
@@ -70,7 +70,7 @@
   const hit=model.r.discoveries.filter(d=>highlight(d.point.time));
   $('replayPin').textContent=hit.length?'発見：'+hit.map(d=>d.name).join('、'):current.paused?'休止中・移動なし':!fix?'欠測区間は位置を表示しません':'';
   g.clearRect(0,0,720,180);g.drawImage(base.c,0,0);
-  const xx=base.tx(at);path(g,[[xx,8],[xx,160]],'#d38613',3);
+  const xx=base.tx(at);path(g,[[xx,28],[xx,149]],'#d38613',3);
   if(current.height!==null)disc(g,xx,base.ty(current.height),6,'#d38613','#fff',2);
  }
  function pause(){running=false;clearInterval(interval);interval=0;if(model&&restoredRecord){$('replayPlay').textContent='▶ 再生';$('replayState').textContent=current?.paused?'記録中の休止':current?.ended?'再生終了':!current?.fix?'欠測':'一時停止'}}
@@ -89,23 +89,29 @@
   clear();model=build(r);base=chartBase();controls.hidden=false;document.body.classList.add('replaying');$('replaySpeed').value='1';seek.max=String(Math.max(0,model.total));seek.step='any';go(0);requestAnimationFrame(()=>{if(model)resize()});
  }
  function clear(){
-  pause();model=current=base=null;at=0;controls.hidden=true;document.body.classList.remove('replaying');g.clearRect(0,0,720,180);
+  pause();model=current=base=activeBase=null;at=0;controls.hidden=true;document.body.classList.remove('replaying');g.clearRect(0,0,720,180);
   seek.value='0';seek.max='1';seek.removeAttribute('aria-valuetext');$('replayTime').textContent='';$('replayPin').textContent='';$('replayState').textContent='';$('replayPlay').textContent='▶ 再生';$('replaySpeed').value='1';
  }
  function highlight(t){return !!current&&current.active>=t&&current.active-t<=2}
  seek.oninput=()=>{pause();go(+seek.value)};
- graph.addEventListener('click',e=>{if(!model)return;const rect=graph.getBoundingClientRect(),x=(e.clientX-rect.left)*720/rect.width;pause();go((x-54)/650*model.total)});
+ graph.addEventListener('click',e=>{if(!model)return;const rect=graph.getBoundingClientRect(),x=(e.clientX-rect.left)*720/rect.width;pause();go((x-64)/592*model.total)});
  $('replayPlay').onclick=play;$('replayFirst').onclick=()=>{pause();go(0)};$('replayLast').onclick=()=>{pause();go(model?.total||0)};
  $('replayHistory').onclick=()=>window.KinokoVault?.returnList();$('replayLock').onclick=()=>window.KinokoVault?.lock();
  // No record or key is returned by this interface.
  function paintActive(heights,total){
   if(model)return;
-  const background=chartBase({heights,total,pauses:[],timeline:t=>t,gapLimit:live?20:1.01});
-  g.drawImage(background.c,0,0)
+  activeBase=chartBase({heights,total,pauses:[],timeline:t=>t,gapLimit:live?20:1.01});
+  g.drawImage(activeBase.c,0,0)
  }
  function fraction(t,duration){
-  return (model?base.tx(model.timeline(t)):54+650*t/Math.max(.001,duration))/720
+  return (model?base.tx(model.timeline(t)):64+592*t/Math.max(.001,duration))/720
+ }
+ // Exact plotted sample only. Never put unknown altitude on an invented y coordinate.
+ function markerPoint(point){
+  const b=model?base:activeBase;
+  if(!b||!Number.isFinite(point.alt)||!b.samples.has(point.time+"/"+point.alt))return null;
+  return {x:b.tx(b.timeline(point.time))/720,y:b.ty(point.alt)/180}
  }
  function visit(t){if(model){pause();go(model.timeline(t))}}
- window.KinokoReplay=Object.freeze({start,clear,pause,active:()=>!!model,highlight,paintActive,fraction,visit});
+ window.KinokoReplay=Object.freeze({start,clear,pause,active:()=>!!model,highlight,paintActive,fraction,markerPoint,visit});
 })();

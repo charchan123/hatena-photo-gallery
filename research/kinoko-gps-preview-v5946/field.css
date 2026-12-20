@@ -291,3 +291,27 @@ body[data-app-short] #sheet #watch,body[data-app-short] #sheet #total{font-size:
  body[data-app-short] #sheet[data-level="0"] .stats{flex-direction:row;align-items:center}
  body[data-app-short] #sheet[data-level="0"] .stats>div{display:block}
 }
+
+/* 4.6.2: Discovery badges occupy the plot itself, not a separate row.
+   Plot margins (64..656, 35..142 of 720×180) reserve the hit area
+   even when the sheet is compact; the canvas and overlay share the same box. */
+#sheet #profileBox #graphPins{
+ position:absolute;inset:0 6px 4px;order:0;height:auto;margin:0;pointer-events:none;
+}
+#sheet #profileBox #graphPins button{
+ transform:translate(-50%,-50%);width:40px;height:40px;min-height:40px;pointer-events:auto;
+ background:radial-gradient(circle,#a5501e 45%,transparent 47%);
+ font-size:13px;text-shadow:0 1px #85431e;
+}
+#sheet #graphPins button::after{content:none}
+#sheet #profileBox #replayChart{height:clamp(104px,13dvh,134px);flex:none}
+#graphUnknown{min-height:40px;width:100%;padding:2px 8px;background:#f8f2e8;color:#865021;font-size:12px}
+#mapManager #mReviewBinding{padding:8px;border-radius:10px;background:#edf4ed;margin:0 0 8px}
+#mapManager #mBindingInfo{margin:0 0 6px;overflow-wrap:anywhere}
+#mapManager #mReviewBinding .m-row button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+@media(orientation:landscape) and (max-height:560px){
+ #sheet #profileBox #replayChart{height:104px}
+}
+/* Very short landscape: optional chart scrolls, action row stays reachable. */
+
+#sheet[data-level="2"] #rangeInfo{min-height:44px}

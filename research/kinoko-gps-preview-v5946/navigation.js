@@ -46,10 +46,12 @@ let followAnchor=null,simLimit=0,simStarted=0,savedNotice=false;
 function reset(keepVault=false){
  window.FieldUI?.clear();window.KinokoVoice?.clear();touches.clear();downAt=null;followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
  window.KinokoReplay?.clear();if(restoredRecord&&!keepVault)window.KinokoVault?.dropSession();
+ const leavingReview=!!restoredRecord;
  demoEvidence.reset();restoredRecord=null;
  clearLive();resetExtras();resetHeading();
  elevations=[];alertMode='';phase='ready';mode='normal';speed=20;elapsed=metres=walked=lastSample=0;
  fix=live?null:source.sample(0,0,mode);start=null;segments=[];gap=false;problem='';view='auto';cam=null;
+ if(leavingReview)window.KinokoMaps?.leaveReview();
  render();
 }
 function record(f,t){
@@ -205,10 +207,13 @@ function label(c,str,x,y,size,color,halo='#ebf3e3'){
  c.font='bold '+size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=halo;c.lineWidth=3;c.strokeText(str,x,y);c.fillStyle=color;c.fillText(str,x,y)
 }
 function paintLand(){
+ if(restoredRecord&&window.KinokoMaps?.gridReview()){
+  drawGrid();$('mapStatus').hidden=false;$('mapStatus').setAttribute('data-alert','');$('mapStatus').textContent=KinokoMaps.reviewNotice();$('credit').hidden=true;return
+ }
  if(live||window.MapRender?.matchesMode(false)){if(window.MapRender)MapRender.paint();else drawGrid();return}
  $('mapStatus').hidden=false;$('credit').hidden=true;
  $('mapStatus').removeAttribute('data-alert');
- $('mapStatus').textContent=window.MapRender?.selected()?'架空地図・選択地域は実GPS用':'架空地図・合成GPS';
+ $('mapStatus').textContent=restoredRecord?'記録：内蔵架空地図・合成GPS':window.MapRender?.selected()?'架空地図・選択地域は実GPS用':'架空地図・合成GPS';
  const c=bg,z=cam.z,[west,east,north,south]=viewBounds();
  c.fillStyle='#dbe9d2';c.fillRect(0,0,W,H);
  // Irregular stands of deciduous trees and conifers.
@@ -740,7 +745,7 @@ function listPins(){
  const list=$('entries');list.replaceChildren();
  if(!pins.length)list.append(el('p','有効な測位中に「発見」を押すと、その時点の位置を記録できます。'));
  pins.forEach((p,i)=>{
-  const item=btn('',()=>details(p)),title=el('span',p.name);
+  const item=btn('',()=>{if(restoredRecord)window.KinokoReplay?.visit(p.p.time);details(p)}),title=el('span',p.name);
   title.append(el('small',facts(p.p)));item.append(el('span',i+1,'pinNo'),title);list.append(item)
  })
 }
@@ -757,7 +762,8 @@ const demoEvidence=(()=>{
  }
  return Object.freeze({
   reset(){session=null;known=new WeakMap()},
-  begin(){if(live)return;session={token:{},startedAt:Date.now(),endedAt:null,pauses:[],samples:[]};known=new WeakMap()},
+  begin(){if(live)return;session={token:{},startedAt:Date.now(),endedAt:null,pauses:[],samples:[],mapStart:window.MapStore?.reference(window.MapRender?.selected())??null};known=new WeakMap()},
+  mapStart(){if(!this.eligible())throw Error('source');return structuredClone(session.mapStart)},
   syntheticSample(s,t,m){const p=source.sample(s,t,m);if(p){p.demoMetres=s;if(session&&!live&&!session.endedAt)known.set(p,{token:session.token,value:Object.freeze(snapshot(p))})}return p},
   accept(p){if(session&&!live&&!session.endedAt){if(session.samples.length>=22000){session.invalid=true;return}session.samples.push(pack(p))}},
   copy(p){const a=pack(p),q={...a};known.set(q,{token:session.token,value:Object.freeze(a)});return q},
@@ -777,7 +783,7 @@ const demoEvidence=(()=>{
  });
 })();
 function finishDemo(){demoEvidence.finish();phase='done'}
-function restoreVaultRecord(r){
+function restoreVaultRecord(r,mapReview){
  if(live||phase!=='ready')throw Error('source');
  reset();restoredRecord=r;phase='done';day=r.day;elapsed=r.elapsed;walked=r.walked;
  activeSession=r.id;metres=r.metres;lastSample=Math.floor(elapsed);problem=r.problem;
@@ -785,7 +791,7 @@ function restoreVaultRecord(r){
  pins=r.discoveries.map(d=>({id:d.id,session:r.id,synthetic:true,name:d.name,kind:d.kind,memo:d.memo,guideId:d.guideId,p:d.point,foundAt:d.foundAt}));
  const last=segments.at(-1);
  if(last.length>=2){const v=vector(last.at(-2),last.at(-1));if(v.d>=3){heading=v.deg;headingKind='記録末尾の移動方向';headingStamp=null}}
- dirty=false;render();
+ dirty=false;window.KinokoMaps?.enterReview(mapReview);render();
 }
 function lockVaultRecord(keepVault=false){
  window.KinokoReplay?.clear();

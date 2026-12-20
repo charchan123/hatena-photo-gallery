@@ -220,5 +220,32 @@
  async function rename(id,name){return exclusive(async()=>{const r=await region(id);if(!r)fail('REGION_MISSING');r.name=clean(name,40)||r.name;await putRegion(r);return r})}
  async function cancelJob(id){return exclusive(async()=>{const r=await region(id);if(!r)return;if(r.active){r.job=null;await putRegion(r)}else await tx(['regions'],'readwrite',t=>request(t.objectStore('regions').delete(id)));await collect()})}
  async function remove(id){return exclusive(async()=>{await tx(['regions'],'readwrite',t=>request(t.objectStore('regions').delete(id)));await collect()})}
- window.MapStore=Object.freeze({LIMIT,WORLD,DB,coord,key,merc,latlon,sample,plan,parsePack,packBlob,validateBlob,validRecord,metadata,list,region,tile,pref,setPref,inventory,capacity,createOrStage,run,audit,repair,rename,cancelJob,remove});
+ // Reference only the authenticated catalog's selected synthetic-compatible map.
+ // Pack id hashes its entire validated header (including image checksums).
+ // No map name, coordinate or hash is written outside the encrypted vault by this feature.
+ const refKeys=['regionId','sourceId','center','radius','min','max','anchor','name'];
+ const referenceOK=r=>r===null||!!(r&&typeof r==='object'&&Object.keys(r).length===refKeys.length&&refKeys.every(k=>Object.hasOwn(r,k))&&
+   /^[a-f0-9]{24}$/.test(r.regionId)&&typeof r.regionId==='string'&&typeof r.sourceId==='string'&&
+   /^(sample-v1-(topo|pale)|pack-[a-f0-9]{64})$/.test(r.sourceId)&&Array.isArray(r.center)&&r.center.length===2&&r.center.every(n=>num(n,0,1))&&
+   num(r.radius,100,5000)&&int(r.min,12,18)&&int(r.max,r.min,18)&&
+   (r.anchor===null||Array.isArray(r.anchor)&&r.anchor.length===2&&r.anchor.every(n=>num(n,0,1)))&&
+   typeof r.name==='string'&&r.name.length<=80);
+ function reference(region){
+  const a=region?.active,s=a?.source;
+  if(!s||!(s.kind==='sample'||s.kind==='pack-synthetic'||s.kind==='local'&&s.demoAnchor))return null;
+  const r={regionId:region.id,sourceId:s.id,center:[...a.center],radius:a.radius,min:a.min,max:a.max,anchor:s.demoAnchor?[...s.demoAnchor]:null,name:region.name};
+  if(!referenceOK(r))throw Error('map-reference');return r
+ }
+ const samePlan=(a,b)=>!!a&&!!b&&a.sourceId===b.sourceId&&a.radius===b.radius&&a.min===b.min&&a.max===b.max&&
+  JSON.stringify(a.center)===JSON.stringify(b.center)&&JSON.stringify(a.anchor)===JSON.stringify(b.anchor);
+ function resolveReference(ref,rows){
+  if(ref===undefined)return {kind:'unknown',region:null};
+  if(ref===null)return {kind:'builtin',region:null};
+  const matches=rows.filter(r=>r.active?.status==='complete'&&samePlan(ref,reference(r)));
+  const exact=matches.find(r=>r.id===ref.regionId);
+  if(exact)return {kind:'recorded',region:exact};
+  if(matches.length===1)return {kind:'reacquired',region:matches[0]};
+  return {kind:matches.length?'ambiguous':'missing',region:null}
+ }
+ window.MapStore=Object.freeze({reference,referenceOK,samePlan,resolveReference,LIMIT,WORLD,DB,coord,key,merc,latlon,sample,plan,parsePack,packBlob,validateBlob,validRecord,metadata,list,region,tile,pref,setPref,inventory,capacity,createOrStage,run,audit,repair,rename,cancelJob,remove});
 })();
