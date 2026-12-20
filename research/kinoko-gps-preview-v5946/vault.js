@@ -345,6 +345,9 @@
   const valid=()=>id===epoch&&session===s&&guard()&&restoredRecord===r&&$('mapManager').open&&equal(ref,KinokoMaps.bindingCandidate());
   setBusy(true);
   try{
+   const current=await MapStore.region(ref.regionId);
+   if(!current||current.active?.status!=='complete'||!MapStore.samePlan(ref,MapStore.reference(current)))fail('conflict');
+   if(!valid())fail('cancel');
    const next=await makeRow(s,idx,s.row.records.slice());
    let available=null;try{const v=await navigator.storage?.estimate?.();if(Number.isFinite(v?.usage)&&Number.isFinite(v?.quota))available=Math.max(0,v.quota-v.usage)}catch{}
    if(available!==null&&available<byteSize(next)+8*1024*1024)fail('size');

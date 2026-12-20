@@ -11,6 +11,7 @@ def selected(t):return t.evaluate('MapRender.selected()?.id??null')
 def maps(t):return t.evaluate('MapStore.list()')
 def choose(t,id,review=False):
     if not t.evaluate('mapManager.open'):tap(t,'mapManagerOpen')
+    t.wait_for_timeout(200)
     wait(t,f"!!mRegions.querySelector('[data-region=\"{id}\"]')")
     card=t.locator(f'[data-region="{id}"]')
     b=card.get_by_role('button',name='一時表示' if review else '探索で使う',exact=True)
@@ -61,16 +62,23 @@ def setup_upgrade(p,tmp,base,dest,maps_count):
     start(base);profile=tmp/'profile';c=context(p,profile,ua);t=c.pages[0];t.goto(URL);ready(t)
     assert t.locator('#pwaBadge').inner_text().startswith(('4.6.1' if maps_count==3 else '4.5.1')+' ·')
     for i in range(1,3):save_map(t,i)
-    if maps_count==3:terrain(t)
+    if maps_count==3:
+        tap(t,'mapManagerOpen');tap(t,'mPlanTab');t.select_option('#mSource','file');t.set_input_files('#mFile',ROOT/'fuji-terrain-demo.kmap')
+        wait(t,"mSourceInfo.textContent.includes('富士山')");t.check('#mRights');wait(t,'!mSave.disabled');tap(t,'mSave');wait(t,"!kinokoMapBusy&&mRegions.children.length===3");tap(t,'mClose')
     rows=maps(t)
     a=next(r['id'] for r in rows if r['active']['source']['id']=='sample-v1-topo')
     b=next(r['id'] for r in rows if r['active']['source']['id']=='sample-v1-pale')
     normal=next(r['id'] for r in rows if r['id'] not in [a,b]) if maps_count==3 else b
+    # Set the real old application's selection/pref via its existing repository
+    # and renderer, to avoid a race with its async map list refresh in fixtures.
+    def old_choose(id):
+        t.evaluate("async id=>{await MapStore.setPref('selected',id);MapRender.install(await MapStore.region(id))}",id)
+        assert selected(t)==id
     # Old records use different maps but neither old source has binding metadata.
     for i in range(4):
-        choose(t,a if i%2==0 else b)
+        old_choose(a if i%2==0 else b)
         new_record(t,10+i,True,new=i==0,label='旧記録'+str(i))
-    choose(t,normal);new_record(t,18000)
+    old_choose(normal);new_record(t,18000)
     before=vault_fingerprint(t);ms=maps_snapshot(t);assert len(before['records'])==5 and len(ms['rows'])==maps_count and pref(t)==normal
     expected=[]
     unlock(t)
@@ -86,7 +94,8 @@ def setup_upgrade(p,tmp,base,dest,maps_count):
     for i in range(5):
         select(t,i);binding(t,None,'不明');tap(t,'replayLast');check(t,'elapsed===restoredRecord.elapsed')
         assert digest(t,'restoredRecord')==expected[i] and pref(t)==normal
-        if i==0:snap(t,f'old-{maps_count}-unknown')
+        if i==0:
+            tap(t,'heights');t.wait_for_timeout(100);graph_positions(t);snap(t,f'old-{maps_count}-unknown')
         tap(t,'replayHistory');wait(t,'!vaultUnlocked.hidden');binding(t,normal)
     tap(t,'historyLock')
     assert vault_fingerprint(t)==before and maps_snapshot(t)==ms
@@ -124,7 +133,7 @@ def setup_upgrade(p,tmp,base,dest,maps_count):
     tap(t,'heights');t.wait_for_timeout(200);graph_positions(t);check(t,"!graphUnknown.hidden")
     snap(t,f'graph-{maps_count}-replay')
     t.locator('#graphPins button').first.click();check(t,"pinDetail.open&&pinTitle.textContent==='新記録A'&&elapsed===pins[0].p.time&&fix.alt===pins[0].p.alt")
-    tap(t,'pinDetail [data-close]');tap(t,'graphUnknown');check(t,'book.open');t.locator('#entries button').nth(2).click();check(t,"pinDetail.open&&pinTitle.textContent==='標高なし'&&fix.alt===null");tap(t,'pinDetail [data-close]');tap(t,'book [data-close]')
+    tap(t,'pinDetail [data-close]');tap(t,'graphUnknown');check(t,"$('book').open");t.locator('#entries button').nth(2).click();check(t,"pinDetail.open&&pinTitle.textContent==='標高なし'&&fix.alt===null");tap(t,'pinDetail [data-close]');tap(t,'book [data-close]')
     choose(t,b,True);assert pref(t)==normal and vault_fingerprint(t)==startfp
     tap(t,'mReturnRecorded');wait(t,f"MapRender.selected()?.id==='{a}'");tap(t,'mClose')
     leave(t);binding(t,normal)

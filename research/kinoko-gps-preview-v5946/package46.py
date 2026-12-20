@@ -1,11 +1,11 @@
 """Build the offline Windows bundle from an allowlist, independent of working files."""
 import argparse, hashlib, json, pathlib, zipfile
 ROOT=pathlib.Path(__file__).resolve().parent
-NAME='kinoko-gps-preview-v59461'
+NAME='kinoko-gps-preview-v59462'
 EXTRA="""package-integrity.json start-pwa.cmd serve-pwa.mjs
 build-terrain.cmd build-terrain-gui.py build-terrain.py convert-map.cmd convert-map.py
 fuji-terrain-demo.kmap SOURCE-LICENSE.md README.md UPDATE46.md FIELD46.md
-CHECKLIST-OPPO46.md CHECKLIST-AQUOS46.md RESULTS46.md PROGRESS46.md FIX461.md""".split()
+RESULTS46.md PROGRESS46.md FIX461.md FIX462.md CHECKLIST-OPPO462.md CHECKLIST-AQUOS462.md TEST-OUTPUT462.txt""".split()
 
 def bundle(dest):
     shell=json.loads((ROOT/'package-integrity.json').read_text())['files']

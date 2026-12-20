@@ -211,7 +211,7 @@
   selectionEpoch++;review=value||{kind:'unknown',region:null,ref:undefined,start:undefined,override:false};M.install(review.region);showBinding()
  }
  function leaveReview(){
-  selectionEpoch++;review=null;el('mReviewBinding').hidden=true;el('mBindingInfo').textContent='';el('mNotice').textContent='';el('mSavedView').hidden=true;opened=null;savedToken++;listToken++;el('mRegions').replaceChildren();M.install(normalRegion)
+  selectionEpoch++;review=null;el('mReviewBinding').hidden=true;el('mBindingInfo').textContent='';el('mNotice').textContent='';el('mSavedView').hidden=true;el('mSavedTitle').textContent=el('mSavedMeta').textContent='';const c=el('mSavedCanvas');c.getContext('2d').clearRect(0,0,c.width,c.height);opened=null;savedToken++;listToken++;el('mRegions').replaceChildren();M.install(normalRegion)
  }
  function bindingChanged(m){
   if(!review)return;review={...review,ref:bindingRef(m),start:m.mapStart,override:true,kind:'recorded',region:M.selected()};showBinding();paintLand();draw()
