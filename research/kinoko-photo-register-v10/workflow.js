@@ -1,3 +1,4 @@
+let epoch=0;
 'use strict';
 let editing=null,obsIds=[],candidates=[],compareId,compareIndex;
 function observe(scope){
@@ -54,6 +55,8 @@ function applyDay(mode){
 const indexDay=new Map();
 for(let b of PUBLIC){if(!indexDay.has(b.day))indexDay.set(b.day,[]);indexDay.get(b.day).push(b)}
 function suggestions(g,search=''){
+ if(!search&&g.cached&&g.epoch===epoch)return g.cached;
+
  let p=g.p,d=g.day.slice(0,10),q=isDemo?demoFP[p.pic]:p.fp,denied=state.deny[g.id]||[];
  let map=new Map(),key=search.trim().toLowerCase();
  if(isDemo){
@@ -65,7 +68,8 @@ function suggestions(g,search=''){
   if(!dateAlert(g))for(let b of indexDay.get(d)||[])if(!map.has(b.id)&&!refs.some(x=>x.id===b.id)&&!b.fps)map.set(b.id,{...b,grade:'日付のみ',score:200})
   if(key)for(let b of PUBLIC)if(!map.has(b.id))map.set(b.id,{...b,grade:'手動検索',score:300})
  }
- return [...map.values()].filter(b=>!denied.includes(b.id)&&(!key||[b.name,b.alt,b.title,b.id,b.caseId,b.species,b.url].join(' ').toLowerCase().includes(key))).sort((x,y)=>x.score-y.score)
+ const results=[...map.values()].filter(b=>!denied.includes(b.id)&&(!key||[b.name,b.alt,b.title,b.id,b.caseId,b.species,b.url].join(' ').toLowerCase().includes(key))).sort((x,y)=>x.score-y.score);
+ if(!search){g.cached=results;g.epoch=epoch}return results
 }
 function comparePhotos(id,n=0,search=''){
  compareId=id;let g=group(id),p=g.p,link=state.links[id];candidates=suggestions(g,search);n=Math.max(0,Math.min(candidates.length-1,n));compareIndex=n;

@@ -1,7 +1,7 @@
 'use strict';
 const pad=n=>String(n).padStart(2,'0'), num=n=>n.toLocaleString('ja-JP');
 const anomaly=d=>!d||/^(2000-01|2011-01)/.test(d)||d>new Date().toISOString().slice(0,10);
-const JPEG=/\.jpe?g$/i,RAW=/\.(rw2|cr2|cr3|nef|arw|dng|orf|raf|pef)$/i;
+const JPEG=/\.jpe?g$|\.jpe$/i,RAW=/\.(rw2|cr2|cr3|nef|arw|dng|orf|raf|pef|nrw|srw|raw|rwl|3fr|iiq|mrw|sr2|x3f)$/i;
 const names=['ベニテングタケ','タマゴタケ','ナラタケ','ヤマドリタケ','ムラサキシメジ','不明キノコ','アンズタケ','ベニタケ属','カワラタケ','ナメコ','テングタケ属','アイタケ','シイタケ','不明キノコ','アミガサタケ','風景'];
 function demo(){
  const a=[],days=Array.from({length:101},(_,i)=>new Date(Date.UTC(2026,9,18-i*6)).toISOString().slice(0,10));
@@ -18,6 +18,8 @@ function demo(){
  }
  return a
 }
+const validOffset=s=>/^[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00)$/.test(String(s))?String(s):null;
+const digits=s=>/^\d{1,9}$/.test(String(s))?String(s):null;
 function parseDate(raw){
  let m=String(raw||'').match(/^(\d{4})[:/-](\d\d)[:/-](\d\d)[ T](\d\d:\d\d:\d\d)(?:\.(\d+))?(Z|[+-]\d\d:\d\d)?/);
  if(!m)return {};
@@ -47,14 +49,15 @@ function manifest(s){
   }
   if(!JPEG.test(file)&&!RAW.test(file))continue;
   let dt=parseDate(r.datetimeoriginal||r.date||r.createdate),sha=String(r.sha256||r.filesha256||r.hash||r.id||'').toLowerCase();
-  out.push({file,path,kind:JPEG.test(file)?'JPEG':'RAW',...dt,camera:String(r.model||r.camera||''),offset:r.offsettimeoriginal||r.offset||dt.offset,subsec:r.subsectimeoriginal||r.subsec||dt.subsec,focus:!!(r.focus_hint||r.focusbracket),sha:/^[a-f0-9]{64}$/.test(sha)?sha:null})
+  out.push({file,path,kind:JPEG.test(file)?'JPEG':'RAW',...dt,camera:String(r.model||r.camera||''),offset:validOffset(r.offsettimeoriginal||r.offset||dt.offset),subsec:digits(r.subsectimeoriginal||r.subsec||dt.subsec),focus:!!(r.focus_hint||r.focusbracket),sha:/^[a-f0-9]{64}$/.test(sha)?sha:null})
  }
  if(!out.length)throw Error('集計表だけでは復元できません。写真別JSONまたはCSVを選択してください。');return out
 }
 // Preview 3 grouping: same camera, sequence, day and <=2s. All proposals reversible.
+const fileOrder=new Intl.Collator('ja',{numeric:true});
 function organize(rows,state){
  const seen=new Map(),pairs=new Map(),groups=[],lookup=new Map(),byDay=new Map();let duplicates=0,pairCount=0;
- const ordered=rows.slice().sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')||a.file.localeCompare(b.file));
+ const ordered=rows.slice().sort((a,b)=>(a.date||'z').localeCompare(b.date||'z')||fileOrder.compare(a.file,b.file));
  for(const p of ordered){
   const stem=(p.path||p.file).replace(/\.[^.]+$/,'').toLowerCase(),key=JSON.stringify([p.camera,stem,p.date,p.offset||'']);
   let old=pairs.get(key);p.dup=p.sha&&seen.has(p.sha)?seen.get(p.sha):null;
@@ -72,7 +75,7 @@ function organize(rows,state){
   if(!prev||!p.camera||g.day!==prev.day||prev.seq===null||g.seq!==prev.seq+1||g.series!==prev.series||p.camera!==prev.p.camera||timeDiff(p,prev.p)>2000)flush();
   run.push(g);prev=g;lookup.set(g.id,g);
   if(!byDay.has(g.day))byDay.set(g.day,[]);let day=byDay.get(g.day);let last=day.at(-1);
-  g.slot=last?last.slot+(Number(timeDiff(p,last.p)>7200000&&p.date&&last.p.date&&p.camera===last.p.camera)):0;
+  g.slot=last?last.slot+Number(!!(p.date&&last.p.date&&p.camera===last.p.camera&&wall(p)-wall(last.p)>7200000)):0;
   day.push(g)
  }
  flush();return {groups,byDay,lookup,duplicates,pairCount}
@@ -88,7 +91,7 @@ async function header(file){
  if(k===34665&&!sub)scan(t+l(o+8),true);
  if([272,36867,36881,37521].includes(k)&&u(o+2)===2&&n>0&&n<200)tags[k]=new TextDecoder().decode(new Uint8Array(b.buffer,n<=4?o+8:t+l(o+8),n)).replace(/\0/g,'').trim()
  }}
- scan(t+l(t+4),false);return {...parseDate(tags[36867]),camera:tags[272]||'',offset:tags[36881],subsec:tags[37521]}
+ scan(t+l(t+4),false);return {...parseDate(tags[36867]),camera:tags[272]||'',offset:validOffset(tags[36881]),subsec:digits(tags[37521])}
  }catch{return {}}
 }
 async function hash(file){if(file.size>128*1024*1024)return null;

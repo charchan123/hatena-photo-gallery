@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kinoko.photo.demo.1',pics=[],refs=[],thumbs=new Map(),checks=new Set();
 const init=()=>({unpair:{},places:[{name:'こならの森',x:332,y:185,r:90,fav:true},{name:'みずき沢',x:510,y:305,r:67,fav:true},{name:'苔の丘',x:388,y:65,r:58,fav:false}],days:{},placesByGroup:{},moves:{},obs:[],links:{},deny:{},exclude:{},corrected:{},selected:'',counter:0});
-let state=init(),isDemo=true,rows=demo(),db,current,selected,tab=0,filter='すべて',view='すべて',page=0,term='',oreg='',oplace='',oday='',opage=0,job=false,stop=false,stored=true,token=0,toastId,busy=false;
+let state=init(),isDemo=true,rows=[],db,current,selected,tab=0,filter='すべて',view='すべて',page=0,term='',oreg='',oplace='',oday='',opage=0,job=false,stop=false,stored=true,token=0,toastId,busy=false;
 const nav=['探索日','観察記録','場所一覧','要確認'],fmt=d=>/^\d{4}-\d\d-\d\d/.test(d)?d.slice(0,10).replace(/-/g,'/')+(d.slice(10)||''):d;
 const button=(label,act,arg='',cls='')=>'<button class="'+cls+'" data-a="'+act+'" data-v="'+esc(arg)+'">'+esc(label)+'</button>';
 const badge=(s,c='')=>'<span class="flag '+c+'">'+esc(s)+'</span>';
@@ -23,6 +23,7 @@ const place=g=>state.places[placeId(g)],dateAlert=g=>anomaly(g.original)&&!state
 function goDay(day,id){current=day;view=state.exclude[id]?'除外':'すべて';checks.clear();tab=0;selected=id||dayGroups()[0]?.id;page=Math.max(0,Math.floor(visible().findIndex(g=>g.id===selected)/15));save();render(true)}
 function change(msg){closeDialog();rebuild();checks.clear();save();render();if(msg)flash(msg)}
 function render(reset=false){
+ observer.disconnect();thumbQueue=[];
  const left=$('left')?.scrollTop||0,mid=reset?0:$('mid')?.scrollTop||0;
  $('nav').innerHTML=nav.map((x,i)=>button(x,'tab',i,i===tab?'on':'')).join('');
  $('mode').innerHTML=isDemo?'● 合成専用・実情報入力禁止'+small(stored?'このPCに自動保存':'保存停止中'):'一時閲覧'+small('保存なし・通信なし');
@@ -31,11 +32,12 @@ function render(reset=false){
 }
 function tabs(items,act,v){return '<div class="tabs">'+items.map(x=>button(x,act,x,x===v?'on':'')).join('')+'</div>'}
 function dayList(){
+ for(let img of $('dayList').querySelectorAll('img'))observer.unobserve(img);
  const days=db.days.filter(d=>(filter==='すべて'||(filter==='未登録'?!state.days[d]:db.byDay.get(d).some(dateAlert)))&&fmt(d).includes(term.replace(/-/g,'/')));
  $('dayList').innerHTML=days.slice(0,dayLimit).map((d,i)=>{
- let a=db.byDay.get(d),p=state.places[state.days[d]?.place],n=a.reduce((v,g)=>v+g.items.length,0);
+ let a=db.byDay.get(d),p=state.places[state.days[d]?.place],multi=new Set(a.map(placeId)).size>1,n=a.reduce((v,g)=>v+g.items.length,0);
  return (!i||days[i-1].slice(0,7)!==d.slice(0,7)?'<div class="year">'+esc(fmt(d).slice(0,7))+'</div>':'')+
- '<button class="day '+(d===current?'on':'')+'" data-a="day" data-v="'+esc(d)+'">'+img(a[0])+'<div>'+esc(fmt(d))+small(n+'枚 · '+(p?.name||(state.days[d]?'場所不明':'未登録')))+'</div><span class="dot">'+(a.some(dateAlert)?'⚠':state.days[d]?'✓':'')+'</span></button>'
+ '<button class="day '+(d===current?'on':'')+'" data-a="day" data-v="'+esc(d)+'">'+img(a[0])+'<div>'+esc(fmt(d))+small(n+'枚 · '+(multi?'複数の場所':p?.name||(state.days[d]?'場所不明':'未登録')))+'</div><span class="dot">'+(a.some(dateAlert)?'⚠':state.days[d]?'✓':'')+'</span></button>'
  }).join('')+(days.length>dayLimit?button('さらに表示','more','','full'):'')+(days.length?'':'該当なし');lazy($('dayList'))
 }
 let dayLimit=50;
@@ -60,7 +62,7 @@ function explore(){
 function pager(page,n,k){return '<div class="page">'+(page?button('‹ 前へ','page',-1,'small'):'')+(page+1)+' / '+Math.ceil(n/k)+(n>(page+1)*k?button('次へ ›','page',1,'small'):'')+'</div>'}
 function card(g){
  let o=db.obs.get(g.id),p=g.p,tag=g.items.length===2?'RAW + JPG':p.kind;
- return '<div class="card '+(selected===g.id?'focus ':'')+(checks.has(g.id)?'chosen':'')+'" tabindex="0" role="button" data-a="select" data-v="'+g.id+'">'+img(g)+'<input type="checkbox" aria-label="選択 '+g.id+'" data-id="'+g.id+'" '+(checks.has(g.id)?'checked':'')+'><span class="tag">'+tag+'</span><div class="info">'+line('<b>'+g.time+'</b>',g.items.some(p=>p.dup)?badge('重複','warn'):g.stack?badge('合成候補','warn'):g.burst?badge('連写','gray'):o?badge('観察済'):suggestions(g).length?badge('掲載候補','warn'):'')+small(o?.name||p.file)+'</div></div>'
+ return '<div class="card '+(selected===g.id?'focus ':'')+(checks.has(g.id)?'chosen':'')+'" tabindex="0" role="button" data-a="select" data-v="'+g.id+'">'+img(g)+'<input type="checkbox" aria-label="選択 '+g.id+'" data-id="'+g.id+'" '+(checks.has(g.id)?'checked':'')+'><span class="tag">'+tag+'</span><div class="info">'+line('<b>'+g.time+'</b>',g.items.some(p=>p.dup)?badge('重複','warn'):o?badge('観察済'):g.stack?badge('合成候補','warn'):g.burst?badge('連写','gray'):suggestions(g).length?badge('掲載候補','warn'):'')+small(o?.name||p.file)+'</div></div>'
 }
 function inspect(){
  let g=group(selected),r=$('right');if(!g){r.innerHTML='<p class="empty">写真を選択してください</p>';return}

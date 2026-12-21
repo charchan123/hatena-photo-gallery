@@ -22,7 +22,7 @@ async function zoom(){
 }
 function importMenu(){
  modal('写真を読み込む','<div class="notice warn"><strong>ローカル一時閲覧</strong><p>実データはこの画面を閉じると破棄します。位置情報は取り込まず、保存・送信・元写真の変更を行いません。今回は同梱の合成データだけでお試しください。</p></div>'+
- '<div class="stack">'+button('写真別のExif調査結果を追加　JSON / CSV','choose','datafile')+button('写真フォルダーを追加　JPEG / RAW','choose','directory')+
+ '<div class="stack">'+button('調査結果を追加　Preview 3 SQLite / JSON / CSV','choose','datafile')+button('写真フォルダーを追加　JPEG / RAW','choose','directory')+
  (isDemo?'':button('公開済みJPEGを比較用に追加','choose','published')+button('全ファイルの重複・画像類似を調べる','scan')+button('一時データを破棄して合成データに戻る','demo'))+'</div>'+
  '<p>集計結果だけの場合は写真別に復元できません。調査結果を先に読み込み、元フォルダーを追加すると、ファイル名と親フォルダーの一致などから画像を表示します。</p>'+small('公開画像の自動取得なし。全件照合は容量に応じて時間がかかります。')+(isDemo?'<div class="block">'+button('合成データの作業を初期化','reset','','danger')+'</div>':''))
 }
@@ -74,7 +74,7 @@ async function readFiles(kind,files){
  }
  let items=[];
  if(kind==='datafile'){
-  if(files[0].size>64*1024*1024)throw Error('large');items=manifest(await files[0].text())
+  if(files[0].size>64*1024*1024)throw Error('large');items=files[0].name.toLowerCase().endsWith('.sqlite3')?preview3(await files[0].arrayBuffer()):manifest(await files[0].text())
  }else{
   let list=files.filter(f=>JPEG.test(f.name)||RAW.test(f.name));if(list.length>100000)throw Error('large');
   for(let [i,f] of list.entries()){if(stop)return;if(i%15===0){progress('撮影情報を確認中 '+i+' / '+list.length);await tick()}
@@ -82,6 +82,7 @@ async function readFiles(kind,files){
   }
  }
  if(!items.length)throw Error('empty');
+ if(!isDemo&&rows.length+items.length>100000)throw Error('large');
  if(isDemo){purge();isDemo=false;state=init();rows=[]}
  // Keep reviewed groups stable if a partner appears in an additional folder.
  const prior=db.groups.filter(g=>!g.id.startsWith('d')&&(db.obs.has(g.id)||state.moves[g.id]||state.links[g.id]||g.id in state.placesByGroup||state.exclude[g.id]));
@@ -117,7 +118,7 @@ document.addEventListener('click',e=>{
  case 'day':goDay(v);break;
  case 'page':if(tab===1)opage+=+v;else page+=+v;render(true);break;
  case 'view':view=v;checks.clear();page=0;render();break;
- case 'select':selected=v;render();$('right').scrollTop=0;break;
+ case 'select':selected=v;document.querySelector('.card.focus')?.classList.remove('focus');b.classList.add('focus');inspect();$('right').scrollTop=0;break;
  case 'zoom':zoom();break;
  case 'files':modal('撮影グループの明細',g.items.map(p=>'<div class="box wrap">'+esc(p.file)+small([p.kind,p.date,p.offset,p.camera].join('　'))+small(p.dup?'同一ハッシュ候補 '+db.rows.get(p.dup)?.file:p.sha?'ハッシュあり':'未照合')+'</div>').join('')+(g.items.length>1?small('RAW・JPEGは表示上の候補です。元ファイルは変更しません。'):'')+button('この組の場所を変更','area','one')+(g.items.length>1?button('ペアを分ける','unpair'):''));break;
  case 'unpair':{
@@ -157,8 +158,8 @@ document.addEventListener('click',e=>{
  case 'approve':{
  let x=candidates[compareIndex];if(confirm('選択した写真との対応を確認しましたか？ '+x.name+' の掲載情報を登録します。')){
  state.links[compareId]={id:x.id,name:x.name,url:x.url,article:x.article,species:x.species,caseId:x.caseId,grade:x.grade};change('掲載情報を登録しました')}break}
- case 'reject':(state.deny[compareId]??=[]).push(candidates[compareIndex].id);save();comparePhotos(compareId,0,$('blogQuery')?.value);break;
- case 'resetDeny':delete state.deny[compareId];save();comparePhotos(compareId);break;
+ case 'reject':epoch++;(state.deny[compareId]??=[]).push(candidates[compareIndex].id);save();comparePhotos(compareId,0,$('blogQuery')?.value);break;
+ case 'resetDeny':epoch++;delete state.deny[compareId];save();comparePhotos(compareId);break;
  case 'unlink':delete state.links[compareId];change();break;
  }
 });
