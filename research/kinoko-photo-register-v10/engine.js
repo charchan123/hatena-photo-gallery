@@ -7,12 +7,12 @@ function demo(){
  const a=[],days=Array.from({length:101},(_,i)=>new Date(Date.UTC(2026,9,18-i*6)).toISOString().slice(0,10));
  for(let i=0;i<3231;i++){
   let day=i<32?'2000-01-01':i<64?'2011-01-01':days[Math.floor((i-64)/32)],j=i%32;
-  const stack=j>=4&&j<10, t=7*3600+18*60+(stack?4*490+j-4:j*490)+(j>20?7200:0);
+  const stack=j>=12&&j<18, t=7*3600+18*60+(stack?12*490+j-12:j*490)+(j>20?7200:0);
   const date=day+'T'+[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(pad).join(':');
-  const pic=((stack||j===10?4:j>10?j-6:j)+Math.floor((i-64)/32)*3+16)%16;
+  const pic=((stack||j===18?12:j>18?j-6:j)+Math.floor((i-64)/32)*3+16)%16;
   for(let kind of i<1913?['JPEG','RAW']:i<3207?['JPEG']:['RAW']){
    let camera=a.length<4534?'DC-G9M2':a.length<5073?'EOS Kiss X5':'EOS Kiss X2';
-   let file='P'+(1000000+i)+(j===10?'_stack':'')+(kind==='JPEG'?'.JPG':camera==='DC-G9M2'?'.RW2':'.CR2');
+   let file='P'+(1000000+i)+(j===18?'_stack':'')+(kind==='JPEG'?'.JPG':camera==='DC-G9M2'?'.RW2':'.CR2');
    a.push({id:'d'+a.length,file,kind,date,camera,offset:a.length<4534?'+09:00':null,pic,focus:stack,sha:'demo-'+(i===94||i===95?i-16:i)+kind+(i===94||i===95?kind==='RAW'?'-raw':'':'')});
   }
  }
@@ -59,9 +59,9 @@ function organize(rows,state){
   const stem=(p.path||p.file).replace(/\.[^.]+$/,'').toLowerCase(),key=JSON.stringify([p.camera,stem,p.date,p.offset||'']);
   let old=pairs.get(key);p.dup=p.sha&&seen.has(p.sha)?seen.get(p.sha):null;
   if(p.dup)duplicates++;else if(p.sha)seen.set(p.sha,p.id);
-  if(old&&old.items.length===1&&old.items[0].kind!==p.kind&&p.date&&p.camera){old.items.push(p);pairCount++;continue}
+  if(!state.unpair?.[key]&&old&&old.items.length===1&&old.items[0].kind!==p.kind&&p.date&&p.camera){old.items.push(p);pairCount++;continue}
   let seq=stem.match(/^(.*?)(\d{1,12})$/);
-  const g={id:p.id,items:[p],series:seq?.[1],seq:seq?Number(seq[2]):null};groups.push(g);pairs.set(key,g)
+  const g={key,id:p.id,items:[p],series:seq?.[1],seq:seq?Number(seq[2]):null};groups.push(g);pairs.set(key,g)
  }
  let prev=null,run=[];
  function flush(){if(run.length>=3)for(let g of run)g.burst=run[0].id;run=[]}

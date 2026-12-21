@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KEY='kinoko.photo.demo.1',pics=[],refs=[],thumbs=new Map(),checks=new Set();
-const init=()=>({places:[{name:'こならの森',x:332,y:185,r:90,fav:true},{name:'みずき沢',x:510,y:305,r:67,fav:true},{name:'苔の丘',x:388,y:65,r:58,fav:false}],days:{},placesByGroup:{},moves:{},obs:[],links:{},deny:{},exclude:{},corrected:{},selected:'',counter:0});
+const init=()=>({unpair:{},places:[{name:'こならの森',x:332,y:185,r:90,fav:true},{name:'みずき沢',x:510,y:305,r:67,fav:true},{name:'苔の丘',x:388,y:65,r:58,fav:false}],days:{},placesByGroup:{},moves:{},obs:[],links:{},deny:{},exclude:{},corrected:{},selected:'',counter:0});
 let state=init(),isDemo=true,rows=demo(),db,current,selected,tab=0,filter='すべて',view='すべて',page=0,term='',oreg='',oplace='',oday='',opage=0,job=false,stop=false,stored=true,token=0,toastId,busy=false;
 const nav=['探索日','観察記録','場所一覧','要確認'],fmt=d=>/^\d{4}-\d\d-\d\d/.test(d)?d.slice(0,10).replace(/-/g,'/')+(d.slice(10)||''):d;
 const button=(label,act,arg='',cls='')=>'<button class="'+cls+'" data-a="'+act+'" data-v="'+esc(arg)+'">'+esc(label)+'</button>';
@@ -20,12 +20,12 @@ function rebuild(){db=organize(rows,state);db.obs=new Map();for(let o of state.o
 const dayGroups=()=>db.byDay.get(current)||[], group=id=>db.lookup.get(id);
 function placeId(g){return state.placesByGroup[g.id]??state.days[g.day]?.place??-1}
 const place=g=>state.places[placeId(g)],dateAlert=g=>anomaly(g.original)&&!state.corrected[g.id];
-function goDay(day,id){current=day;view='すべて';checks.clear();tab=0;selected=id||dayGroups()[0]?.id;page=Math.max(0,Math.floor(dayGroups().findIndex(g=>g.id===selected)/15));save();render(true)}
+function goDay(day,id){current=day;view=state.exclude[id]?'除外':'すべて';checks.clear();tab=0;selected=id||dayGroups()[0]?.id;page=Math.max(0,Math.floor(visible().findIndex(g=>g.id===selected)/15));save();render(true)}
 function change(msg){closeDialog();rebuild();checks.clear();save();render();if(msg)flash(msg)}
 function render(reset=false){
  const left=$('left')?.scrollTop||0,mid=reset?0:$('mid')?.scrollTop||0;
  $('nav').innerHTML=nav.map((x,i)=>button(x,'tab',i,i===tab?'on':'')).join('');
- $('mode').innerHTML=isDemo?'● 合成データ'+small(stored?'このPCに自動保存':'保存停止中'):'一時閲覧'+small('保存なし・通信なし');
+ $('mode').innerHTML=isDemo?'● 合成専用・実情報入力禁止'+small(stored?'このPCに自動保存':'保存停止中'):'一時閲覧'+small('保存なし・通信なし');
  $('app').className=tab?'other':'';$('app').innerHTML='<aside id="left"></aside><main id="mid"></main>'+(tab?'':'<section id="right"></section>');
  [explore,observations,places,review][tab]();$('left').scrollTop=left;$('mid').scrollTop=mid;lazy($('app'))
 }
