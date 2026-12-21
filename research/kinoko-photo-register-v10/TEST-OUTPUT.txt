@@ -1,0 +1,11 @@
+Startup ms 1151 Chromium 151.0.7872.0
+PASS scale, 4 PC widths, bulk/slot/single areas, favorites, reject/reinstate/approve, burst + stack one observation, count, search, reload
+PASS unpair, exclude/restore, split/merge, date correction retains original
+GPS [True, False, False, False, False]
+Match {'same': [16, 16], 'resize': [16, 0], 'crop': [16, 0], 'color': [16, 0], 'different': [0, 0], 'burst': [16, 0]}
+PASS malformed metadata, summary-only rejection
+LARGE [163, 192, 15]
+JS heap snapshot MiB 19.51
+PASS Preview 3 SQLite 5144 rows, location fields discarded, original DB unchanged
+PASS offline CSV, Preview3 JSON stripping GPS, folder attachment, exact SHA pair, thumbnail, immutable inputs, temporary actions did not change demo storage, no external requests, no page errors
+PASS cold Chromium process restart with same file path/profile (synthetic location assignment)
