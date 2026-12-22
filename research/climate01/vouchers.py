@@ -36,4 +36,4 @@ for group,keys in [('guide',ids),('extra',set(collect.UNLISTED))]:
         for r in rows[i]:
             records.append([group,i,r['agency'],r['stamp'][:4],r['province'],len(r['stamp'])==10])
 if records:
-    pd.DataFrame(records,columns=['scope','species','collection','year','region','has_day']).groupby(['scope','species','collection','year','region','has_day']).size().to_csv(R/'voucher_counts.csv')
+    pd.DataFrame(records,columns=['scope','species','collection','year','region','has_day']).groupby(['scope','species','collection','year','region','has_day']).size().rename('records').to_csv(R/'voucher_counts.csv')

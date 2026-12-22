@@ -6,7 +6,12 @@ sys.path.insert(0,str(R/'p'))
 import live_model as old
 def read(x):return json.loads((R/(x+'.json')).read_bytes())
 o=read('portal-data')
-s=read('article-sync-snapshot')['payload']
+snapshot=read('article-sync-snapshot')
+s=snapshot['payload']
+def canonical_digest(obj):
+    return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+assert canonical_digest(s)==snapshot['sha256']
+assert canonical_digest(o)==s['portal_sha256']
 display=read('display')
 master={i['mushroom_id']:i for i in read('master')['entries']}
 guide={i['mushroom_master_id']:i['gallery_name'] for i in o['subjects'] if i['knowledge_available']}
