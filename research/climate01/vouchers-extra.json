@@ -1,0 +1,97 @@
+{
+  "day_adjacent": 357,
+  "day_coarse_units": 1194,
+  "day_decades": {
+    "1970": 111,
+    "1980": 214,
+    "1990": 306,
+    "2000": 383,
+    "2010": 344,
+    "2020": 9
+  },
+  "day_rest_of_japan": 977,
+  "day_shizuoka": 12,
+  "day_species": 17,
+  "day_vouchers": 1367,
+  "day_yamanashi": 21,
+  "duplicates_or_conflicts": 0,
+  "exact": 15,
+  "exact_synonym": 2,
+  "explicit_wild_vouchers": 0,
+  "habitat_field_vouchers": 30,
+  "month_adjacent": 3,
+  "month_coarse_units": 14,
+  "month_rest_of_japan": 15,
+  "month_species": 9,
+  "month_vouchers": 18,
+  "photo_capped": 3,
+  "photo_metadata_passed": 3,
+  "photo_returned": 1191,
+  "providers": {
+    "CBM": {
+      "day": 89,
+      "deduplicated_day": 89
+    },
+    "GUN": {
+      "day": 109,
+      "deduplicated_day": 109,
+      "taxon_scope": 1
+    },
+    "IBA": {
+      "date_precision": 1,
+      "day": 111,
+      "deduplicated_day": 111,
+      "flagged": 7
+    },
+    "KAW": {
+      "day": 33,
+      "deduplicated_day": 33,
+      "flagged": 1
+    },
+    "KOM": {
+      "day": 12,
+      "deduplicated_day": 12
+    },
+    "KPM": {
+      "day": 114,
+      "deduplicated_day": 114,
+      "deduplicated_month": 1,
+      "month": 1,
+      "no_prefecture": 4
+    },
+    "OSA": {
+      "day": 130,
+      "deduplicated_day": 130,
+      "deduplicated_month": 2,
+      "month": 2,
+      "no_prefecture": 26
+    },
+    "SAI": {
+      "day": 38,
+      "deduplicated_day": 38
+    },
+    "TNS": {
+      "date_precision": 3,
+      "day": 731,
+      "deduplicated_day": 731,
+      "deduplicated_month": 15,
+      "month": 15,
+      "no_prefecture": 58,
+      "taxon_scope": 2
+    },
+    "iNaturalist": {
+      "date_precision": 470,
+      "day": 3,
+      "license": 712,
+      "no_prefecture": 5,
+      "taxon_scope": 1
+    }
+  },
+  "queried_species": 18,
+  "related_taxa_field_vouchers": 49,
+  "target_species": 18,
+  "unverified": 1,
+  "voucher_capped": 0,
+  "voucher_over_old_cap_600": 0,
+  "voucher_returned": 1488
+}

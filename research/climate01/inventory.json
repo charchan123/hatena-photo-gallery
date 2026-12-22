@@ -1,0 +1,58 @@
+{
+  "public_photos": 938,
+  "articles": 112,
+  "articles_linked": 91,
+  "exif": 908,
+  "title_match": 706,
+  "source_status": {
+    "legacy_review": 395,
+    "confirmed_named_mushroom": 491,
+    "confirmed_mushroom_identity_uncertain": 12,
+    "legacy_undetected": 31,
+    "manual_review_name_conflict": 6,
+    "confirmed_mushroom_candidate_name": 3
+  },
+  "dup_id": 0,
+  "dup_url": 0,
+  "guide": 105,
+  "master": 141,
+  "published_master": 141,
+  "strict_filter": {
+    "legacy_review": 395,
+    "accepted": 362,
+    "title_mismatch": 35,
+    "unresolved_identity": 14,
+    "title_missing": 66,
+    "confirmed_mushroom_identity_uncertain": 12,
+    "legacy_undetected": 31,
+    "manual_review_name_conflict": 6,
+    "capture_pending": 14,
+    "confirmed_mushroom_candidate_name": 3
+  },
+  "events": 173,
+  "distinct_dates": 49,
+  "species": 69,
+  "year": {
+    "2025": 89,
+    "2026": 83,
+    "2024": 1
+  },
+  "level": {
+    "municipality": 104,
+    "multi": 17,
+    "regional": 51,
+    "unknown": 1
+  },
+  "guild": {
+    "菌根": 83,
+    "不詳": 58,
+    "腐生": 32
+  },
+  "prior_4city": 77,
+  "hashes": {
+    "master.json": "2ce8cfc61726ef04bb6f4bba26c42511e2c0bf1d4017b9e87e0a359d61decca4",
+    "portal-data.json": "d4f86575c5d01dabc61173d41b123fd2917c4dc93b1fe499bab63fe40d8e9158",
+    "display.json": "e83249e1cb0bfb96a26a9bafaa44da0b22fbafddf3e9b946dcc1a9f3e6860b88",
+    "article-sync-snapshot.json": "fa68757dcde814245ba4197e3f4e0af15ec2752be3654263579827ef7acd5a74"
+  }
+}
