@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "nuhn-boletineae-2013": {
+      "url": "https://doi.org/10.1016/j.funbio.2013.04.008",
+      "title": "Nuhn et al. (2013), Phylogenetic overview of the Boletineae, Fungal Biology",
+      "access": "primary_fulltext",
+      "doi": "10.1016/j.funbio.2013.04.008"
+    },
+    "nagy-psathyrellaceae-2011": {
+      "url": "https://doi.org/10.1093/sysbio/syr005",
+      "title": "Nagy et al. (2011), Understanding the evolutionary processes of fungal fruiting bodies: correlated evolution and divergence times in the Psathyrellaceae, Systematic Biology 60:303–317",
+      "access": "primary_fulltext",
+      "doi": "10.1093/sysbio/syr005"
+    },
+    "clavaria-zollingeri-complex-2025": {
+      "url": "https://doi.org/10.3390/jof11070482",
+      "title": "Disentangling a Complex of Violet, Endangered Species of Clavaria Subsumed Under the Misapplied Name Clavaria zollingeri (2025), Journal of Fungi 11:482",
+      "access": "primary_fulltext",
+      "doi": "10.3390/jof11070482"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "コショウイグチ",
+      "scientific_source_name": "Chalciporus piperatus",
+      "fields": {
+        "ecology_evidence": {
+          "value": "イグチ類の比較論文によると、この種では菌根合成試験や同位体の結果の解釈が分かれており、ベニテングタケの近くで発生した海外の観察例もあります。",
+          "source_ids": [
+            "nuhn-boletineae-2013"
+          ],
+          "source_location": "Discussion の nutritional mode、C. piperatus",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "conflicting_trophic_evidence"
+        }
+      },
+      "scope_notes": "文献に挙げられた近接例は、菌寄生を直接示すものではありません。引用元の試験材料と日本産の対応を確認するまで栄養様式を保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-94b3bea644e21fb5",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0b1851f73cdb0b3e9ded318a9cbd742d1eeee18114163e654139d37cc08e1c54",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "597d5ee372b411602509cda75ce30e5a48c046b13136f0ef0fc4fb06f9c0b19a"
+    },
+    {
+      "gallery_name": "ムササビタケ",
+      "scientific_source_name": "Psathyrella piluliformis",
+      "fields": {
+        "reference_vouchers": {
+          "value": "ナヨタケ科の形態進化を扱った研究の系統樹には、ムササビタケと同じ学名の材料が掲載されています。",
+          "source_ids": [
+            "nagy-psathyrellaceae-2011"
+          ],
+          "source_location": "Figure の Ps. piluliformis、FungalTraits 配列 FN396113・FN396136 の参照論文",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "traceable_sequence_lead"
+        }
+      },
+      "scope_notes": "研究対象は子実体の形態進化です。この文献を木材分解や栄養様式の実測根拠として使うことは保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-0a64fd452abd1f35",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "9b62bcb849ccbc38a3de5f292a7545c67ad913364a858d7229b124522fc46e1e",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "dc55d7db47d3c37862603593eb4ac798299387b524ed808b53b0c2a7f5291e62"
+    },
+    {
+      "gallery_name": "キツネノロウソク",
+      "scientific_source_name": "Mutinus caninus",
+      "fields": {
+        "habitat": {
+          "value": "神奈川県の丹沢調査には、落葉広葉樹の自然林で採集した標本が記録されています。",
+          "source_ids": [
+            "env-c2005"
+          ],
+          "source_location": "丹沢大山の標本台帳、調査番号445、標本20050628117",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "自然林は採集環境です。台帳の標本番号では日付を推定せず、採集日が明記された資料を次に確認します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-fb97985f2430f1a4",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "3f707ac719962f682c182eb0b594116b36730de6749a75a0bc1f8fa095fff8c8",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "revision_sha256": "5ec2e2a47b46cad20a7a535dfcdb3502f4cf4039f4cb34c5cd5c1b1611470d27"
+    },
+    {
+      "gallery_name": "ムラサキホウキタケ",
+      "scientific_source_name": "Clavaria zollingeri sensu lato",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "紫色で枝分かれする Clavaria を再検討した研究では、従来 C. zollingeri と呼ばれてきた資料に複数の種が含まれています。",
+          "source_ids": [
+            "clavaria-zollingeri-complex-2025"
+          ],
+          "source_location": "Introduction、Results、Taxonomy",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "species_complex"
+        }
+      },
+      "scope_notes": "この改訂の種の範囲を国内の HYNK237（ITS LC860611）と直接照合していません。既存の日本の採集記録と、改訂後の狭義種への適用を分けます。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-a05409dfb327f5bc",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c1e2b6debe7e2df9f847ac9e285202d39d8a2fab424a6cd98f138f30a392d119",
+      "previous_field_revisions": {
+        "taxonomy_comparison": null
+      },
+      "revision_sha256": "abacd1712cf2caa6f7646099701f63550458483b37f7dbdbdfc1e6880343ba2d"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "c30c7de7d0140ba05feab7f6377589a07b5e27b4",
+  "sources": {},
+  "records": [],
+  "reader_notes": [
+    {
+      "note_id": "round7-yagura-other-mushroom",
+      "gallery_name": "ヤグラタケ",
+      "candidate_id": "guide-review-97a43690a6e19f0e",
+      "applies_to_revision_sha256": "5d896a4c6ce9f48a281d7358e34e5f26579e22e4d5b631d9d1bf1a939f94e841",
+      "category": "菌類との関係",
+      "title": "キノコの上に生えるキノコ",
+      "reader_text": "ヤグラタケは、クロハツの仲間の上に生えます。日本の研究では、ほかのキノコを加えていない人工培地でも、傘と柄のある姿に育ちました。",
+      "source_ids": [
+        "homma-asterophora-2006"
+      ],
+      "source_urls": {
+        "homma-asterophora-2006": "https://www.jstage.jst.go.jp/article/mycosci/47/5/47_MYC47269/_pdf/-char/ja"
+      },
+      "source_location": "pp.269–276 Results・Table 2",
+      "research_note": "日本の研究の範囲。",
+      "scope_and_uncertainty": "人工培地での発生は野外で宿主によらないことを意味しません。",
+      "reader_value": "キノコ同士の関係と実験の違いを伝えます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "bc7e530807661e8210319abe4f10b9c719329bb2de53f86f8b4515da592d3b43",
+      "revision_sha256": "ca23f4944999827fd353902658a48059617310948a637ce3587563ddae69c96f"
+    },
+    {
+      "note_id": "round7-aozome-hidden-pores",
+      "gallery_name": "アオゾメクロツブタケ",
+      "candidate_id": "guide-review-27058afd9aef81bf",
+      "applies_to_revision_sha256": "ec73ce6e6d97b6dcb46de9813175d25faf3931a75cc3a10b131fe77be67354f4",
+      "category": "観察・形態",
+      "title": "丸い姿でもイグチの仲間",
+      "reader_text": "アオゾメクロツブタケの仲間には、丸いかたまりの内側で胞子をつくるものがいます。姿はふつうのイグチとずいぶん違いますが、DNAを比べると、傘と柄を地上に出すイグチ類の近くに位置します。",
+      "source_ids": [
+        "orihara2016-rossbeevera"
+      ],
+      "source_urls": {
+        "orihara2016-rossbeevera": "https://repository.naturalis.nl/pub/611857/PERS2016037001010.pdf"
+      },
+      "source_location": "Introduction、Table 1、Figs 2–3, 7",
+      "research_note": "Rossbeevera–Turmalinea系統の公開論文。",
+      "scope_and_uncertainty": "近縁の青変種があり、色や形だけで狭義種の識別は困難です。",
+      "reader_value": "姿が大きく違う菌類の関係を写真と結び付けます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "92695c44f73969b62d061492ad6e7ec4f6923c711fb9923aa69639edf363befc",
+      "revision_sha256": "28c75a37e50cd9e1128e29e59d851168806a95bef467ed1ac462684326226faf"
+    }
+  ],
+  "editorial_review": [
+    {
+      "note_id": "round7-yagura-other-mushroom",
+      "reviewed_revision_sha256": "bc7e530807661e8210319abe4f10b9c719329bb2de53f86f8b4515da592d3b43",
+      "decision": "revise",
+      "reason": "野外と培養を短い2文に整理し、野外の栄養源の推測は本文に加えない。"
+    },
+    {
+      "note_id": "round7-hitokuchi-beetle",
+      "reviewed_revision_sha256": "40464b4a9fd3057c368d7522404d8d96c6c94f4dab0d762441c51ffeebe5a33e",
+      "decision": "retain",
+      "reason": "昆虫の到来と胞子形成時期の重なりは別の着眼点。公開時は空中版を主カードとして重複を避ける。"
+    },
+    {
+      "note_id": "round7-aozome-hidden-pores",
+      "reviewed_revision_sha256": "92695c44f73969b62d061492ad6e7ec4f6923c711fb9923aa69639edf363befc",
+      "decision": "revise",
+      "reason": "姿と系統の比較を簡潔にし、近縁種を含む範囲を維持。"
+    }
+  ]
+}

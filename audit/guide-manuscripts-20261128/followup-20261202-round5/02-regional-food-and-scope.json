@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "971e6867ae22bc44bb896ef0118b6b1aa41b6500",
+  "resume": {
+    "completed": "普洱の証拠標本付き表とケーララ州資料、北海道の歴史資料から、食毒の地理・分類範囲を付した。",
+    "next": "国内の培養試験と根試料を先に確認し、標本のみの情報と区別する。"
+  },
+  "sources": {
+    "wang-puer-ethnomycology-2022": {
+      "url": "https://doi.org/10.1186/s13002-022-00551-7",
+      "title": "Wang et al. (2022) Ethnomycological study on wild mushrooms in Pu’er Prefecture, Southwest Yunnan, China. J. Ethnobiol. Ethnomed. 18:55",
+      "access": "primary_fulltext",
+      "doi": "10.1186/s13002-022-00551-7"
+    },
+    "kerala-mushrooms-technical-report": {
+      "url": "https://keralabiodiversity.org/wp-content/uploads/2025/05/KSBB-Final-Technical-Report.pdf",
+      "title": "Kerala State Biodiversity Board, Wild edible and medicinal mushrooms of Kerala, technical report, p.24",
+      "access": "specialist_secondary"
+    },
+    "zeng-crocinoboletus-2014": {
+      "url": "https://groups.kib.cas.cn/klpb/yzl/tnh_fblw/201509/P020250630356020591510.pdf",
+      "title": "Zeng et al. (2014) Crocinoboletus, a new genus of Boletaceae with unusual boletocrocin polyene pigments. Phytotaxa 175:133–140",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ダイダイイグチ",
+      "scientific_source_name": "Crocinoboletus laetissimus",
+      "fields": {
+        "taxonomy_note": {
+          "value": "従来の Boletus laetissimus は、形態と分子系統を比較した論文で Crocinoboletus に移されています。",
+          "source_ids": [
+            "zeng-crocinoboletus-2014",
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Zengほか種の項目／Wangほか Table 4 p.8",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "食毒の資料は中国雲南省普洱の調査標本についての記載です。日本産の採取個体への適用は保留です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.8, HKAS-122417",
+          "note": "普洱の証拠標本について食用の資料記載があります。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-19aee41eef298346",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "1045c1e597f78fb2e5887486876f61c91dfcf40a98530ace73716424f0674092",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "569b6f81a7339881eff1bab7026dc2440ced6e28ad91a05847c826f7a1c17700"
+    },
+    {
+      "gallery_name": "ケガワタケ",
+      "scientific_source_name": "Lentinus squarrosulus",
+      "fields": {
+        "habitat": {
+          "value": "インド南西部ケーララ州の資料では、マンゴーなどの枯れた木の幹にまとまって発生すると報告されています。",
+          "source_ids": [
+            "kerala-mushrooms-technical-report"
+          ],
+          "source_location": "p.24, Lentinus squarrosulus の Habitat",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "regional_substrate"
+        }
+      },
+      "scope_notes": "中国雲南省の標本とインドの地域資料はいずれも資料の記載範囲に限定します。木材からの発生記録を分解試験として扱いません。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.11, HKAS-111758",
+          "note": "普洱の証拠標本を伴う民族菌類学調査の食用記載です。",
+          "approval": "human_review_pending"
+        },
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "kerala-mushrooms-technical-report"
+          ],
+          "source_location": "p.24, Uses・Notes",
+          "note": "ケーララ州資料の利用記載です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-ffea617b42d4f043",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "458552f415a39642ca0346208d85a5270da565871f0da6e78f63ba606cb952de",
+      "previous_field_revisions": {
+        "habitat": null
+      },
+      "revision_sha256": "3147b65c92ea61f2da84d7769d21d061ec43783739816ee88844bf435e5a628b"
+    },
+    {
+      "gallery_name": "キヌメリガサ",
+      "scientific_source_name": "Hygrophorus lucorum",
+      "fields": {
+        "feature_detail": {
+          "value": "北海道の資料では、傘は黄色で縁ほど色が淡く、柄は上が白く、下が黄色を帯びます。傘と柄には粘りがあります。",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "p.104, No.7 Hygrophorus lucorus",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_description"
+        }
+      },
+      "scope_notes": "1938年資料の学名の綴りは H. lucorus、引用する記載と和名はキヌメリガサ。日本産古資料の資料区分として保持します。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "p.104, No.7 Hygrophorus lucorus",
+          "note": "北海道大野村を掲載する歴史資料に食用の記載があります。現行の個体評価を示すものではありません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-868fed0eeb24fae9",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "fe4c686a8915d22c05938eb4fef1eb94ebba1fdc171db63b874fbc1a22b7f729",
+      "previous_field_revisions": {
+        "feature_detail": null
+      },
+      "revision_sha256": "122a49f245bad85458e47b2da245b6f504f0529135e9fcacf122a1c5fc20ea81"
+    },
+    {
+      "gallery_name": "クリイロイグチモドキ",
+      "scientific_source_name": "Gyroporus longicystidiatus",
+      "fields": {
+        "taxonomy_note": {
+          "value": "中国の分類改訂は、日本から記載された本種と近縁の G. pseudolongicystidiatus を分け、側シスチジアの有無などを比較しています。",
+          "source_ids": [
+            "appendix-22cbadfdf9a810"
+          ],
+          "source_location": "Taxonomy, Gyroporus sect. Longicystidiatus, G. pseudolongicystidiatus Notes, Fig.2",
+          "evidence_status": "primary_fulltext"
+        },
+        "food_scope_note": {
+          "value": "雲南省普洱の調査には G. longicystidiatus 名義の食用記載があります。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.9, HKAS-122449",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "HKAS-122449 が改訂の日本産参照系統に対応することを確認するまで、食毒資料欄への適用を保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-c03a3bb46dc7548a",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "5aabd3431c8bbf831df7366f01215b2114b0503b7008c641cef024f667994fc3",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "food_scope_note": null
+      },
+      "revision_sha256": "e1a156ead1bb99f03b2109c52eb92d1ab0dff775cbb95f00911092ef4de38669"
+    },
+    {
+      "gallery_name": "シロハツ",
+      "scientific_source_name": "Russula delica sensu Wang et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "雲南省普洱の調査では、R. delica 名義の標本 HKAS-123987 が掲載されています。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.12, HKAS-123987",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "台帳の国内根試料との関係は未確認です。中国産標本の食用区分を日本産に移しません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "c17f5bacf0127e1354d0a8539a1fd81abd0b6acd74848f2463bee20f2916f104"
+    }
+  ]
+}

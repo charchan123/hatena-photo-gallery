@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "ヒロヒダタケ",
+      "scientific_source_name": "Megacollybia clitocyboidea",
+      "fields": {
+        "reference_vouchers": {
+          "value": "群馬県上野村で、ヒロヒダタケの和名と Megacollybia clitocyboidea の学名を併記した標本が、針葉樹・広葉樹混合林の広葉樹倒木上で採集されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録83、FF1003251（2012年8月22日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        }
+      },
+      "scope_notes": "従来の Oudemansiella platyphylla 名義の候補と、改訂後の日本産標本をつなぐ照合材料です。掲載写真は旧名義のため、基質・生態の適用は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-82e9732b3a3e9ebe",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "89ea159c40be09cf962cc2ae0650787f731b0f71a45d406a7e8ece15ed62c09a",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "70bec17bcc7c464b12e177b513efd2d9b1909a9cf9b31220a790584ffe10201e"
+    },
+    {
+      "gallery_name": "カノシタ",
+      "scientific_source_name": "Hydnum repandum",
+      "fields": {
+        "reference_vouchers": {
+          "value": "群馬県上野村では、針葉樹・広葉樹混合林の地上で採集された材料が、旧名義のカノシタとして収蔵されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録148、FF1003314（2012年9月26日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "TUMH 62860・63279 とは別の国内標本です。各標本の再同定または参照配列が得られるまで学名・原稿欄への適用は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-b1d56d9b1b426c67",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "7d62d5ee031534e7162b325f235555e207425ce6383c33ea19493ce62d293392",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "fb7f3136026f34866a52ba891cfb86cc9026bf3dde20602f972eebf0959e5aac"
+    },
+    {
+      "gallery_name": "フジウスタケ",
+      "scientific_source_name": "Turbinellus fujisanensis",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村では、針葉樹・広葉樹混合林と広葉樹林の地上で採集されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録154、FF1003274・FF1003838、いずれも9月",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "属の組み替え前の名義 Gomphus fujisanensis と照合する地域標本です。樹木との直接的な菌根関係の記録は未確認です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-dd3304d0a3b0ad29",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "84d39b147cb803196aec98e052dcc42292fd804f8438686c24c1c78d8c981624",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "9aa765d56ed10aee7a8e5ff1caa6097f62169337e9753020d5f71682351f0834"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "scientific_source_name": "Helvella elastica",
+      "fields": {
+        "reference_vouchers": {
+          "value": "群馬県上野村には、アカマツと落葉広葉樹のある地点の地上で採集された Helvella elastica 名義の標本があります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録212、FF1003008（2011年9月14日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "前回の石川県標本 TNS-F-27208 と別の資料です。旧学名・原稿の適用範囲は国内標本の再同定待ちです。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "3d2122f5e733ff20454e87399462527b706d06df3987ca604f95095e2a403691"
+    },
+    {
+      "gallery_name": "フサヒメホウキタケ",
+      "scientific_source_name": "Artomyces pyxidatus",
+      "fields": {
+        "habitat_detail": {
+          "value": "群馬県上野村には、アカマツの切り株で採集された標本があります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録188、FF1002988（2011年9月14日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        }
+      },
+      "scope_notes": "資料は Artomyces pyxidatus を用いています。切り株での採集記録として扱い、木材分解を直接確かめた根拠は別に確認します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f284e4a3f510b02f",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "ff30a4a370a0675a6f9a03d5a455637ba6eea9d496de2357e42f902182f45f68",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "2ee158c85bcf02a582019ffe1229f486cef0e3db1f6cd980c8d436f28baa060f"
+    }
+  ]
+}

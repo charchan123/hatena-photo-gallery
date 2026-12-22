@@ -1,0 +1,84 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "c30c7de7d0140ba05feab7f6377589a07b5e27b4",
+  "sources": {},
+  "records": [],
+  "reader_notes": [
+    {
+      "note_id": "round7-hitokuchi-air",
+      "gallery_name": "ヒトクチタケ",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "category": "胞子散布",
+      "title": "小さな穴から胞子が空へ",
+      "reader_text": "袋のようなヒトクチタケには、小さな穴が開いています。野外実験では、穴から空中に出た胞子が測定されました。別の国内調査では、甲虫がこの穴から子実体に出入りする様子も報告されています。",
+      "source_ids": [
+        "harrington-cryptoporus-1980",
+        "cryptoporus-beetles-1995"
+      ],
+      "source_urls": {
+        "harrington-cryptoporus-1980": "https://faculty.sites.iastate.edu/tcharrin/files/inline-files/Cvolvatus.pdf",
+        "cryptoporus-beetles-1995": "https://cir.nii.ac.jp/crid/2051433316942776576"
+      },
+      "source_location": "Harrington pp.926–936 Table I、Discussion。Setsuda (1995) pp.609–620",
+      "research_note": "北米で子実体7点。",
+      "scope_and_uncertainty": "空中放出は実測。昆虫との経路別寄与は未確定。",
+      "reader_value": "二つの研究を読み比べられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "b61ab7d848fe9e7a8251d5cc7900408009a969c18e1f0beafa48e498ea0e5216",
+      "revision_sha256": "42988771b11305df74936e8f16621b25745e1cc0b0507502a3b6294c95c1e484"
+    },
+    {
+      "note_id": "round7-fujiiro-cup",
+      "gallery_name": "フジイロチャワンタケモドキ",
+      "candidate_id": "guide-review-0e969bdc073607af",
+      "applies_to_revision_sha256": "b8630f87c06cc558990e27b0f9b80c16e42650ddcbea3fa9b72049a32196ffda",
+      "category": "観察・形態",
+      "title": "紫の小皿に、いぼのある胞子",
+      "reader_text": "千葉で見つかったフジイロチャワンタケモドキは、直径5〜10ミリほどの小さな皿の形です。肉眼でも皿の内側の淡い紫色が見え、顕微鏡では胞子の表面に細かい突起が見えます。",
+      "source_ids": [
+        "appendix-5d0c69c901c601"
+      ],
+      "source_urls": {
+        "appendix-5d0c69c901c601": "https://www.chiba-muse.or.jp/NATURAL/cms/wp-content/uploads/2024/01/journalsp_05-06nagao.pdf"
+      },
+      "source_location": "Peziza praetervisa 節、図13・20E、CBM-FA 12172",
+      "research_note": "平和公園の検査標本。",
+      "scope_and_uncertainty": "資料の同定範囲に限定します。",
+      "reader_value": "写真の皿と、顕微鏡で見える特徴をつなげます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "previous_note_revision_sha256": "baca08875232c79d3fafa363c765218ec9ab38b0b46b930dc2c8eb58e3a2fa3e",
+      "revision_sha256": "701499c0e75f7b1c1699f9c53819ca8aa50c35940622c20f4c24b439654c069a"
+    }
+  ],
+  "editorial_review": [
+    {
+      "note_id": "round7-hitokuchi-air",
+      "reviewed_revision_sha256": "b61ab7d848fe9e7a8251d5cc7900408009a969c18e1f0beafa48e498ea0e5216",
+      "decision": "revise",
+      "reason": "研究ごとの観察事実を明示し、昆虫による寄与を推測しない。"
+    },
+    {
+      "note_id": "round7-fujiiro-cup",
+      "reviewed_revision_sha256": "baca08875232c79d3fafa363c765218ec9ab38b0b46b930dc2c8eb58e3a2fa3e",
+      "decision": "revise",
+      "reason": "肉眼と顕微鏡の観察点を分け、千葉の材料に限定。"
+    },
+    {
+      "note_id": "round7-kaben-yeast-family",
+      "reviewed_revision_sha256": "475dabeb48830fc9e79b4ea5422aa89c809f2dd35954120d0b3a830203819d76",
+      "decision": "retain",
+      "reason": "目で見える姿と遺伝子の話の接続が自然で、機能の断定もない。"
+    }
+  ]
+}

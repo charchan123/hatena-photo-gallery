@@ -1,0 +1,198 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "831c66c31f555876b3f291a753cfdc1bc4df2648",
+  "resume": {
+    "completed": "培養実験、自然根の顕微鏡観察、子実体の微細構造を照合。フサヒメホウキタケの不食記載を原資料で確認。",
+    "next": "日本産の旧名義と種別情報を照合。キカラハツタケのカナダ資料は旧名適用範囲を別記。"
+  },
+  "sources": {
+    "miller-methven-lentinellus-2000": {
+      "url": "https://miller-mycology-lab.inhs.illinois.edu/files/2020/04/Lentinellus-Miller-Methven-Mycologia-2000.pdf",
+      "title": "Miller & Methven (2000) Biological Species Concepts in Eastern North American Populations of Lentinellus. Mycologia 92:792–800",
+      "access": "primary_fulltext",
+      "doi": "10.1080/00275514.2000.12061220"
+    },
+    "beenken-russula-root-2004": {
+      "url": "https://edoc.ub.uni-muenchen.de/3175/1/Beenken_Ludwig.pdf",
+      "title": "Beenken (2004) Die Gattung Russula: Untersuchungen zu ihrer Systematik anhand von Ektomykorrhizen. Ludwig-Maximilians-Universität München",
+      "access": "primary_fulltext"
+    },
+    "taylor-alexander-russula-1989": {
+      "url": "https://abdn.elsevierpure.com/en/publications/ectomycorrhizal-synthesis-with-an-isolate-of-russula-aeruginea/",
+      "title": "Taylor & Alexander (1989) Ectomycorrhizal synthesis with an isolate of Russula aeruginea. Mycol. Res. 92:103–107",
+      "access": "author_abstract",
+      "doi": "10.1016/S0953-7562(89)80103-0"
+    },
+    "rimoczi-wood-fungi-2009": {
+      "url": "https://publicatio.uni-sopron.hu/1280/1/02_rimoczi_et_al_p.pdf",
+      "title": "Rimóczi et al. (2009) Wood-inhabiting macrofungi proposed for conservation. Acta Silv. Lign. Hung. 5:19–25",
+      "access": "survey_fulltext"
+    },
+    "nguyen-neolecta-2017": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5309816/",
+      "title": "Nguyen et al. (2017) Innovation and constraint leading to complex multicellularity in the Ascomycota. Nat. Commun. 8:14444",
+      "access": "primary_fulltext",
+      "doi": "10.1038/ncomms14444"
+    },
+    "strittmatter-sulzbach-fungi-2015": {
+      "url": "https://naturpark-suedschwarzwald.de/eip/media/strittmatteretalgrosspilzedessulzbachtalszeitschriftfuermykologie81-1.pdf?fl=25924735",
+      "title": "Strittmatter et al. (2015) Die Großpilze des Sulzbachtals. Z. Mykol. 81(1)",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キツネナミハタケ",
+      "scientific_source_name": "Lentinellus vulpinus",
+      "fields": {
+        "ecology": {
+          "value": "北米東部の研究では、この種と近縁2種の培養菌糸で木材成分の分解に関わる酵素の反応が確認され、白色腐朽菌に分類されています。",
+          "source_ids": [
+            "miller-methven-lentinellus-2000"
+          ],
+          "source_location": "pp.793・799, Phenoloxidase tests・Discussion",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "culture_enzyme_trophic_classification"
+        },
+        "similarity": {
+          "value": "北米東部の研究は、キツネナミハタケとイタチナミハタケなどを交配試験で分けています。傘を覆う毛は成長に伴って変わるため、外見だけでの区別が難しいことがあります。",
+          "source_ids": [
+            "miller-methven-lentinellus-2000"
+          ],
+          "source_location": "pp.792・799, Introduction・Discussion",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "comparative_reidentification"
+        }
+      },
+      "scope_notes": "対象は北米東部の培養株。木材片の重量減少や日本産株の試験とは区別します。歴史的な北海道の比較文は前行に残っています。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f88bb6a6a9f93734",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc",
+      "previous_field_revisions": {
+        "ecology": null,
+        "similarity": "85f3490ba28847a506cc1514afef05d43427d09ac87e3113d57d0c769c25ab42"
+      },
+      "revision_sha256": "56cd8742f7f176b7f892996b065af6ef80b0caf67d0c5fc5a67c634f048d6a75"
+    },
+    {
+      "gallery_name": "クサイロハツ",
+      "scientific_source_name": "Russula aeruginea",
+      "fields": {
+        "ecology": {
+          "value": "ドイツの調査では、ヨーロッパシラカンバの外生菌根を採集し、根を包む菌糸と根の細胞間に伸びる菌糸を顕微鏡で確認しています。別の研究の著者要旨には、シトカトウヒとの室内での外生菌根形成も報告されています。",
+          "source_ids": [
+            "beenken-russula-root-2004",
+            "taylor-alexander-russula-1989"
+          ],
+          "source_location": "Beenken pp.118–121, LB 922・MLB 922, Figs. 64–65／Taylor & Alexander 著者要旨",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_ectomycorrhiza_and_separate_culture_abstract"
+        }
+      },
+      "scope_notes": "ヨーロッパの現地標本と、別研究の培養菌株の報告を区別。いずれも日本産の自然宿主を示す根拠には使いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-76e34314cce3d864",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "4aa2e486d527e6513293d1b91e92f8e49095ea4697188241bc822f93999b5f41",
+      "previous_field_revisions": {
+        "ecology": "4aa2e486d527e6513293d1b91e92f8e49095ea4697188241bc822f93999b5f41"
+      },
+      "revision_sha256": "88471697c1b70e1ea1ff47bbc3d6169792482588521e537593ce4d5a1d6015a0"
+    },
+    {
+      "gallery_name": "フサヒメホウキタケ",
+      "scientific_source_name": "Artomyces pyxidatus",
+      "fields": {
+        "feature_detail": {
+          "value": "枝先は浅い杯形になり、その縁からさらに細い枝が出ます。ハンガリーの報告では、若いときは白みがかった黄色で、成長に伴い褐色を帯びると記載されています。",
+          "source_ids": [
+            "rimoczi-wood-fungi-2009"
+          ],
+          "source_location": "pp.21–22, Artomyces pyxidatus 節",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "論文には旧組合せ Clavicorona pyxidata との対応が明記されています。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_inedible",
+          "source_ids": [
+            "rimoczi-wood-fungi-2009"
+          ],
+          "source_location": "p.21, Artomyces pyxidatus 節",
+          "note": "ハンガリーの種別資料に不食の記載。日本産個体の評価やヒト中毒症例を示す情報ではありません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-f284e4a3f510b02f",
+      "original_scope": "other24",
+      "applies_to_revision_sha256": "ff30a4a370a0675a6f9a03d5a455637ba6eea9d496de2357e42f902182f45f68",
+      "previous_field_revisions": {
+        "feature_detail": null
+      },
+      "revision_sha256": "a0f929b6b413a5e656bd4419e8dfd286c3b35a1a96768702b79d2505a24c9299"
+    },
+    {
+      "gallery_name": "カベンタケモドキ",
+      "scientific_source_name": "Neolecta irregularis",
+      "fields": {
+        "feature_detail": {
+          "value": "北米の子実体を電子顕微鏡で調べた研究では、菌糸を区切る隔壁に小さな孔があり、その孔をふさぐ構造が確認されています。",
+          "source_ids": [
+            "nguyen-neolecta-2017"
+          ],
+          "source_location": "Results, Neolecta irregularis fruiting bodies, Fig. 1c–d・Supplementary Fig. 1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_microscopy"
+        }
+      },
+      "scope_notes": "米国ニューハンプシャー州の子実体を用いた研究です。根との関係や栄養様式は保留します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "previous_field_revisions": {
+        "feature_detail": null
+      },
+      "revision_sha256": "9f5374947053c7474136638f4314bf19bf9d34635b79ad7d8ed7f75905938102"
+    },
+    {
+      "gallery_name": "アクニオイタケ",
+      "scientific_source_name": "Mycena stipata",
+      "fields": {
+        "habitat_detail": {
+          "value": "ドイツのズルツバッハ谷では、針葉樹材で見つかっています。",
+          "source_ids": [
+            "strittmatter-sulzbach-fungi-2015"
+          ],
+          "source_location": "p.118, Mycena stipata 節",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "regional_season": {
+          "value": "ドイツのズルツバッハ谷の調査では主に6～9月に記録され、3月の記録もあります。",
+          "source_ids": [
+            "strittmatter-sulzbach-fungi-2015"
+          ],
+          "source_location": "p.118, Mycena stipata 節",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "同学名の欧州の現地記録を補足。国内の旧名 M. alcalina は大阪市立自然史博物館の目録にも見られるため、国内株との同一性と腐朽試験の照合は保留します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-54701aafe6166775",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "53825d1534b802ec5b34393db49cf3ab99508d99d7ac03f6ffccb7cf843798a6",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "bd1b465ed3f90d73a0cf3fa0ff414ad0c5a5edc934556aa936c0b729ea9110f4"
+    }
+  ]
+}

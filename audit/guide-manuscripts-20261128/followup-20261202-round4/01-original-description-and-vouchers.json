@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "resume": {
+    "completed": "バライロウラベニイロガワリの原記載本文、トビイロノボリリュウタケの属改訂、ヌメリスギタケモドキの菌株・標本台帳を照合。",
+    "next": "国内の森林調査報告を横断照合し、菌根実験・腐朽試験を別に確認する。"
+  },
+  "sources": {
+    "wang-zhuang-discinaceae-2023": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10269896/",
+      "title": "Wang & Zhuang (2023), Phylogeny and Taxonomic Revision of the Family Discinaceae (Pezizales, Ascomycota)",
+      "access": "primary_fulltext"
+    },
+    "tufc-pholiota-100662": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=100662",
+      "title": "鳥取大学菌類きのこ遺伝資源研究センター TUFC 100662、TUMH 60590",
+      "access": "culture_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "scientific_source_name": "Boletus rhodocarpus",
+      "fields": {
+        "features": {
+          "value": "原記載では、傘は直径6〜11 cmで、成長すると赤い地に細かな黒褐色の鱗片が広がります。孔口は暗赤色で、触れると青変します。柄の上部には細かな暗赤色の網目があります。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "pp.347–349、種記載、図1–3。出版社PDF https://www.jstage.jst.go.jp/article/mycosci/42/4/42_MYC42347/_pdf",
+          "evidence_status": "primary_fulltext"
+        },
+        "season": {
+          "value": "富士山の原記載の調査では7〜9月に発生し、山梨県側の正基準標本は9月2日に採集されています。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "p.348 Habitat・Specimens examined、KPM-NC 0007127",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_type_collection_month"
+        },
+        "habitat": {
+          "value": "原記載では、コメツガとシラビソが優占する高地林の地上に発生します。正基準標本の採集地点は富士山の山梨県側で、原記載の標高は1,300〜1,700 mです。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "p.348 Habitat・Specimens examined",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "2001年原記載の東日本の標本に基づきます。森林を構成する樹種は採集環境で、菌根宿主の記録とは別です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "previous_field_revisions": {
+        "features": "6438bb49101e2f5f1459b5035a60add5558367677e619b4329cee6078135c02d",
+        "season": null,
+        "habitat": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2"
+      },
+      "revision_sha256": "d3a0504e32836c26eedf997be000f222aed0fe1f9ee61a2b6203132e895f9060"
+    },
+    {
+      "gallery_name": "トビイロノボリリュウタケ",
+      "scientific_source_name": "Gyromitra infula / Paragyromitra infula",
+      "fields": {
+        "taxonomy_note": {
+          "value": "フクロシトネタケ科の改訂では、旧名 Gyromitra infula を Paragyromitra に移し、この属の基準種として扱っています。",
+          "source_ids": [
+            "wang-zhuang-discinaceae-2023"
+          ],
+          "source_location": "Taxonomy、Paragyromitra 属と P. infula 種別項目",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "new_combination"
+        }
+      },
+      "scope_notes": "分類論文における組み替えです。丹沢の旧名義標本と掲載写真の範囲は引き続き照合します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-1a0bf22d807c26ce",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "64eac4ccc8c740024883af7e77c0b13b01584fec636d7719a8d92009365a08fe",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "b7dcfa3768cd50b65b049d7432c56e2a5996a76ce5b87c74f2b985fb72e3fc39"
+    },
+    {
+      "gallery_name": "ヌメリスギタケモドキ",
+      "scientific_source_name": "Pholiota cerifera",
+      "fields": {
+        "reference_vouchers": {
+          "value": "長野県伊那市の高原で採集された標本に由来する保存菌株があります。",
+          "source_ids": [
+            "tufc-pholiota-100662"
+          ],
+          "source_location": "TUFC 100662、TUMH 60590、採集地と分離源",
+          "evidence_status": "culture_catalogue",
+          "evidence_kind": "voucher_linked_isolate"
+        }
+      },
+      "scope_notes": "分離源は子実体です。台帳の9月21日は分離日であり、採集日や木材分解を示す情報とは区別します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-dd455997c8f22bc8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1c7210c600c67fee2d610c45b770d16be942fb4abb2dea58956599de743ff9bc",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "67155e6ba4e89dd529e77c0661673dea9488cc187b3ea0a26990bc17ece682aa"
+    }
+  ]
+}

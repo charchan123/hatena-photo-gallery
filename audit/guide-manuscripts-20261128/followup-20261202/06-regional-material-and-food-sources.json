@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "kahaku-tnsf-60275": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/60275",
+      "title": "国立科学博物館 標本・資料統合データベース キサマツモドキ TNS-F-60275",
+      "access": "specimen_catalogue"
+    },
+    "tufc-34003-exidia": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=34003",
+      "title": "鳥取大学農学部附属菌類きのこ遺伝資源研究センター 菌株目録 TUFC 34003",
+      "access": "culture_catalogue"
+    },
+    "nite-edible-list-2023": {
+      "url": "https://www.nite.go.jp/data/000151211.pdf",
+      "title": "NITE（2023年8月2日）食用キノコ菌株リスト（一例）",
+      "access": "institution_fulltext"
+    },
+    "sapporo-mutinus-borneensis": {
+      "url": "https://s-kinokonokai.sakura.ne.jp/kinoko/common/koinunoehude.htm",
+      "title": "札幌近郊のきのこ コイヌノエフデ",
+      "access": "specialist_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キサマツモドキ",
+      "scientific_source_name": "Tricholomopsis decora",
+      "fields": {
+        "regional_record": {
+          "value": "国立科学博物館には、山梨県鳴沢村で2013年10月8日に採集された標本があります。",
+          "source_ids": [
+            "kahaku-tnsf-60275"
+          ],
+          "source_location": "TNS-F-60275（KH-JPN13-1046）",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "標本票の生育環境・宿主欄は空欄です。10月はこの標本の採集月です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-28a7ac823777dd5a",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "d63c53bea9ce58bed5f078764c4a343bd240ae35b54539f643b0e7318eaaaa77",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "b07ab7a5996a9ba5c1bf735d3dc083c6c36a696e7ed93328d7e306466d7f542e"
+    },
+    {
+      "gallery_name": "ヒメキクラゲ",
+      "scientific_source_name": "Exidia glandulosa",
+      "fields": {
+        "habitat": {
+          "value": "鳥取市古郡家では、腐朽した広葉樹の枝に生えていた材料が菌株目録に記録されています。",
+          "source_ids": [
+            "tufc-34003-exidia"
+          ],
+          "source_location": "TUFC 34003 基質・宿主および場所",
+          "evidence_status": "culture_catalogue",
+          "evidence_kind": "substrate_observation"
+        }
+      },
+      "scope_notes": "菌株目録は Exidia glandulosa として扱っています。基質の記録で、木材分解の試験は確認中です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5152e5365aa7862d",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "b556925f1f2ca5c22d55b49a8eb655e84ea0f5f69adf5538f44f5c637e0acacd",
+      "previous_field_revisions": {
+        "habitat": "b556925f1f2ca5c22d55b49a8eb655e84ea0f5f69adf5538f44f5c637e0acacd"
+      },
+      "revision_sha256": "80fc0e9617774f48dee57eff6b5110433598bdc4662ce1be2251fafce5d88342"
+    },
+    {
+      "gallery_name": "モリノカレバタケ",
+      "scientific_source_name": "Collybia dryophila",
+      "fields": {
+        "habitat": {
+          "value": "石川県林業試験場の図鑑では、落葉が積もった林内に発生するとされています。",
+          "source_ids": [
+            "morinokarebatake-guide"
+          ],
+          "source_location": "発生場所、資料掲載学名 Collybia dryophila",
+          "evidence_status": "institution_fulltext",
+          "evidence_kind": "substrate_observation"
+        }
+      },
+      "scope_notes": "野外での生育環境を記録しています。採集環境から腐生の直接確認には進めません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-d5437e3c269c6b9c",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "93acb177409b6470d9d23fa1b2bea3e39902c917c77144c6cafa247977f2e3bb",
+      "previous_field_revisions": {
+        "habitat": "93acb177409b6470d9d23fa1b2bea3e39902c917c77144c6cafa247977f2e3bb"
+      },
+      "revision_sha256": "4adc3cb6914870e4df0100f056660d98e93840d653a92334d0824257ab51b2ca"
+    },
+    {
+      "gallery_name": "シロキクラゲ",
+      "scientific_source_name": "Tremella fuciformis",
+      "fields": {},
+      "scope_notes": "NITEの資料は配布対象の保存菌株の一覧です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "nite-edible-list-2023"
+          ],
+          "source_location": "p.2 食用キノコ菌株リスト、Tremella fuciformis",
+          "note": "NITEはこの種の保存菌株を食用キノコ菌株リストに掲載しています。対象は菌株一覧です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-5b75d342082632ba",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "9ee3570eafc792d5a0c4041a053caeb6ed4792b5cd89e14834b2c47f786c5ce2",
+      "previous_field_revisions": {},
+      "revision_sha256": "ad18c8631d721a2b16c98f495d14572a100bc0c1fa58ebedf7502d74e6ec2d47"
+    },
+    {
+      "gallery_name": "コイヌノエフデ",
+      "scientific_source_name": "Mutinus borneensis",
+      "fields": {
+        "features": {
+          "value": "札幌近郊のきのこの資料では、赤褐色で網目のある頭部と、亀甲状の模様がある柄を挙げています。",
+          "source_ids": [
+            "sapporo-mutinus-borneensis"
+          ],
+          "source_location": "形態欄、柄部の比較表",
+          "evidence_status": "specialist_secondary"
+        },
+        "similar_species": {
+          "value": "資料では、キツネノエフデと比べる際に、柄の表面と、頭部と柄の境界付近の組織を見ています。",
+          "source_ids": [
+            "sapporo-mutinus-borneensis"
+          ],
+          "source_location": "似たキノコ、柄部の比較表",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "菌学会誌の原記載・国内証拠標本の確認は残っています。二次資料の比較欄を原稿候補として記録します。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_inedible",
+          "source_ids": [
+            "sapporo-mutinus-borneensis"
+          ],
+          "source_location": "食不適の記載",
+          "note": "同一和名・掲載学名の資料に食不適の記載があります。毒性・中毒を示す記述としては扱いません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-65c0b0e8df399d29",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1c0d676bae3f04d71fba65849944507f45861fb3364119c12a72c75bc7fa97b6",
+      "previous_field_revisions": {
+        "features": null,
+        "similar_species": null
+      },
+      "revision_sha256": "e536a9c25177ccf13b668ed8eb33414a2d03c9c040ade16aa9a16a31dbe04c06"
+    }
+  ]
+}

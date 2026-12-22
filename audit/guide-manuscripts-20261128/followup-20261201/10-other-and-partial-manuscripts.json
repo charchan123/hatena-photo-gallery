@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "worrall-decay-1997": {
+      "url": "https://www.forestpathology.org/pdfs/worrall1997decay.pdf",
+      "title": "Worrall et al. (1997) Comparison of wood decay among diverse lignicolous fungi, Mycologia",
+      "access": "査読原著PDFの菌株別試験表と考察"
+    },
+    "cryptoporus-beetles-1995": {
+      "url": "https://cir.nii.ac.jp/crid/2051433316942776576",
+      "title": "Ecological Study of Beetles Inhabiting Cryptoporus volvatus (II), Japanese Journal of Entomology",
+      "access": "著者要旨。本文未確認。"
+    },
+    "shi-suillus-2025": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12290465/",
+      "title": "Shi et al. (2025) A subgeneric revision of the genus Suillus (Suillaceae, Boletales) and novel taxa from Eastern Asia, IMA Fungus",
+      "access": "査読原著本文"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ニガイグチモドキ",
+      "candidate_id": "guide-review-328e5a9bfe4fad4f",
+      "scope": "other24",
+      "applies_to_revision_sha256": "600ae96defda91052e90c3d0b777ccfec90b1dd38dd8b83237b06c2d0c762aea",
+      "fields": {
+        "ecology": {
+          "value": "神奈川県湯河原町南郷山の調査では、ニガイグチモドキはマツ類の菌根菌として分類されています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表2 p.18、Tylopilus neofelleus、KPM-NC 24371・24375。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "子実体の調査表での生活様式区分です。個別の根端から同種を検出した証拠とは区別します。",
+      "revision_sha256": "be2d389176575bc44b5bd0f437ea5bd3cad1ea43841910f7c074be2be186c3cf"
+    },
+    {
+      "gallery_name": "チャコブタケ",
+      "candidate_id": "guide-review-8d9f5ed381c4f881",
+      "scope": "other24",
+      "applies_to_revision_sha256": "ec119f883a2873a9ace1bfe42c9be4ead6d303af38afd1c1ebcefc03115e5095",
+      "fields": {
+        "habitat": {
+          "value": "日本産の菌株には、コナラ属の樹木を由来とする記録があります。",
+          "source_ids": [
+            "stadler2014-daldinia"
+          ],
+          "source_location": "D. childiae、株 CBS 116987、JX658463（系統図）。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "国内株の由来はコナラ属まで確認。生死・部位・栄養様式はこの株の系統図の情報だけでは判断しません。",
+      "revision_sha256": "81368bbe2efc0729c27942aeb591f3e321814f889069d9d6bc195228ba51b5ae"
+    },
+    {
+      "gallery_name": "ニカワホウキタケ",
+      "candidate_id": "guide-review-fcfc89592038f833",
+      "scope": "other24",
+      "applies_to_revision_sha256": "3c92cc7637e317c40c8ae30a35d156d99ee70ae33043f9293089b8dccf91781a",
+      "fields": {
+        "ecology": {
+          "value": "Calocera viscosa とされた菌株による木材の試験で、褐色腐朽が記録されています。",
+          "source_ids": [
+            "worrall-decay-1997"
+          ],
+          "source_location": "表I、菌株11298、Discussion の Dacrymycetales。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "試験結果の範囲です。国内での樹種別の発生頻度には適用しません。",
+      "revision_sha256": "1b1e86af4d26b0be3dedfe62d1f17cb60059e82403dfa69d32cb0b23a8418157"
+    },
+    {
+      "gallery_name": "ヒトクチタケ",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "scope": "other24",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "fields": {
+        "ecology_note": {
+          "value": "岐阜県関市のアカマツを主体とする二次林では、ヒトクチタケの子実体が成長してから崩れるまでの間に、子実体を利用する甲虫が調査されています。",
+          "source_ids": [
+            "cryptoporus-beetles-1995"
+          ],
+          "source_location": "著者要旨、1992年の野外採集と飼育。",
+          "evidence_status": "author_abstract_checked_20261201"
+        }
+      },
+      "scope_notes": "子実体を利用した昆虫の報告です。対象菌の木材分解様式は別資料で照合します。",
+      "revision_sha256": "886ef0aba049ac6866d7043b5290ad2339aeea101538bc84764fbcf66de5380e"
+    },
+    {
+      "gallery_name": "キノボリイグチ",
+      "candidate_id": "guide-review-acfcbf934ac8f507",
+      "scope": "partial2",
+      "applies_to_revision_sha256": "0f47b272f22e2362da4b39a082919398e728f9b3ac8f36abd08d65048a1ff4cf",
+      "fields": {
+        "taxonomy_note": {
+          "value": "複数の遺伝子を比較した研究では、中国東北部産の Suillus spectabilis が北米の標本と同じ種に含まれると支持されました。",
+          "source_ids": [
+            "shi-suillus-2025"
+          ],
+          "source_location": "Discussion、Collections of S. spectabilis。標本情報 HKAS63177、HKAS63208。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "対象標本には中国・北米の比較が含まれます。既存の富士山資料の名義と今回の分類結果の対応、日本産の形態と掲載写真への適用は標本照合を待ちます。",
+      "revision_sha256": "daddf78f45a5e576868b6ae58bc957edd062ddf4b36303ad4efe6e1fb3e33793"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "297a4341b8aed1223047e897935a9aeab21f9f4e",
+  "resume": {
+    "completed": "ブナ材の菌株別試験2種、安定同位体2種、地域の確認月1件を保存した。",
+    "next": "菌株と既存名義の照合を継続し、原典が得られた分類・形態不足を追補する。"
+  },
+  "sources": {
+    "fukasawa-beech-decay-2005": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en",
+      "title": "Fukasawa, Osono & Takeda (2005) Decomposition of Japanese beech wood by diverse fungi isolated from a cool temperate deciduous forest. Mycoscience 46:97–101",
+      "access": "primary_fulltext"
+    },
+    "fukasawa-beech-columns-2005": {
+      "url": "https://doi.org/10.1007/S10267-005-0236-X",
+      "title": "Fukasawa, Osono & Takeda (2005) Small-scale variation in chemical property within logs of Japanese beech in relation to spatial distribution and decay ability of fungi. Mycoscience 46:209–214",
+      "access": "primary_fulltext",
+      "doi": "10.1007/S10267-005-0236-X"
+    },
+    "halbwachs-waxcap-isotopes-2018": {
+      "url": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/10.1111/1462-2920.14327",
+      "title": "Halbwachs et al. (2018) Isotopic evidence of biotrophy and unusual nitrogen nutrition in soil-dwelling Hygrophoraceae. Environ. Microbiol. 20:3573–3588",
+      "access": "primary_fulltext",
+      "doi": "10.1111/1462-2920.14327"
+    },
+    "taylor-fungal-isotopes-2003": {
+      "url": "https://nph.onlinelibrary.wiley.com/doi/10.1046/j.1469-8137.2003.00838.x",
+      "title": "Taylor et al. (2003) Species level patterns in 13C and 15N abundance of ectomycorrhizal and saprotrophic fungal sporocarps. New Phytologist 159:757–774",
+      "access": "primary_fulltext",
+      "doi": "10.1046/j.1469-8137.2003.00838.x"
+    },
+    "iucn-clitopilus-assessment": {
+      "url": "https://redlist.info/iucn/species_view/237006",
+      "title": "IUCN Red List, Clitopilus prunulus assessment, mirrored account, assessment 222969765",
+      "access": "specialist_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "イタチタケ",
+      "scientific_source_name": "Candolleomyces candolleanus",
+      "fields": {
+        "ecology": {
+          "value": "国内のブナ林で得た菌株を用いた実験で、ブナ材を分解することが確認されています。調べた株のうち成分変化を測定した3株では、リグニンよりも炭水化物の減少割合が大きくなりました。",
+          "source_ids": [
+            "fukasawa-beech-decay-2005"
+          ],
+          "source_location": "p.98, Table 1, Psathyrella candolleana 1062237・F2-10-10・F2-3-12",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_culture_wood_decay"
+        },
+        "habitat_detail": {
+          "value": "ブナの倒木の腐朽部分から分離された菌株の記録があります。",
+          "source_ids": [
+            "fukasawa-beech-columns-2005"
+          ],
+          "source_location": "p.212, Table 1, Psathyrella candolleana PC5",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_isolation_origin"
+        }
+      },
+      "scope_notes": "論文の旧名 Psathyrella candolleana は現在の組合せに対応します。菌株の分離元と、純粋培養の材分解試験を区別しました。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-be3b3913ad5a8e81",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "1b873830562993762d5ba0aa016b525e9be42012e34f09317bc00df9ce1555ff",
+      "previous_field_revisions": {
+        "ecology": "d9f6dd97cbf3ba307c3ce06a9bf6e4e694bd671a5e99e87968fadef3a28365ee",
+        "habitat_detail": null
+      },
+      "revision_sha256": "e67eab74db48e03ef2c49c8843c6f65070270784f00c91a222fd4f42a1c7346d"
+    },
+    {
+      "gallery_name": "チシオタケ",
+      "scientific_source_name": "Mycena haematopoda",
+      "fields": {
+        "ecology": {
+          "value": "国内のブナ林で採集した資料由来の菌株を使った室内試験では、ブナ材の重量減少が確認されています。試験した2株の間でも減少割合に差がありました。",
+          "source_ids": [
+            "fukasawa-beech-decay-2005"
+          ],
+          "source_location": "p.98, Table 1, 1052508・1062206",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_culture_wood_decay"
+        }
+      },
+      "scope_notes": "Bは子実体由来。実験室で得られた結果で、自然下のすべての基質で同じ分解量を示すものではありません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-05154e3fdf116097",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c",
+      "previous_field_revisions": {
+        "ecology": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c"
+      },
+      "revision_sha256": "b50dd47da0314ecc3bd662e5f7dd3095cf1904b2385072dae1f7dab95555a930"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "scientific_source_name": "Clitopilus prunulus",
+      "fields": {
+        "ecology": {
+          "value": "スウェーデンの森林の安定同位体研究では、この学名の子実体を腐生性の区分で扱っています。",
+          "source_ids": [
+            "taylor-fungal-isotopes-2003"
+          ],
+          "source_location": "Appendix 1, Saprotrophic species, Clitopilus prunulus",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "species_trophic_classification_and_isotopes"
+        },
+        "habitat": {
+          "value": "主にヨーロッパの資料をまとめた評価では、広葉樹林と針葉樹林の地上で単生または小群をつくると記載されています。",
+          "source_ids": [
+            "iucn-clitopilus-assessment"
+          ],
+          "source_location": "Habitat and Ecology, IUCN assessment 222969765 の公開転載",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "腐生の資料区分と同位体の測定は、菌株での分解実験と区別します。国内標本 CBM-FB 37033 は別行の採集記録です。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "iucn-clitopilus-assessment"
+          ],
+          "source_location": "Justification, IUCN assessment 222969765 の公開転載",
+          "note": "同学名に対する資料上の記載。主に欧州の菌の評価で、国内写真への適用は未承認です。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a",
+      "previous_field_revisions": {
+        "ecology": null,
+        "habitat": null
+      },
+      "revision_sha256": "4e0bb91f4f5e87ae712d63a3546e1c0878aa51bca360d11c37fc95539b9f9ec8"
+    },
+    {
+      "gallery_name": "ベニヒガサ",
+      "scientific_source_name": "Hygrocybe cantharellus",
+      "fields": {
+        "ecology_note": {
+          "value": "欧州の安定同位体研究では、ミズゴケのある湿地で採集された子実体の窒素同位体の値が、調査した他の多くのアカヤマタケ類と異なりました。",
+          "source_ids": [
+            "halbwachs-waxcap-isotopes-2018"
+          ],
+          "source_location": "Results Other sites in Europe、Discussion、Supporting information S3・S5",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "stable_isotope_observation"
+        }
+      },
+      "scope_notes": "試料の測定結果です。ミズゴケが宿主であることや種の栄養様式は未確認です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-ac913dbc893f4d64",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "d3dcc39f614af8f0c8ea505988ded4865dd78081a4ea6e4911d5663c3d5eed09",
+      "previous_field_revisions": {
+        "ecology_note": null
+      },
+      "revision_sha256": "8ca4f058be9e166b3316612aaac1e003ec750b709e28c972cb6d89e4fd6a4873"
+    },
+    {
+      "gallery_name": "キツネノロウソク",
+      "scientific_source_name": "Mutinus caninus",
+      "fields": {
+        "season": {
+          "value": "茨城県自然博物館構内の記録には、1996年6月の例があります。",
+          "source_ids": [
+            "ibamuseum-kitazawa2023"
+          ],
+          "source_location": "p.80, No.269, Mf 19960600, 倉持（1999）引用",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_regional_record"
+        }
+      },
+      "scope_notes": "地上での記録で、収蔵番号は該当行にありません。地域の確認月として記録します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-fb97985f2430f1a4",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "3f707ac719962f682c182eb0b594116b36730de6749a75a0bc1f8fa095fff8c8",
+      "previous_field_revisions": {
+        "season": null
+      },
+      "revision_sha256": "225206aa061c3346f210274e3fe50442e5ebe96a5e04bf87e3a0e7903d9aaa17"
+    }
+  ]
+}

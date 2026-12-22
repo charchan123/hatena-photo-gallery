@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "panus-conchatus-2003": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12555416/",
+      "title": "Comparison of lignocellulolytic enzyme profiles secreted by Panus conchatus and Phanerochaete chrysosporium during solid state cultures",
+      "access": "著者要旨。本文未確認。"
+    },
+    "ota-laetiporus-2009": {
+      "url": "https://doi.org/10.1016/j.mycres.2009.08.014",
+      "title": "Ota et al. (2009) The genus Laetiporus (Basidiomycota, Polyporales) in East Asia. Mycological Research 113:1283–1300",
+      "access": "著者要旨。本文未確認。"
+    },
+    "tottori-tu100477": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/en/catalog/info?id=100477",
+      "title": "鳥取大学 TUFC 100477 Xeromphalina campanella の採集台帳",
+      "access": "採集・菌株データ"
+    },
+    "ibotengu-geotrupes-2020": {
+      "url": "https://www.jstage.jst.go.jp/article/kogane/2020/23/2020_159/_article/-char/ja/",
+      "title": "毒キノコ・イボテングタケを食べるセンチコガネ",
+      "access": "著者要旨。根端の調査ではない。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カワキタケ",
+      "candidate_id": "guide-review-d33e8545d101a82a",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "3764f8047d6402af3f24830899f46bfaf1c83a74b49de258743cbbbb601ba0ad",
+      "fields": {
+        "ecology": {
+          "value": "Panus conchatus を用いた培養試験では、わらの成分のうちリグニンを分解する働きが確認されています。",
+          "source_ids": [
+            "panus-conchatus-2003"
+          ],
+          "source_location": "著者要旨、Panus conchatus と対照菌の固体培養の比較。",
+          "evidence_status": "author_abstract_checked_20261201"
+        }
+      },
+      "scope_notes": "野外での発生基質は青森県の既存原稿を保持します。培養条件と野外の基質を区別し、特定の樹種で同じ働きが確認されたとは扱いません。",
+      "revision_sha256": "9182e464ebb541e2d806dad595f4b4fbeb51833b1c88940cdb7977f556c3abd1"
+    },
+    {
+      "gallery_name": "ミヤママスタケ",
+      "candidate_id": "guide-review-c492be7f67bd713b",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "02b73e0c26081e144daad4f3b692ddc366fbef5cd49229bbe6ac32956f6e6dc9",
+      "fields": {
+        "ecology": {
+          "value": "東アジアのマスタケ類を比較した研究では、ミヤママスタケは針葉樹を基質とする近縁3種の一つとして報告されています。",
+          "source_ids": [
+            "ota-laetiporus-2009"
+          ],
+          "source_location": "著者要旨、針葉樹を基質とする3種の比較。",
+          "evidence_status": "author_abstract_checked_20261201"
+        }
+      },
+      "scope_notes": "本種の腐朽様式の具体的な記載は論文本文を確認してから採用します。富士山のカラマツ標本は既存の国内証拠として維持します。",
+      "revision_sha256": "5170efe3ea0cc24907f5d1522950bd1c5f60833f75bbb3b1fb1400da01ab0f3a"
+    },
+    {
+      "gallery_name": "ヒメカバイロタケ",
+      "candidate_id": "guide-review-d515f66400c31175",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "a07b69175fceab64b232bbb60b813ffa7d6201a767c409150e1f23bc7c1ed04d",
+      "fields": {
+        "habitat": {
+          "value": "京都市東山区では、針葉樹の枯れ木から採集された記録があります。",
+          "source_ids": [
+            "tottori-tu100477"
+          ],
+          "source_location": "TUFC 100477、Habitat と採集地。",
+          "evidence_status": "collection_record"
+        },
+        "season": {
+          "value": "本種は夏〜秋に見られるとされます。京都市では5月に採集された記録もあります。",
+          "source_ids": [
+            "tottori-tu100477"
+          ],
+          "source_location": "TUFC 100477、採集日2011年5月22日。夏〜秋は既存原稿の公的資料。",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope_notes": "採集データは標本の環境と時期を補います。腐朽作用の直接の実験結果は未確認です。",
+      "revision_sha256": "30f1b82dcdb046ad678fd6335d1b5a8ecc3442b924c3656775104621d12f95ac"
+    },
+    {
+      "gallery_name": "ムササビタケ",
+      "candidate_id": "guide-review-0a64fd452abd1f35",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "9b62bcb849ccbc38a3de5f292a7545c67ad913364a858d7229b124522fc46e1e",
+      "fields": {
+        "season": {
+          "value": "山口県には秋から冬のほか、3〜6月に採集・確認された記録もあります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "ムササビタケ種別行、萩市・美祢市・山口市。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "地域の採集月を補足します。分類・栄養様式は別途確認します。",
+      "revision_sha256": "2a410e154515aefb49c1dfd0405c0420c32a2ab15ea208175d03c3b34b3e09ec"
+    },
+    {
+      "gallery_name": "イボテングタケ",
+      "candidate_id": "guide-review-98280b1d75f55811",
+      "scope": "priority65",
+      "applies_to_revision_sha256": "26114d06519bd75fe7573bbc92fe15a1af4ccdb327cb4e3a23d43d9b1730db7a",
+      "fields": {
+        "ecology_note": {
+          "value": "イボテングタケとDNAで照合された子実体をセンチコガネが利用した国内観察記録があります。",
+          "source_ids": [
+            "ibotengu-geotrupes-2020"
+          ],
+          "source_location": "種別報告の著者要旨、ITS照合。",
+          "evidence_status": "author_abstract_checked_20261201"
+        }
+      },
+      "scope_notes": "昆虫による子実体利用の記録です。菌根の有無や相手を示す証拠には使用しません。",
+      "revision_sha256": "097b8363b3a015c6ede6cef093a2d3cd42b87c255545c181dab2c67e3c0aa185"
+    }
+  ]
+}

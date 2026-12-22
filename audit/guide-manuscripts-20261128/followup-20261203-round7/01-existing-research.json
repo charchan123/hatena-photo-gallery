@@ -1,0 +1,138 @@
+{
+  "round": 7,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "38c9881c336cd5c83ab68cdfa4201ddf9cfba804",
+  "previous_checkpoint_sha": "38c9881c336cd5c83ab68cdfa4201ddf9cfba804",
+  "sources": {},
+  "records": [],
+  "reader_notes": [
+    {
+      "note_id": "round7-itachi-wood",
+      "gallery_name": "イタチタケ",
+      "candidate_id": "guide-review-be3b3913ad5a8e81",
+      "applies_to_revision_sha256": "1b873830562993762d5ba0aa016b525e9be42012e34f09317bc00df9ce1555ff",
+      "category": "分解",
+      "title": "ブナの木を、成分ごとに調べる",
+      "reader_text": "国内で得られたイタチタケの菌株を使った実験では、成分まで測った3株すべてで、ブナ材のリグニンよりも炭水化物の減少割合が大きくなりました。木材がどれだけ軽くなったかに加え、何が減ったのかも測っています。",
+      "source_ids": [
+        "fukasawa-beech-decay-2005"
+      ],
+      "source_urls": {
+        "fukasawa-beech-decay-2005": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en"
+      },
+      "source_location": "Table 1, p.98",
+      "research_note": "1062237、F2-10-10、F2-3-12でリグニン3.9・6.3・5.7%、炭水化物15.0・25.4・16.6%。PC5は質量のみ。",
+      "scope_and_uncertainty": "ブナ材の培養試験に限定します。",
+      "reader_value": "倒木を分解する過程を成分という視点で読めます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "dcfa6e419b0617c9381b52577454cd88777459b4be04ebfa10ca3c0d9932124d"
+    },
+    {
+      "note_id": "round7-chishio-wood",
+      "gallery_name": "チシオタケ",
+      "candidate_id": "guide-review-05154e3fdf116097",
+      "applies_to_revision_sha256": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c",
+      "category": "分解",
+      "title": "同じ名前でも、木材の減り方に差",
+      "reader_text": "チシオタケとされた2つの菌株をブナ材で試すと、木材の質量は一方で約2％、もう一方で約7％減りました。同じ名前で記録された菌でも、試験した株によって分解の進み方に違いが出ています。",
+      "source_ids": [
+        "fukasawa-beech-decay-2005"
+      ],
+      "source_urls": {
+        "fukasawa-beech-decay-2005": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en"
+      },
+      "source_location": "Table 1, p.98",
+      "research_note": "1062508ではなく1052508が1.6%、1062206が7.0%。",
+      "scope_and_uncertainty": "試験条件での平均値。野外速度や全菌株には広げません。",
+      "reader_value": "種名だけでは分解量が一つに決まらないことが伝わります。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "c72248b003539c6bc84808d1fa14503b9725b3b7597b8d7a2c248f0a4b5e92c0"
+    },
+    {
+      "note_id": "round7-beni-isotope",
+      "gallery_name": "ベニヒガサ",
+      "candidate_id": "guide-review-ac913dbc893f4d64",
+      "applies_to_revision_sha256": "d3dcc39f614af8f0c8ea505988ded4865dd78081a4ea6e4911d5663c3d5eed09",
+      "category": "栄養と謎",
+      "title": "湿地のベニヒガサが示した値",
+      "reader_text": "ヨーロッパのミズゴケが生える湿地で採集されたベニヒガサは、ほかの多くのアカヤマタケ類と異なる窒素同位体の値を示しました。この値は、どこから窒素を得たのかを考える手掛かりになります。",
+      "source_ids": [
+        "halbwachs-waxcap-isotopes-2018"
+      ],
+      "source_urls": {
+        "halbwachs-waxcap-isotopes-2018": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/10.1111/1462-2920.14327"
+      },
+      "source_location": "Results, Other sites in Europe、Discussion、S3・S5",
+      "research_note": "欧州湿地試料の同位体測定。",
+      "scope_and_uncertainty": "ミズゴケとの共生や宿主は確定していません。",
+      "reader_value": "生育場所と栄養の謎を結び付けられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "5b93a18b8550e8d395843cd1483e574fee6461ab8939236fa2b9cea537d0f838"
+    },
+    {
+      "note_id": "round7-kegawa-wood",
+      "gallery_name": "ケガワタケ",
+      "candidate_id": "guide-review-ffea617b42d4f043",
+      "applies_to_revision_sha256": "458552f415a39642ca0346208d85a5270da565871f0da6e78f63ba606cb952de",
+      "category": "人との関わり",
+      "title": "マンゴーの枯れ木に生えるキノコ",
+      "reader_text": "インド南西部ケーララ州の資料には、マンゴーなどの枯れ木にケガワタケがまとまって生えるという記録があります。中国の雲南省では、地域の人とキノコの関わりを調べた研究にも、標本付きで登場します。",
+      "source_ids": [
+        "kerala-mushrooms-technical-report",
+        "wang-puer-ethnomycology-2022"
+      ],
+      "source_urls": {
+        "kerala-mushrooms-technical-report": "https://keralabiodiversity.org/wp-content/uploads/2025/05/KSBB-Final-Technical-Report.pdf",
+        "wang-puer-ethnomycology-2022": "https://doi.org/10.1186/s13002-022-00551-7"
+      },
+      "source_location": "ケーララ p.24 Habitat；Wang Table 4, p.11 HKAS-111758",
+      "research_note": "発生基質と民族菌類学の標本記録を別資料から確認。",
+      "scope_and_uncertainty": "地域限定。利用記録を国内個体の食毒評価に用いません。",
+      "reader_value": "身近な果樹と、地域ごとの菌類研究を結び付けられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused_secondary",
+      "evidence_status": "mixed_primary_and_specialist_secondary",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "fa2e161e0d453ef382b78b1852130a0c8c4c8acfda51191e6f9db1d4ee38ae2f"
+    },
+    {
+      "note_id": "round7-barairo-type",
+      "gallery_name": "バライロウラベニイロガワリ",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "category": "命名・歴史",
+      "title": "学名の基準になった富士山の標本",
+      "reader_text": "このキノコの学名を決める基準になった標本は、山梨県側の富士山で採集されました。原記載には、成長すると傘の赤い地に細かな黒褐色の鱗片が広がる様子や、コメツガとシラビソが優占する森の記録が残っています。",
+      "source_ids": [
+        "takahashi-2001-agaricales-2"
+      ],
+      "source_urls": {
+        "takahashi-2001-agaricales-2": "https://cir.nii.ac.jp/crid/1390303697454887552"
+      },
+      "source_location": "pp.347–349、図1–3、KPM-NC 0007127",
+      "research_note": "DOI 10.47371/mycosci.myc42347。",
+      "scope_and_uncertainty": "原記載の材料と地域に限定します。林の樹種は菌根宿主を示しません。",
+      "reader_value": "学名の由来を支える地元の標本と、写真の見どころをつなげます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "6727484cc80f7ca94fdcf80dd38a86fc578d68271cd5c01a27c069f55c6ae70f"
+    }
+  ]
+}

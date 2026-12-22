@@ -1,0 +1,182 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "c30c7de7d0140ba05feab7f6377589a07b5e27b4",
+  "sources": {
+    "sasaki-nutans-2012": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/53/2/53_MYC53085/_pdf/-char/en",
+      "title": "Sasaki et al. (2012), Relationship between intraspecific variations and host insects of Ophiocordyceps nutans collected in Japan, Mycoscience 53:85–91",
+      "access": "primary_fulltext",
+      "doi": "10.1007/s10267-011-0137-0"
+    },
+    "bermudes-haematopus-1992": {
+      "url": "https://www.academia.edu/75636445/Low_Level_Bioluminescence_Detected_in_Mycena_haematopus_Basidiocarps",
+      "title": "Bermudes, Petersen & Nealson (1992), Low-Level Bioluminescence Detected in Mycena haematopus Basidiocarps, Mycologia 84:799–802",
+      "access": "primary_fulltext"
+    },
+    "endo-deliciosi-roots-2020": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf",
+      "registration": "reuse_other_audit_ledger",
+      "existing_ledger": "audit/guide-105-sources-20261201/followup-20261202-round4/01-mount-fuji-and-type-material.json@e24e7a9521ea30cb706d83f53417cf66a7c79616"
+    },
+    "nbrc-sphecocephala-101415": {
+      "url": "https://www.nite.go.jp/nbrc/dbrp/dataview?dataId=STNB0000000101415",
+      "title": "NITE NBRC 101415、ハチタケ名義の菌株登録",
+      "access": "institutional_primary_record"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カメムシタケ",
+      "scientific_source_name": "Ophiocordyceps nutans",
+      "candidate_id": "guide-review-8d7e186952934806",
+      "applies_to_revision_sha256": "79e85ca646e82ea645aaf7e33e25eddc50892be3e084c819a3d8a7b121f1167e",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "国内の標本研究では、カメムシタケ名義の材料が、4科16種のカメムシの仲間に生じていました。菌のITS配列で分けた二群には、宿主の違いが見られました。",
+          "source_ids": [
+            "sasaki-nutans-2012"
+          ],
+          "source_location": "Table 1、Results",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_host_specimens"
+        }
+      },
+      "scope_notes": "標本の観察と配列比較。掲載写真の菌・昆虫や旧名義群の現行分類は別途確認します。",
+      "approval": "human_review_pending",
+      "revision_sha256": "16dc738b02412a3b04c266c94354965ed34f4642c61bd27f3534123ea7f7ff40"
+    },
+    {
+      "gallery_name": "アカハツ",
+      "scientific_source_name": "Lactarius akahatsu",
+      "candidate_id": "guide-review-81b75d0c3c38b4bd",
+      "applies_to_revision_sha256": "e773a526cb9a803069fea735ead44a06fb433e0a0feadad8a324df252669a660",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": "e773a526cb9a803069fea735ead44a06fb433e0a0feadad8a324df252669a660"
+      },
+      "fields": {
+        "ecology": {
+          "value": "国内の研究で、クロマツの自然根端に外生菌根を形成していることが確認されています。菌が根を覆う部分には、橙色の乳液を含む管が見つかっています。",
+          "source_ids": [
+            "endo-deliciosi-roots-2020"
+          ],
+          "source_location": "Table 1、§3.1.1、Fig. 1B",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_field_root_identification"
+        }
+      },
+      "scope_notes": "国内試料に限定し、宿主範囲全体は推定しません。",
+      "approval": "human_review_pending",
+      "revision_sha256": "7565da85997a42212171add206131e56cded80eb91ac832e98f7e3c3b1660aed"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round8-nutans-hosts",
+      "gallery_name": "カメムシタケ",
+      "candidate_id": "guide-review-8d7e186952934806",
+      "applies_to_revision_sha256": "79e85ca646e82ea645aaf7e33e25eddc50892be3e084c819a3d8a7b121f1167e",
+      "category": "昆虫との関係",
+      "title": "カメムシの仲間16種から見つかった菌",
+      "reader_text": "国内で集められたカメムシタケ名義の標本は、カメムシの仲間16種に生えていました。菌のDNAを比べると二つの系統に分かれ、どの昆虫から見つかるかにも違いがありました。",
+      "source_ids": [
+        "sasaki-nutans-2012"
+      ],
+      "source_urls": {
+        "sasaki-nutans-2012": "https://www.jstage.jst.go.jp/article/mycosci/53/2/53_MYC53085/_pdf/-char/en"
+      },
+      "source_location": "pp.85–91 Table 1、Results、系統樹",
+      "research_note": "Sasakiらの日本産材料。ITSで二群を識別。採集材料で観察された宿主との対応。",
+      "scope_and_uncertainty": "標本研究の旧範囲。ブログ写真の虫や菌の系統は確定していません。",
+      "reader_value": "昆虫の体と菌の両方に注目できる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "e5053be95787f971aec29533639b1988abf6c8333b4fdaba3de2bee294362e26"
+    },
+    {
+      "note_id": "round8-chishio-light",
+      "gallery_name": "チシオタケ",
+      "candidate_id": "guide-review-05154e3fdf116097",
+      "applies_to_revision_sha256": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c",
+      "category": "発光・色素",
+      "title": "チシオタケのごく弱い光",
+      "reader_text": "チシオタケの仲間として調べられた北米の材料では、キノコの部分や菌糸がごく弱い光を出しました。研究者は微弱な光を測る装置を使って、この発光を確かめています。",
+      "source_ids": [
+        "bermudes-haematopus-1992"
+      ],
+      "source_urls": {
+        "bermudes-haematopus-1992": "https://www.academia.edu/75636445/Low_Level_Bioluminescence_Detected_in_Mycena_haematopus_Basidiocarps"
+      },
+      "source_location": "pp.799–802 Materials and Methods、Results、Fig. 3",
+      "research_note": "光電子増倍管で子実体と培養菌糸を測定。研究掲載名は Mycena haematopus。",
+      "scope_and_uncertainty": "北米の研究材料に限定。日本産の写真や肉眼での発光、光の役割は確認していません。",
+      "reader_value": "明るく光るキノコだけではないと分かる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "31d418b9619c71d2061dc12879accd59f9a0f147ed369701d83c19264393b84a"
+    },
+    {
+      "note_id": "round8-akahatsu-root-latex",
+      "gallery_name": "アカハツ",
+      "candidate_id": "guide-review-81b75d0c3c38b4bd",
+      "applies_to_revision_sha256": "e773a526cb9a803069fea735ead44a06fb433e0a0feadad8a324df252669a660",
+      "category": "樹木との関係",
+      "title": "クロマツの根先にもオレンジ色",
+      "reader_text": "クロマツの細い根先を顕微鏡で見ると、アカハツの菌が根を包むように広がっていました。その中には、キノコの乳液に似た橙色の液を含む細い管も見つかっています。",
+      "source_ids": [
+        "endo-deliciosi-roots-2020"
+      ],
+      "source_urls": {
+        "endo-deliciosi-roots-2020": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+      },
+      "source_location": "pp.295–297 §3.1.1、Fig. 1B、Table 1、TUMH 63765・63766",
+      "research_note": "クロマツ自然根端の外生菌根。根端と培養の分子照合。橙色の乳液を含む乳管を確認。",
+      "scope_and_uncertainty": "国内クロマツでの実測。宿主がクロマツだけという意味ではありません。",
+      "reader_value": "子実体の色から、地下でも見える色へ自然につながる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "85deb8e0bdd42ed5a6d43b21347599be69671fcc0a700be68a04947d8a5875df"
+    },
+    {
+      "note_id": "round8-hachitake-wasp-culture",
+      "gallery_name": "ハチタケ",
+      "candidate_id": "guide-review-5fd155a512043de3",
+      "applies_to_revision_sha256": "05ce0eb490a5faf6600a3fc3b2a1c343894e7c11be970fd58cbad3cd763e6546",
+      "category": "昆虫との関係",
+      "title": "ハチから分離されたハチタケの菌",
+      "reader_text": "ハチタケの名で保存されている菌の中には、タイ北部で記録されたハチを分離元とする株があります。菌株台帳には採れた土地と元になった生き物が残り、後から研究材料の由来をたどれます。",
+      "source_ids": [
+        "nbrc-sphecocephala-101415"
+      ],
+      "source_urls": {
+        "nbrc-sphecocephala-101415": "https://www.nite.go.jp/nbrc/dbrp/dataview?dataId=STNB0000000101415"
+      },
+      "source_location": "NBRC 101415、分離源欄",
+      "research_note": "Ophiocordyceps sphecocephala 名義。チェンマイ、wasp, Hymenoptera。",
+      "scope_and_uncertainty": "タイ産1菌株の登録。ハチの種名、日本の掲載個体、野外での宿主範囲は未確認です。",
+      "reader_value": "キノコの下の生き物を記録する理由が分かる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "institutional_primary_record",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "37b7fc6200c6271671a2dc2aa342db253efa0ebe95b835794d6d917a6d84c355"
+    }
+  ],
+  "editorial_review": []
+}

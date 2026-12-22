@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "miller-gyromitra-2025": {
+      "url": "https://doi.org/10.1007/s11557-024-02026-3",
+      "title": "Miller et al. (2025) Studies in Gyromitra III: the Gyromitra brunnea lineage including G. japonica sp. nov. Mycological Progress 24:9",
+      "access": "著者公開版PDF本文 pp.13–15"
+    },
+    "orihara-manazuru-2017": {
+      "url": "https://doi.org/10.32225/bkpmnh.2017.46_7",
+      "title": "折原・中村・村田（2017）地域児童とともに進める、真鶴半島の大型菌類相調査と外生菌根菌に着目したクロマツ生育状況評価",
+      "access": "回収した原著PDF。表1。"
+    },
+    "tns-f-39575": {
+      "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?grid=h07&id=1666&p=1",
+      "title": "国立科学博物館 筑波実験植物園 TNS-F-39575 キッコウアワタケ",
+      "access": "標本台帳"
+    },
+    "entoloma-hybridum-kobayashi-2003": {
+      "url": "https://doi.org/10.1007/s10267-002-0080-1",
+      "title": "Kobayashi et al. (2003) Chlamydospore formation of Entoloma clypeatum f. hybridum on mycorrhizas and rhizomorphs associated with Rosa multiflora. Mycoscience 44:61–62",
+      "access": "J-STAGEの原著PDF"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "オオシトネタケ",
+      "candidate_id": "guide-review-0fc3619f0f3ae443",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "0213a45c03da14ea36549ff933d65743fbe9ef636f981f87b19d6bd389f0450c",
+      "fields": {
+        "scientific": {
+          "value": "Gyromitra japonica",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "pp.13–14、原記載・Material examined。ホロタイプ TNS-F66301（福島県、5月）。",
+          "evidence_status": "original_full_text"
+        },
+        "features": {
+          "value": "原記載の日本産標本では、胞子をつくる面は暗褐色で、子実体の径は3〜6 cmでした。胞子表面の隆起は網目状です。",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "pp.13–14、種別記載・Notes・Fig.3",
+          "evidence_status": "original_full_text"
+        },
+        "similarity": {
+          "value": "原記載では欧州産の G. parma と G. martinii を比較し、形態が似た系統の区別に分子データを使っています。",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "pp.13–15、Notes・表2",
+          "evidence_status": "original_full_text"
+        },
+        "regional_record": {
+          "value": "原記載の標本は4月の茨城県、5月の福島県、6月の群馬県から報告されています。",
+          "source_ids": [
+            "miller-gyromitra-2025"
+          ],
+          "source_location": "pp.13–14、ホロタイプと Additional specimens examined",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "専門家の国内観察資料の和名と査読原記載を照合しました。原記載の学名・標本データの候補で、山口の旧名義や掲載写真が新種に一致するかは再同定が必要です。",
+      "revision_sha256": "52886c1dc09986bfc28bb7b085d083f536972128581c3d97b2ed2e626085350c"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4",
+      "fields": {
+        "regional_record": {
+          "value": "神奈川県真鶴半島のお林では10月の調査で標本が採集されています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "p.15、表1、10/27、KPM-NC 24073",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "標本の採集月を補います。論文の S は生活様式の区分ですが、ここでは標本の存在と採集を取り上げます。",
+      "revision_sha256": "8c1b06e5dbac1882326e87d2577062ecd1a949a57a495cf031eba077c2873245"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a",
+      "fields": {
+        "ecology_note": {
+          "value": "青梅市のコナラ優占二次林の調査では、子実体から得た配列で記録されています。",
+          "source_ids": [
+            "shirakawa2022-ome"
+          ],
+          "source_location": "p.357、表2、Clitopilus prunulus、LC667085。凡例 p.358。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "菌根欄に同種は記録されていません。千葉の調査の生活様式欄は根端の証拠と区別し、公開生態への採用は保留。",
+      "revision_sha256": "c2150a3242aa6b5f89e6bbfbb8503c9ab73d190885d7de59bd59fa03371171dc"
+    },
+    {
+      "gallery_name": "キッコウアワタケ",
+      "candidate_id": "guide-review-481887a427913826",
+      "scope": "new-from-34",
+      "applies_to_revision_sha256": "ea02731360f720064db06600e106b643fa4bc98a851948a7cdbc946fc2adfd4c",
+      "fields": {
+        "regional_record": {
+          "value": "国立科学博物館の筑波実験植物園の記録には、6月に砂礫地植物区画で採集された標本があります。",
+          "source_ids": [
+            "tns-f-39575"
+          ],
+          "source_location": "TNS-F-39575、KH-TBG11-0164、A4966。採集地・採集日。",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope_notes": "標本台帳の属は Xerocomus。目録の Xerocomellus 表記と両者の採集記録を区別します。",
+      "revision_sha256": "b90c901999fede421e5a76b88834b0d51a613892011cc9f264110002bbf3e6d1"
+    },
+    {
+      "gallery_name": "ノイバラハルシメジ",
+      "candidate_id": "guide-review-597c2b9f059f89eb",
+      "scope": "scope-hold",
+      "applies_to_revision_sha256": "6eb48b219ceab9078732afbd017b9f0ed515d8e5e01a6dde4a197de36905dd09",
+      "fields": {
+        "ecology_evidence": {
+          "value": "Entoloma clypeatum f. hybridum 名義の研究で、ノイバラの根にできた菌根様の構造と、その周囲の菌糸束に厚膜胞子が確認されています。",
+          "source_ids": [
+            "entoloma-hybridum-kobayashi-2003"
+          ],
+          "source_location": "Mycoscience 44 pp.61–62、本文・図1–2。宿主 Rosa multiflora。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope_notes": "品種名義とノイバラとの関係の根拠です。共生か寄生かはこの記録から判定せず、掲載名の分類範囲は引き続き保留します。",
+      "revision_sha256": "7f0125ad96ec5146e2e8d257659b9239c9c5a78bded03766c8e10adf4e7db0e2"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "アイシメジ",
+      "scientific_source_name": "Tricholoma sejunctum",
+      "fields": {
+        "habitat": {
+          "value": "群馬県上野村では、広葉樹林の地上から採集された標本があります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録117、FF1003801、2013年9月26日",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "旧同定を含む地域の標本記録です。菌根の宿主や分類範囲は別途確認します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-410df40a4816a714",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c56d886dc310a148d01032df706a4de9d9e93a6ea457e69f056911becb0aca9d",
+      "previous_field_revisions": {
+        "habitat": "c56d886dc310a148d01032df706a4de9d9e93a6ea457e69f056911becb0aca9d"
+      },
+      "revision_sha256": "e0eea4f7a043d400ad336e1f8872b18b64db1ea29b8041ec27ec0fb04086e026"
+    },
+    {
+      "gallery_name": "オニナラタケ",
+      "scientific_source_name": "Armillaria ostoyae",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村で、広葉樹の倒木から採集された標本が記録されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録70、FF1003065（2011年10月12日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        }
+      },
+      "scope_notes": "子実体が出た基質の記録です。腐朽の直接試験や、試験株の同定情報とは区別します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-0c4bec81fe281d3d",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "544888ac447fbef0f86e352d45ceae57e133d5d7168143269bdd19a9a307e47a",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "f75dbbd324bea698131ff56b94eab40148fca7306a65cc2f7cfc09f49ace6eaf"
+    },
+    {
+      "gallery_name": "ヒメキクラゲ",
+      "scientific_source_name": "Exidia glandulosa",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村の標本は、広葉樹林の広葉樹倒木で採集されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録123、FF1003893（2013年10月24日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        }
+      },
+      "scope_notes": "旧学名の適用範囲を、鳥取大学の菌株や欧州の腐朽試験株と別途確認します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5152e5365aa7862d",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "b556925f1f2ca5c22d55b49a8eb655e84ea0f5f69adf5538f44f5c637e0acacd",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "021a3dd84f8507a2c12e921e4afc39f40b8dc99a473fcab6cfba8e7376b1f7b1"
+    },
+    {
+      "gallery_name": "カオリツムタケ",
+      "scientific_source_name": "Pholiota alnicola",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県の報告は、広葉樹の倒木で採集した材料をカオリツムタケの和名で掲載しています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録102、FF1003878（2013年10月3日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        }
+      },
+      "scope_notes": "資料学名 Pholiota alnicola と候補の P. malicola var. macropoda の対応を確かめるまで、基質や標本を公開候補に転記しません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-e6b5478402fb7d71",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "388fd9a76041728cdc418b7982e1024870ccdf2d49225c7ea3f52afc622997d2",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "868569e04969a8792bd694891ea2484ccaa37784155cf4359b1c894cfb10d34b"
+    }
+  ]
+}

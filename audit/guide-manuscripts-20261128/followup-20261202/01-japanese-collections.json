@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "aomori-rdb2020-full": {
+      "url": "https://www.pref.aomori.lg.jp/soshiki/kankyo/shizen/files/RDB2020_zenbu.pdf",
+      "title": "青森県レッドデータブック2020・菌類 フサクギタケ（工藤伸一）",
+      "access": "自治体の種別解説本文"
+    },
+    "tns-f-85190": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/85190",
+      "title": "国立科学博物館 TNS-F-85190 フサクギタケ",
+      "access": "標本情報"
+    },
+    "omnh-lentinellus": {
+      "url": "https://www2.omnh.jp/CGI/Guide/Guide.exe?A_G81=*&THTM=Myco%5CHidanashiOthers-list",
+      "title": "大阪市立自然史博物館 日本産のその他のヒダナシタケ目",
+      "access": "コレクション分類一覧"
+    },
+    "moiwa-neolecta-318": {
+      "url": "https://moiwakinoko.sakura.ne.jp/kinoko/index.php?id=318",
+      "title": "藻岩山きのこ観察会 カベンタケモドキ",
+      "access": "観察者の解説と資料写真"
+    },
+    "tbg-neolecta-2025": {
+      "url": "https://tbg.kahaku.go.jp/plan/2025/10kinoko/blog/index.php?id=08",
+      "title": "国立科学博物館 筑波実験植物園 きのこ展2025",
+      "access": "博物館の種別紹介本文"
+    },
+    "tottori-tu101274": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=101274",
+      "title": "鳥取大学 TUFC 101274 / TUMH 62860",
+      "access": "標本・菌株台帳"
+    },
+    "tottori-tu101544": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=101544",
+      "title": "鳥取大学 TUFC 101544 / TUMH 63279",
+      "access": "標本・菌株台帳"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "フサクギタケ",
+      "scientific_source_name": "Chroogomphus tomentosus",
+      "fields": {
+        "features": {
+          "value": "青森県の資料では、全体は鈍い橙色または黄土色で、傘は柔らかい毛に覆われます。",
+          "source_ids": [
+            "aomori-rdb2020-full"
+          ],
+          "source_location": "フサクギタケ種別解説、PDF 188頁",
+          "evidence_status": "regional_expert_report"
+        },
+        "habitat": {
+          "value": "青森県では八甲田のアオモリトドマツ林での発生が記録されています。",
+          "source_ids": [
+            "aomori-rdb2020-full"
+          ],
+          "source_location": "同、県内の採集記録",
+          "evidence_status": "regional_expert_report"
+        },
+        "season": {
+          "value": "青森県資料は県内での秋の発生を記載しています。山梨県の北沢峠には8月に採集された標本があります。",
+          "source_ids": [
+            "aomori-rdb2020-full",
+            "tns-f-85190"
+          ],
+          "source_location": "青森県の種別解説、TNS-F-85190 採集年月日",
+          "evidence_status": "mixed_document_and_specimen"
+        },
+        "similarity": {
+          "value": "青森県資料ではクギタケに似るとされ、傘を覆う軟毛が比較の手がかりに挙げられています。",
+          "source_ids": [
+            "aomori-rdb2020-full"
+          ],
+          "source_location": "種別解説",
+          "evidence_status": "regional_expert_report"
+        }
+      },
+      "scope_notes": "県資料と標本台帳の名義。樹種は林分の記録です。近縁別種の配列報告を踏まえ、宿主と写真の同定は保留します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-102f5445046e60e9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "bb337aa196407af3054807142092f157d25f1333490b7bd1ca3ad8d9fd5b32a1",
+      "previous_field_revisions": {
+        "features": null,
+        "habitat": null,
+        "season": null,
+        "similarity": null
+      },
+      "revision_sha256": "daae23303cd366931e237ef7f34fd9bf3a11f12d3411cdf78bcfc0b6b37fa05a"
+    },
+    {
+      "gallery_name": "キツネナミハタケ",
+      "scientific_source_name": "Lentinellus vulpinus",
+      "fields": {
+        "genus": {
+          "value": "ミミナミハタケ属",
+          "source_ids": [
+            "omnh-lentinellus"
+          ],
+          "source_location": "標本案内、Lentinellus の属見出しとキツネナミハタケ行",
+          "evidence_status": "collection_catalog"
+        }
+      },
+      "scope_notes": "大阪市立自然史博物館の日本産一覧に同じ学名があります。科名は採用する分類体系で再照合し、個別標本と形態の照合を続けます。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f88bb6a6a9f93734",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc",
+      "previous_field_revisions": {
+        "genus": null
+      },
+      "revision_sha256": "533cbe4691a609a73e0db08ebacbf43d0ced6e381597830bc5a8a68b86cad1f2"
+    },
+    {
+      "gallery_name": "カベンタケモドキ",
+      "scientific_source_name": "Neolecta irregularis",
+      "fields": {
+        "features": {
+          "value": "北海道の観察記録では、小型で上部が不規則に広がる子実体が示されています。筑波実験植物園の展示資料でも、不規則な形を本種の特徴として紹介しています。",
+          "source_ids": [
+            "moiwa-neolecta-318",
+            "tbg-neolecta-2025"
+          ],
+          "source_location": "観察解説と写真、筑波実験植物園きのこ展ブログの解答",
+          "evidence_status": "expert_observation_and_museum"
+        },
+        "similarity": {
+          "value": "カベンタケと外見が似るため、子嚢や胞子のつくりを顕微鏡で確認します。",
+          "source_ids": [
+            "moiwa-neolecta-318"
+          ],
+          "source_location": "佐藤清吉による胞子観察・類似種欄",
+          "evidence_status": "expert_observation"
+        }
+      },
+      "scope_notes": "国内の観察例に限ります。形態原典の本文と国内の証拠標本の対応は調査継続です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "previous_field_revisions": {
+        "features": null,
+        "similarity": null
+      },
+      "revision_sha256": "80497a66dab0e4a7ecaeac036a8eda1a7f8894089a9e432ba5c4b6c392af6473"
+    },
+    {
+      "gallery_name": "カノシタ",
+      "scientific_source_name": "Hydnum repandum",
+      "fields": {
+        "regional_record": {
+          "value": "鳥取県には10月に採集された記録が2件あり、鳥取市ではスダジイ林、大山町ではブナ類とナラ類の混交林の地上が採集環境として記録されています。",
+          "source_ids": [
+            "tottori-tu101274",
+            "tottori-tu101544"
+          ],
+          "source_location": "TUFC 101274／TUMH 62860、TUFC 101544／TUMH 63279",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "habitat_observation"
+        }
+      },
+      "scope_notes": "台帳は旧 Hydnum repandum 名義。掲載写真、2標本の再同定および根端での相手樹種の確認は別に扱います。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-b1d56d9b1b426c67",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "7d62d5ee031534e7162b325f235555e207425ce6383c33ea19493ce62d293392",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "0c03b3cd80f244bf4c5741dbb39da6a9b88dcf6f79d09c21d1ae378135eb3a76"
+    }
+  ]
+}

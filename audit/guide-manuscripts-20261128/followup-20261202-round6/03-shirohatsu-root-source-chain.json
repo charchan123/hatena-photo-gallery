@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-02",
+  "round": 6,
+  "draft_pr": 188,
+  "base_draft_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "previous_checkpoint_sha": "607a0c670aacab7ec78589cdbb7be78c010850fa",
+  "resume": {
+    "done": "アカマツ・シラカバ・ドイツ産シナノキ属の3資料の材料を切り分け、LB 900とMLB 900を特定。",
+    "next": "1996年pp.145–155、Mycologue Fourth Folio pp.16.1–16.4、筑波大学博甲第1639号本文（130頁＋28図版）を図書館／ILLで探し、根端番号・子実体番号・同定方法を転記して分類照合する。"
+  },
+  "sources": {
+    "tsukuba-yamada-dissertation-abstract-1997": {
+      "url": "https://tsukuba.repo.nii.ac.jp/record/20980/files/A1639.pdf",
+      "title": "山田明義（1997）『アカマツ林内における外生菌根菌の群集生態学的研究』論文内容・審査の要旨、筑波大学 博甲第1639号",
+      "access": "dissertation_abstract"
+    },
+    "mycologue-concise-ectomycorrhizae-catalogue": {
+      "url": "https://www.mycolog.com/ectomyc.html",
+      "title": "Mycologue Publications, A Manual of Concise Descriptions of North American Ectomycorrhizae 出版社案内",
+      "access": "bibliographic_only"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "シロハツ",
+      "scientific_source_name": "Russula delica sensu Yamada & Katsuya and Beenken",
+      "status": "scope_hold",
+      "resolution": "E",
+      "scope_notes": "筑波大学の公開PDFは学位論文要旨です。1996年論文はScienceDirectとSpringerで要旨・書誌は確認できますが、今回検証できる本文を取得できませんでした。CDE 16は信州大学の著者書誌、山田2003の引用、出版社案内を確認し、該当頁は未取得です。ドイツの根と子実体の資料は、旧日本産材料との系統上の一致を示しません。日本のシロハツ原稿の生態欄は保留です。",
+      "fields": {
+        "ecology_evidence": {
+          "value": "Yamada & Katsuyaの1996年の著者要旨は、アカマツの外生菌根をRussula delica名義で報告しています。別の1998年の記載CDE 16はシラカバとの組合せで、確認した資料は書誌までです。",
+          "source_ids": [
+            "yamada-katsuya-russula-1996",
+            "yamada-jjom-2003",
+            "tsukuba-yamada-dissertation-abstract-1997",
+            "mycologue-concise-ectomycorrhizae-catalogue"
+          ],
+          "source_location": "1996 Mycoscience 37:145–155 著者要旨 DOI 10.1007/BF02461339；山田2003引用文献のCDE 16 pp.16.1–16.4；筑波大学博士論文要旨§1.1–1.2",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "separate_pine_and_birch_records"
+        },
+        "reference_vouchers": {
+          "value": "ドイツ・ミュンヘンのBeenkenの独立研究では、シナノキ属の交雑系統の根を対象に、Russula delica名義の子実体LB 900と外生菌根MLB 900を記録しています。材料にはミュンヘンの標本庫Mの表示があり、記載は菌根形態とITSのRFLP断片長を示しています。",
+          "source_ids": [
+            "beenken-russula-root-2004"
+          ],
+          "source_location": "Beenken (2004) §4.1.2.3 no.7 pp.67–72、p.68 DNA・Untersuchtes Material、Figs 27–30",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "independent_root_and_basidioma_vouchers"
+        }
+      },
+      "previous_field_revisions": {
+        "ecology_evidence": null,
+        "reference_vouchers": null
+      },
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "original_scope": "new-from-34",
+      "revision_sha256": "461b62f32829ecd0c61f1cbe3d9867c8c3599d27fbcdc39f824a29287eb512eb"
+    }
+  ]
+}

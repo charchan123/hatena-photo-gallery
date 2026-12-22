@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "15979a48d379ca1779e2db4dd7ac7db5fa4427c1",
+  "resume": {
+    "completed": "ピエモンテ州の食毒文献集と種別専門資料を横断照合し、食毒資料3項目と分類保留2項目を保存した。",
+    "next": "最終集計前に、照合可能な資料と次回の難題を確認する。"
+  },
+  "sources": {
+    "piemonte-mycotoxicology-guide-2021": {
+      "url": "https://www.regione.piemonte.it/web/sites/default/files/media/documenti/2021-09/guida_commestibilita_funghi_isbn_979-12-200-9297-5.pdf",
+      "title": "Sitta, Davoli, Floriani & Suriano (2021) Guida ragionata alla commestibilità dei funghi. Regione Piemonte, ISBN 979-12-200-9297-5",
+      "access": "specialist_secondary"
+    },
+    "fungipedia-tricholomopsis-decora": {
+      "url": "https://www.fungipedia.org/en/hongos/tricholomopsis-decora.html",
+      "title": "Fungipedia Asociación Micológica, Tricholomopsis decora, species account",
+      "access": "specialist_secondary"
+    },
+    "boletineae-overview-2013": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S1878614613000676",
+      "title": "Nuhn et al. (2013) Phylogenetic overview of the Boletineae. Fungal Biology 117:479–511",
+      "access": "author_abstract"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "センニンタケ",
+      "scientific_source_name": "Scutiger pes-caprae",
+      "fields": {
+        "taxonomy_note": {
+          "value": "イタリアのピエモンテ州資料は、センニンタケと同じ種に用いられる Scutiger pes-caprae 名義を掲載しています。",
+          "source_ids": [
+            "piemonte-mycotoxicology-guide-2021"
+          ],
+          "source_location": "Table 11, Polyporaceae s.l.; Scutiger pes-caprae 個別項目",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "資料はピエモンテ州などイタリアでの種の扱いです。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_edible",
+          "source_ids": [
+            "piemonte-mycotoxicology-guide-2021"
+          ],
+          "source_location": "Table 11; Scutiger pes-caprae",
+          "note": "イタリアの種別資料では食用区分に掲載され、ピエモンテなどでの利用が記録されています。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-c5a92571c8e61d91",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "3e0d7ee629a54a3de13142dc990715f4533ef788554b41b2967e635005d8a719",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "e82c21877e76020222eec004cfe59d8d27f9047af87511c80cd896a0adcd8bce"
+    },
+    {
+      "gallery_name": "コショウイグチ",
+      "scientific_source_name": "Chalciporus piperatus",
+      "fields": {
+        "ecology_note": {
+          "value": "イグチ類の系統研究で、コショウイグチを含む系統に菌寄生の可能性が指摘されています。",
+          "source_ids": [
+            "boletineae-overview-2013"
+          ],
+          "source_location": "著者要旨、対象系統",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "putative_trophic_assignment"
+        }
+      },
+      "scope_notes": "菌寄生は可能性として保存します。イタリアの食毒資料は食用に適さないという評価で、毒性を示す記載とは区別します。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_inedible",
+          "source_ids": [
+            "piemonte-mycotoxicology-guide-2021"
+          ],
+          "source_location": "Ordine Boletales, Chalciporus",
+          "note": "イタリアの専門資料は食用としての価値が乏しいと評価しています。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-94b3bea644e21fb5",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0b1851f73cdb0b3e9ded318a9cbd742d1eeee18114163e654139d37cc08e1c54",
+      "previous_field_revisions": {
+        "ecology_note": null
+      },
+      "revision_sha256": "36832d5c83bb2b06d5617cbc31f167cfd6e7ba79025e21dd078de28ae2fe0c72"
+    },
+    {
+      "gallery_name": "キサマツモドキ",
+      "scientific_source_name": "Tricholomopsis decora",
+      "fields": {
+        "ecology": {
+          "value": "菌類専門資料では、本種を枯木を分解する腐生菌として扱っています。",
+          "source_ids": [
+            "fungipedia-tricholomopsis-decora"
+          ],
+          "source_location": "Species introduction, T. decora",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "species_trophic_classification"
+        }
+      },
+      "scope_notes": "欧州の種別資料の区分です。木材を用いた分解能力の直接試験、日本産菌株の検証とは区別します。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_inedible",
+          "source_ids": [
+            "fungipedia-tricholomopsis-decora"
+          ],
+          "source_location": "Species heading, INEDIBLE",
+          "note": "専門二次資料の不食区分です。別の資料の中毒言及は症例原典を確認できていません。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-28a7ac823777dd5a",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "d63c53bea9ce58bed5f078764c4a343bd240ae35b54539f643b0e7318eaaaa77",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "ea0f42b0f4c4fcf14544100e2433d54187ae549bf2304ab95c20d3fd78a4ce87"
+    },
+    {
+      "gallery_name": "アイシメジ",
+      "scientific_source_name": "Tricholoma sejunctum sensu Sitta et al.",
+      "fields": {
+        "food_scope_note": {
+          "value": "イタリアの食毒資料は T. sejunctum を推奨しない種とし、有毒な A. phalloides との混同可能性を理由の一つに挙げています。",
+          "source_ids": [
+            "piemonte-mycotoxicology-guide-2021"
+          ],
+          "source_location": "Definizioni, Funghi sconsigliati／Schema della classificazione",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "欧州の学名・識別の適用範囲です。日本産への食毒区分と、種自身の毒性判定は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-410df40a4816a714",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "c56d886dc310a148d01032df706a4de9d9e93a6ea457e69f056911becb0aca9d",
+      "previous_field_revisions": {
+        "food_scope_note": null
+      },
+      "revision_sha256": "e40018b476d0546e198c18f880b5817dee331da37ffc47f5f218a3e8d5b8554c"
+    },
+    {
+      "gallery_name": "ニカワハリタケ",
+      "scientific_source_name": "Pseudohydnum gelatinosum sensu Sitta et al.",
+      "fields": {
+        "food_scope_note": {
+          "value": "イタリアの専門資料は食用としての価値が乏しいとし、同じ資料はフランスで異なる扱いがあることを記録しています。",
+          "source_ids": [
+            "piemonte-mycotoxicology-guide-2021"
+          ],
+          "source_location": "I funghi eterobasidioidi, Pseudohydnum",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "2023年の多遺伝子改訂前の記録です。神戸産タイプの P. translucens などには割り当てません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-f61ff32e05ce86e8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "f65e3cde17b285a42e9de5f7b5d7f0e209dec5a82aae44ee081913a6e20434c7",
+      "previous_field_revisions": {
+        "food_scope_note": null
+      },
+      "revision_sha256": "e417a2ab69bf1fe082c4a7b00bd5b32cdd93a616ec805b2b4d34f112d5b46f76"
+    }
+  ]
+}

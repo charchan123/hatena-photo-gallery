@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "c09ccdc6f5ab7241cc4100f4fa62a12c6d159864",
+  "resume": {
+    "completed": "北海道の歴史的形態資料、マスタケのタイプと国内系統、イボテングタケの標本と現地観察を本文照合。",
+    "next": "木材腐朽を測った論文・国内株およびシロハツの根試料を追う。"
+  },
+  "sources": {
+    "imai-agaricaceae-hokkaido-1938": {
+      "url": "https://eprints.lib.hokudai.ac.jp/repo/huscap/all/12729/43%281%29_p1-178.pdf",
+      "title": "今井三子（1938）Studies on the Agaricaceae of Hokkaido I. J. Fac. Agric. Hokkaido Imp. Univ. 43:1–178",
+      "access": "primary_fulltext"
+    },
+    "tomsovsky-jankovsky-laetiporus-2008": {
+      "url": "https://www.biodiversitylibrary.org/partpdf/414243",
+      "title": "Tomšovský & Jankovský (2008) Validation and typification of Laetiporus montanus. Mycotaxon 106:289–295",
+      "access": "primary_fulltext",
+      "doi": "10.5962/p.414243"
+    },
+    "ota-hattori-laetiporus-2008": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/49/3/49_MYC49168/_pdf/-char/en",
+      "title": "Ota & Hattori (2008) Relationships among three Japanese Laetiporus taxa based on phylogenetic analysis and incompatibility tests. Mycoscience 49:168–177",
+      "access": "primary_fulltext"
+    },
+    "matsushita-akamine-ibotengu-2020": {
+      "url": "https://www.jstage.jst.go.jp/article/kogane/2020/23/2020_159/_pdf/-char/ja",
+      "title": "松下紗季・赤嶺真由美（2020）毒キノコ・イボテングタケを食べるセンチコガネ．Kogane 23:159–161",
+      "access": "primary_fulltext"
+    },
+    "tns-f-78409": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/78409",
+      "title": "国立科学博物館 TNS-F-78409 イボテングタケ",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キツネナミハタケ",
+      "scientific_source_name": "Lentinellus vulpinus",
+      "fields": {
+        "features": {
+          "value": "北海道の報告では、柄を欠く幅5～10 cmの腎臓形から貝殻形の傘が重なり、表面にしわや隆起した筋があります。ひだは密で縁がぎざぎざし、白色から赤みを帯びた色へ変わります。",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "p.146, No.4 Lentinus vulpinus",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_description"
+        },
+        "habitat_detail": {
+          "value": "北海道の雌阿寒岳では、広葉樹の切り株や倒木に発生したと報告されています。",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "p.146, No.4",
+          "evidence_status": "primary_fulltext"
+        },
+        "season": {
+          "value": "北海道の雌阿寒岳では秋の記録があります。",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "p.146, No.4, Hab.",
+          "evidence_status": "primary_fulltext"
+        },
+        "similarity": {
+          "value": "同じ北海道の資料では、イタチナミハタケは傘の基部に毛があり、縁はなめらかで毛がないと記載されています。キツネナミハタケについては、傘全体のしわや筋が記載されています。",
+          "source_ids": [
+            "imai-agaricaceae-hokkaido-1938"
+          ],
+          "source_location": "pp.146–147, No.4–5",
+          "evidence_status": "primary_fulltext"
+        },
+        "regional_record": {
+          "value": "北海道えりも町の豊似湖周辺でも確認されています。",
+          "source_ids": [
+            "erimo-toyoni-fungi-2021"
+          ],
+          "source_location": "p.30, マツカサタケ科の掲載行",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "1938年報告の和名と旧組合せを、えりも町の現行組合せの記録に照合しました。古い胞子表面の記述は採用せず、現代の比較標本を待ちます。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-f88bb6a6a9f93734",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc",
+      "previous_field_revisions": {
+        "features": "921168c97ec590f15ae7d44b3406c63096923c9c974a2951cfa7a52dcbc23bdc",
+        "habitat_detail": null,
+        "season": null,
+        "similarity": "921168c97ec590f15ae7d44b3406c63096923c9c974a2951cfa7a52dcbc23bdc",
+        "regional_record": null
+      },
+      "revision_sha256": "85f3490ba28847a506cc1514afef05d43427d09ac87e3113d57d0c769c25ab42"
+    },
+    {
+      "gallery_name": "ミヤママスタケ",
+      "scientific_source_name": "Laetiporus montanus",
+      "fields": {
+        "feature_detail": {
+          "value": "中央ヨーロッパの原記載では、子実体の上面は鮮やかな橙色から淡い褐色へ、下面の管孔面は鮮やかな黄色から淡い黄褐色へ変わります。",
+          "source_ids": [
+            "tomsovsky-jankovsky-laetiporus-2008"
+          ],
+          "source_location": "pp.292–293, Key characters, BRNM 706688",
+          "evidence_status": "primary_fulltext"
+        },
+        "similarity": {
+          "value": "中央ヨーロッパの原記載では L. sulphureus と比べて幅広い卵形の胞子を記載しています。別の近縁種とは胞子の寸法が近く、外見と胞子寸法が重なる場合があります。",
+          "source_ids": [
+            "tomsovsky-jankovsky-laetiporus-2008"
+          ],
+          "source_location": "pp.292–293, Fig. 2, 比較記載",
+          "evidence_status": "primary_fulltext"
+        },
+        "habitat_detail": {
+          "value": "国内の系統研究で黄孔型とされた材料は針葉樹上から採集され、温帯の千葉にも記録があります。中央ヨーロッパでは針葉樹の材に発生し、チェコではトウヒの切り株がタイプの採集基質です。",
+          "source_ids": [
+            "ota-hattori-laetiporus-2008",
+            "tomsovsky-jankovsky-laetiporus-2008"
+          ],
+          "source_location": "Ota & Hattori p.174 Discussion／Tomšovský & Jankovský pp.292–293 比較・タイプ",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_substrate"
+        }
+      },
+      "scope_notes": "2008年国内研究の旧名の黄孔型と原記載が比較した範囲。Otaほか（2009）の要旨と分けて記録し、原記載のチェコのタイプ標高は本文内に1,230 mと1,320 mの揺れがあるため表示候補に使いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-c492be7f67bd713b",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "02b73e0c26081e144daad4f3b692ddc366fbef5cd49229bbe6ac32956f6e6dc9",
+      "previous_field_revisions": {
+        "feature_detail": null,
+        "similarity": null,
+        "habitat_detail": null
+      },
+      "revision_sha256": "363af3175d12a6c07aa7c9fcadbeeac39f198706eb95a41edbeb138cec1860bd"
+    },
+    {
+      "gallery_name": "イボテングタケ",
+      "scientific_source_name": "Amanita ibotengutake",
+      "fields": {
+        "ecology_note": {
+          "value": "茨城大学構内では、センチコガネがこのきのこに集まる様子が観察されています。研究で周辺の子実体を採集し、ITS配列を比較しました。",
+          "source_ids": [
+            "matsushita-akamine-ibotengu-2020"
+          ],
+          "source_location": "pp.159–160, はじめに・材料と方法・結果",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_interaction"
+        },
+        "habitat_detail": {
+          "value": "小笠原諸島の父島では、リュウキュウマツが優占し、タコノキやほかの広葉樹が混じる林で採集記録があります。",
+          "source_ids": [
+            "tns-f-78409"
+          ],
+          "source_location": "TNS-F-78409, 生育環境",
+          "evidence_status": "specimen_catalogue"
+        },
+        "regional_season": {
+          "value": "東京都父島では2017年6月、茨城県阿見町では2019年10月に記録があります。",
+          "source_ids": [
+            "tns-f-78409",
+            "matsushita-akamine-ibotengu-2020"
+          ],
+          "source_location": "TNS-F-78409 採集日／Kogane p.159",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "昆虫との関係と採集環境の記録です。根端の確認と宿主の割当は保留。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-98280b1d75f55811",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "26114d06519bd75fe7573bbc92fe15a1af4ccdb327cb4e3a23d43d9b1730db7a",
+      "previous_field_revisions": {
+        "ecology_note": "097b8363b3a015c6ede6cef093a2d3cd42b87c255545c181dab2c67e3c0aa185",
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "d6dc5007332984c25d02290c93230b325dbfe1f572e7b9f66cbcf86ae8ac1619"
+    },
+    {
+      "gallery_name": "ニオイコベニタケ",
+      "scientific_source_name": "Russula bella sensu Kitamura et al.",
+      "fields": {
+        "taxonomy_note": {
+          "value": "豊似湖周辺の目録はニオイコベニタケを Russula bella として報告しています。台帳で使われている R. mariae 名義の菌根資料を照合する際、和名の一致だけでは対応を確認できません。",
+          "source_ids": [
+            "erimo-toyoni-fungi-2021"
+          ],
+          "source_location": "p.30, ベニタケ科の掲載行",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "R. bella と R. mariae の関係、および根試料の再検討に使える証拠標本を確認するまで、この報告から生態を追加しません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-2baf9977a1218c63",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "51f5710f98fe004302028d97d50be527df74b4cb96b9b9f12d6d05358f9ed37c",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "92c86cca2e8ae13c10cb10fda190233464e5a95bb4cdbd297357b3c7057d6463"
+    }
+  ]
+}

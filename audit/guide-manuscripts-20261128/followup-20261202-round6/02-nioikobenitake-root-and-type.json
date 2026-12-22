@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-02",
+  "round": 6,
+  "draft_pr": 188,
+  "base_draft_sha": "aea604e36d667b03c35fad464ca68aa6e0f600d3",
+  "previous_checkpoint_sha": "f176487ca617bd1a25f2cc7e8390dbda71805aec",
+  "resume": {
+    "done": "TUMH 62668の国内菌株と根端を照合し、TNS正基準標本の既報の配列が利用できない理由を特定。",
+    "next": "1995・1996年の試験材料の菌株台帳と子実体標本を回収する。TNS-F-237510を再解析した文献やタイプ産地の比較標本を探索する。"
+  },
+  "sources": {
+    "wisitrassameewong-amoeninae-2020": {
+      "url": "https://mycokeys.pensoft.net/article/53673/",
+      "title": "Wisitrassameewong et al. (2020) Taxonomic revision of Russula subsection Amoeninae from South Korea. MycoKeys 75:1–29",
+      "access": "primary_fulltext",
+      "doi": "10.3897/mycokeys.75.53673"
+    },
+    "tufc-russula-bella-101232": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=101232",
+      "title": "TUFC 101232, Russula bella, TUMH 62668; NaoE20160824-9",
+      "access": "culture_catalogue"
+    },
+    "insdc-russula-pineroot-84": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/LC033912.1",
+      "title": "INSDC LC033912.1, pineroot_84, Tahara, Aichi",
+      "access": "sequence_archive"
+    },
+    "doi-hongo-types-1996": {
+      "url": "https://www.kahaku.go.jp/research/publication/botany/download/22-4/BNSM_B2204013.pdf",
+      "title": "Doi (1996), Hongo types at TNS, Bull. Natn. Sci. Mus., Tokyo, Ser. B 22(4):163–169",
+      "access": "specimen_catalogue_fulltext"
+    },
+    "hosaka-type-sequence-screen-2017": {
+      "url": "https://www.kahaku.go.jp/albums/abm.php?d=1293&f=abm00001757.pdf&n=BNMNS_B43-2_33.pdf",
+      "title": "Hosaka (2017), DNA Extraction, PCR and Sequencing were largely Unsuccessful from the Type Specimens of Mushrooms. Bull. Natl. Mus. Nat. Sci., Ser. B 43(2):33–44",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ニオイコベニタケ",
+      "scientific_source_name": "Russula bella; R. mariae sensu Yamada & Katsuya",
+      "status": "scope_hold",
+      "resolution": "B",
+      "scope_notes": "愛知の根端はINSDCでは未培養担子菌、MycoKeysのITS系統樹ではR. bella群です。国内の子実体同定・系統・根端を結び付ける資料ですが、正基準標本の真正配列や旧菌根試験の菌株の再同定ではありません。現原稿の学名Russula mariaeおよびアカマツ室内試験の欄への適用は保留です。",
+      "fields": {
+        "ecology": {
+          "value": "鳥取大学がニオイコベニタケと同定した長野県伊那市の子実体由来菌株のITSは、愛知県田原市のクロマツの菌根から得られた配列と、比較できる470塩基で一致します。",
+          "source_ids": [
+            "tufc-russula-bella-101232",
+            "insdc-russula-pineroot-84",
+            "wisitrassameewong-amoeninae-2020"
+          ],
+          "source_location": "TUFC 101232・TUMH 62668 の来歴、公開配列 D101232_its_20190906_KH；LC033912.1 source・ORIGIN；MycoKeys 75 Fig. 1",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "root_its_link_to_japanese_voucher"
+        },
+        "root_marker_comparison": {
+          "value": "TUFC公開配列94〜563番と根端LC033912.1の1〜470番は正鎖で一致し、比較区間に置換・挿入・欠失は各0です。TUFC側の前93と後134塩基は比較外です。",
+          "source_ids": [
+            "tufc-russula-bella-101232",
+            "insdc-russula-pineroot-84"
+          ],
+          "source_location": "配列の空白除去後に正鎖の部分文字列一致を確認。座標は1始まり・両端含む。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "exact_shared_region"
+        },
+        "taxonomy_note": {
+          "value": "韓国の分類改訂では、同地で以前Russula mariaeとされた材料をR. orientipurpurea、R. violeipesとされた材料をR. bellaへ整理しています。日本産R. bellaの正基準標本TNS-F-237510の既報の配列読み取りはLaccariaに当たり、R. bellaの基準配列として使えません。",
+          "source_ids": [
+            "wisitrassameewong-amoeninae-2020",
+            "doi-hongo-types-1996",
+            "hosaka-type-sequence-screen-2017",
+            "yamada-katsuya-russula-1996"
+          ],
+          "source_location": "MycoKeys 75 Figs 1, 2, Discussion pp.22–23；Doi (1996) TNS-F-237510；Hosaka (2017) Table 2 A2326；Yamada & Katsuya (1996) 著者要旨",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "legacy_species_concept_and_type_sequence_limit"
+        }
+      },
+      "previous_field_revisions": {
+        "ecology": "7386e5ff5f0170fc18fcfd7f38e62d7416944a6567afb26b35606c5df13abdd8",
+        "root_marker_comparison": null,
+        "taxonomy_note": null
+      },
+      "candidate_id": "guide-review-2baf9977a1218c63",
+      "applies_to_revision_sha256": "51f5710f98fe004302028d97d50be527df74b4cb96b9b9f12d6d05358f9ed37c",
+      "original_scope": "priority65",
+      "revision_sha256": "600395212d5ea2a4b236353072e9bf383d89e7f89a1858875ad8b85575e944a7"
+    }
+  ]
+}

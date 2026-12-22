@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "takahashi-2001-agaricales-2": {
+      "url": "https://cir.nii.ac.jp/crid/1390303697454887552",
+      "title": "Haruki Takahashi (2001) Notes on new Agaricales of Japan 2. Mycoscience 42(4), 347–353",
+      "access": "著者要旨を確認。本文未確認。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "catalog_key_sha256": "5731383994e504e2cc64eb549f59d6f1b8a286a687e941a237f098f501db1975",
+      "catalog_item_sha256": "76ed3ed369766a1f1643f2f5a5a6e74e2038dfad4cd53994b5976b9e2c24fa7a",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "高橋（2001）の著者要旨から明確に読み取れる範囲です。原記載本文は未確認です。山口県目録 p.87 の近似種は本種の採集記録から外しました。",
+      "scientific_source_name": "Boletus rhodocarpus",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Boletus rhodocarpus",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.791",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "イグチ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.791 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "features": {
+          "value": "原記載の著者要旨では、子実体は大型で濃い赤色を帯び、傘には細かい黒褐色の鱗片があります。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "種別記載の著者要旨",
+          "evidence_status": "author_abstract_checked_20261201"
+        },
+        "habitat": {
+          "value": "東日本の原記載では、コメツガとシラビソが優占する高地の林の地上から報告されています。",
+          "source_ids": [
+            "takahashi-2001-agaricales-2"
+          ],
+          "source_location": "種別記載の著者要旨。菌根相手の特定は記載していません。",
+          "evidence_status": "author_abstract_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "takahashi-2001-agaricales-2"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-be1128c0be5b4ce7dbfc7a0e95835c00021149463fc635b50705d9973ecef61f",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032069970406"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "genus",
+        "ecology",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2"
+    },
+    {
+      "gallery_name": "ムラサキアブラシメジ",
+      "catalog_key_sha256": "7495d1102ec62f63dd3cfd0b42668aa869fabd81e2e7369a1a8924291eb3a563",
+      "catalog_item_sha256": "b37d731265ce9c2001c8ee6e9f0a3576076d009ff6fefcfb98c1ecd36bf4fd43",
+      "candidate_id": "guide-review-7495d1102ec62f63",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内目録の Cortinarius iodes 名義です。青梅調査の根端表では別名義の C. salor の子実体があるため、本種の菌根根拠には使用しません。",
+      "scientific_source_name": "Cortinarius iodes",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Cortinarius iodes",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.319、p.74",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "フウセンタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.319 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "フウセンタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "pp.71–74",
+          "evidence_status": "original_checked_20261201"
+        },
+        "features": {
+          "value": "山口県の報告では、紫色の傘に黄土色の斑点が見られます。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.74 備考、p.156 図版VI-106",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口市徳地には9〜10月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.74",
+          "evidence_status": "original_checked_20261201"
+        },
+        "similarity": {
+          "value": "山口県の報告者はムラサキアブラシメジモドキと混同した経緯を記録しています。掲載写真への適用には再確認が必要です。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.74 備考",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#160 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-baeb7f8f0008b63e696c1b021838296d58298bad859bf85d3613ccc02da8ee07",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-17179246901311398602"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "8bba0df5a2c735d616a1141fd9c73b0a3fceaf7c128830c92ead739fcd952663"
+    },
+    {
+      "gallery_name": "ムラサキホウキタケ",
+      "catalog_key_sha256": "a05409dfb327f5bc23a0c441feb54f9b001dedeb4d7c94039baf04c27f240f35",
+      "catalog_item_sha256": "ea22e5bc414961301ca251e0aab95ae4e7d2490cdc07fae31c2187094a1f5891",
+      "candidate_id": "guide-review-a05409dfb327f5bc",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内目録の Clavaria zollingeri 名義です。名称に「ホウキタケ」を含む近縁でない菌やモドキを含めません。",
+      "scientific_source_name": "Clavaria zollingeri",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Clavaria zollingeri",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.291、p.80",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "シロソウメンタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.291 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "シロソウメンタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.80",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の採集・確認記録には7〜9月と11月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.80",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#156 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-bd211e5b952d7d4c5764c8184869adaad77356c7a14e154bbeadbfd212ab1d4c",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398336921147"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "c1e2b6debe7e2df9f847ac9e285202d39d8a2fab424a6cd98f138f30a392d119"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "sugawara-hydnum-2019": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/60/3/60_MYC60201/_pdf",
+      "title": "Sugawara et al. (2019), Establishment of monokaryotic and dikaryotic isolates of Hedgehog mushrooms, Mycoscience 60:201–209",
+      "access": "primary_fulltext"
+    },
+    "hosoya-neolecta-2022": {
+      "url": "https://www.jstage.jst.go.jp/article/bnmnsbot/48/2/48_47/_pdf",
+      "title": "Hosoya, Tochihara & Itagaki (2022), Ascomycete Japonicae Exsiccati, Fascicle 3, Nos. 21–30, Bull. Natl. Mus. Nat. Sci. 48:47–49",
+      "access": "primary_fulltext",
+      "doi": "10.50826/bnmnsbot.48.2_47"
+    },
+    "erimo-toyoni-fungi-2021": {
+      "url": "https://www.town.erimo.lg.jp/horoizumi/mobile/i3iqro00000002v1-att/dp6l350000000w84.pdf",
+      "title": "北村ほか（2021）豊似湖周辺で確認された菌類、えりも研究18:15–33",
+      "access": "survey_fulltext"
+    },
+    "ubc-lentinellus-vulpinus": {
+      "url": "https://linnet.geog.ubc.ca/Atlas/Atlas.aspx?sciname=Lentinellus+vulpinus",
+      "title": "University of British Columbia, E-Flora BC, Lentinellus vulpinus",
+      "access": "institution_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "カノシタ",
+      "scientific_source_name": "Hydnum repando-orientale",
+      "fields": {
+        "reidentification_evidence": {
+          "value": "日本産カノシタ属の改訂では、鳥取大学の TUMH 62860 が Hydnum repando-orientale の検討標本に含まれます。",
+          "source_ids": [
+            "sugawara-hydnum-2022"
+          ],
+          "source_location": "pp.427–428、H. repando-orientale、温帯型の検討標本 TUMH 62860",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_reidentification"
+        },
+        "catalogue_discrepancy": {
+          "value": "鳥取大学の菌株目録と論文は同じ採集コード SuR20171014-32 を示しますが、対応する標本番号は目録が TUMH 63279、論文が TUMH 63126 です。",
+          "source_ids": [
+            "tottori-tu101544",
+            "sugawara-hydnum-2019",
+            "sugawara-hydnum-2022"
+          ],
+          "source_location": "TUFC 101544、Mycoscience 表1、Mycologia 比較標本一覧",
+          "evidence_status": "mixed_document_and_specimen",
+          "evidence_kind": "voucher_identifier_discrepancy"
+        }
+      },
+      "scope_notes": "62860の再同定を確認しました。63279と63126の関係は収蔵機関の記録確認が必要です。いずれの結果も掲載写真への学名適用は別途審査します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-b1d56d9b1b426c67",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "7d62d5ee031534e7162b325f235555e207425ce6383c33ea19493ce62d293392",
+      "previous_field_revisions": {
+        "reidentification_evidence": null,
+        "catalogue_discrepancy": null
+      },
+      "revision_sha256": "d7489de45dc55f5b6a87e1da55651493744ce81fd17918fd89949ca0d0f41988"
+    },
+    {
+      "gallery_name": "カベンタケモドキ",
+      "scientific_source_name": "Neolecta irregularis",
+      "fields": {
+        "habitat": {
+          "value": "札幌市の白旗山では、地上で採集された標本が国立科学博物館の報告に記録されています。",
+          "source_ids": [
+            "hosoya-neolecta-2022"
+          ],
+          "source_location": "p.48、No.27、TNS-F-93696",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        },
+        "season": {
+          "value": "札幌市の白旗山では、10月中旬に採集された記録があります。",
+          "source_ids": [
+            "hosoya-neolecta-2022"
+          ],
+          "source_location": "p.48、No.27、2021年10月14日",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_collection_month"
+        },
+        "reference_vouchers": {
+          "value": "白旗山の標本には塩基配列の参照番号が付いています。",
+          "source_ids": [
+            "hosoya-neolecta-2022"
+          ],
+          "source_location": "p.48、No.27、TNS-F-93696、LC671645",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "sequence_linked_voucher"
+        }
+      },
+      "scope_notes": "地上での採集記録です。菌の栄養様式や全国的な発生期はこの記録だけでは確定できません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-5aeb818755b2152a",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "adb2d069081dc6d6907562d90009665ab2ff91f5f38603c0f45a257bececc927",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": null,
+        "reference_vouchers": null
+      },
+      "revision_sha256": "4c661ad05eaa46e519109b90a826e19ba587acb25dbefac10fc051ec2276d078"
+    },
+    {
+      "gallery_name": "キツネナミハタケ",
+      "scientific_source_name": "Lentinellus vulpinus",
+      "fields": {
+        "family": {
+          "value": "マツカサタケ科",
+          "source_ids": [
+            "erimo-toyoni-fungi-2021"
+          ],
+          "source_location": "豊似湖の確認種目録、マツカサタケ科",
+          "evidence_status": "survey_fulltext"
+        },
+        "features": {
+          "value": "北米の大学資料では、貝殻状に開く傘の表面が、綿毛のような毛で覆われるとされています。",
+          "source_ids": [
+            "ubc-lentinellus-vulpinus"
+          ],
+          "source_location": "Description、Cap、Miller等の記載",
+          "evidence_status": "institution_secondary"
+        },
+        "habitat": {
+          "value": "北米・欧州の標本や観察をまとめた資料には、広葉樹の幹や倒木に、傘を重ねるように出る記録があります。",
+          "source_ids": [
+            "ubc-lentinellus-vulpinus"
+          ],
+          "source_location": "Habitat and Range",
+          "evidence_status": "institution_secondary",
+          "evidence_kind": "substrate_observation"
+        },
+        "similarity": {
+          "value": "近縁のミミナミハタケと比べる際には、傘の表面を覆う毛の密度が比較されています。",
+          "source_ids": [
+            "ubc-lentinellus-vulpinus"
+          ],
+          "source_location": "Similar Species、Lentinellus cochleatus",
+          "evidence_status": "institution_secondary"
+        }
+      },
+      "scope_notes": "北海道えりも町の調査は同名を記録しています。外国資料に基づく形態・基質は地理範囲を明記し、国内個別標本番号は別途追います。",
+      "status": "display_candidate",
+      "food_evidence": [
+        {
+          "category": "source_inedible",
+          "source_ids": [
+            "ubc-lentinellus-vulpinus"
+          ],
+          "source_location": "Edibility 欄（Bessetteの文献に依拠）",
+          "note": "北米の専門資料の不食記載です。掲載写真や日本産個体への適用は承認待ちです。",
+          "approval": "human_review_pending"
+        }
+      ],
+      "candidate_id": "guide-review-f88bb6a6a9f93734",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc",
+      "previous_field_revisions": {
+        "family": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc",
+        "features": null,
+        "habitat": null,
+        "similarity": null
+      },
+      "revision_sha256": "921168c97ec590f15ae7d44b3406c63096923c9c974a2951cfa7a52dcbc23bdc"
+    },
+    {
+      "gallery_name": "トビイロノボリリュウタケ",
+      "scientific_source_name": "Gyromitra infula",
+      "fields": {
+        "habitat": {
+          "value": "神奈川県の丹沢の調査では、地上に発生し、腐朽材に出ることもあるとされています。",
+          "source_ids": [
+            "hold-843f6faae16086"
+          ],
+          "source_location": "菌類目録、Gyromitra infula、堂平 20051108009",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_substrate_observation"
+        },
+        "season": {
+          "value": "丹沢では秋の発生が記載され、堂平で11月に採集された資料があります。",
+          "source_ids": [
+            "hold-843f6faae16086"
+          ],
+          "source_location": "菌類目録、Gyromitra infula、堂平 20051108009",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_collection_month"
+        }
+      },
+      "scope_notes": "目録はヒグマアミガサタケも併記しています。国内の旧同定標本の形態と現行分類の照合は継続します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-1a0bf22d807c26ce",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "64eac4ccc8c740024883af7e77c0b13b01584fec636d7719a8d92009365a08fe",
+      "previous_field_revisions": {
+        "habitat": null,
+        "season": null
+      },
+      "revision_sha256": "21095b024f5916a0836a15324d200325d803c02d80e7912ad0fb6e5e4d8952be"
+    }
+  ]
+}

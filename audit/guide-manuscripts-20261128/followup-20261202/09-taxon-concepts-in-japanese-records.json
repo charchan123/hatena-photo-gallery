@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "kahaku-harrya-20120920": {
+      "url": "https://www.kahaku.go.jp/research/db/botany/kinoco/search/detail.php?id=973&p=10",
+      "title": "国立科学博物館 筑波実験植物園きのこ図鑑 Harrya chromapes、2012年9月20日",
+      "access": "institution_fulltext"
+    },
+    "naturalism-boletus-aurantiosplendens": {
+      "url": "https://www.naturalism-2003.com/kansatsu/fungi/koganeyamadori/koganeyamadori.html",
+      "title": "自然観察の記録 コガネヤマドリ Boletus aurantiosplendens、2014年の形態・撮影記録",
+      "access": "specialist_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アケボノアワタケ",
+      "scientific_source_name": "Harrya chromapes",
+      "fields": {
+        "regional_record": {
+          "value": "国立科学博物館の図鑑には、Harrya chromapes 名義で、筑波実験植物園のシダ植物区画で2012年9月に採集された記録があります。",
+          "source_ids": [
+            "kahaku-harrya-20120920"
+          ],
+          "source_location": "採集年月日、区画名、属・種欄",
+          "evidence_status": "institution_fulltext",
+          "evidence_kind": "collection_observation"
+        }
+      },
+      "scope_notes": "博物館資料の和名はアケボノアワタケです。植物園の区画は採集場所の情報です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-c8e533c2874cd298",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0a99dee36018397803a6774bc6c3b91f7ad80b409474e86e7e11ac650403f7be",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "c672b6c6db6141085a66e077da961fd9976de391222232404080c7a462c4fc29"
+    },
+    {
+      "gallery_name": "アイカシワギタケ",
+      "scientific_source_name": "Harrya chromapes",
+      "fields": {
+        "taxonomy_note": {
+          "value": "同じ学名 Harrya chromapes を、国立科学博物館の図鑑はアケボノアワタケの和名で掲載しています。",
+          "source_ids": [
+            "kahaku-harrya-20120920"
+          ],
+          "source_location": "分類欄",
+          "evidence_status": "institution_fulltext"
+        }
+      },
+      "scope_notes": "異なる和名で記録された写真を統合するには、それぞれの名称根拠と元の観測を確認してください。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-eadb3f845edfba0e",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "de3353050085f0e96c4c12002b33e1efaf16548cf2cf0a35010b1593e412f34e",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "ac16f43e72c5e497123107acd8e9f351b9a476db2dd41ac5a25f574b9f1604a5"
+    },
+    {
+      "gallery_name": "コガネヤマドリ",
+      "scientific_source_name": "Boletus aurantiosplendens",
+      "fields": {
+        "features_evidence": {
+          "value": "この学名を採用した観察資料では、黄金色から黄土色の傘と、柄の上部に細かい網目を記載しています。",
+          "source_ids": [
+            "naturalism-boletus-aurantiosplendens"
+          ],
+          "source_location": "傘・柄の観察記載、2014年撮影記録",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "同じ和名で Boletus auripes とする資料もあります。両学名の原記載、国内標本と写真の対応を確認するまで形態欄への適用は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-68886a556851351d",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "961f23dacd15528417cf968d04ff11673b6d3d8ed9a8feb0e03db2b5ac6dd9c2",
+      "previous_field_revisions": {
+        "features_evidence": null
+      },
+      "revision_sha256": "2cff57d933b7a2d088329c39ff173c1b2c8b4cbeb5a3abfb398b42f71ada116c"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "scientific_source_name": "Clitopilus prunulus",
+      "fields": {
+        "ecology_evidence": {
+          "value": "吹春ほかの林地調査では、Clitopilus prunulus 名義の子実体を記録し、表では菌根性に区分しています。",
+          "source_ids": [
+            "chiba-fukiharu2024"
+          ],
+          "source_location": "表1・2の65番、区分 M",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "species_trophic_classification"
+        }
+      },
+      "scope_notes": "調査表の栄養様式区分です。菌根根端を同定した記録との一致や、他資料で採用される生態区分も確認してから表示候補を判断します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "d0f626ce046db3f91d1b62666e0a8fa7b6bfc3946d3a523ce0eae719d6bcf3e4"
+    }
+  ]
+}

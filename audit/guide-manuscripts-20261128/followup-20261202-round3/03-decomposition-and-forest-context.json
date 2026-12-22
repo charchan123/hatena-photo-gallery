@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "osono-litter-2019": {
+      "url": "https://doi.org/10.1111/1440-1703.12063",
+      "title": "Osono (2020), Functional diversity of ligninolytic fungi associated with leaf litter decomposition, Ecological Research 35:30–43、表3",
+      "access": "primary_fulltext",
+      "doi": "10.1111/1440-1703.12063"
+    },
+    "ncbi-gymnopus-206318": {
+      "url": "https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=206318&mode=Info",
+      "title": "NCBI Taxonomy 206318、Gymnopus dryophilus と同タイプ異名 Collybia dryophila",
+      "access": "nomenclatural_catalogue"
+    },
+    "boddy-rayner-exidia-1984": {
+      "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1469-8137.1984.tb06105.x",
+      "title": "Boddy & Rayner (1984), Internal spread of fungi inoculated into attached oak branches, New Phytologist",
+      "access": "primary_fulltext",
+      "doi": "10.1111/j.1469-8137.1984.tb06105.x"
+    },
+    "agaricales-japan-i2-1960": {
+      "url": "https://www.jstage.jst.go.jp/article/bunruichiri/18/4/18_KJ00001077817/_pdf/-char/ja",
+      "title": "The Agaricales of Japan I–2 (1960)、Gomphidiaceae",
+      "access": "primary_fulltext"
+    },
+    "burke-psathyrella-piluliformis": {
+      "url": "https://www.burkeherbarium.org/imagecollection/taxon.php?Taxon=Psathyrella+piluliformis",
+      "title": "University of Washington Burke Herbarium, Psathyrella piluliformis, Identification Notes",
+      "access": "institution_secondary"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "モリノカレバタケ",
+      "scientific_source_name": "Gymnopus dryophilus",
+      "fields": {
+        "ecology": {
+          "value": "モリノカレバタケの学名の組み替え先 Gymnopus dryophilus として登録された菌株を使った室内試験では、マツとブナの落葉を混ぜた試料の重量が減少しました。",
+          "source_ids": [
+            "osono-litter-2019",
+            "ncbi-gymnopus-206318"
+          ],
+          "source_location": "Osono 表3(a)、NBRC 100095、NCBI Taxonomy 同タイプ異名欄",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "laboratory_litter_mass_loss"
+        }
+      },
+      "scope_notes": "試験菌株 NBRC 100095 の結果です。Collybia dryophila と Gymnopus dryophilus の綴りの違いは属の組み替えによるものです。野外の分解量と掲載個体への適用は別に確認します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-d5437e3c269c6b9c",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "93acb177409b6470d9d23fa1b2bea3e39902c917c77144c6cafa247977f2e3bb",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "092aef20e5ded2275754b36ad07e468d0bb06f6df74aad5940286ef460562c4e"
+    },
+    {
+      "gallery_name": "ヒメキクラゲ",
+      "scientific_source_name": "Exidia glandulosa",
+      "fields": {
+        "ecology_evidence": {
+          "value": "欧州の枝を使った試験では、Exidia glandulosa 名義の菌株が主に樹皮へ広がりました。",
+          "source_ids": [
+            "boddy-rayner-exidia-1984"
+          ],
+          "source_location": "Summary、Results、表2",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "experimental_wood_colonization"
+        }
+      },
+      "scope_notes": "試験株は1984年の名義です。日本産ヒメキクラゲの菌株との同一性を確認するまで、国内の原稿の生態欄への適用を保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-5152e5365aa7862d",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "b556925f1f2ca5c22d55b49a8eb655e84ea0f5f69adf5538f44f5c637e0acacd",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "be735c4a0767a5537a043cdede45c67b851295bcf2b82893309a4c0dcadff003"
+    },
+    {
+      "gallery_name": "フサクギタケ",
+      "scientific_source_name": "Gomphidius tomentosus",
+      "fields": {
+        "habitat_detail": {
+          "value": "日本産ハラタケ目の文献では、針葉樹林のコケの間や露出した粘土質の地面が記載され、亜高山帯にも言及しています。",
+          "source_ids": [
+            "agaricales-japan-i2-1960"
+          ],
+          "source_location": "Gomphidiaceae、Gomphidius subgen. Chroogomphus、G. tomentosus 種別項目",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_habitat_record"
+        }
+      },
+      "scope_notes": "旧属で記録された国内外の生育場所の記述です。青森県八甲田の既存原稿と併用できます。近くにあった樹木を共生宿主とは扱いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-102f5445046e60e9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "bb337aa196407af3054807142092f157d25f1333490b7bd1ca3ad8d9fd5b32a1",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "978ea25e7fd9eae844632b2b08aca1b9f363ee669b3cc238af389b2daa981758"
+    },
+    {
+      "gallery_name": "ムササビタケ",
+      "scientific_source_name": "Psathyrella piluliformis",
+      "fields": {
+        "feature_detail": {
+          "value": "北米の博物館資料では、湿った状態で赤褐色を帯びる傘が、乾くと黄褐色から黄土色に変わると記載されています。",
+          "source_ids": [
+            "burke-psathyrella-piluliformis"
+          ],
+          "source_location": "Identification Notes",
+          "evidence_status": "institution_secondary"
+        },
+        "similarity": {
+          "value": "北米の図鑑資料では、近縁種との比較に、束生の密度、柄のまとまり方、シスチジアの形を使っています。",
+          "source_ids": [
+            "burke-psathyrella-piluliformis"
+          ],
+          "source_location": "Identification Notes、P. spadicea・P. multipedata",
+          "evidence_status": "institution_secondary"
+        }
+      },
+      "scope_notes": "北米の博物館解説です。国内の種別形態・腐朽試験を引き続き探します。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-0a64fd452abd1f35",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "9b62bcb849ccbc38a3de5f292a7545c67ad913364a858d7229b124522fc46e1e",
+      "previous_field_revisions": {
+        "feature_detail": null,
+        "similarity": null
+      },
+      "revision_sha256": "bbaaf17ed1b847926e922ea697d81723109f920622391e13e605a9b71ba40732"
+    }
+  ]
+}

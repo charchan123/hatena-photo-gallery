@@ -1,0 +1,391 @@
+{
+  "date": "2026-12-01",
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "キツネナミハタケ",
+      "catalog_key_sha256": "f88bb6a6a9f937340de19411d5051cf68ba625d0fe4cdd46d0ed171a85ea63a9",
+      "catalog_item_sha256": "3d32b99124e8d92a3b4e8aa59bb8fc254c5c55800e9e6f6ad74dd1521e372102",
+      "candidate_id": "guide-review-f88bb6a6a9f93734",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "静岡県目録の Lentinellus vulpinus 名義です。国内の標本・基質を種別に確認します。",
+      "scientific_source_name": "Lentinellus vulpinus",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Lentinellus vulpinus",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.1161",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "マツカサタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.1161 科欄",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-75e57b885ee391987189c47ce1bfecbd71c075bd34b03fb4c8b0f27ca6148cda",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802418398444758929"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "genus",
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "ae374848922454862de0b0604a6764678b08f6184939257d8021a62f2f47fbdc"
+    },
+    {
+      "gallery_name": "キツネノロウソク",
+      "catalog_key_sha256": "fb97985f2430f1a459872d03bd1d9a4376c13ca2456add280cb152f25cc6cb3e",
+      "catalog_item_sha256": "4d73aeed5eb0c29a173c7e842b022ccbf4d222876c0f0fb86a812d84c6e82e0e",
+      "candidate_id": "guide-review-fb97985f2430f1a4",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "静岡県目録の Mutinus caninus 名義です。キツネノエフデやコイヌノエフデの採集記録はこの種に転用しません。",
+      "scientific_source_name": "Mutinus caninus",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Mutinus caninus",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.941",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "スッポンタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.941 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "キツネノロウソク属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.101：Mutinus の属見出し。",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-86b01a5a424397e0a3f4dcaa49623b0f9e42dd3256af84cdc73b029a5d42103e",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-14945776032043894209"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat",
+        "season"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "3f707ac719962f682c182eb0b594116b36730de6749a75a0bc1f8fa095fff8c8"
+    },
+    {
+      "gallery_name": "クロアシボソノボリリュウ",
+      "catalog_key_sha256": "ed2e6cc401703e8186269e3daeb8de5b0bbbe41be610f4b506984f001391a282",
+      "catalog_item_sha256": "dbe6d69c0a5a8a9358224bdc1b69bb7444aeb4c04f205512bd2f502de07c82b5",
+      "candidate_id": "guide-review-ed2e6cc401703e81",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内の Helvella atra 名義の照合です。欧州のエピタイプと国内標本が同じ種か、また千葉資料の生活様式欄をどこまで使えるかを保留します。",
+      "scientific_source_name": "Helvella atra",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Helvella atra",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.37、p.135。両目録では末尾に「タケ」を付す。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "ノボリリュウタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.37 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "ノボリリュウタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "pp.134–135",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の採集・確認記録には、6〜10月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.135",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#159 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-d23720415761106aa10b4d2a48a922fed8fb7b5c6cc0fc7a1e734fa4f20e0925",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565291601870"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "459b9a1b76faf3ccc947d7e7679dd5a72443de4b3777ca610c570c7a2b160adf"
+    },
+    {
+      "gallery_name": "コイヌノエフデ",
+      "catalog_key_sha256": "65c0b0e8df399d29ae24c019d4bf63beeddc5507151036ff3fade4b0df5c7011",
+      "catalog_item_sha256": "1ecfffef059505a2cf0b3ea1508a01e9b911eb9638e4fe696d9e86bde20ea8b5",
+      "candidate_id": "guide-review-65c0b0e8df399d29",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "山口の Mutinus borneensis と静岡の Jansia borneensis f. aurantiaca は資料掲載名義として併記します。両名義の範囲と写真への対応は保留します。",
+      "scientific_source_name": "Mutinus borneensis",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Mutinus borneensis",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.101。静岡県目録 No.936 は種内階級を伴う別の表記。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "スッポンタケ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.936 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "キツネノロウソク属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.101：Mutinus の属見出し。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県の採集・確認記録には、7月と9月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.101",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#160 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-6f24c7ddc65d2186dd2d37e59d099d9afd1b22ed8368fff369c050bc8295f4a5",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565291601870"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "1c0d676bae3f04d71fba65849944507f45861fb3364119c12a72c75bc7fa97b6"
+    },
+    {
+      "gallery_name": "コガネヤマドリ",
+      "catalog_key_sha256": "68886a556851351d20b70ca489c4e8e1515862db3c84f816c2e7eb9760bd3380",
+      "catalog_item_sha256": "64e2534580c71ff78f06492a0397fc446135086b76c0c7a3f5967bdf86bd0529",
+      "candidate_id": "guide-review-68886a556851351d",
+      "proposed_master_id": null,
+      "scope": "new-from-34",
+      "taxon_scope": "国内目録の Boletus aurantiosplendens 名義に限定します。国外のタイプに基づく形態や菌根相手を使う前に国内標本との対応が必要です。",
+      "scientific_source_name": "Boletus aurantiosplendens",
+      "fields": {
+        "food": {
+          "value": "未確認",
+          "source_ids": [],
+          "evidence_status": "separate_review"
+        },
+        "caution": {
+          "value": "写真への適用と食毒は別途確認します。",
+          "source_ids": [],
+          "evidence_status": "editorial"
+        },
+        "scientific": {
+          "value": "Boletus aurantiosplendens",
+          "source_ids": [
+            "shizuoka-fungi2020",
+            "yamaguchi-fungi"
+          ],
+          "source_location": "No.773、p.86",
+          "evidence_status": "original_checked_20261201"
+        },
+        "family": {
+          "value": "イグチ科",
+          "source_ids": [
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "No.773 科欄",
+          "evidence_status": "original_checked_20261201"
+        },
+        "genus": {
+          "value": "ヤマドリタケ属",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "pp.84–86：Boletus の属見出し。",
+          "evidence_status": "original_checked_20261201"
+        },
+        "season": {
+          "value": "山口県では美祢市秋吉台などで6〜9月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.86",
+          "evidence_status": "original_checked_20261201"
+        }
+      },
+      "source_ids": [
+        "shizuoka-fungi2020",
+        "yamaguchi-fungi"
+      ],
+      "prior_ref": "#160 intake-review-52.csv",
+      "review_category": "B",
+      "observations": [
+        {
+          "observation_id": "obs-f72f00eeaf00fb6a6cf2a58ce1b21aa694a77a088e06e270fc282da0d757c6a0",
+          "article_id": "tag:blog.hatena.ne.jp,2013:blog-exsudoporus_ruber-6802418398336734667-6802888565232514288"
+        }
+      ],
+      "approval_requirements": {
+        "photo_name": "human_review_pending",
+        "manuscript": "human_review_pending",
+        "food": "human_review_pending",
+        "features_search": "human_review_pending",
+        "publication": "human_review_pending"
+      },
+      "identity_collisions": [],
+      "missing_fields": [
+        "features",
+        "ecology",
+        "habitat"
+      ],
+      "food_evidence_status": "適用可能な根拠を未確認",
+      "revision_sha256": "961f23dacd15528417cf968d04ff11673b6d3d8ed9a8feb0e03db2b5ac6dd9c2"
+    }
+  ]
+}

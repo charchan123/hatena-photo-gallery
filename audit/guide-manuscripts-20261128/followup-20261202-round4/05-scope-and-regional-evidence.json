@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 188,
+  "base_draft_sha": "28c6e6baf6e1293cd343f31a70af62bd6000170f",
+  "previous_checkpoint_sha": "1b0030d9a3e63d40eb967ff1bad688309afc7824",
+  "resume": {
+    "completed": "日中のイグチ改訂、北米の食毒資料、アカマツ根著者要旨の適用範囲を整理し、西駒資料2項目を追補。",
+    "next": "分類の食い違いは人手確認。既存120項目と出典・改訂SHA・公開候補を通算検証する。"
+  },
+  "sources": {
+    "xue-xerocomoideae-2023": {
+      "url": "https://www.studiesinmycology.org/sim/Sim106/Vol106Art3.pdf",
+      "title": "Xue et al. (2023) The subfamily Xerocomoideae (Boletaceae, Boletales) in China. Studies in Mycology 106, pp.136–140, Fig. 2",
+      "access": "primary_fulltext"
+    },
+    "canadian-mushrooms-1979": {
+      "url": "https://publications.gc.ca/collections/collection_2013/aac-aafc/agrhist/A43-1112-1979-eng.pdf",
+      "title": "Agriculture Canada (1979) Edible and Poisonous Mushrooms of Canada. Publication 1112",
+      "access": "specialist_secondary"
+    },
+    "yamada-katsuya-russula-1996": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S1340354096710318",
+      "title": "Yamada & Katsuya (1996) Morphological classification of ectomycorrhizas of Pinus densiflora. Mycoscience 37:145–155",
+      "access": "author_abstract",
+      "doi": "10.1007/BF02461339"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "コガネキクバナイグチ",
+      "scientific_source_name": "Boletellus aurocontextus",
+      "fields": {
+        "taxonomy_note": {
+          "value": "近年の改訂で、国内で記載された B. aurocontextus のタイプは中国産 B. emodensis とインド北東部の標本と同じ系統群に置かれました。原稿の学名を見直す際に、この異名扱いも検討できます。",
+          "source_ids": [
+            "xue-xerocomoideae-2023"
+          ],
+          "source_location": "pp.136–140, B. emodensis Notes, Fig. 2",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "comparative_phylogeny"
+        },
+        "similarity": {
+          "value": "改訂では両学名の材料に明瞭な形態差がないと整理されています。国内で同じような外見をもつ標本を、この外見だけで区別できるとは限りません。",
+          "source_ids": [
+            "xue-xerocomoideae-2023"
+          ],
+          "source_location": "pp.136–140, B. emodensis Notes",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "異名見解を監査用に保存し、原稿の既存学名・索引と写真は人手で確認する。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-73f81076a1129f79",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "5459005f6685892f32f17a92123f92bad906559cb752cd9898d21af8d4e6de60",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "similarity": null
+      },
+      "revision_sha256": "69f6cf91cb9cba876bc5f7d30c9a9552d65e71bd6a2ac5b2518ee2fb7324d960"
+    },
+    {
+      "gallery_name": "キカラハツタケ",
+      "scientific_source_name": "Lactarius scrobiculatus sensu Agriculture Canada",
+      "fields": {
+        "food_scope_note": {
+          "value": "カナダ農業省の資料は L. scrobiculatus 名義の菌を有毒と記載しています。資料は北米の菌を扱い、日本産のキカラハツタケとの分類学的な対応は未確認です。",
+          "source_ids": [
+            "canadian-mushrooms-1979"
+          ],
+          "source_location": "p.55, Lactarius scrobiculatus；Fig. 74 p.45",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "regional_food_scope_hold"
+        }
+      },
+      "scope_notes": "旧来の北米学名の適用範囲により、日本産の食毒欄への採用は保留。薬理や症例の記載を得た扱いにはしません。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-8acd4187afc240f9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1b1e74226fa198a00fbfe4d2d47aa38ead56b629c9e00f01c36520f7a795f24a",
+      "previous_field_revisions": {
+        "food_scope_note": null
+      },
+      "revision_sha256": "ebcc69a2a4b2a54e2245e3ecdcfeb2d125b67bccc734aad710165821bb61fce1"
+    },
+    {
+      "gallery_name": "シロハツ",
+      "scientific_source_name": "Russula delica sensu Yamada & Katsuya",
+      "fields": {
+        "ecology_note": {
+          "value": "アカマツ再造林地の外生菌根を調べた研究の著者要旨では、R. delica 名義で根の形態型が報告されています。",
+          "source_ids": [
+            "yamada-katsuya-russula-1996"
+          ],
+          "source_location": "著者要旨（Mycoscience 37:145–155）",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "root_morphotype_abstract"
+        }
+      },
+      "scope_notes": "論文本文、根試料と子実体の照合過程、現在の日本産シロハツの分類との対応が未確認です。",
+      "status": "source_unavailable",
+      "candidate_id": "guide-review-4893fb7b83b5aa19",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6968c00e3adf2df292960398648443f63a01087cec5fc7ff6cfb9bfd9b5361fb",
+      "previous_field_revisions": {
+        "ecology_note": null
+      },
+      "revision_sha256": "33ea2f42b3315c20ac5635dde502642eb9fc0e51703da61e561a47d3997e5c46"
+    },
+    {
+      "gallery_name": "ヒナノヒガサ",
+      "scientific_source_name": "Rickenella fibula",
+      "fields": {
+        "habitat_detail": {
+          "value": "西駒演習林の標高約1,360 mでは、カラマツ林やカラマツと広葉樹が混じる林のコケの間で採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.57, No.88, HYNK25017/LC912392・HYNK25464・HYNK25626/LC912550",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        },
+        "regional_season": {
+          "value": "西駒演習林では2025年6月・9月・10月に採集されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.57–58, No.88, HYNK25017・25464・25626",
+          "evidence_status": "survey_fulltext"
+        }
+      },
+      "scope_notes": "既存台帳 Gerronema fibula の組替え名。生えた位置の記録として扱い、コケを宿主とは扱いません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-d1f3816cf1b6237c",
+      "original_scope": "priority65",
+      "applies_to_revision_sha256": "6f0457b9958aeace849ca547743eb96167ee86e0c3d846977df40de8f104cdac",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": null
+      },
+      "revision_sha256": "c6994e5337874251c39dbf8efa81b412bb2c62114ee021bb217c713fc17d77b5"
+    },
+    {
+      "gallery_name": "キノボリイグチ",
+      "scientific_source_name": "Suillus spectabilis",
+      "fields": {
+        "regional_record": {
+          "value": "西駒演習林周辺の菌類報告の付表では、キノボリイグチを過年度に山地帯で確認したとしています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "p.68, 付表 Suillus spectabilis、前回欄・山地帯欄",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "regional_checklist"
+        }
+      },
+      "scope_notes": "付表の過年度集計です。2025年度に採集したことを示す行や、個々の採集日は確認できません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-acfcbf934ac8f507",
+      "original_scope": "partial2",
+      "applies_to_revision_sha256": "0f47b272f22e2362da4b39a082919398e728f9b3ac8f36abd08d65048a1ff4cf",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "17d4c254b95d6558fcb7fbbf155e16e0f44c55048176bdb92cd432df18366f47"
+    }
+  ]
+}

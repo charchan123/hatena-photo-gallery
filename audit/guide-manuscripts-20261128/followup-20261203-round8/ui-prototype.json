@@ -1,0 +1,211 @@
+{
+  "edition": 8,
+  "public_observation_snapshot": "3c0d3b2265f5026050c69c7aff822cf40c195f72:portal-data.json",
+  "cases": [
+    {
+      "gallery_name": "ヤグラタケ",
+      "candidate_id": "guide-review-97a43690a6e19f0e",
+      "applies_to_revision_sha256": "5d896a4c6ce9f48a281d7358e34e5f26579e22e4d5b631d9d1bf1a939f94e841",
+      "note_id": "round7-yagura-other-mushroom",
+      "note_revision_sha256": "ca23f4944999827fd353902658a48059617310948a637ce3587563ddae69c96f",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-7bcfda6db1f8b2c3d561a1995c416d49142e8105f1fe363976b889a37f792c00",
+          "gallery_name": "ヤグラタケ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "existing_gallery_label_only",
+      "basic_information": {
+        "scientific": "Asterophora lycoperdoides",
+        "features": "傘は育つと粉のかたまりのようになります。裏のひだは厚く、間隔が広いです。",
+        "habitat": "老成したクロハツなどに寄生",
+        "ecology": "野外ではクロハツ類の子実体に発生します。日本の研究では、人工培地においても子実体を形成し、他のキノコの粉末を加えた培地では、材料によって胞子が発芽するまでの日数が異なりました。",
+        "food": "未確認",
+        "season": "夏〜秋"
+      },
+      "reader_heading": "キノコの上に生えるキノコ",
+      "reader_text": "ヤグラタケは、クロハツの仲間の上に生えます。日本の研究では、ほかのキノコを加えていない人工培地でも、傘と柄のある姿に育ちました。",
+      "research_note": "日本の研究の範囲。",
+      "source_ids": [
+        "homma-asterophora-2006"
+      ],
+      "source_urls": {
+        "homma-asterophora-2006": "https://www.jstage.jst.go.jp/article/mycosci/47/5/47_MYC47269/_pdf/-char/ja"
+      },
+      "source_location": "pp.269–276 Results・Table 2",
+      "scope_and_uncertainty": "人工培地での発生は野外で宿主によらないことを意味しません。",
+      "display_conditions": "写真の上段・下段の同定は個別の確認待ち。",
+      "prototype_reason": "キノコが重なった姿を見せる例。"
+    },
+    {
+      "gallery_name": "ヒトクチタケ",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "note_id": "round7-hitokuchi-air",
+      "note_revision_sha256": "42988771b11305df74936e8f16621b25745e1cc0b0507502a3b6294c95c1e484",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-37fe0a1ab76ec8a99aa6a9771c6b56952b3f05cee2ee4a026cd61238a8d26b4d",
+          "gallery_name": "ヒトクチタケ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        },
+        {
+          "observation_id": "obs-74a9fceed0406bead39b07a0ea6fae0f681eb6900139825b35facf5b36ab871c",
+          "gallery_name": "ヒトクチタケ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "existing_gallery_label_only",
+      "basic_information": {
+        "scientific": "Cryptoporus volvatus",
+        "features": "傘の裏に管孔があり、白っぽい膜がそれを覆います。表面にはニスを塗ったような光沢があります。",
+        "habitat": "枯れたマツ",
+        "ecology": "岐阜県のアカマツ二次林で、複数の甲虫が子実体の袋状の部分を利用していました。北米の野外研究では、成熟した子実体から空中へ放出された胞子も測定されています。",
+        "food": "未確認",
+        "season": "春〜秋"
+      },
+      "reader_heading": "小さな穴から胞子が空へ",
+      "reader_text": "袋のようなヒトクチタケには、小さな穴が開いています。野外実験では、穴から空中に出た胞子が測定されました。別の国内調査では、甲虫がこの穴から子実体に出入りする様子も報告されています。",
+      "research_note": "北米で子実体7点。",
+      "source_ids": [
+        "harrington-cryptoporus-1980",
+        "cryptoporus-beetles-1995"
+      ],
+      "source_urls": {
+        "harrington-cryptoporus-1980": "https://faculty.sites.iastate.edu/tcharrin/files/inline-files/Cvolvatus.pdf",
+        "cryptoporus-beetles-1995": "https://cir.nii.ac.jp/crid/2051433316942776576"
+      },
+      "source_location": "Harrington pp.926–936 Table I、Discussion。Setsuda (1995) pp.609–620",
+      "scope_and_uncertainty": "空中放出は実測。昆虫との経路別寄与は未確定。",
+      "display_conditions": "空中散布と甲虫の出入りを分けて短く表示。甲虫版を同じ位置で併記しない。",
+      "prototype_reason": "穴の見える写真と空中散布を結び付ける例。"
+    },
+    {
+      "gallery_name": "チシオタケ",
+      "candidate_id": "guide-review-05154e3fdf116097",
+      "applies_to_revision_sha256": "47132fc870da06adcf752995fc2ff7f8127b404fc44e8db6f86a9177bb94bb0c",
+      "note_id": "round7-chishio-wood",
+      "note_revision_sha256": "fee041a60aaa55d8a72abcdacd3ea2d678623e65779bf0bbf55d72ea7c1d82e0",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-f92fda23750e3ae302ddc04edc2fe0ca68fe1dbc6cab9fe3228d661520132228",
+          "gallery_name": "チシオタケ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        },
+        {
+          "observation_id": "obs-03b59b17ef5b1da6039b2510b1a17adcac646e8d04a598795dadf23a8e54cfb0",
+          "gallery_name": "チシオタケ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "existing_gallery_label_only",
+      "basic_information": {
+        "scientific": "Mycena haematopoda",
+        "features": "傘の縁が細かくギザギザになり、裏には間隔を空けてひだが並ぶ。柄に傷が付くと赤い汁が出ます。",
+        "habitat": "広葉樹の朽ち木",
+        "ecology": "国内のブナ林で採集した資料由来の菌株を使った室内試験では、ブナ材の重量減少が確認されています。試験した2株の間でも減少割合に差がありました。",
+        "food": "未確認",
+        "season": "夏〜秋"
+      },
+      "reader_heading": "ブナ材の減り方に株ごとの違い",
+      "reader_text": "チシオタケとされた2株を使った実験では、ブナ材の重さは片方で約2％、もう片方で約7％減りました。同じ名前で記録された菌でも、実験で木材を分解する量には違いが出ました。",
+      "research_note": "1062508ではなく1052508が1.6%、1062206が7.0%。",
+      "source_ids": [
+        "fukasawa-beech-decay-2005"
+      ],
+      "source_urls": {
+        "fukasawa-beech-decay-2005": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en"
+      },
+      "source_location": "Table 1, p.98",
+      "scope_and_uncertainty": "試験条件での平均値。野外速度や全菌株には広げません。",
+      "display_conditions": "実験室の数値と明示。任意の追加題材として発光候補もある。",
+      "prototype_reason": "同条件の2株の数値を短い文に収める例。"
+    },
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "note_id": "round7-barairo-type",
+      "note_revision_sha256": "6727484cc80f7ca94fdcf80dd38a86fc578d68271cd5c01a27c069f55c6ae70f",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-be1128c0be5b4ce7dbfc7a0e95835c00021149463fc635b50705d9973ecef61f",
+          "gallery_name": "バライロウラベニイロガワリ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "existing_gallery_label_only",
+      "basic_information": {
+        "features": "原記載では、傘は直径6〜11 cmで、成長すると赤い地に細かな黒褐色の鱗片が広がります。孔口は暗赤色で、触れると青変します。柄の上部には細かな暗赤色の網目があります。",
+        "habitat": "原記載では、コメツガとシラビソが優占する高地林の地上に発生します。正基準標本の採集地点は富士山の山梨県側で、原記載の標高は1,300〜1,700 mです。",
+        "season": "富士山の原記載の調査では7〜9月に発生し、山梨県側の正基準標本は9月2日に採集されています。"
+      },
+      "reader_heading": "学名の基準になった富士山の標本",
+      "reader_text": "このキノコの学名を決める基準になった標本は、山梨県側の富士山で採集されました。原記載には、成長すると傘の赤い地に細かな黒褐色の鱗片が広がる様子や、コメツガとシラビソが優占する森の記録が残っています。",
+      "research_note": "DOI 10.47371/mycosci.myc42347。",
+      "source_ids": [
+        "takahashi-2001-agaricales-2"
+      ],
+      "source_urls": {
+        "takahashi-2001-agaricales-2": "https://cir.nii.ac.jp/crid/1390303697454887552"
+      },
+      "source_location": "pp.347–349、図1–3、KPM-NC 0007127",
+      "scope_and_uncertainty": "原記載の材料と地域に限定します。林の樹種は菌根宿主を示しません。",
+      "display_conditions": "優占樹種を宿主と表示しない。",
+      "prototype_reason": "富士山の原記載と傘の写真をつなぐ例。"
+    },
+    {
+      "gallery_name": "ベニヒガサ",
+      "candidate_id": "guide-review-ac913dbc893f4d64",
+      "applies_to_revision_sha256": "d3dcc39f614af8f0c8ea505988ded4865dd78081a4ea6e4911d5663c3d5eed09",
+      "note_id": "round7-beni-isotope",
+      "note_revision_sha256": "256283a884c22a28ce697c9d8465a431705e9189300f58aa3aa7112b6daaab93",
+      "prototype_status": "display_candidate_pending_review",
+      "approval": "human_review_pending",
+      "photos": [
+        {
+          "observation_id": "obs-e6420f594bd4b6a3deb4aed26b60c05bced22099d4da78d391bfb935004273f2",
+          "gallery_name": "ベニヒガサ",
+          "mushroom_master_id": null,
+          "existing_classification": "legacy_review"
+        }
+      ],
+      "photo_basis": "existing_gallery_label_only",
+      "basic_information": {
+        "scientific": "Hygrocybe cantharellus",
+        "features": "傘に細かな鱗片が付き、縁にすじが見える。裏のひだはまばらで柄に沿って下がる。",
+        "habitat": "林内",
+        "food": "未確認",
+        "season": "夏〜秋"
+      },
+      "reader_heading": "ミズゴケの湿地で見つかった手掛かり",
+      "reader_text": "ヨーロッパのミズゴケ湿地で採れたベニヒガサ2点は、ほかの多くのアカヤマタケ類より低い窒素同位体の値を示しました。窒素には重さの違う種類があり、その比率は、どこから窒素を得たかを探る手掛かりになります。",
+      "research_note": "欧州湿地試料の同位体測定。",
+      "source_ids": [
+        "halbwachs-waxcap-isotopes-2018"
+      ],
+      "source_urls": {
+        "halbwachs-waxcap-isotopes-2018": "https://enviromicro-journals.onlinelibrary.wiley.com/doi/10.1111/1462-2920.14327"
+      },
+      "source_location": "Results, Other sites in Europe、Discussion、S3・S5",
+      "scope_and_uncertainty": "ミズゴケとの共生や宿主は確定していません。",
+      "display_conditions": "湿地の2試料の結果。ミズゴケを宿主とする説明は非表示。",
+      "prototype_reason": "身近な写真から専門的な測定の説明につなぐ例。"
+    }
+  ]
+}

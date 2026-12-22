@@ -1,0 +1,120 @@
+{
+  "main": "0dfa93d6c4d4eb952bdbd859c3cbd380cd5e1237",
+  "pages": "899e58c0f5e8f9fdaaa80afd8dbc9ef9d3c4c3d3",
+  "pr185": "b7961a0633288e940add911051da509e689c93a7",
+  "pr186": "189f2a7dc5fb90854bdb22a379590307ceea993d",
+  "remaining_without_package": 28,
+  "statuses": {
+    "priority65": {
+      "records": 65,
+      "filled_fields": {
+        "scientific": 65,
+        "family": 65,
+        "genus": 65,
+        "ecology": 26,
+        "features": 65,
+        "habitat": 65,
+        "season": 65
+      },
+      "with_scientific": 65,
+      "with_source": 65,
+      "no_features": 0,
+      "explicit_scope_holds": 19,
+      "source_checked_rows": 52,
+      "source_checked_fields": 72,
+      "status_food_pending": 65,
+      "human_review_pending": 65
+    },
+    "other24": {
+      "records": 24,
+      "filled_fields": {
+        "scientific": 18,
+        "family": 16,
+        "genus": 9,
+        "ecology": 1,
+        "features": 20,
+        "habitat": 17,
+        "season": 19
+      },
+      "with_scientific": 18,
+      "with_source": 24,
+      "no_features": 4,
+      "explicit_scope_holds": 13,
+      "source_checked_rows": 10,
+      "source_checked_fields": 24,
+      "status_food_pending": 24,
+      "human_review_pending": 24
+    },
+    "partial2": {
+      "records": 2,
+      "filled_fields": {
+        "scientific": 2,
+        "family": 2,
+        "genus": 1,
+        "ecology": 2,
+        "features": 2,
+        "habitat": 2,
+        "season": 2
+      },
+      "with_scientific": 2,
+      "with_source": 2,
+      "no_features": 0,
+      "explicit_scope_holds": 2,
+      "source_checked_rows": 2,
+      "source_checked_fields": 2,
+      "status_food_pending": 2,
+      "human_review_pending": 2
+    },
+    "new-from-34": {
+      "records": 6,
+      "filled_fields": {
+        "scientific": 6,
+        "family": 6,
+        "genus": 5,
+        "ecology": 2,
+        "features": 5,
+        "habitat": 2,
+        "season": 5
+      },
+      "with_scientific": 6,
+      "with_source": 6,
+      "no_features": 1,
+      "explicit_scope_holds": 5,
+      "source_checked_rows": 6,
+      "source_checked_fields": 31,
+      "status_food_pending": 6,
+      "human_review_pending": 6
+    }
+  },
+  "source_ids": 249,
+  "distinct_urls": 214,
+  "sources_with_old_snapshots": 72,
+  "distinct_urls_reused_from_older_snapshots": 72,
+  "prior_retrieved_urls": 151,
+  "new_source_ids": 48,
+  "new_distinct_urls": 41,
+  "all_style_edits": 24,
+  "all_style_taxa": 24,
+  "food_review": {
+    "candidates_checked": 97,
+    "candidates_with_records": 57,
+    "priority_with_records": 44,
+    "sources_with_claim": 64,
+    "evidence_rows": 64,
+    "source_reported_categories": {
+      "適用可能な根拠を未確認": 40,
+      "毒性の記載": 16,
+      "食用との記載": 12,
+      "不食との記載": 19,
+      "資料間の相違・資料内で不明": 1,
+      "国外中毒事例への言及": 1,
+      "資料内で不明": 10,
+      "中毒事例への言及": 1,
+      "毒性・死亡例への言及": 1,
+      "資料内に異説への言及": 1,
+      "中毒事例への言及・学名範囲保留": 1,
+      "毒性の記載・確実性保留": 1
+    },
+    "approved": 0
+  }
+}

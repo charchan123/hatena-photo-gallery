@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 188,
+  "base_draft_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "previous_checkpoint_sha": "bcc40d807f6177a525ccb69845958fd5623c4b11",
+  "resume": {
+    "completed": "房総のむらの337種目録と台帳を照合し、新規台帳5項目の標本・目撃情報を区別した。",
+    "next": "菌根形成の実験本文と国内基質実験を探索し、同じ目録から公開図鑑の証拠標本も抽出する。"
+  },
+  "sources": {
+    "fukiharu-boso-fungi-2022": {
+      "url": "https://www.chiba-muse.or.jp/NATURAL/files/1650350389217/simple/Journal_16-1_5fukiharu.pdf",
+      "title": "吹春俊光ほか（2022）県立房総のむらの大型菌類相．千葉中央博研究報告16(1):23–47",
+      "access": "survey_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "コガネヤマドリ",
+      "scientific_source_name": "Boletus aurantiosplendens",
+      "fields": {
+        "regional_season": {
+          "value": "千葉県立房総のむらでは、7月・9月・10月に採集された標本があります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.38, No.166, CBM-FB 24718・34821・16903",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "国内の同学名の標本記録です。北米のタイプとの照合、発生基質、食毒は今後の確認対象です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-68886a556851351d",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "961f23dacd15528417cf968d04ff11673b6d3d8ed9a8feb0e03db2b5ac6dd9c2",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "d3c9a3ddee1802ef55643a93e4cf319af70527b04240b316c7884e666fd60903"
+    },
+    {
+      "gallery_name": "ヒカゲウラベニタケ",
+      "scientific_source_name": "Clitopilus prunulus",
+      "fields": {
+        "regional_season": {
+          "value": "千葉県立房総のむらでは、2007年10月6日に標本が採集されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.32, No.56, CBM-FB 37033",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "資料掲載学名の標本。採集地点内の植生、形態は該当行に記載がありません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-62e317a0ef2eae52",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "6cb86ee879919104ce9ff764ef4e8209b2bb8fe07456a71e6736c3fa4eb56e3a",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "ad50b468e54abf949cc597f8d00f204b04f4e6652fe44a2866182610db21611b"
+    },
+    {
+      "gallery_name": "アシボソノボリリュウ",
+      "scientific_source_name": "Helvella elastica",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらには1993年6月27日、同年7月9日、2020年11月4日に採集された標本があります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.46, No.313, CBM-FA 12095・12101・45189",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "旧来の形態同定を含む H. elastica 名義の記録です。狭義種の確定と形態の適用は保留します。",
+      "status": "scope_hold",
+      "candidate_id": "guide-review-67522401fe0c6803",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "a86b5a16d8c6535fe9cb8e8ba52e391c3cb504c80595658afb6e2546926575a4",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "fb25d9bbaa50132eafbe93b45b0b8b27d4dfb5942824d2a0937faa81dc69aa36"
+    },
+    {
+      "gallery_name": "コショウイグチ",
+      "scientific_source_name": "Chalciporus piperatus",
+      "fields": {
+        "regional_season": {
+          "value": "千葉県立房総のむらでは、1987年7月と1996年10月に採集された標本があります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.38, No.172, CBM-FB 385・15364",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "標本の採集月です。観察会の目撃記録はここでは含めていません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-94b3bea644e21fb5",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0b1851f73cdb0b3e9ded318a9cbd742d1eeee18114163e654139d37cc08e1c54",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "0866300e2d8de483250782b245c90bd40e45f7244b5c8db9b01cd872030b6c0f"
+    },
+    {
+      "gallery_name": "アケボノアワタケ",
+      "scientific_source_name": "Harrya chromapes",
+      "fields": {
+        "regional_season": {
+          "value": "房総のむらでは1991年10月6日採集の標本があり、2018年7月5日には目撃記録もあります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.38, No.175, CBM-FB 3263、2018年の確認記録",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "標本番号付き採集と目撃記録を分けます。旧来の広域名義の地域記録です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-c8e533c2874cd298",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0a99dee36018397803a6774bc6c3b91f7ad80b409474e86e7e11ac650403f7be",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "1d9c91d10d64c6ad7dfe60d63ffeabc292190fabd15f0a67d81ab9de1fdb056a"
+    }
+  ]
+}

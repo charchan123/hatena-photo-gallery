@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "fukushima-scrobiculatus": {
+      "url": "https://fukushimakinoko.sakura.ne.jp/kinoko/kikarahatutake.html",
+      "title": "福島のキノコ観察記録 キカラハツタケ（烏峠、2014）",
+      "access": "観察本文と写真"
+    },
+    "sapporo-mutinus-caninus": {
+      "url": "https://s-kinokonokai.sakura.ne.jp/kinoko/common/kitunenorousoku.htm",
+      "title": "札幌近郊のきのこ キツネノロウソク",
+      "access": "観察本文・類似種比較"
+    },
+    "tns-f-36110": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/36110",
+      "title": "国立科学博物館 TNS-F-36110 ヌメリスギタケモドキ",
+      "access": "標本台帳"
+    },
+    "tottori-tu100661": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=100661",
+      "title": "鳥取大学 TUFC 100661／TUMH 60589",
+      "access": "菌株・標本台帳"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キカラハツタケ",
+      "scientific_source_name": "Lactarius scrobiculatus",
+      "fields": {
+        "features": {
+          "value": "福島県内の観察例では、白い乳液が短時間で黄色に変わり、傘の表面に綿毛状の鱗片が見られました。",
+          "source_ids": [
+            "fukushima-scrobiculatus"
+          ],
+          "source_location": "肉眼的形態、2014-09-03 烏峠観察例",
+          "evidence_status": "expert_observation"
+        },
+        "similarity": {
+          "value": "同じ観察資料では、キカラハツモドキとの比較に、乳液の変色やひだが柄に付く位置を挙げています。",
+          "source_ids": [
+            "fukushima-scrobiculatus"
+          ],
+          "source_location": "類似種欄",
+          "evidence_status": "expert_observation"
+        }
+      },
+      "scope_notes": "観察者資料の掲載学名の範囲です。国内標本と国外の狭義種の対応は継続審査です。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-8acd4187afc240f9",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1b1e74226fa198a00fbfe4d2d47aa38ead56b629c9e00f01c36520f7a795f24a",
+      "previous_field_revisions": {
+        "features": null,
+        "similarity": null
+      },
+      "revision_sha256": "6f3146913ace778a4129466b6bffafee6968913fd87a4f5db8a588cfe8a9d8ec"
+    },
+    {
+      "gallery_name": "キツネノロウソク",
+      "scientific_source_name": "Mutinus caninus",
+      "fields": {
+        "features": {
+          "value": "観察資料では、成熟すると円錐形の頭部が伸び、頭部と柄の境がはっきりしています。柄は紅色から淡紅色で中が空洞です。",
+          "source_ids": [
+            "sapporo-mutinus-caninus"
+          ],
+          "source_location": "分類群冒頭のキツネノロウソク観察記載",
+          "evidence_status": "expert_observation"
+        },
+        "similarity": {
+          "value": "キツネノエフデとの比較では頭部と柄の境目、キタキツネノロウソクとの比較では柄の小さな空洞の開き方を見ています。",
+          "source_ids": [
+            "sapporo-mutinus-caninus"
+          ],
+          "source_location": "該当種の比較欄",
+          "evidence_status": "expert_observation"
+        }
+      },
+      "scope_notes": "キタキツネノロウソクとして述べた下段の形態は本種の形態欄に転用していません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-fb97985f2430f1a4",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "3f707ac719962f682c182eb0b594116b36730de6749a75a0bc1f8fa095fff8c8",
+      "previous_field_revisions": {
+        "features": null,
+        "similarity": null
+      },
+      "revision_sha256": "27094e78746be269de00e496c9c929cc9179cc27a588e115ed67ad7c7f504a5f"
+    },
+    {
+      "gallery_name": "ヌメリスギタケモドキ",
+      "scientific_source_name": "Pholiota cerifera",
+      "fields": {
+        "habitat": {
+          "value": "国立科学博物館の標本台帳には、心材が腐朽した立ち木の上に束になって生えた記録があります。",
+          "source_ids": [
+            "tns-f-36110"
+          ],
+          "source_location": "TNS-F-36110、原記録の生育環境欄",
+          "evidence_status": "collection_catalog",
+          "evidence_kind": "substrate_observation"
+        },
+        "taxonomy_note": {
+          "value": "鳥取大学の長野県産標本では、受入れ時の菌名が P. cerifera、台帳の菌名が P. aurivella です。",
+          "source_ids": [
+            "tottori-tu100661"
+          ],
+          "source_location": "TUFC 100661／TUMH 60589、菌名・受入れ菌名・採集地欄",
+          "evidence_status": "collection_catalog"
+        }
+      },
+      "scope_notes": "個別標本の改名例です。掲載写真の学名を変更する根拠には使用せず、立ち木の腐朽の原因菌も確定しません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-dd455997c8f22bc8",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "1c7210c600c67fee2d610c45b770d16be942fb4abb2dea58956599de743ff9bc",
+      "previous_field_revisions": {
+        "habitat": null,
+        "taxonomy_note": null
+      },
+      "revision_sha256": "5106200e471cdcb403d84f56f9d955897e1bd6d8c196be890118bef28e43c46f"
+    },
+    {
+      "gallery_name": "オオシトネタケ",
+      "scientific_source_name": "Gyromitra japonica",
+      "fields": {
+        "taxonomy_note": {
+          "value": "日本産標本に基づく原記載は、福島県で採集された TNS-F66301 をホロタイプに指定し、欧州産 G. parma 等と比較しています。",
+          "source_ids": [
+            "miller-gyromitra-2025",
+            "shizuoka-fungi2020"
+          ],
+          "source_location": "Mycological Progress 24:9 pp.13–15、原記載と表2。静岡県 No.35 の旧名義を別参照",
+          "evidence_status": "full_text",
+          "evidence_kind": "taxonomic_comparison"
+        }
+      },
+      "scope_notes": "原記載と県目録は標本対応で結び付いていません。静岡・山口の旧記録全体や掲載写真に新名を一括適用しません。",
+      "status": "display_candidate",
+      "candidate_id": "guide-review-0fc3619f0f3ae443",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "0213a45c03da14ea36549ff933d65743fbe9ef636f981f87b19d6bd389f0450c",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "3c734e177a382e199ecf6f954d0bee9838b00140a53b3c7f234e460f13e4e223"
+    },
+    {
+      "gallery_name": "バライロウラベニイロガワリ",
+      "scientific_source_name": "Boletus rhodocarpus",
+      "fields": {},
+      "scope_notes": "Mycoscience 42:347–353 の出版社・CiNii掲載ページを照合しました。確認範囲は著者要旨。種別本文の形態計測・タイプ情報を確かめられていないため既存の候補だけを保持し、次は学会のアーカイブから DOI 10.47371/mycosci.MYC42347 と p.347–349 を追います。",
+      "status": "source_unavailable",
+      "candidate_id": "guide-review-5731383994e504e2",
+      "original_scope": "new-from-34",
+      "applies_to_revision_sha256": "cbd57e12447e19c2e8cdc5449b8e476e7b5455d298ad61ace5e79c4d7283ecb2",
+      "previous_field_revisions": {},
+      "revision_sha256": "0553c310cc966115f22fb0a941f913074090deab80c2b4be77a33df8f404dc0e"
+    }
+  ]
+}

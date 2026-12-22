@@ -1,0 +1,116 @@
+{
+  "round": 7,
+  "date": "2026-12-03",
+  "draft_pr": 188,
+  "round_start_checkpoint_sha": "38c9881c336cd5c83ab68cdfa4201ddf9cfba804",
+  "previous_checkpoint_sha": "efdc20ff6315c8ff53f186c5c44922e3d02f0afb",
+  "sources": {
+    "homma-asterophora-2006": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/47/5/47_MYC47269/_pdf/-char/ja",
+      "title": "Homma et al. (2006) Fruiting-body formation, cultivation properties, and host specificity of Asterophora lycoperdoides",
+      "doi": "10.1007/S10267-006-0305-9",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ヤグラタケ",
+      "scientific_source_name": "Asterophora lycoperdoides",
+      "candidate_id": "guide-review-97a43690a6e19f0e",
+      "applies_to_revision_sha256": "5d896a4c6ce9f48a281d7358e34e5f26579e22e4d5b631d9d1bf1a939f94e841",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": "5d896a4c6ce9f48a281d7358e34e5f26579e22e4d5b631d9d1bf1a939f94e841"
+      },
+      "fields": {
+        "ecology": {
+          "value": "野外ではクロハツ類の子実体に発生します。日本の研究では、人工培地においても子実体を形成し、他のキノコの粉末を加えた培地では、材料によって胞子が発芽するまでの日数が異なりました。",
+          "source_ids": [
+            "homma-asterophora-2006"
+          ],
+          "source_location": "Results・Table 2 pp.273–274",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "野外の宿主と培養条件を区別します。研究の宿主はR. nigricans名義です。",
+      "revision_sha256": "387c2838b65c3d32d9c8435234447c59690e8534e87119e152ff22cdf2116dc9"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round7-yagura-other-mushroom",
+      "gallery_name": "ヤグラタケ",
+      "candidate_id": "guide-review-97a43690a6e19f0e",
+      "applies_to_revision_sha256": "5d896a4c6ce9f48a281d7358e34e5f26579e22e4d5b631d9d1bf1a939f94e841",
+      "category": "菌類との関係",
+      "title": "ほかのキノコの上に生えるキノコ",
+      "reader_text": "ヤグラタケは野外ではクロハツ類の上で見つかります。日本の研究では、別のキノコがない人工培地でも子実体ができました。野外でよく見つかる相手と、実験室で育つための条件を分けて考えられる例です。",
+      "source_ids": [
+        "homma-asterophora-2006"
+      ],
+      "source_urls": {
+        "homma-asterophora-2006": "https://www.jstage.jst.go.jp/article/mycosci/47/5/47_MYC47269/_pdf/-char/ja"
+      },
+      "source_location": "pp.269–276 Results・Table 2",
+      "research_note": "日本の研究の範囲。",
+      "scope_and_uncertainty": "人工培地での発生は野外で宿主によらないことを意味しません。",
+      "reader_value": "キノコ同士の関係と実験の違いを伝えます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "bc7e530807661e8210319abe4f10b9c719329bb2de53f86f8b4515da592d3b43"
+    },
+    {
+      "note_id": "round7-hitokuchi-beetle",
+      "gallery_name": "ヒトクチタケ",
+      "candidate_id": "guide-review-98ae8b56938434b7",
+      "applies_to_revision_sha256": "21d7c4a887813afcb00716942a1da008ea576e94953d5091c2a9bfc9376a9639",
+      "category": "胞子散布",
+      "title": "袋の中にやって来る甲虫",
+      "reader_text": "ヒトクチタケには、子実体の中に入り込む甲虫がいます。国内の観察では、甲虫が来る時期と胞子がつくられる時期が重なり、研究者は甲虫が胞子を運ぶ可能性を指摘しました。",
+      "source_ids": [
+        "cryptoporus-beetles-1995"
+      ],
+      "source_urls": {
+        "cryptoporus-beetles-1995": "https://cir.nii.ac.jp/crid/2051433316942776576"
+      },
+      "source_location": "pp.609–620、Results・Spore dispersal of Cryptoporus volvatus。国立国会図書館の原著PDF https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F10654919",
+      "research_note": "生態観察と著者の散布に関する議論。",
+      "scope_and_uncertainty": "主要な散布経路の割合は確認していません。",
+      "reader_value": "小さな開口部と昆虫の動きに注目できます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "40464b4a9fd3057c368d7522404d8d96c6c94f4dab0d762441c51ffeebe5a33e"
+    },
+    {
+      "note_id": "round7-aozome-hidden-pores",
+      "gallery_name": "アオゾメクロツブタケ",
+      "candidate_id": "guide-review-27058afd9aef81bf",
+      "applies_to_revision_sha256": "ec73ce6e6d97b6dcb46de9813175d25faf3931a75cc3a10b131fe77be67354f4",
+      "category": "観察・形態",
+      "title": "傘が見えなくてもイグチの仲間",
+      "reader_text": "アオゾメクロツブタケの仲間には、胞子をつくる部分が内側に包まれた、かたまり状のキノコがあります。DNAを比べた研究では、傘と柄を地上に出すイグチ類にも近いことが分かりました。",
+      "source_ids": [
+        "orihara2016-rossbeevera"
+      ],
+      "source_urls": {
+        "orihara2016-rossbeevera": "https://repository.naturalis.nl/pub/611857/PERS2016037001010.pdf"
+      },
+      "source_location": "Introduction、Table 1、Figs 2–3, 7",
+      "research_note": "Rossbeevera–Turmalinea系統の公開論文。",
+      "scope_and_uncertainty": "近縁の青変種があり、色や形だけで狭義種の識別は困難です。",
+      "reader_value": "姿が大きく違う菌類の関係を写真と結び付けます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "92695c44f73969b62d061492ad6e7ec4f6923c711fb9923aa69639edf363befc"
+    }
+  ]
+}
