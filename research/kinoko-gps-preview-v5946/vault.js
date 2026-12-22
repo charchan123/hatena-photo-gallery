@@ -164,14 +164,18 @@
    tx.oncomplete=()=>resolve(q.result??null);tx.onabort=()=>reject(tx.error||Error('abort'));tx.onerror=()=>{};
   })}finally{db.close()}
  }
- async function commit(expected,next,valid){
+ async function commit(expected,next,valid,checkpoint=null){
   if(live)fail('source');
   const db=await dbOpen();
   try{return await new Promise((resolve,reject)=>{
    let tx;try{tx=db.transaction(STORE,'readwrite',{durability:'strict'})}catch{tx=db.transaction(STORE,'readwrite')}
    const store=tx.objectStore(STORE),q=store.get(ROOT);let reason;
    tx.oncomplete=()=>resolve();tx.onabort=()=>reject(reason||tx.error||Error('abort'));tx.onerror=()=>{};
-   q.onsuccess=()=>{try{if(live)fail('source');if(!valid())fail('cancel');if(!equal(q.result??null,expected))fail('conflict');store.put(newHeader(next))}catch(e){reason=e;tx.abort()}};
+   q.onsuccess=()=>{try{if(live)fail('source');if(!valid())fail('cancel');if(!equal(q.result??null,expected))fail('conflict');store.put(newHeader(next));
+    if(checkpoint){
+     const c=store.get('checkpoint-463');
+     c.onsuccess=()=>{if(!valid()||!equal(c.result,checkpoint)){reason=Error('conflict');tx.abort()}else store.delete('checkpoint-463')}
+    }}catch(e){reason=e;tx.abort()}};
   })}finally{db.close()}
  }
  let session=null,observed=null,action='',epoch=0,busy=false,lockedTimer=0,channel=null,oldChannel=null,selecting=false,historyPage=0;
@@ -199,6 +203,7 @@
   $('vaultTitle').textContent='保存済み記録・ロック中';$('vaultForm').hidden=true;
  }
  function lock(){
+  if(window.Rescue?.active())Rescue.lock();
   dropSession();window.KinokoReplay?.clear();lockVaultRecord();
   if(dialog.open)dialog.close();
  }
@@ -254,7 +259,10 @@
   // The estimate is only advisory; IDB transaction failure still rolls back.
   let available=null;try{const v=await navigator.storage?.estimate?.();if(Number.isFinite(v?.usage)&&Number.isFinite(v?.quota))available=Math.max(0,v.quota-v.usage)}catch{}
   if(available!==null&&available<byteSize(next)+8*1024*1024)fail('size');
-  if(!valid())fail('cancel');await commit(s.expected,next,valid);channel?.postMessage('changed');
+  const checkpoint=migration?null:await Rescue.finishing();
+  if(!valid())fail('cancel');await commit(s.expected,next,valid,checkpoint);
+  if(!migration)Rescue.archived();
+  channel?.postMessage('changed');
   return {session:{key:s.key,row:next,idx,expected:next}};
  }
  $('vaultForm').onsubmit=async e=>{
@@ -389,5 +397,17 @@
   finally{password='';setBusy(false);clearInputs()}
  };
  $('vaultLegacyErase').onclick=()=>{if(busy||!confirm('旧版の平文履歴だけを削除しますか？ 復元できません。'))return;try{localStorage.removeItem(LEGACY);$('vaultLegacy').hidden=true}catch{status.textContent='旧版の平文履歴を削除できません。'}};
+ async function authorize(password,row,valid){
+  if(!valid()||!equal(await read(),row))fail('conflict');
+  if(row){
+   newHeader(row);const k=await derive(password,row.salt);
+   checkIndex(await unseal(row.index,k,row.salt),row);
+  }else{
+   const salt=random(32),k=await derive(password,salt);
+   const next=await makeRow({key:k,row:{salt}},{schema:1,entries:[],used:[],migrations:[]},[]);
+   if(!valid())fail('cancel');await commit(null,next,valid);channel?.postMessage('changed')
+  }
+ }
+ installRecovery({dbOpen,read,authorize,random,hexOK,unhex,enc,dec,equal,error,ident,time,finite,list,str});
  window.KinokoVault=Object.freeze({bindMap,openSave:()=>open('save'),openRestore:()=>open('restore'),lock,dropSession,returnList,limits:Object.freeze({records:MAX_RECORDS,total:MAX_BYTES,record:LIMIT}),storageUsage:async()=>{const row=await read();if(row)newHeader(row);return {bytes:byteSize(row)}}});
 })();
