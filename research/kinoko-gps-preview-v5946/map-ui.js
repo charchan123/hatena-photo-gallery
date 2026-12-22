@@ -60,7 +60,7 @@
  function setSource(s,reset=true){
   source=s;plan=null;capacity=null;el('mSave').disabled=true;
   if(!s){el('mSourceInfo').textContent='地図ファイルを選択してください。';drawPlanner();queuePlan();return}
-  el('mSourceInfo').textContent=s.title+' ｜ '+s.attribution+' ｜ '+s.revision+(s.demoAnchor?' ｜ 合成GPS重ね合わせ可（実経路ではない）':'');
+  el('mSourceInfo').textContent=s.title+' ｜ '+s.attribution+' ｜ '+s.revision+(s.demoAnchor?' ｜ 実GPS用・合成経路は非表示':'');
   if(reset){
    center=s.planCenter?[...s.planCenter]:s.demoAnchor?[...s.demoAnchor]:[(s.bounds[0]+s.bounds[2])/2,(s.bounds[1]+s.bounds[3])/2];previewCenter=[...center];
    previewSpan=s.kind==='sample'?4200/S.WORLD:Math.max(s.bounds[2]-s.bounds[0],(s.bounds[3]-s.bounds[1])*16/9)*1.05;
@@ -273,13 +273,16 @@
    }else{
     const id=r?.id||null;await S.setPref('selected',id);
     if(token!==selectionEpoch||review!==prev)return;
-    selectedId=id;normalRegion=r;M.install(r);
+    selectedId=id;normalRegion=r;
+    if(r?.active.source.kind==='local'&&phase==='ready'&&!live){live=true;reset()}
+    if(live&&r?.active.source.kind==='local')view=fix?'region':'auto';
+    M.install(r);window.Rescue?.save();
    }
    if(close){dlg.close();if(r&&!M.matchesMode(live)){el('mapStatus').hidden=false;el('mapStatus').textContent='地図は別モード用・切替は探索設定から'}}else refreshList()
   }catch(e){err(e)}
  }
  async function reloadSelected(){
-  if(selectedId){const r=await S.region(selectedId);if(r?.active){normalRegion=r;if(!review)M.install(r)}else if(!review)await selectRegion(null,false)}
+  if(selectedId){const r=await S.region(selectedId);if(r?.active){normalRegion=r;if(!review&&!window.Rescue?.active())M.install(r)}else if(!review)await selectRegion(null,false)}
  }
  el('mNone').onclick=()=>selectRegion(null,!review);el('mReloadList').onclick=refreshList;
  async function showSaved(r){

@@ -96,6 +96,10 @@
  seek.oninput=()=>{pause();go(+seek.value)};
  graph.addEventListener('click',e=>{if(!model)return;const rect=graph.getBoundingClientRect(),x=(e.clientX-rect.left)*720/rect.width;pause();go((x-64)/592*model.total)});
  $('replayPlay').onclick=play;$('replayFirst').onclick=()=>{pause();go(0)};$('replayLast').onclick=()=>{pause();go(model?.total||0)};
+ $('backExplore').onclick=()=>{
+  if(!restoredRecord||window.kinokoVaultBusy)return;
+  lockVaultRecord(true);window.KinokoVault.dropSession();resize();
+ };
  $('replayHistory').onclick=()=>window.KinokoVault?.returnList();$('replayLock').onclick=()=>window.KinokoVault?.lock();
  // No record or key is returned by this interface.
  function paintActive(heights,total){
