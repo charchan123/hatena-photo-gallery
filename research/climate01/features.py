@@ -21,7 +21,7 @@ def era():
     r=pd.concat(dfs,ignore_index=True)
     r['year']=r.date.str[:4]
     r[r.year<'2026'].groupby(['station','year']).agg(T=('t','mean'),P=('p','sum'),soil=('soil','mean'),days=('t','count')).round(4).to_csv('era-annual.csv')
-    return r
+    return r.drop(columns='year')
 def make(d):
     x=d.copy()
     x.index=pd.to_datetime(x.pop('date'))
