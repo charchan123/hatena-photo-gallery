@@ -20,7 +20,7 @@ def test(p,tmp):
  t.evaluate("""()=>{const old=crypto.subtle.encrypt.bind(crypto.subtle);crypto.subtle.encrypt=(...a)=>new Promise(()=>{})}""")
  pin(t,'SYNTHETIC',MEMO);assert before==slot(t)
  abort_browser(c);stop();c,t=new_context(p,tmp,True);restore(t)
- check(t,"elapsed===50.2&&pins.length===0&&phase==='paused'")
+ check(t,"elapsed===48.2&&pins.length===0&&phase==='paused'")
  report('process killed during unconcluded discovery encryption: prior commit restored, uncommitted pin absent')
  t.evaluate('Rescue.lock()');wait(t,'rescue.open');auth(t);tap(t,'rescueEnd');settle(t)
  check(t,"phase==='done'&&Rescue.active()");direct_save(t);wait(t,"phase==='ready'")

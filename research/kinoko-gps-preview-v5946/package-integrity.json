@@ -1,6 +1,6 @@
 {
   "version": "5.9 Preview 4.6.3",
-  "build": "8c9e63f039766d0466cd3a9f",
+  "build": "9235e1476a0675344ec4728d",
   "files": {
     "index.html": {
       "bytes": 44119,
@@ -35,8 +35,8 @@
       "sha256": "bfcb552dc7d0c36ef80fe047739bc42622aedf55646239d89d705c721e3253dd"
     },
     "replay.js": {
-      "bytes": 8176,
-      "sha256": "fc9c0970256a906b30aaa7da58677b33cae9a8d36fd231d583c4967faf0eae63"
+      "bytes": 8204,
+      "sha256": "8fc312646856010ba8c802a9726f30a63e96d2af0855d77e6b17c7ab1c966a64"
     },
     "history.css": {
       "bytes": 2828,
@@ -92,7 +92,7 @@
     },
     "sw.js": {
       "bytes": 8051,
-      "sha256": "cac41123a6c42b327190a4afe8b86000e5773e697974a8d8c56dcd5ef054a4d6"
+      "sha256": "9e4345498c3649c6fc989780eb0f0e790a38485d5250e804b8c0da7c9fc5f8e7"
     }
   }
 }

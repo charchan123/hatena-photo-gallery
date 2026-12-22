@@ -25,7 +25,7 @@
  function state(t){
   const m=model;let active=t,paused=false;
   for(const p of m.pauses){if(t<p.from)break;if(t<p.to){active=p.active;paused=true;break}active-=p.to-p.from}
-  active=Math.max(0,Math.min(m.r.elapsed,active));
+  active=t>=m.total-1e-8?m.r.elapsed:Math.max(0,Math.min(m.r.elapsed,active));
   // Samples can share the same timestamp after resume; prefer the latest recorded one.
   const idx=upper(m.samples,active,p=>p.time)-1,p=m.samples[idx]||null;
   const ended=t>=m.total-1e-8;
@@ -68,7 +68,7 @@
   seek.value=String(at);seek.setAttribute('aria-valuetext',fmt(at));
   $('replayPlay').textContent=running?'Ⅱ 一時停止':'▶ 再生';
   const hit=model.r.discoveries.filter(d=>highlight(d.point.time));
-  $('replayPin').textContent=hit.length?'発見：'+hit.map(d=>d.name).join('、'):current.paused?'休止中・移動なし':!fix?'欠測区間は位置を表示しません':'';
+  $('replayPin').textContent=hit.length?'発見：'+hit.map(d=>d.name).join('、'):current.paused?'休止中・測位なし':!fix?'欠測区間は位置を表示しません':'';
   g.clearRect(0,0,720,180);g.drawImage(base.c,0,0);
   const xx=base.tx(at);path(g,[[xx,28],[xx,149]],'#d38613',3);
   if(current.height!==null)disc(g,xx,base.ty(current.height),6,'#d38613','#fff',2);
