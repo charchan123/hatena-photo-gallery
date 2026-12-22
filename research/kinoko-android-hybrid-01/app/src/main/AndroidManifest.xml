@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <application android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/exclude" android:usesCleartextTraffic="false"
+        android:label="探索ナビ Hybrid 試験版" android:icon="@drawable/leaf"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="jp.kinoko.hybrid.Main" android:exported="true"
+            android:screenOrientation="portrait" android:launchMode="singleTop"
+            android:excludeFromRecents="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name="jp.kinoko.hybrid.Recorder" android:exported="false"
+            android:foregroundServiceType="location" android:stopWithTask="false"/>
+    </application>
+</manifest>
