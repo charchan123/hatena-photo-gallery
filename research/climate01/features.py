@@ -28,6 +28,7 @@ def make(d):
     x=x.sort_index().asfreq('D')
     prev=x.p.shift()
     t=x.t.shift()
+    x['md']=x.index.strftime('%m-%d')
     x['dtr']=x.tx-x.tn
     x['p1']=prev
     x['t1']=t

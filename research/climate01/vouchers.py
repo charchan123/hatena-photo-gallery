@@ -16,14 +16,14 @@ if not salt.exists():salt.write_text(secrets.token_hex(32))
 def one(i):
     f=k/(i+'.json')
     if f.exists():return
-    time.sleep(1)
+    time.sleep(4 if '--retry' in sys.argv else 1)
     try:
         data=collect.query_species((i,M[i]['scientific_name']['value'] or ''),external,salt.read_text())
         f.write_text(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),**data)))
         print(i,data['name_match'],len(data['rows']),flush=True)
     except Exception as e:print(i,type(e).__name__,str(e)[:54],flush=True)
 if '--fetch' in sys.argv:
-    with concurrent.futures.ThreadPoolExecutor(3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(1 if '--retry' in sys.argv else 3) as pool:
         list(pool.map(one,sorted(ids)+list(collect.UNLISTED)))
 records=[]
 for group,keys in [('guide',ids),('extra',set(collect.UNLISTED))]:

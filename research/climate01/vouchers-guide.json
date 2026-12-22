@@ -1,0 +1,109 @@
+{
+  "day_adjacent": 1775,
+  "day_coarse_units": 6305,
+  "day_decades": {
+    "1970": 306,
+    "1980": 1098,
+    "1990": 1741,
+    "2000": 1988,
+    "2010": 1999,
+    "2020": 85
+  },
+  "day_rest_of_japan": 5268,
+  "day_shizuoka": 21,
+  "day_species": 76,
+  "day_vouchers": 7217,
+  "day_yamanashi": 153,
+  "duplicates_or_conflicts": 0,
+  "exact": 60,
+  "exact_synonym": 19,
+  "explicit_wild_vouchers": 0,
+  "habitat_field_vouchers": 269,
+  "held": 21,
+  "month_adjacent": 27,
+  "month_coarse_units": 54,
+  "month_rest_of_japan": 41,
+  "month_species": 31,
+  "month_vouchers": 68,
+  "photo_capped": 0,
+  "photo_metadata_passed": 5,
+  "photo_returned": 2127,
+  "providers": {
+    "CBM": {
+      "day": 859,
+      "deduplicated_day": 859
+    },
+    "GUN": {
+      "day": 750,
+      "deduplicated_day": 750,
+      "flagged": 5,
+      "taxon_scope": 7
+    },
+    "IBA": {
+      "day": 841,
+      "deduplicated_day": 841,
+      "deduplicated_month": 1,
+      "flagged": 15,
+      "month": 1,
+      "taxon_scope": 42
+    },
+    "KAW": {
+      "day": 230,
+      "deduplicated_day": 230,
+      "flagged": 8,
+      "taxon_scope": 10
+    },
+    "KOM": {
+      "day": 64,
+      "deduplicated_day": 64
+    },
+    "KPM": {
+      "day": 658,
+      "deduplicated_day": 658,
+      "deduplicated_month": 3,
+      "flagged": 7,
+      "month": 3,
+      "no_prefecture": 5,
+      "taxon_scope": 10
+    },
+    "OSA": {
+      "day": 681,
+      "deduplicated_day": 681,
+      "deduplicated_month": 4,
+      "flagged": 6,
+      "month": 4,
+      "no_prefecture": 214
+    },
+    "SAI": {
+      "date_precision": 2,
+      "day": 346,
+      "deduplicated_day": 346,
+      "deduplicated_month": 4,
+      "flagged": 15,
+      "month": 4
+    },
+    "TNS": {
+      "date_precision": 14,
+      "day": 2788,
+      "deduplicated_day": 2788,
+      "deduplicated_month": 56,
+      "flagged": 48,
+      "month": 56,
+      "no_prefecture": 278,
+      "taxon_scope": 61
+    },
+    "iNaturalist": {
+      "date_precision": 533,
+      "day": 5,
+      "license": 1575,
+      "no_prefecture": 14
+    }
+  },
+  "queried_species": 105,
+  "related_taxa_field_vouchers": 41,
+  "target_species": 105,
+  "unverified": 5,
+  "voucher_capped": 0,
+  "voucher_over_old_cap_600": 0,
+  "voucher_returned": 8032
+}
