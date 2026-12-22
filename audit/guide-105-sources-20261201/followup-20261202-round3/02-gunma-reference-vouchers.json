@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村では、Amanita virosa 名義で針葉樹・広葉樹混合林の地上から採集された材料があります。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録23、FF1003292、図7（2012年9月26日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_with_image"
+        }
+      },
+      "scope_notes": "2012年の標本と図です。国内の白色テングタケ類の種の見直しを適用するには分類改訂と標本の照合が必要です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "288f20ec0307ff9588c2d57ae2cefdf16b6e5134bd46961574e3966125b76276",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "88891294cb8283cecc312aef9882bd28cb8ebfe8bfca3e6551c45a4666d8b03c"
+    },
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia polytricha",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村では、旧名 Auricularia polytricha として、広葉樹の倒木上の資料が保存されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録122、FF1003163、図8（2012年5月23日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_with_image"
+        }
+      },
+      "scope_notes": "2018年の日本産キクラゲ類改訂の材料と照合し、この標本と掲載写真の分類を確認します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "applies_to_revision_sha256": "1b5a6c7a4a075e02c6cf5800ddf36e5b50d07fcdc5c3b2e521e52c73987a7551",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "3a8691c7105e67c6e72fa0d78f768d2dbf9649032fb4ed17cbeb741a60e605b6"
+    },
+    {
+      "gallery_name": "カバイロツルタケ",
+      "scientific_source_name": "Amanita fulva",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村の針葉樹・広葉樹混合林では、地上から採集された標本が8～9月に記録されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録17、FF1003266・FF1003708・FF1003805",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "資料の同定は A. fulva です。公開学名 A. vaginata var. fulva と写真の同定範囲を照合するまでは監査用です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kabairoturutake",
+      "published_scientific_name": "Amanita vaginata var. fulva",
+      "applies_to_revision_sha256": "f9d5dc8ead6993924a6a9a805af03f2408e7e1553690309ce64e766fc30e3975",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "f04653d97ef5975886eee44128f342600163db3c84f57ac81bba3d60c43d05a8"
+    },
+    {
+      "gallery_name": "ツルタケ",
+      "scientific_source_name": "Amanita vaginata",
+      "fields": {
+        "regional_record": {
+          "value": "群馬県上野村では、広葉樹林の地上から採集されたツルタケ名義の標本が収蔵されています。",
+          "source_ids": [
+            "gunma06-fungal-inventory"
+          ],
+          "source_location": "菌類目録22、FF1003883（2013年10月3日）",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_habitat_observation"
+        }
+      },
+      "scope_notes": "旧名義の地域標本です。国内の狭義の A. vaginata とその類似種を標本で検証できるまで待ちます。",
+      "status": "scope_hold",
+      "mushroom_master_id": "turutake",
+      "published_scientific_name": "Amanita vaginata var.vaginata",
+      "applies_to_revision_sha256": "509dbbf18b1da5833bdc15027b00c7a855f45e1027fc53537d64ca590a894674",
+      "previous_field_revisions": {
+        "regional_record": null
+      },
+      "revision_sha256": "7c356b00e4e212c070734a54364ec269cff82ba5d00ba05de1eeb4537c362853"
+    }
+  ]
+}

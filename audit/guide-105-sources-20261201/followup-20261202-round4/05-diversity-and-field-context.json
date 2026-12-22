@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 194,
+  "base_draft_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "previous_checkpoint_sha": "dd9a05e607af6c994ee7cc0a2dd5e4083447ebf2",
+  "resume": {
+    "completed": "自治体の種別生態区分、国内証拠標本と分離元を別欄に整理。",
+    "next": "根試料によるウスタケの宿主確認と、A. fulva 参照配列の型標本照合を継続。"
+  },
+  "sources": {
+    "kyoto-rdb-usutake-2015": {
+      "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0048.html",
+      "title": "京都府レッドデータブック2015 ウスタケ（吉見昭一・佐久間大輔）",
+      "access": "specialist_secondary"
+    },
+    "tns-f-42519": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/42519",
+      "title": "国立科学博物館 TNS-F-42519 ホテイシメジ",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ウスタケ",
+      "scientific_source_name": "Gomphus floccosus",
+      "fields": {
+        "features": {
+          "value": "京都府の資料では、幼い子実体は角笛形で、成長すると上部がラッパ形に広がります。内側は黄から黄褐色で鱗片があり、外側には黄白色の脈のようなしわが走ります。",
+          "source_ids": [
+            "kyoto-rdb-usutake-2015"
+          ],
+          "source_location": "形態",
+          "evidence_status": "specialist_secondary"
+        },
+        "ecology": {
+          "value": "京都府レッドデータブックでは、本種を外生菌根菌としています。府内ではモミ林の地上から記録があります。",
+          "source_ids": [
+            "kyoto-rdb-usutake-2015"
+          ],
+          "source_location": "生態的特性",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "species_trophic_classification"
+        }
+      },
+      "scope_notes": "自治体の種別分類による候補。モミとの菌根形成を根試料で直接検証したとする記述はありません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "usutake",
+      "published_scientific_name": "Gomphus floccosus",
+      "applies_to_revision_sha256": "d8b261f144aa9f936d5685918743d12fef8b4889723a11173ad33478f0205617",
+      "previous_field_revisions": {
+        "features": null,
+        "ecology": null
+      },
+      "revision_sha256": "6af357a80d9e2b4c5da2b537dd1c39dfcecef3106dc5a74a0e4ffa10156b044b"
+    },
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Ampulloclitocybe clavipes",
+      "fields": {
+        "habitat_detail": {
+          "value": "北海道・口無沼ではハルニレやアカエゾマツ、カラマツが記録された地上から標本が採集されています。長野県・菅平にはアカマツの落葉層に由来する菌株の記録があります。",
+          "source_ids": [
+            "nbrc-hotei-104524",
+            "tns-f-42519"
+          ],
+          "source_location": "NBRC 104524 (DHS005) Source of Isolation／TNS-F-42519 生育環境",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "separate_field_and_culture_origin"
+        },
+        "regional_season": {
+          "value": "北海道の口無沼では2011年9月12日に採集されています。",
+          "source_ids": [
+            "tns-f-42519"
+          ],
+          "source_location": "TNS-F-42519 採集年月日",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "地上の標本と落葉層からの分離記録は別資料です。この資料から分解試験が行われたとは判断できません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "applies_to_revision_sha256": "19418f3f903c17db31db189d0f7798fe74ece4cbf87da8457cc04989c21b93c5",
+      "previous_field_revisions": {
+        "habitat_detail": null,
+        "regional_season": "1a585430ca24dd95666f8a4acad0ae527767a32f57529b6a8736097359c158ff"
+      },
+      "revision_sha256": "b4d7f86c8fbc7e0ef1b5fba7e94570d96feb52d5164912c3a501ecc8a75b22a3"
+    },
+    {
+      "gallery_name": "カバイロツルタケ",
+      "scientific_source_name": "Amanita fulva sensu Imai et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "西駒演習林の標高2,009 mでは、シラビソ・オオシラビソ・ダケカンバがある環境から A. fulva 名義の標本が報告され、ITS配列が登録されています。",
+          "source_ids": [
+            "shinshu-nishikoma-fungi-2025"
+          ],
+          "source_location": "pp.49–50, No.5, HYNK25152/LC912431",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "voucher_field_observation"
+        }
+      },
+      "scope_notes": "他の東アジア産標本が A. orientifulva とされた既存調査と照合する起点です。同一種性は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kabairoturutake",
+      "published_scientific_name": "Amanita vaginata var. fulva",
+      "applies_to_revision_sha256": "1f20a737b8023450a0457fc71b49c4bdf458f5af7a1a2a01d924228df5f7573c",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "a2efb6a0085d00e93569c00ff4c982d5040babe270677a62fe04e216d4cb2d1e"
+    }
+  ]
+}

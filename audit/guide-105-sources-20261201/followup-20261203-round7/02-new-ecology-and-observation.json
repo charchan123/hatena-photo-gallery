@@ -1,0 +1,130 @@
+{
+  "round": 7,
+  "date": "2026-12-03",
+  "draft_pr": 194,
+  "round_start_checkpoint_sha": "cf36406efb7b73c1d458fbc139d56b30c20cebd3",
+  "previous_checkpoint_sha": "7eb7011183a3d9997e4e074fd570cdba60cbe210",
+  "sources": {
+    "tuno-dictyophora-1998": {
+      "url": "https://www.researchgate.net/publication/36435639_Spore_dispersal_of_Dictyophora_fungi_Phallaceae_by_Flies",
+      "title": "Tuno (1998) Spore dispersal of Dictyophora fungi (Phallaceae) by flies, Ecological Research 13:7–15",
+      "doi": "10.1046/j.1440-1703.1998.00241.x",
+      "access": "primary_fulltext"
+    },
+    "phosri-astraeus-2004": {
+      "url": "https://www.rjb.csic.es/jardinbotanico/ficheros/documentos/pdf/pubinv/MPME/453_Phosri%5B1%5D_Astraeus.pdf",
+      "title": "Phosri et al. (2004) The genus Astraeus in Thailand, Mycotaxon 89:453–463",
+      "access": "primary_fulltext"
+    },
+    "hobbie-morel-fire-2016": {
+      "url": "https://www.fs.usda.gov/pnw/pubs/journals/pnw_2016_hobbie001.pdf",
+      "title": "Hobbie et al. (2016) Isotopic evidence indicates saprotrophy in post-fire Morchella in Oregon and Alaska",
+      "doi": "10.3852/15-281",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "マクキヌガサタケ",
+      "scientific_source_name": "Dictyophora duplicata",
+      "mushroom_master_id": "makukinugasatake",
+      "applies_to_revision_sha256": "b2f0ae44e840570a97f45a02c01f1f55c7ccabbc3d849c2bc8bcd090e05790dc",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "国内の実験では、マクキヌガサタケ名義の材料を食べたハエの腸から、発芽可能な胞子が確認されています。",
+          "source_ids": [
+            "tuno-dictyophora-1998",
+            "tns-f-42421"
+          ],
+          "source_location": "Methods・Results、TNS-F-42421",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "旧名義の研究材料に基づく胞子散布の具体例です。写真の同定は別に確認します。",
+      "revision_sha256": "187d329d0f1cb19251a543938bbc12d2fb92a189bd71735d89c70b6c38ded819"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round7-maku-flies",
+      "gallery_name": "マクキヌガサタケ",
+      "mushroom_master_id": "makukinugasatake",
+      "applies_to_revision_sha256": "b2f0ae44e840570a97f45a02c01f1f55c7ccabbc3d849c2bc8bcd090e05790dc",
+      "category": "胞子散布",
+      "title": "ハエのおなかを通る胞子",
+      "reader_text": "このキノコの胞子を含む粘液を食べたハエを調べると、腸の中から発芽できる胞子が見つかりました。キノコのそばにいる小さなハエが、胞子の移動に関わることを示した実験です。",
+      "source_ids": [
+        "tuno-dictyophora-1998",
+        "tns-f-42421"
+      ],
+      "source_urls": {
+        "tuno-dictyophora-1998": "https://www.researchgate.net/publication/36435639_Spore_dispersal_of_Dictyophora_fungi_Phallaceae_by_Flies",
+        "tns-f-42421": "https://db.kahaku.go.jp/webmuseum/col_b2_01/42421"
+      },
+      "source_location": "Tuno pp.7–15 Methods, Results、TNS-F-42421",
+      "research_note": "旧名 Dictyophora duplicata 名義の実験材料。",
+      "scope_and_uncertainty": "研究材料に限定。掲載写真の同定とは別です。",
+      "reader_value": "粘液に訪れる昆虫の役割が分かります。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "43d2dd9acf5ff6df294789ada09576a14e38fd7211d9c73847c75f08b905d265"
+    },
+    {
+      "note_id": "round7-tsuchi-rays",
+      "gallery_name": "ツチグリ",
+      "mushroom_master_id": "tutiguri",
+      "applies_to_revision_sha256": "7983fbe5728146f25b11d65567e690c0fe9fa821d2458344d38cd655851e2d5a",
+      "category": "観察・形態",
+      "title": "湿り気で開く星形",
+      "reader_text": "ツチグリの仲間は、外側の皮が裂けて星のような形になります。この裂片は湿ると開き、乾くと内側へ曲がります。雨の前後の写真を見比べると、色や大きさとは違う変化に気づけます。",
+      "source_ids": [
+        "phosri-astraeus-2004"
+      ],
+      "source_urls": {
+        "phosri-astraeus-2004": "https://www.rjb.csic.es/jardinbotanico/ficheros/documentos/pdf/pubinv/MPME/453_Phosri%5B1%5D_Astraeus.pdf"
+      },
+      "source_location": "Introduction pp.453–454",
+      "research_note": "Astraeus 属レベルの吸湿性。",
+      "scope_and_uncertainty": "写真の狭義種は保留。属の観察例です。",
+      "reader_value": "天候による見え方の変化を知ることができます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "a696aa1ca787c135795f9b993288bcc8daa224cce31856646905e9a291276ffd"
+    },
+    {
+      "note_id": "round7-morel-fire-carbon",
+      "gallery_name": "アミガサタケ",
+      "mushroom_master_id": "amigasatake",
+      "applies_to_revision_sha256": "eac56c24afff16ad145525417ddad1d056c3b87355b2c1946fbc70ac72766d11",
+      "category": "栄養と謎",
+      "title": "山火事の跡で見つかった古い炭素",
+      "reader_text": "米国の山火事跡で見つかったアミガサタケの仲間を調べると、子実体の炭素は、火事の直後に植物が取り込んだものより古いと推定されました。キノコの年齢ではなく、栄養のもとになった炭素の年代です。",
+      "source_ids": [
+        "hobbie-morel-fire-2016"
+      ],
+      "source_urls": {
+        "hobbie-morel-fire-2016": "https://www.fs.usda.gov/pnw/pubs/journals/pnw_2016_hobbie001.pdf"
+      },
+      "source_location": "Results, Fig. 2、Discussion pp.642–644",
+      "research_note": "標本OSC 153584–153612。Morchella 19点の年代推定平均11年。",
+      "scope_and_uncertainty": "米国の火災跡の属資料。日本の掲載種に適用できる根拠は未確認です。",
+      "reader_value": "栄養の年代から生態を考えられます。",
+      "overlap_with_basic_fields": "研究の具体例。基本欄と同じ主張は一度だけ表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "scope_hold",
+      "approval": "human_review_pending",
+      "revision_sha256": "f15cfc31c93f74a9cc89832f48f2f5999b7200ef4420d0b9721ba5beee29d9eb"
+    }
+  ]
+}

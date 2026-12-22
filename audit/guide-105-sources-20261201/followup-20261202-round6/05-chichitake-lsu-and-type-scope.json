@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-03",
+  "round": 6,
+  "draft_pr": 194,
+  "base_draft_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "previous_checkpoint_sha": "ce8e8531b034b4000f91560639bb064bfa1a8d36",
+  "resume": {
+    "done": "国内の4形態型とLSUを代表標本ごとに記録し、同一座位の欧州比較と、異なる座位のタイプ参照を区別。",
+    "next": "OSA-My-3993・3997・4004・4009とHKAS-122387のITS・rpb2または原標本の追加記録を探す。公開写真には対応標本が必要。"
+  },
+  "sources": {
+    "decrop-lactifluus-multilocus-2017": {
+      "url": "https://repository.naturalis.nl/pub/615530/PERS2017038001004.pdf",
+      "title": "De Crop et al. (2017) A multi-gene phylogeny of Lactifluus translated into a new infrageneric classification, Persoonia 38:58–80",
+      "access": "primary_fulltext"
+    },
+    "insdc-volemus-kvp-lsu": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/KR364175.1",
+      "title": "INSDC KR364175.1, LSU, Lactifluus volemus voucher KVP 11-002",
+      "access": "sequence_archive"
+    },
+    "insdc-volemus-epitype-177461": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/NR_177461.1",
+      "title": "NCBI RefSeq NR_177461.1, ITS, GENT J. Kleine 03082011, epitype of Agaricus volemus",
+      "access": "sequence_archive"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactarius volemus sensu Shimono et al.; Lactifluus volemus",
+      "status": "scope_hold",
+      "resolution": "C",
+      "scope_notes": "国内4形態型とLSU系統の対応を明示しましたが、国内標本をタイプと同一座位で直接照合できていません。雲南標本の配列は番号検索で確認できませんでした。既存の食毒区分・掲載写真の帰属は保留のままです。",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "Shimonoらの国内材料は、普通型・黄色型・ビロード型・赤色型の4型です。LSUでは普通型と黄色型が同じサブクレードC、ビロード型と赤色型はそれぞれA-1、A-2でした。A-3は別の中国産材料です。形態型と現行の種名をそのまま一対一で対応させることはできません。",
+          "source_ids": [
+            "shimono-lactarius-2007",
+            "vandeputte-lactifluus-thesis-2012"
+          ],
+          "source_location": "Shimono et al. Table 1, Figs 1–4, 7, Discussion pp.157–158。代表標本 普通型 OSA-My-4004/AB238656.1、黄色型 4009/AB238661.1、ビロード型3993/AB238645.1、赤色型3997/AB238649.1、中国産4002/AB238654.1。Van de Putte学位論文第2章 Conspecificity with Japanese and Chinese L. volemus s.l.",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "morphotype_vs_lsu_lineage"
+        },
+        "locus_scope": {
+          "value": "GENT J. Kleine 03082011の基準参照登録はITSです。国内4型のShimonoらの登録はLSUです。同一座位の比較にはベルギー産KVP 11-002のLSUを用い、普通型・黄色型が比較した赤色型・ビロード型より少ない相違を示すことを確認しました。",
+          "source_ids": [
+            "shimono-lactarius-2007",
+            "decrop-lactifluus-multilocus-2017",
+            "insdc-volemus-kvp-lsu",
+            "insdc-volemus-epitype-177461"
+          ],
+          "source_location": "正鎖、半大域比較（端ギャップ無得点、一致+2、異字−3、内部ギャップ−5）。下の数値は両端を含む座標、内訳は一致/置換（Rを含む異字）/試料側だけ/参照側だけ。KR364175.1の421番Rは全比較に入り、異字に1として含め、確定置換から除きます。各試料は全長1–末端。AB238645.1 920 nt対参照25–941、900/16/4/1；AB238649.1 851 nt対92–941、832/18/1/0；AB238654.1 779 nt対103–879、758/19/2/0；AB238656.1 914 nt対27–941、908/6/0/1；AB238661.1 855 nt対57–912、848/7/0/1。KVP 11-002は非タイプで、照合は種判定閾値として使いません。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "like_locus_comparison_to_non_type_reference"
+        },
+        "food_scope": {
+          "value": "雲南の民族菌類学資料の旧L. volemus名義HKAS-122387は、Shimonoらの別の中国産試料OSA-My-4002・4003と標本番号が異なります。双方に対応する登録配列を確認できるまでは、日本産のいずれの型にも食毒記載を割り当てません。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022",
+            "shimono-lactarius-2007"
+          ],
+          "source_location": "Wangら2022 Table 4 p.10 HKAS-122387；Shimonoら2007 Table 1 OSA-My-4002/4003・AB238654.1/AB238655.1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "ethnomycological_record_scope"
+        }
+      },
+      "previous_field_revisions": {
+        "taxonomy_comparison": null,
+        "locus_scope": null,
+        "food_scope": null
+      },
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "applies_to_revision_sha256": "159c4e4304c18ea489b62966e8d59c30b68b1a470ddfc0a5b37b990f7e8db83b",
+      "revision_sha256": "829b4e08222d4d96aa3c28e6e841209e989c8bb0593e6767f235786998e513ca"
+    }
+  ]
+}

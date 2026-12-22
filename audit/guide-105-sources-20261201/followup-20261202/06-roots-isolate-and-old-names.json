@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-02",
+  "sources": {
+    "ogawa-anzutake-2019": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/60/1/60_MYC60045/_pdf",
+      "title": "Ogawa et al. (2019), Efficient establishment of pure cultures of yellow chanterelle Cantharellus anzutake from ectomycorrhizal root tips, and morphological characteristics of ectomycorrhizae and cultured mycelium, Mycoscience 60:45–53",
+      "access": "primary_fulltext",
+      "doi": "10.1016/j.myc.2018.08.003"
+    },
+    "nbrc-hotei-104524": {
+      "url": "https://www.nite.go.jp/nbrc/catalogue/NBRCCatalogueDetailServlet?CAT=00104524&ID=NBRC&lang=jp",
+      "title": "NITE NBRC 菌株目録 Ampulloclitocybe clavipes NBRC 104524（DHS005）",
+      "access": "culture_catalogue"
+    },
+    "shimono-lactarius-2007": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/48/3/48_MYC48152/_pdf",
+      "title": "Shimono et al. (2007), Molecular phylogeny of Lactarius volemus and its allies inferred from the nucleotide sequences of nuclear large subunit rDNA, Mycoscience 48:152–159",
+      "access": "primary_fulltext",
+      "doi": "10.1007/S10267-006-0346-0"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus anzutake",
+      "fields": {
+        "ecology_evidence": {
+          "value": "日本産の狭義アンズタケについて、野外で採取した外生菌根を観察し、根端から分離した菌を塩基配列で確認した研究があります。",
+          "source_ids": [
+            "ogawa-anzutake-2019"
+          ],
+          "source_location": "pp.46–51、Materials and methods、Table 1、Results",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "field_root_identification"
+        }
+      },
+      "scope_notes": "論文は日本産 Cantharellus anzutake を対象とします。公開学名 C. cibarius と掲載写真の対応を再確認してから、生態表示への適用を判断します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "revision_sha256": "51606fc549652c7bed693c06f941f1eb5981960baa2f221faa9f7bf2acf52509"
+    },
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Ampulloclitocybe clavipes",
+      "fields": {
+        "habitat": {
+          "value": "長野県上田市の菅平高原では、アカマツの落葉から分離された菌株が記録されています。",
+          "source_ids": [
+            "nbrc-hotei-104524"
+          ],
+          "source_location": "NBRC 104524、Source of Isolation、Locality of Source",
+          "evidence_status": "culture_catalogue",
+          "evidence_kind": "substrate_observation"
+        }
+      },
+      "scope_notes": "菌株の分離源です。子実体の発生場所やアカマツとの菌根共生、落葉分解を示す試験結果には当たりません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "revision_sha256": "1f331dfaea6535a9de19b5f8c614fd52e9ef99ff39e9d30c716f7fb3dbeb0f05"
+    },
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactarius volemus",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "日本を含む東アジアの標本を比較した研究では、旧学名 Lactarius volemus で扱われた試料に複数の系統が認められています。研究は、近縁のチチタケ類との比較に傘や柄の微細な形態も用いています。",
+          "source_ids": [
+            "shimono-lactarius-2007"
+          ],
+          "source_location": "pp.153–158、Table 1、Fig. 1、Discussion",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "taxonomic_revision"
+        }
+      },
+      "scope_notes": "2007年の論文の分類概念です。表1の大阪・福島・千葉などの標本を、現行の狭義種や掲載写真に一律に対応させることは保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "revision_sha256": "0c653c96f4d3e9ab58b7aa654c59522cf583c65c2f9221e639250bf864d5a6bc"
+    }
+  ]
+}

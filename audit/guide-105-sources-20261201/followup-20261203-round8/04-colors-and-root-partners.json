@@ -1,0 +1,146 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 194,
+  "round_start_checkpoint_sha": "553b70e6a88c32f1e07e1e5ea18e57f1487ce19c",
+  "sources": {
+    "stintzing-muscaria-pigments-2007": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18274277/",
+      "title": "Stintzing & Schliemann (2007), Pigments of fly agaric (Amanita muscaria), Z Naturforsch C 62:779–785",
+      "access": "author_abstract"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ハツタケ",
+      "scientific_source_name": "Lactarius hatsudake",
+      "mushroom_master_id": "hatutake",
+      "applies_to_revision_sha256": "dfc02067a651f42ec65c3122d3f54329da17b0a37953b8737fc6f5d00db46c0a",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#hatutake",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "国内の研究で、ハツタケ名義の材料はクロマツの自然根端から外生菌根として確認されています。根先から伸びる菌糸束には、壁の厚い菌糸や管状の菌糸がありました。",
+          "source_ids": [
+            "endo-deliciosi-roots-2020"
+          ],
+          "source_location": "Table 1、§3.1.2、TUMH 62888",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_field_root_identification"
+        }
+      },
+      "scope_notes": "当該研究試料の記録。近縁種との分類上の論点は保持します。",
+      "approval": "human_review_pending",
+      "revision_sha256": "f2833ea9924d6b92f68f672113d87cc2c0a91323c13ac6a476cd586fc2b0a43e"
+    },
+    {
+      "gallery_name": "アカモミタケ",
+      "scientific_source_name": "Lactarius laeticolor",
+      "mushroom_master_id": "akamomitake",
+      "applies_to_revision_sha256": "d99420b4285b29a735e4f6df12b8d8dc990fc61f10797d014caee97f72bbf6b4",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#akamomitake",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "国内の研究で、モミの自然根端に外生菌根を形成することが確認されています。",
+          "source_ids": [
+            "endo-deliciosi-roots-2020"
+          ],
+          "source_location": "Table 1、§3.1.3、TUMH 63282",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_field_root_identification"
+        }
+      },
+      "scope_notes": "当該国内試料の根端記録です。公開名表記は変更しません。",
+      "approval": "human_review_pending",
+      "revision_sha256": "0799d891a4c182c144b21d646fe1a60471bdeab8a537b4e628611975e2a52e6a"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round8-beni-pigments",
+      "gallery_name": "ベニテングタケ",
+      "mushroom_master_id": "benitengutake",
+      "applies_to_revision_sha256": "ce0a68a3ebaa85f8278c31e900e88ae8744ace674a7367417ea2f508854c3fae",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#benitengutake",
+      "category": "発光・色素",
+      "title": "赤い傘の表皮には、色素がいくつも",
+      "reader_text": "ベニテングタケの傘の表皮を分析した研究では、複数の色素が見つかりました。写真ではひと続きの色に見える傘も、表皮の中にはいくつもの色のもとが含まれています。",
+      "source_ids": [
+        "stintzing-muscaria-pigments-2007"
+      ],
+      "source_urls": {
+        "stintzing-muscaria-pigments-2007": "https://pubmed.ncbi.nlm.nih.gov/18274277/"
+      },
+      "source_location": "PubMed著者要旨",
+      "research_note": "傘表皮からLC-DADと質量分析で複数の色素を検出。",
+      "scope_and_uncertainty": "色と化合物の研究です。見た目による同定や毒性の判断には使いません。",
+      "reader_value": "写真の赤を物質の組み合わせとして見直せる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "author_abstract",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "713650dbab34b6d31bd3474cc95d80e11409c9486b23bd3ddbe12ec713e97b6d"
+    },
+    {
+      "note_id": "round8-hatsu-root-threads",
+      "gallery_name": "ハツタケ",
+      "mushroom_master_id": "hatutake",
+      "applies_to_revision_sha256": "dfc02067a651f42ec65c3122d3f54329da17b0a37953b8737fc6f5d00db46c0a",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#hatutake",
+      "category": "樹木との関係",
+      "title": "クロマツの根から伸びる菌の束",
+      "reader_text": "ハツタケとされた菌が包んだクロマツの根先では、菌の細い糸が束になって伸びていました。顕微鏡で見ると、その束の中には壁の厚い糸や、管のように見える糸もあります。",
+      "source_ids": [
+        "endo-deliciosi-roots-2020"
+      ],
+      "source_urls": {
+        "endo-deliciosi-roots-2020": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+      },
+      "source_location": "Table 1、§3.1.2、Fig. 1D–F、TUMH 62888",
+      "research_note": "クロマツ根端の菌糸束とその内部構造。原著中の Lactarius hatsudake の材料に限定。",
+      "scope_and_uncertainty": "近縁の菌との分類関係が論文にも論点として残ります。管状の菌糸で物質が動くところは確認していません。",
+      "reader_value": "地上の傘から地下の顕微鏡像へ視点が移る。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "63cd19041498942abce7cccdd1a8ce41df67487b884b9b30047386491e3f2e27"
+    },
+    {
+      "note_id": "round8-akamomi-fir-roots",
+      "gallery_name": "アカモミタケ",
+      "mushroom_master_id": "akamomitake",
+      "applies_to_revision_sha256": "d99420b4285b29a735e4f6df12b8d8dc990fc61f10797d014caee97f72bbf6b4",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#akamomitake",
+      "category": "樹木との関係",
+      "title": "モミの根を包んで暮らす",
+      "reader_text": "国内で調べられたモミの細い根先は、アカモミタケと同定された菌に包まれていました。同じ研究でクロマツの根から見つかったアカハツとは、記録された木の相手が違います。",
+      "source_ids": [
+        "endo-deliciosi-roots-2020"
+      ],
+      "source_urls": {
+        "endo-deliciosi-roots-2020": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf"
+      },
+      "source_location": "Table 1、§3.1.1・3.1.3、Fig. 2、TUMH 63282",
+      "research_note": "Lactarius laeticolor の Abies firma 根端と L. akahatsu の Pinus thunbergii 根端を比較。公開台帳の L. laeticolorus 表記と標本資料の対応を照合（S-Net標本828836）。",
+      "scope_and_uncertainty": "各研究材料での樹木の記録であり、宿主の範囲全体は示しません。公開科学名は変更していません。",
+      "reader_value": "木の種類と足元のキノコを結び付けられる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "reused",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "f6c6dab2b08a355da7d72a9f20828f3329cbf8f70a8c0ac1f8cdf8a110e57192"
+    }
+  ],
+  "editorial_review": []
+}

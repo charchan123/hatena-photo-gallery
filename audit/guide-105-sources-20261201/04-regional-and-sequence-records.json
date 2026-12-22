@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "yamaguchi-fungi": {
+      "url": "https://www.city.shimonoseki.lg.jp/uploaded/attachment/16861.pdf",
+      "title": "川口泰史（2016）山口県産きのこ類の採集・確認目録",
+      "access": "回収した採集目録PDF。#188の出典IDを再利用。"
+    },
+    "orihara-manazuru-2017": {
+      "url": "https://doi.org/10.32225/bkpmnh.2017.46_7",
+      "title": "折原・中村・村田（2017）地域児童とともに進める、真鶴半島の大型菌類相調査と外生菌根菌に着目したクロマツ生育状況評価",
+      "access": "回収した原著PDF。#188の出典IDを再利用。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ウスタケ",
+      "mushroom_master_id": "usutake",
+      "scientific_source_name": "Gomphus floccosus",
+      "status": "display_candidate",
+      "fields": {
+        "season": {
+          "value": "山口県の採集・確認記録には、6月、7月、9月、10月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.99、Turbinellus floccosus 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "別属名 Turbinellus floccosus の国内資料です。県内の採集月を記録し、フジウスタケや別種の菌根記録は適用しません。",
+      "revision_sha256": "d424e3a7656b68e6b1c005f2bf5ec18897dfb20c068087a38684f145a176b4f3"
+    },
+    {
+      "gallery_name": "キアミアシイグチ",
+      "mushroom_master_id": "kiamiashiiguchi",
+      "scientific_source_name": "Boletus ornatipes Peck",
+      "status": "display_candidate",
+      "fields": {
+        "season": {
+          "value": "山口県では7〜9月に採集・確認された記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.88、Retiboletus ornatipes 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "別属名による地域採集記録です。青梅の Retiboletus sp. は種まで絞られていないため、生態は保留します。",
+      "revision_sha256": "27e9f8a3d63400bc7c9dc50d2ceb34ead77bb9605d9e59da3bce65048d2951eb"
+    },
+    {
+      "gallery_name": "キニガイグチ",
+      "mushroom_master_id": "kinigaiguchi",
+      "scientific_source_name": "Tylopilus ballouii (Peck) Sing.",
+      "status": "scope_hold",
+      "fields": {
+        "regional_evidence": {
+          "value": "山口県ではキニガイグチとして4月、6月、7月、9月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.89、Tylopilus balloui 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "青梅の表2 p.356、LC667066 は同様の学名表記で和名がヨゴレキニガイグチ、しかも子実体欄のみです。両資料の適用範囲を照合した後に表示します。",
+      "research_source_ids": [
+        "shirakawa2022-ome"
+      ],
+      "revision_sha256": "bc0d187afac59606e77b6bb1bae6d63190435698556bfa487a2cc95516771ad6"
+    },
+    {
+      "gallery_name": "テングタケダマシ",
+      "mushroom_master_id": "tengutakedamasi",
+      "scientific_source_name": "Amanita sychnopyramis",
+      "status": "scope_hold",
+      "fields": {
+        "ecology_evidence": {
+          "value": "神奈川県真鶴半島の報告では、Amanita sychnopyramis f. subannulata 名義の子実体をスダジイの菌根菌に分類しています。",
+          "source_ids": [
+            "orihara-manazuru-2017"
+          ],
+          "source_location": "表1 p.11・凡例、KPM-NC 23792。子実体は7月。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "品種名義の子実体記録です。スダジイの根端から同標本の菌が検出されたとは扱わず、公開学名への適用は保留します。",
+      "revision_sha256": "3480f14ec4eaaeaffa345a85db282b662c51a98daf4bc11136114cbfe90e0d18"
+    },
+    {
+      "gallery_name": "カキシメジ",
+      "mushroom_master_id": "kakisimeji",
+      "scientific_source_name": "Tricholoma ustale",
+      "status": "scope_hold",
+      "fields": {
+        "ecology_evidence": {
+          "value": "東京都青梅市の調査では、Tricholoma ustale 名義の子実体から配列が得られています。",
+          "source_ids": [
+            "shirakawa2022-ome"
+          ],
+          "source_location": "表2 p.358、LC667126、比較配列 LC574895。S欄のみ。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "根端の記録はありません。旧広義のカキシメジと対象分類群の対応、比較配列の再同定を確認します。",
+      "revision_sha256": "9a1e36531b78577dff41345e5f80e853a627b39d0156713dcf41eed9451f27d5"
+    }
+  ]
+}

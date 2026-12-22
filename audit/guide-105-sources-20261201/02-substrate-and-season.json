@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-01",
+  "sources": {
+    "tottori-tu13749": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=13749",
+      "title": "鳥取大学 菌株・採集情報 Polyporus tuberaster、TUMH 63527",
+      "access": "採集・標本データ"
+    },
+    "tottori-tu32015": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=32015",
+      "title": "鳥取大学 菌株・採集情報 Neofavolus alveolaris、TMIC 32015",
+      "access": "採集データと登録履歴"
+    },
+    "tns-f-66773": {
+      "url": "https://db.kahaku.go.jp/webmuseum/detail?cls=col_b2_01&pkey=66773",
+      "title": "国立科学博物館 キンチャワンタケ TNS-F-66773",
+      "access": "標本データ"
+    },
+    "hirosaki-mukitake": {
+      "url": "https://www.shirakami-database.jp/mushroom/?p=394",
+      "title": "弘前大学 白神自然環境研究センター ムキタケ",
+      "access": "大学の種別ページ。原著への案内。"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "タマチョレイタケ",
+      "mushroom_master_id": "tamachoreitake",
+      "scientific_source_name": "Polyporus tuberaster",
+      "status": "display_candidate",
+      "fields": {
+        "habitat": {
+          "value": "愛媛県の石鎚山では、腐朽した木に生えていた記録があります。",
+          "source_ids": [
+            "tottori-tu13749"
+          ],
+          "source_location": "採集地と基質・宿主、標本番号 TUMH 63527",
+          "evidence_status": "collection_record"
+        },
+        "season": {
+          "value": "愛媛県の石鎚山で10月に採集されています。",
+          "source_ids": [
+            "tottori-tu13749"
+          ],
+          "source_location": "採集年月日、TUMH 63527",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope": "採集時点の基質と採集月の記録です。栄養様式の表示を確定する実験資料は別途確認します。",
+      "revision_sha256": "448735ff3f49a279e5db87b30f8dfdcbc7bcd897c5fb4d26232ac782a274d049"
+    },
+    {
+      "gallery_name": "ハチノスタケ",
+      "mushroom_master_id": "hatinosutake",
+      "scientific_source_name": "Polyporus alveolaris",
+      "status": "display_candidate",
+      "fields": {
+        "habitat": {
+          "value": "香川県高松市の屋島では、広葉樹の枯れ枝から記録されています。",
+          "source_ids": [
+            "tottori-tu32015"
+          ],
+          "source_location": "基質と採集地、TMIC 32015",
+          "evidence_status": "collection_record"
+        },
+        "season": {
+          "value": "香川県高松市の屋島で4月に採集された記録があります。",
+          "source_ids": [
+            "tottori-tu32015"
+          ],
+          "source_location": "採集年月日、TMIC 32015",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope": "同じ菌株の登録履歴に Polyporus alveolaris から Neofavolus alveolaris への更新があります。掲載名の変更は別の審査です。",
+      "revision_sha256": "e7f4273eb9fc94f7a506eb690818d2fdc6158b91da9efb91e441c6b39676cfe2"
+    },
+    {
+      "gallery_name": "キンチャワンタケ",
+      "mushroom_master_id": "kinchawantake",
+      "scientific_source_name": "Aleuria rhenana",
+      "status": "display_candidate",
+      "fields": {
+        "habitat": {
+          "value": "北海道の標本記録では、トドマツ林の地上で点々と生えていました。",
+          "source_ids": [
+            "tns-f-66773"
+          ],
+          "source_location": "TNS-F-66773、生育環境欄",
+          "evidence_status": "collection_record"
+        },
+        "season": {
+          "value": "北海道で9月に採集された標本があります。",
+          "source_ids": [
+            "tns-f-66773"
+          ],
+          "source_location": "TNS-F-66773、採集年月日",
+          "evidence_status": "collection_record"
+        }
+      },
+      "scope": "1標本につきトドマツ林という環境を記録。宿主・栄養様式は未確認です。",
+      "revision_sha256": "351a2736a2b964d51a7012fe6987295a398612da82bdf955bfa4f8097064d1e8"
+    },
+    {
+      "gallery_name": "ムキタケ",
+      "mushroom_master_id": "mukitake",
+      "scientific_source_name": "Panellus serotinus",
+      "status": "scope_hold",
+      "fields": {},
+      "scope": "弘前大学の種別ページは、従来のムキタケが Sarcomyxa edulis と S. serotina を含むと説明しています。2014年の形態・分子系統比較を用い、現在の公開写真の適用範囲を個別審査するまでは季節等の差を転用しません。",
+      "research_source_ids": [
+        "hirosaki-mukitake"
+      ],
+      "revision_sha256": "1aa8c36a0b98ebd9a27417f312583f43bea26cb318e6a4a399a4c84eeceaf9df"
+    }
+  ]
+}

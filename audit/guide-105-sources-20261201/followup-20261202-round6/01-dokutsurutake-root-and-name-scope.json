@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-02",
+  "round": 6,
+  "draft_pr": 194,
+  "base_draft_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "previous_checkpoint_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "resume": {
+    "done": "石鎚山自然根端のネオタイプ照合完了。西駒3材料は第5次に保存済み。",
+    "next": "大会発表21標本の標本番号・ITSとLSUを追う。症例と写真は対応標本や残品との紐付けが必要。"
+  },
+  "sources": {
+    "miyamoto-ishizuchi-roots-2015": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4511943/",
+      "title": "Miyamoto, Sakai, Hattori & Nara (2015), Strong effect of climate on ectomycorrhizal fungal composition. ISME J 9:1870–1879",
+      "access": "primary_fulltext",
+      "doi": "10.1038/ismej.2015.8"
+    },
+    "insdc-ishizuchi-ym5285": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/AB922861.1",
+      "title": "INSDC AB922861.1, YM5285, Mt. Ishizuchi, 2012-09",
+      "access": "sequence_archive"
+    },
+    "nara-amanita-roots": {
+      "url": "https://nara-lab.edu.k.u-tokyo.ac.jp/外生菌根図鑑/amanita",
+      "title": "東京大学奈良研究室 外生菌根図鑑 テングタケ類",
+      "access": "institutional_primary_record"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "status": "display_candidate",
+      "resolution": "B",
+      "scope_notes": "菌根候補はYM5285という自然根端に限定します。登録上は未培養菌で、宿主はブナ属です。Imai（1933）p.424は和名の国内報告です。旧var. alba材料と学会発表を分類範囲の比較に使い、写真同定には使いません。既存の厚労省症例集計は遺伝子情報つきの残品と照合できるまで狭義種に帰属できないため、既存警告を維持します。",
+      "fields": {
+        "ecology": {
+          "value": "愛媛県の石鎚山で、ブナ属の外生菌根の根端から得たDNAは、ドクツルタケのネオタイプと比較できるITS領域で一致しています。",
+          "source_ids": [
+            "insdc-ishizuchi-ym5285",
+            "insdc-amanita-virosa-its",
+            "miyamoto-ishizuchi-roots-2015",
+            "nara-amanita-roots"
+          ],
+          "source_location": "Miyamoto et al. Materials and methods, Molecular analyses；奈良研究室の種一覧7番；YM5285 / AB922861.1；LIP 0402243 / OM451556.1",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_field_root_marker_link_to_neotype"
+        },
+        "root_marker_comparison": {
+          "value": "正鎖でOM451556.1の1〜562塩基とAB922861.1の11〜572塩基が一致します。比較区間562塩基で置換・挿入・欠失は各0です。根端配列の前10塩基と後25塩基は比較外です。",
+          "source_ids": [
+            "insdc-ishizuchi-ym5285",
+            "insdc-amanita-virosa-its",
+            "amanita-phalloideae-neotype-2022"
+          ],
+          "source_location": "各version 1のORIGIN。正鎖での前後を含む部分文字列検索を Python difflib SequenceMatcher（autojunk=False）で再確認。位置は1始まり・両端含む。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "exact_shared_region"
+        },
+        "identification_context": {
+          "value": "国内の学会報告では、白いテングタケ類21標本をITS・LSUと形態で調べ、9系統に分けています。アケボノドクツルタケやニオイドクツルタケなど外観が似た種もあり、写真だけで狭義のドクツルタケを確定することは困難です。",
+          "source_ids": [
+            "kasuyavirosa",
+            "yang-doi-amanita-1999",
+            "final-critical-imai-1933"
+          ],
+          "source_location": "糟谷ほか A-3；Yang & Doi (1999) pp.127–128、TNS-F-237599・TNS-F-194890；今井（1933）p.424 第4項",
+          "evidence_status": "author_abstract",
+          "evidence_kind": "comparison_across_historical_name_concepts"
+        }
+      },
+      "previous_field_revisions": {
+        "ecology": null,
+        "root_marker_comparison": null,
+        "identification_context": null
+      },
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "05e4aaf8428afac8c841b29b4ba3b50adbe27dcf9b67c1f3f54781fce147fbbb",
+      "revision_sha256": "436df554ca1f07b0bbe3597364728abfcab2dfdc842b15ff0710f713ed18dddd"
+    }
+  ]
+}

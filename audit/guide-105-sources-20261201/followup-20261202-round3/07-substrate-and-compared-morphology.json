@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-02",
+  "round": 3,
+  "sources": {
+    "tufc-31343-polyporus": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=31343",
+      "title": "鳥取大学菌類きのこ遺伝資源研究センター 菌株目録 TUFC 31343 Polyporus tuberaster",
+      "access": "culture_catalogue"
+    },
+    "mhlw-research-clavipes": {
+      "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202323005A-buntan6.pdf",
+      "title": "厚生労働科学研究成果データベース 202323005A 分担報告6、自然毒リスクプロファイルの検討・ホテイシメジ",
+      "access": "institution_secondary"
+    },
+    "korean-amanita-2013": {
+      "url": "https://doi.org/10.5941/MYCO.2013.41.3.131",
+      "title": "Four Newly Recorded Amanita Species in Korea: Amanita sect. Amanita and sect. Vaginatae, Mycobiology 41:131–141 (2013)",
+      "access": "primary_fulltext",
+      "doi": "10.5941/MYCO.2013.41.3.131"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "タマチョレイタケ",
+      "scientific_source_name": "Polyporus tuberaster",
+      "fields": {
+        "habitat_detail": {
+          "value": "鳥取市古郡家では、腐朽した木材から分離された菌株が保存されています。",
+          "source_ids": [
+            "tufc-31343-polyporus"
+          ],
+          "source_location": "TUFC 31343、分離源・採集地欄",
+          "evidence_status": "culture_catalogue",
+          "evidence_kind": "isolation_source"
+        }
+      },
+      "scope_notes": "菌株の分離元として追加します。木材の樹種や本種による分解の直接試験は、この資料では確認できません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "tamachoreitake",
+      "published_scientific_name": "Polyporus tuberaster",
+      "applies_to_revision_sha256": "448735ff3f49a279e5db87b30f8dfdcbc7bcd897c5fb4d26232ac782a274d049",
+      "previous_field_revisions": {
+        "habitat_detail": null
+      },
+      "revision_sha256": "ad19fc1b96982b74066ef16b3e99babd0f96dcffd54f2652c1c0cbeb75780643"
+    },
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Ampulloclitocybe clavipes",
+      "fields": {
+        "features": {
+          "value": "傘の縁は初め内側に巻き、開くと中央が少しくぼみます。白から淡いクリーム色のひだは柄に長く垂れ、柄は下部が太くなります。",
+          "source_ids": [
+            "mhlw-research-clavipes"
+          ],
+          "source_location": "厚労科研報告別添 ホテイシメジ、形態欄",
+          "evidence_status": "institution_secondary"
+        }
+      },
+      "scope_notes": "厚生労働科学研究の報告書内の種別資料です。食毒欄の既存の扱いとは切り離して形態の記述を確認しました。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "applies_to_revision_sha256": "1a585430ca24dd95666f8a4acad0ae527767a32f57529b6a8736097359c158ff",
+      "previous_field_revisions": {
+        "features": null
+      },
+      "revision_sha256": "19418f3f903c17db31db189d0f7798fe74ece4cbf87da8457cc04989c21b93c5"
+    },
+    {
+      "gallery_name": "カバイロツルタケ",
+      "scientific_source_name": "Amanita orientifulva / A. fulva",
+      "fields": {
+        "similarity_evidence": {
+          "value": "韓国の研究では、A. fulva とされていた標本を A. orientifulva に再同定し、子実体の大きさやツボの構造を比較しています。",
+          "source_ids": [
+            "korean-amanita-2013"
+          ],
+          "source_location": "Taxonomical remarks、KA12-0642・KA12-1596、Fig. 3D",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "comparative_reidentification"
+        }
+      },
+      "scope_notes": "韓国標本の比較です。群馬の A. fulva 名義の標本や掲載写真をこの結論だけで再同定しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kabairoturutake",
+      "published_scientific_name": "Amanita vaginata var. fulva",
+      "applies_to_revision_sha256": "f04653d97ef5975886eee44128f342600163db3c84f57ac81bba3d60c43d05a8",
+      "previous_field_revisions": {
+        "similarity_evidence": null
+      },
+      "revision_sha256": "1f20a737b8023450a0457fc71b49c4bdf458f5af7a1a2a01d924228df5f7573c"
+    }
+  ]
+}

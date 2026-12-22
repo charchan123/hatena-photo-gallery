@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-01",
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "アシナガイグチ",
+      "mushroom_master_id": "asinagaiguti",
+      "scientific_source_name": "Boletellus elatus",
+      "status": "display_candidate",
+      "fields": {
+        "season": {
+          "value": "山口県では7〜9月に採集・確認された記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.93、Boletellus elatus 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "山口県内の採集・確認月です。形態と菌根宿主は別資料の確認を待ちます。",
+      "revision_sha256": "24c2b523f88f3722c1437effc91f5c89c75b8d160230ececc7445bc517a22d82"
+    },
+    {
+      "gallery_name": "ウラグロニガイグチ",
+      "mushroom_master_id": "uraguronigaiguchi",
+      "scientific_source_name": "Tylopilus eximius",
+      "status": "display_candidate",
+      "fields": {
+        "season": {
+          "value": "山口県の採集・確認記録には、6〜10月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.91、Sutorius eximius 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "旧名と同じ種小名をもつ別属名での地域記録です。コウラグロニガイグチのものは含めません。",
+      "revision_sha256": "f778139385e83390c49f4d5381ef1215a9ff4ef4bcdb2736ca956f02660a782f"
+    },
+    {
+      "gallery_name": "ルリハツタケ",
+      "mushroom_master_id": "rurihatutake",
+      "scientific_source_name": "Lactarius indigo",
+      "status": "scope_hold",
+      "fields": {
+        "regional_evidence": {
+          "value": "山口県の報告はルリハツタケを Lactarius subindigo とし、岩国市と長門市に10月の記録を挙げています。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.126、Lactarius subindigo 種別行・備考。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "公開名は L. indigo。目録では日本産の学名を区別しており、資料にある形態・季節・生態の公開名への適用は保留します。",
+      "revision_sha256": "bb67c2320f1df818fc48f1c548e24309119958af0738d8c3fea2d471445fe8b2"
+    },
+    {
+      "gallery_name": "ウラベニホテイシメジ",
+      "mushroom_master_id": "urabenihoteisimeji",
+      "scientific_source_name": "Entoloma crassipes",
+      "status": "scope_hold",
+      "fields": {
+        "regional_evidence": {
+          "value": "山口県の報告には Entoloma sarcopus 名義で10月の採集・確認記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.76、Entoloma sarcopus 種別行。",
+          "evidence_status": "original_full_text"
+        }
+      },
+      "scope": "公開学名 E. crassipes と原記載・タイプの対応を確認します。和名の一致だけで形態・生態・食毒は移しません。",
+      "revision_sha256": "703d3103829abdf54e192a725d4165d2fc50d00282c9d958b68a49f869980aba"
+    }
+  ]
+}

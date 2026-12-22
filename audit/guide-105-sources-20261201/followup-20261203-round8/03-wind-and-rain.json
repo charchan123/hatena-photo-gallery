@@ -1,0 +1,128 @@
+{
+  "round": 8,
+  "date": "2026-12-03",
+  "draft_pr": 194,
+  "round_start_checkpoint_sha": "553b70e6a88c32f1e07e1e5ea18e57f1487ce19c",
+  "sources": {
+    "gregory-lycoperdon-1949": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0007153649800301",
+      "title": "Gregory (1949), The operation of the puff-ball mechanism of Lycoperdon perlatum by raindrops shown by ultra-high-speed Schlieren cinematography, Trans Br Mycol Soc 32:11–15",
+      "access": "author_abstract",
+      "doi": "10.1016/S0007-1536(49)80030-1"
+    },
+    "dressaire-spore-airflows-2016": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/",
+      "title": "Dressaire et al. (2016), Mushrooms use convectively created airflows to disperse their spores, PNAS 113:2833–2838",
+      "access": "primary_fulltext",
+      "doi": "10.1073/pnas.1509612113"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ヒラタケ",
+      "scientific_source_name": "Pleurotus ostreatus",
+      "mushroom_master_id": "hiratake",
+      "applies_to_revision_sha256": "7415c15361ecb2adfd19ebae7dff8e821e43fbc222eb3440f63c17685369edd9",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#hiratake",
+      "status": "display_candidate",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "fields": {
+        "ecology": {
+          "value": "培養したヒラタケを用いた実験で、傘の間と下の空気は周囲より1〜2℃低く、蒸発で冷えた空気が流れて胞子を運ぶ仕組みが調べられました。",
+          "source_ids": [
+            "dressaire-spore-airflows-2016"
+          ],
+          "source_location": "Results、Fig. 1–2",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "controlled_spore_dispersal_experiment"
+        }
+      },
+      "scope_notes": "培養個体の温度と胞子散布の実験です。野外での距離は示しません。",
+      "approval": "human_review_pending",
+      "revision_sha256": "8ad029a9b6ce3a228368545008350778ef86bfd0c219b6a8ab6a23c5d056cfa7"
+    }
+  ],
+  "reader_notes": [
+    {
+      "note_id": "round8-hokori-rain",
+      "gallery_name": "ホコリタケ",
+      "mushroom_master_id": "hokoritake",
+      "applies_to_revision_sha256": "dbb3d18fe3989812a46a0de72f286aebb36fa8d8dde97efffb8e8c7e31fde6a1",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#hokoritake",
+      "category": "胞子散布",
+      "title": "雨粒が当たると胞子がふわり",
+      "reader_text": "ホコリタケの紙のような表面に雨粒が当たると、小さな穴から胞子が飛び出します。高速撮影を使った実験では、雨粒や木から落ちるしずくで、この動きが起きることが示されました。",
+      "source_ids": [
+        "gregory-lycoperdon-1949"
+      ],
+      "source_urls": {
+        "gregory-lycoperdon-1949": "https://www.sciencedirect.com/science/article/pii/S0007153649800301"
+      },
+      "source_location": "著者要旨、pp.11–15",
+      "research_note": "Lycoperdon perlatum 型の雨滴衝突実験。高速シュリーレン撮影で放出を検出。",
+      "scope_and_uncertainty": "著者要旨で確認した範囲。雨での放出を観察するために押したり採取したりする必要はありません。",
+      "reader_value": "雨と小さな穴の役割が絵になる。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "author_abstract",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "3dc6935ea3536644448a0c4d842e0a401e613814db07339bd2316fa60b9235cb"
+    },
+    {
+      "note_id": "round8-hira-cool-air",
+      "gallery_name": "ヒラタケ",
+      "mushroom_master_id": "hiratake",
+      "applies_to_revision_sha256": "7415c15361ecb2adfd19ebae7dff8e821e43fbc222eb3440f63c17685369edd9",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#hiratake",
+      "category": "胞子散布",
+      "title": "傘の下だけ空気がひんやり",
+      "reader_text": "重なって生えたヒラタケを調べた実験では、傘の間や下の空気が、周りより1〜2℃低くなりました。表面から水が蒸発すると空気が冷え、その流れに胞子が乗って傘の外へ出ていきます。",
+      "source_ids": [
+        "dressaire-spore-airflows-2016"
+      ],
+      "source_urls": {
+        "dressaire-spore-airflows-2016": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/"
+      },
+      "source_location": "Results、Fig. 1・2、Materials and Methods",
+      "research_note": "Pleurotus ostreatus の傘周囲で温度を測定。蒸発冷却が起こす対流と胞子放出を研究。",
+      "scope_and_uncertainty": "値は培養個体の実験結果。風のある野外での到達距離や掲載写真の個体には適用しません。",
+      "reader_value": "重なった傘のすき間を見る理由が増える。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "cbfb01523bfa8b6fc39cc5809a03b9f73ef2d4edba05ccc624eb19bd701f5880"
+    },
+    {
+      "note_id": "round8-shiitake-gap",
+      "gallery_name": "シイタケ",
+      "mushroom_master_id": "shiitake",
+      "applies_to_revision_sha256": "aae3723240d3f709199b7408f6578b5ec4b854a67f8cbc8fff13b44c1ca8efdb",
+      "applies_to_revision_basis": "data/mushroom-master.json@553b70e6a88c32f1e07e1e5ea18e57f1487ce19c#shiitake",
+      "category": "胞子散布",
+      "title": "低い傘の下からも出ていく胞子",
+      "reader_text": "栽培したシイタケを使った実験では、傘を置く高さを変え、下に敷いたフィルムで胞子を受け止めました。傘と地面に見立てた面のすき間が狭いときも、胞子は傘の真下より外まで広がりました。",
+      "source_ids": [
+        "dressaire-spore-airflows-2016"
+      ],
+      "source_urls": {
+        "dressaire-spore-airflows-2016": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801285/"
+      },
+      "source_location": "Results、Fig. 1、Materials and Methods",
+      "research_note": "Lentinula edodes は培養材料。傘を支え、制御したすき間で落下胞子の堆積を測定。",
+      "scope_and_uncertainty": "シイタケで確認した堆積の記述。ヒラタケで直接測った温度差はこの種の数値として使いません。",
+      "reader_value": "傘の低さに注目でき、実験の観察方法も想像しやすい。",
+      "overlap_with_basic_fields": "基本欄の要約と同じ文は重ねず、この候補の観察・研究の具体例を表示します。",
+      "origin": "new",
+      "evidence_status": "primary_fulltext",
+      "status": "candidate",
+      "approval": "human_review_pending",
+      "revision_sha256": "6ecaef921c28f08ac48868d4630c9f6b39f3881d403f5ddf9c81c61e1e4b2c88"
+    }
+  ],
+  "editorial_review": []
+}

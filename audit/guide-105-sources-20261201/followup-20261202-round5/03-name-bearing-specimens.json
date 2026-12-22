@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 194,
+  "base_draft_sha": "e24e7a9521ea30cb706d83f53417cf66a7c79616",
+  "previous_checkpoint_sha": "6a7993d385aabc29c5e6eacfbdc82c5768f503bd",
+  "resume": {
+    "completed": "ドクツルタケのネオタイプと西駒3標本でITS共通区間の完全一致を確認。千葉県の収蔵標本を3種へ追加した。",
+    "next": "公開写真との対応は保留。アンズタケとAuriculariaの標本名義、国内ナラタケの試験群番号を追う。"
+  },
+  "sources": {
+    "insdc-amanita-virosa-its": {
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/OM451556.1",
+      "title": "INSDC GenBank record OM451556.1, LIP:0402243; comparison to LC912453.1, LC912477.1 and LC912506.1",
+      "access": "sequence_archive"
+    },
+    "fukasawa-beech-decay-2005": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/46/2/46_MYC46097/_pdf/-char/en",
+      "title": "Fukasawa, Osono & Takeda (2005) Decomposition of Japanese beech wood by diverse fungi isolated from a cool temperate deciduous forest. Mycoscience 46:97–101",
+      "access": "primary_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "fields": {
+        "taxonomy_note": {
+          "value": "スウェーデンのネオタイプ LIP 0402243 と西駒演習林の3標本の公開ITS記録を比較すると、各標本の共通部分は全塩基が一致しました。",
+          "source_ids": [
+            "insdc-amanita-virosa-its",
+            "amanita-phalloideae-neotype-2022"
+          ],
+          "source_location": "Alvarado et al. Biology 11:770, §3.2 species 6, DOI 10.3390/biology11050770；INSDC OM451556.1 (LIP 0402243), LC912453.1 (HYNK25278), LC912477.1 (HYNK25375), LC912506.1 (HYNK25483)",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "type_voucher_marker_comparison"
+        },
+        "reference_vouchers": {
+          "value": "ネオタイプの562塩基に対し、LC912453.1 は80〜639番の560塩基、LC912477.1 は76〜637番の562塩基、LC912506.1 は83〜642番の560塩基がギャップなしで一致しました。",
+          "source_ids": [
+            "insdc-amanita-virosa-its"
+          ],
+          "source_location": "INSDC各 version 1 の正鎖。左から最長一致区間、1始まり・両端含む。",
+          "evidence_status": "sequence_archive",
+          "evidence_kind": "exact_shared_region"
+        }
+      },
+      "scope_notes": "2標本では参照末端の2塩基が未比較です。日本産3標本とタイプのITSを結び付ける結果として記録し、他座位・掲載写真への適用や承認は保留します。第4次出典の誌名とDOIはここに記した Biology 11:770 に訂正します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "f1c816b9e747541a6175966e65ed221d349210ac5ef4241f5038b8802eb6a3dc",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "reference_vouchers": null
+      },
+      "revision_sha256": "05e4aaf8428afac8c841b29b4ba3b50adbe27dcf9b67c1f3f54781fce147fbbb"
+    },
+    {
+      "gallery_name": "オオノウタケ",
+      "scientific_source_name": "Calvatia boninensis",
+      "fields": {
+        "regional_season": {
+          "value": "房総のむらには、2020年7月9日に採集された標本があります。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.33, No.86, CBM-FB 44806",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "資料がノウタケと分けて掲げる学名・標本にもとづく地域記録です。",
+      "status": "display_candidate",
+      "mushroom_master_id": "oonoutake",
+      "published_scientific_name": null,
+      "applies_to_revision_sha256": "320403724d956ad7efbe27966f73278526f2db877ce06f5fb19962470cee407a",
+      "previous_field_revisions": {
+        "regional_season": null
+      },
+      "revision_sha256": "f571343e0dedaa165e793f60f9449a809293a3fbd694d44d60af64f8a662e3a0"
+    },
+    {
+      "gallery_name": "ナラタケ",
+      "scientific_source_name": "Armillaria mellea sensu lato",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらの目録はナラタケ広義として1986年と2020年の標本を掲げています。京都のブナ倒木から分離し分解試験に使われた別の菌株は、ナラタケ属の種未同定として掲載されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022",
+            "fukasawa-beech-decay-2005"
+          ],
+          "source_location": "吹春ほか p.35, No.104 CBM-FB 1966・3839・45201／Fukasawaほか p.98, Table 1, AR5",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "historical_vouchers_and_genus_only_trial"
+        }
+      },
+      "scope_notes": "どちらも公開項目の狭義種であると確認できません。生態の代用にはせず、次に照合する標本・菌株として残します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "naratake",
+      "published_scientific_name": "Armillariella mellea",
+      "applies_to_revision_sha256": "c17c13733feba05834e906009282582134bca34127669d9f0de108edcdc44003",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "fa37f37b074a3f3517958f25715728f2c8f5c59aaf8a574594bd9198cb98f038"
+    },
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia polytricha sensu Fukiharu et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "房総のむらの目録には、旧学名で登録された1988年・1991年・2020年の収蔵標本が掲載されています。",
+          "source_ids": [
+            "fukiharu-boso-fungi-2022"
+          ],
+          "source_location": "p.45, No.294, CBM-FB 1712・3197・45202・45212",
+          "evidence_status": "survey_fulltext",
+          "evidence_kind": "dated_voucher"
+        }
+      },
+      "scope_notes": "千葉県の標本は前回の科博再同定標本と異なります。髄層・毛・胞子または配列の検討結果を確認するまで、現行名の適用は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "applies_to_revision_sha256": "83db496b9a2c81783f2b6c603eb56bf576a616e99020bc1e8ffb55fe1f383789",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "48d7c1f09f858dcd7effda0051d97bc15457e80ec7bd6c8fd32275731d9d0524"
+    }
+  ]
+}

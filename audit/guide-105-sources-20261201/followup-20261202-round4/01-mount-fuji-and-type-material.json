@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 194,
+  "base_draft_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "previous_checkpoint_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "resume": {
+    "completed": "ルリハツタケ狭義種の富士山麓の根試料、クサウラベニタケ群の正基準標本、富士山産テングタケ類の推定資料を照合。",
+    "next": "チチタケの比較試料と菌株番号を確認し、地域調査を表示候補の追補に使う。"
+  },
+  "sources": {
+    "endo-deliciosi-roots-2020": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/61/6/61_MYC61293/_pdf",
+      "title": "Endo et al. (2020), Characterization of Japanese Lactarius section Deliciosi ectomycorrhizae, Mycoscience 61:293–306",
+      "access": "primary_fulltext",
+      "doi": "10.1016/j.myc.2020.06.002"
+    },
+    "kondo-entoloma-2017": {
+      "url": "https://www.nature.com/articles/s41598-017-14466-x",
+      "title": "Kondo et al. (2017), Molecular phylogenetic analysis of new Entoloma rhodopolium-related species in Japan, Scientific Reports 7",
+      "access": "primary_fulltext",
+      "doi": "10.1038/s41598-017-14466-x"
+    },
+    "mhlw-amanita-2024": {
+      "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202423024A-buntan10.pdf",
+      "title": "厚生労働科学研究費 202423024A、分担報告10、テングタケ属の比較・採取試料一覧",
+      "access": "research_report_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ルリハツタケ",
+      "scientific_source_name": "Lactarius subindigo",
+      "fields": {
+        "ecology_evidence": {
+          "value": "富士山麓の山梨県鳴沢村では、Lactarius subindigo と同定した菌がコメツガの根に外生菌根を形成していました。研究では根由来株を比較し、北米産の L. indigo の試料と系統上の距離があることを報告しています。",
+          "source_ids": [
+            "endo-deliciosi-roots-2020"
+          ],
+          "source_location": "表1、3.1.4、Results の分子系統、TUMH 63740・TUFC 101735",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "direct_field_root_identification"
+        }
+      },
+      "scope_notes": "根と宿主を直接確認した国内記録です。公開学名は L. indigo で、既存の掲載材料・別の標本との照合が必要なため生態欄への反映は保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "rurihatutake",
+      "published_scientific_name": "Lactarius indigo",
+      "applies_to_revision_sha256": "0dffd0338d6108a590f9ed378882d4377cf0b4f5af332b382359ce48fb6f32dd",
+      "previous_field_revisions": {
+        "ecology_evidence": null
+      },
+      "revision_sha256": "2e38b768bc5f7ff4a53642d93e282c994331a6a6b0370e4efcd0cdadf1489e9a"
+    },
+    {
+      "gallery_name": "クサウラベニタケ",
+      "scientific_source_name": "Entoloma rhodopolium sensu lato",
+      "fields": {
+        "reference_vouchers": {
+          "value": "国内の分類研究では、旧来クサウラベニタケに近いとされた材料を比較し、東京の KUB-110、山形の KUB-1、新潟の KUB-102 をそれぞれ異なる種の正基準標本に指定しています。",
+          "source_ids": [
+            "kondo-entoloma-2017"
+          ],
+          "source_location": "Taxonomy の Typification、KUB-110・KUB-1・KUB-102",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "type_specimen_reference"
+        }
+      },
+      "scope_notes": "北海道の別系統を扱った研究とも地域を分け、公開写真や既存の個別事例への適用を保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kusaurabenitake",
+      "published_scientific_name": "Entoloma rhodopolium",
+      "applies_to_revision_sha256": "85e3e83ec584f522955d01fd18fd4cd83bee7c7dc836e60afc025812c8e708a1",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "854d296d1e5a1d4f2df504410fe0286c4846a255de60141fcb5d14be8ae9bd81"
+    },
+    {
+      "gallery_name": "ドクツルタケ",
+      "scientific_source_name": "Amanita virosa",
+      "fields": {
+        "mount_fuji_record": {
+          "value": "厚生労働科学研究の報告には、2024年9月30日の富士山産材料をドクツルタケと推定した記録があります。",
+          "source_ids": [
+            "mhlw-amanita-2024"
+          ],
+          "source_location": "分担報告10、p.162 表3、Amanita virosa の行",
+          "evidence_status": "research_report_fulltext",
+          "evidence_kind": "sequence_similarity_assignment"
+        }
+      },
+      "scope_notes": "表は配列類似度による推定です。群馬の保存標本の再同定や、掲載写真の確定に用いるには追加照合が必要です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "dokutsurutake",
+      "published_scientific_name": "Amanita virosa",
+      "applies_to_revision_sha256": "88891294cb8283cecc312aef9882bd28cb8ebfe8bfca3e6551c45a4666d8b03c",
+      "previous_field_revisions": {
+        "mount_fuji_record": null
+      },
+      "revision_sha256": "3bca2bddb4812e415ea1d984706f7583f359c06b84cf9be4a5f4cb9ac476d014"
+    },
+    {
+      "gallery_name": "コタマゴテングタケ",
+      "scientific_source_name": "Amanita citrina",
+      "fields": {
+        "mount_fuji_record": {
+          "value": "厚生労働科学研究の表には、富士山で2024年9月30日に採取した A. citrina 名義の材料があります。",
+          "source_ids": [
+            "mhlw-amanita-2024"
+          ],
+          "source_location": "分担報告10、p.162 表3、Amanita citrina の行",
+          "evidence_status": "research_report_fulltext",
+          "evidence_kind": "sequence_similarity_assignment"
+        }
+      },
+      "scope_notes": "報告は種レベルの推定です。公開上の変種と掲載材料への適用を保留し、採集月もその採集例として記録します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kotamagotengutake",
+      "published_scientific_name": "Amanita citrina var.citrina",
+      "applies_to_revision_sha256": "204197ebd4ae74be98da9f758ca15cfabe5dd77ee6ca7bc91bdeb536b24d7fe9",
+      "previous_field_revisions": {
+        "mount_fuji_record": null
+      },
+      "revision_sha256": "e3c1e5dc8ba7a265dc86e1ab4ccd4aed609f78225a3a5376852b1d47890a5a4d"
+    }
+  ]
+}

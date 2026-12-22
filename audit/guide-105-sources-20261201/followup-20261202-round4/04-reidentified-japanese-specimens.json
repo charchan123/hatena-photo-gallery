@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-02",
+  "round": 4,
+  "draft_pr": 194,
+  "base_draft_sha": "b696b21979bf60344e8a237250008a72a77a277b",
+  "previous_checkpoint_sha": "eb18511cf64420635eaf8146b2aeecf4ea80cd51",
+  "resume": {
+    "completed": "博物館標本の再同定と公開名義の差を、原著の標本表・タイプと照合。",
+    "next": "TNS-F-7953 の改訂後同定、公開写真と採集資料、旧名義の対応を人手で確認。"
+  },
+  "sources": {
+    "xue-xerocomoideae-2023": {
+      "url": "https://www.studiesinmycology.org/sim/Sim106/Vol106Art3.pdf",
+      "title": "Xue et al. (2023) The subfamily Xerocomoideae (Boletaceae, Boletales) in China. Studies in Mycology 106, pp.136–140, Fig. 2",
+      "access": "primary_fulltext"
+    },
+    "tns-f-7953": {
+      "url": "https://db.kahaku.go.jp/webmuseum/col_b2_01/7953",
+      "title": "国立科学博物館 TNS-F-7953 キクバナイグチ",
+      "access": "specimen_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "キクバナイグチ",
+      "scientific_source_name": "Boletellus emodensis",
+      "fields": {
+        "taxonomy_note": {
+          "value": "中国産 B. emodensis、インド北東部の標本 Bol-10、日本の B. aurocontextus のタイプが同じ系統群に入り、改訂論文は B. aurocontextus を異名とする根拠を提示しています。",
+          "source_ids": [
+            "xue-xerocomoideae-2023"
+          ],
+          "source_location": "pp.136–140, B. emodensis Notes, Fig. 2, Bol-10",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "comparative_phylogeny"
+        },
+        "reference_vouchers": {
+          "value": "国立科学博物館の TNS-F-7953 は1998年10月に香川県で採集された B. emodensis 名義の標本です。",
+          "source_ids": [
+            "tns-f-7953"
+          ],
+          "source_location": "TNS-F-7953, 都道府県・採集日・DNA関連試料欄",
+          "evidence_status": "specimen_catalogue"
+        }
+      },
+      "scope_notes": "香川県の標本はオンライン台帳に配列がなく、論文の系統群に入れられるか未確認です。掲載写真の分類は保留です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kikubanaiguchi",
+      "published_scientific_name": "Boletellus emodensis (Berkeley) Singer",
+      "applies_to_revision_sha256": "acad32b1697b6b55dfeedb8782c040691b57de2fbcb4d7eb7c97b0cc3b81631b",
+      "previous_field_revisions": {
+        "taxonomy_note": null,
+        "reference_vouchers": null
+      },
+      "revision_sha256": "c7df6dc961171b816e2bda983a5408fdd6118f0740c09f99be0f717af6ef6cc0"
+    },
+    {
+      "gallery_name": "アラゲキクラゲ",
+      "scientific_source_name": "Auricularia cornea",
+      "fields": {
+        "reference_vouchers": {
+          "value": "国立科学博物館の旧 A. polytricha 名義のうち、八丈島、小笠原諸島、宮崎県の3標本が形態に基づき A. cornea に再同定されています。日本産で再同定に至らなかった標本もあります。",
+          "source_ids": [
+            "kahaku-auricularia-reexamination"
+          ],
+          "source_location": "Kusamoto et al. (2021), 三重大学大学院生物資源学研究科紀要47:1–11, Table 1・Results, TNS-F-196722・6642・6555, 原文 https://mie-u.repo.nii.ac.jp/record/14596/files/2021BB0043.pdf",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "voucher_reidentification"
+        }
+      },
+      "scope_notes": "前回の群馬・静岡の菌株と別の博物館標本。標本の再判定を掲載写真には適用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "aragekikurage",
+      "published_scientific_name": "Auricularia polytricha",
+      "applies_to_revision_sha256": "4aa8302fad97dfd439a9c8be5c18f599bfe4f77ab33f22fc373f01ffaaba10a9",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "83db496b9a2c81783f2b6c603eb56bf576a616e99020bc1e8ffb55fe1f383789"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus anzutake",
+      "fields": {
+        "reference_vouchers": {
+          "value": "鳥取大学の菌株台帳では、北海道当麻町で採集された TUMH 63809 由来の菌株は、受入時の C. cibarius から2021年に C. anzutake へ変更されています。",
+          "source_ids": [
+            "tottori-anzutake"
+          ],
+          "source_location": "TUFC 101777／TUMH 63809、菌名・受入れ菌名・変更履歴・採集地",
+          "evidence_status": "specimen_catalogue",
+          "evidence_kind": "culture_catalogue_reidentification"
+        }
+      },
+      "scope_notes": "森林の構成樹種は産地記録です。菌株の再同定を公開写真や採集地の樹種への菌根割当に広げません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "02b16d4ee38483d8a3a5a6b8bf84ed6bf53faa7dc9ff567d43b92888f4708c84",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "341036a33efc5bd1ca6e7afbb51a42a0f18d676cbbf62e06449c812ec5e2a954"
+    }
+  ]
+}

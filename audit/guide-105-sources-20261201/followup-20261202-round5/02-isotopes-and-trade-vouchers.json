@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 194,
+  "base_draft_sha": "e24e7a9521ea30cb706d83f53417cf66a7c79616",
+  "previous_checkpoint_sha": "0950831e2b9e6fe2011f6bd54209c94e86e7a497",
+  "resume": {
+    "completed": "ホテイシメジの種別の栄養様式と、雲南資料3種の利用・適用範囲を照合した。",
+    "next": "日本の型標本・配列と未確認の対応を検討し、地域表示に適用できる資料も補う。"
+  },
+  "sources": {
+    "taylor-fungal-isotopes-2003": {
+      "url": "https://nph.onlinelibrary.wiley.com/doi/10.1046/j.1469-8137.2003.00838.x",
+      "title": "Taylor et al. (2003) Species level patterns in 13C and 15N abundance of ectomycorrhizal and saprotrophic fungal sporocarps. New Phytologist 159:757–774",
+      "access": "primary_fulltext",
+      "doi": "10.1046/j.1469-8137.2003.00838.x"
+    },
+    "wang-puer-ethnomycology-2022": {
+      "url": "https://doi.org/10.1186/s13002-022-00551-7",
+      "title": "Wang et al. (2022) Ethnomycological study on wild mushrooms in Pu’er Prefecture, Southwest Yunnan, China. J. Ethnobiol. Ethnomed. 18:55",
+      "access": "primary_fulltext",
+      "doi": "10.1186/s13002-022-00551-7"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Clitocybe clavipes",
+      "fields": {
+        "ecology": {
+          "value": "スウェーデンの森林調査では、ホテイシメジに対応する旧学名の子実体を炭素・窒素の安定同位体で調べ、地上性の腐生菌として扱っています。",
+          "source_ids": [
+            "taylor-fungal-isotopes-2003"
+          ],
+          "source_location": "Appendix 1, Saprotrophic species, Clitocybe clavipes；Discussion",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "species_trophic_classification_and_isotopes"
+        }
+      },
+      "scope_notes": "資料の旧組合せは公開の Ampulloclitocybe clavipes に対応します。窒素同位体値だけでは菌根菌の値と重なる事例があり、著者は炭素同位体も考慮しています。分解基質の直接試験とは区別します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "applies_to_revision_sha256": "b4d7f86c8fbc7e0ef1b5fba7e94570d96feb52d5164912c3a501ecc8a75b22a3",
+      "previous_field_revisions": {
+        "ecology": null
+      },
+      "revision_sha256": "9a9b848cf7ed70dd73d4e36b5e62829968c9696bd7a04af4011c2e632c1c93f6"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus cibarius sensu Wang et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "雲南省普洱の調査は C. cibarius 名義で証拠標本 HKAS-123958 を掲げています。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.7, HKAS-123958",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "日本の C. anzutake 型や西駒の HYNK25307 と標本ごとに分けて扱います。雲南資料の食毒区分は公開項目への適用を保留します。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "341036a33efc5bd1ca6e7afbb51a42a0f18d676cbbf62e06449c812ec5e2a954",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "e0fc3a1b0094cfbcea4c2fe79ec1638f524040c7db0c1be89d1f069c634bc1a4"
+    },
+    {
+      "gallery_name": "チチタケ",
+      "scientific_source_name": "Lactifluus volemus sensu Wang et al.",
+      "fields": {
+        "reference_vouchers": {
+          "value": "雲南省普洱では L. volemus 名義の標本 HKAS-122387 が市場・自然環境の調査表に掲載されています。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.10, HKAS-122387",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "国内3型や欧州タイプへの直接的な配列照合は未確認です。食毒記載は国内狭義種に割り当てません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "tititake",
+      "published_scientific_name": "Lactarius volemus",
+      "applies_to_revision_sha256": "1081664a414e7b943c573a0be6da194847acb4f58c40ffe5bc287c1e7df06bc9",
+      "previous_field_revisions": {
+        "reference_vouchers": null
+      },
+      "revision_sha256": "159c4e4304c18ea489b62966e8d59c30b68b1a470ddfc0a5b37b990f7e8db83b"
+    },
+    {
+      "gallery_name": "キニガイグチ",
+      "scientific_source_name": "Tylopilus balloui sensu Wang et al.",
+      "fields": {
+        "taxonomy_note": {
+          "value": "雲南省普洱の調査は T. balloui 名義で標本 HKAS-122578 を記録し、食毒欄に有毒と記しています。",
+          "source_ids": [
+            "wang-puer-ethnomycology-2022"
+          ],
+          "source_location": "Table 4, p.14, HKAS-122578",
+          "evidence_status": "primary_fulltext"
+        }
+      },
+      "scope_notes": "房総の標本、西日本の他資料および北米のタイプとの対応は未確認です。この区分は日本の公開名義や写真に適用しません。",
+      "status": "scope_hold",
+      "mushroom_master_id": "kinigaiguchi",
+      "published_scientific_name": "Tylopilus ballouii (Peck) Sing.",
+      "applies_to_revision_sha256": "cdeb1628e6c6473508f59be7da14ce85673cba4956e1f4b9cdfd326703829c74",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "acd4195587ae1fbff2485cd1396105d15e2e61dfaa5e7273c42cbe9733303430"
+    }
+  ]
+}

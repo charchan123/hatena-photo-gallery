@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-03",
+  "round": 6,
+  "draft_pr": 194,
+  "base_draft_sha": "4de9f4439ca805159119b41150675ee162877742",
+  "previous_checkpoint_sha": "c9199f578afb231f410c9626fb1664baa43831ea",
+  "resume": {
+    "done": "国内交配群、標本、3座位、和名の資料対応を具体化。",
+    "next": "房総の広義標本のラベルと採集個体に対応する菌株・配列を確認する。ITS単独で近縁群が分かれない場合はEF-1αを参照する。"
+  },
+  "sources": {
+    "hasegawa-armillaria-thesis": {
+      "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/3436/files/hasegawa_ah23.pdf",
+      "title": "長谷川絵里（2011）『日本の針葉樹に産するナラタケ属菌のDNA配列による識別と生態』東京大学博士論文、第2章",
+      "access": "primary_fulltext"
+    },
+    "hasegawa-armillaria-2010": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20648756/",
+      "title": "Hasegawa et al. (2010), Sequence-based identification of Japanese Armillaria species using the elongation factor-1 alpha gene",
+      "access": "author_abstract",
+      "doi": "10.3852/09-238"
+    },
+    "ota-hokkaido-armillaria-2009": {
+      "url": "https://www.jstage.jst.go.jp/article/mycosci/50/6/50_MYC50442/_pdf",
+      "title": "Ota, Sotome & Hasegawa (2009), Seven Armillaria species identified from Hokkaido Island, northern Japan, Mycoscience 50:442–447",
+      "access": "primary_fulltext",
+      "doi": "10.1007/s10267-009-0505-1"
+    },
+    "hokkaido-boribori-2009": {
+      "url": "https://dl.ndl.go.jp/view/prepareDownload?contentNo=1&itemId=info%3Andljp%2Fpid%2F8744362",
+      "title": "北海道立林産試験場『人工栽培のナラタケが未だ食べられないのはなぜだろう？』林産試だより 2009年3月",
+      "access": "technical_report_fulltext"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "ナラタケ",
+      "scientific_source_name": "Armillaria mellea sensu Hasegawa et al.; Armillaria s.l.",
+      "status": "scope_hold",
+      "resolution": "B",
+      "scope_notes": "Nag. Eの和名を資料上のキツブナラタケと結び付け、当該研究の狭義A. melleaと標本・菌株を分離しました。現行のタイプと結び付く分類改訂までをこの資料群から確定していません。房総目録の旧広義標本にTFM/菌株/配列の相互番号がなく、撮影個体の標本も未確認です。北海道資料のボリボリの食毒・栽培記載は旧広義名と各選抜株の範囲に留めます。",
+      "fields": {
+        "taxonomy_comparison": {
+          "value": "日本の交配群の調査を継いだ研究では、東京産の狭義ナラタケ94-5と標本TFM27097、長野産のキツブナラタケ群Nag. Eの94-2-1と菌株MAFF 420665／WD2605を別の材料として記録しています。",
+          "source_ids": [
+            "ota-armillaria-1998",
+            "hasegawa-armillaria-thesis",
+            "hasegawa-armillaria-2010",
+            "hokkaido-boribori-2009"
+          ],
+          "source_location": "長谷川博士論文第2章 Table 2-1。94-5のITS/IGS/EF-1αはAB510880/AB510819/AB510802、94-2-1はAB510888/AB510840/AB510768。山形のNag. E 94-35-01はTFM27096、AB510891/AB510843/AB510770。北海道立林産試験場 表1。",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "mating_group_voucher_loci_crosswalk"
+        },
+        "regional_name_scope": {
+          "value": "北海道の交配試験ではNag. Eが確認され、当時の比較報告で本州のみとされた分布範囲が更新されています。北海道産A. mellea subsp. nipponicaの扱いは、同報告の子実体形態に基づくものです。",
+          "source_ids": [
+            "ota-hokkaido-armillaria-2009",
+            "hokkaido-boribori-2009",
+            "hasegawa-armillaria-thesis"
+          ],
+          "source_location": "Ota et al. (2009) abstract、Results and discussion、林産試だより 表1、長谷川博士論文第2章 pp.40–43",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "regional_revision_and_unresolved_group_name"
+        }
+      },
+      "previous_field_revisions": {
+        "taxonomy_comparison": null,
+        "regional_name_scope": null
+      },
+      "mushroom_master_id": "naratake",
+      "published_scientific_name": "Armillariella mellea",
+      "applies_to_revision_sha256": "fa37f37b074a3f3517958f25715728f2c8f5c59aaf8a574594bd9198cb98f038",
+      "revision_sha256": "8d7c62dfb2b0afd82c9d1354d7b29e97667ad022605ef097893d0e0d2868b15f"
+    }
+  ]
+}

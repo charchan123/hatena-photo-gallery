@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-02",
+  "round": 5,
+  "draft_pr": 194,
+  "base_draft_sha": "e24e7a9521ea30cb706d83f53417cf66a7c79616",
+  "previous_checkpoint_sha": "8f56788475ab44b438e89a44790d3a7513df4516",
+  "resume": {
+    "completed": "自治体の種別記載と国内の分類改訂・菌株台帳から2種を改善し、アンズタケのタイプと北海道株を直接比較した。",
+    "next": "写真に紐づく標本の所在を確認するまで分類保留を維持する。"
+  },
+  "sources": {
+    "kyoto-rdb-oonoutake": {
+      "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/fun0050.html",
+      "title": "京都府レッドデータブック2015 オオノウタケ（吉見昭一・佐久間大輔）",
+      "access": "specialist_secondary"
+    },
+    "sotome-favolus-2013": {
+      "url": "https://ppbio.inpa.gov.br/sites/default/files/Sotome%20et%20al.%20inpresso.pdf",
+      "title": "Sotome et al. (2013) Taxonomic study of Favolus and Neofavolus gen. nov. segregated from Polyporus. Fungal Diversity 58:245–266",
+      "access": "primary_fulltext"
+    },
+    "tufc-hatinosutake-13767": {
+      "url": "https://fungusdb.muses.tottori-u.ac.jp/catalog/info?id=13767",
+      "title": "鳥取大学 TUFC 13767 (KS128) ハチノスタケ",
+      "access": "culture_catalogue"
+    }
+  },
+  "records": [
+    {
+      "gallery_name": "オオノウタケ",
+      "scientific_source_name": "Calvatia boninensis",
+      "fields": {
+        "ecology": {
+          "value": "京都府レッドデータブックは、オオノウタケを腐生菌としています。",
+          "source_ids": [
+            "kyoto-rdb-oonoutake"
+          ],
+          "source_location": "生態的特性",
+          "evidence_status": "specialist_secondary",
+          "evidence_kind": "species_trophic_classification"
+        },
+        "habitat_detail": {
+          "value": "京都府資料には、腐葉土や落葉の上からの発生記録があります。",
+          "source_ids": [
+            "kyoto-rdb-oonoutake"
+          ],
+          "source_location": "形態欄末尾",
+          "evidence_status": "specialist_secondary"
+        },
+        "features": {
+          "value": "若い子実体は白色から茶色を帯びる球形で、成熟すると茶褐色になり、表面にひび割れ状の粗い毛が現れます。",
+          "source_ids": [
+            "kyoto-rdb-oonoutake"
+          ],
+          "source_location": "形態",
+          "evidence_status": "specialist_secondary"
+        },
+        "similarity": {
+          "value": "京都府資料は同定に胞子の確認を要するとして、ノウタケの球形の胞子を比較点に挙げています。",
+          "source_ids": [
+            "kyoto-rdb-oonoutake"
+          ],
+          "source_location": "選定理由、形態欄の近似種との区別",
+          "evidence_status": "specialist_secondary"
+        }
+      },
+      "scope_notes": "専門資料の種別記載です。分解試験による実測とは区別し、胞子観察なしの写真同定に使用しません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "oonoutake",
+      "published_scientific_name": null,
+      "applies_to_revision_sha256": "f571343e0dedaa165e793f60f9449a809293a3fbd694d44d60af64f8a662e3a0",
+      "previous_field_revisions": {
+        "ecology": null,
+        "habitat_detail": null,
+        "features": null,
+        "similarity": null
+      },
+      "revision_sha256": "b8cfc765a15706528b0b35c77f5c258304392c3feca9e75494efe06a384a765c"
+    },
+    {
+      "gallery_name": "ハチノスタケ",
+      "scientific_source_name": "Neofavolus alveolaris",
+      "fields": {
+        "features": {
+          "value": "分類改訂では、大きな蜂の巣状の孔口を特徴とし、傘の鱗片は古い子実体では取れることがあると記載しています。",
+          "source_ids": [
+            "sotome-favolus-2013"
+          ],
+          "source_location": "p.250, N. alveolaris Remarks・Specimens examined",
+          "evidence_status": "primary_fulltext"
+        },
+        "habitat_detail": {
+          "value": "埼玉県のタブノキ上で採集された標本と、茨城県の腐朽材上の標本に由来する菌株が報告されています。",
+          "source_ids": [
+            "sotome-favolus-2013",
+            "tufc-hatinosutake-13767"
+          ],
+          "source_location": "Sotome et al. p.250, TFM F–27640／TUFC 13767 (KS128), TUMH 63540, TNS-F37692",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "separate_voucher_and_culture_origin"
+        }
+      },
+      "scope_notes": "TUFC 13767は受入時の P. arcularius から再同定された材料です。木材を使った培養分解試験の記録とは分けました。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hatinosutake",
+      "published_scientific_name": "Polyporus alveolaris",
+      "applies_to_revision_sha256": "711157524748d6f8c4f03e437ac00ef39904b53f58374e804cacb331e6cf9e4d",
+      "previous_field_revisions": {
+        "features": null,
+        "habitat_detail": null
+      },
+      "revision_sha256": "d729013ab9cb85c31120c5c8f7305c82aedd3b7c1aa5e8c32e57e105eb206594"
+    },
+    {
+      "gallery_name": "アンズタケ",
+      "scientific_source_name": "Cantharellus anzutake",
+      "fields": {
+        "taxonomy_note": {
+          "value": "北海道産菌株 TUFC 101777 の公開ITS記録を、長野県産のタイプ TNS-F-61925 の LC085359.1 と比較しました。共通区間に一致1,021塩基、菌株側に1塩基の挿入2カ所がありました。",
+          "source_ids": [
+            "tottori-anzutake",
+            "yamashina-ogawa2018"
+          ],
+          "source_location": "Ogawa et al. Table 1・p.159 Gene sequences ex-holotype, LC085359.1 151–1171 (1-based inclusive)／TUFC 101777_its_20200622_MT 1–1023; 正鎖の連続整列",
+          "evidence_status": "primary_fulltext",
+          "evidence_kind": "type_voucher_marker_comparison"
+        }
+      },
+      "scope_notes": "タイプとの近さを支持するITS比較です。公開写真、公開名の C. cibarius、ほかの座位、国内の類似種との照合は別の判断です。",
+      "status": "scope_hold",
+      "mushroom_master_id": "anzutake",
+      "published_scientific_name": "Cantharellus cibarius",
+      "applies_to_revision_sha256": "e0fc3a1b0094cfbcea4c2fe79ec1638f524040c7db0c1be89d1f069c634bc1a4",
+      "previous_field_revisions": {
+        "taxonomy_note": null
+      },
+      "revision_sha256": "ea6dc2f23016ee500d5ecf57a27997e023794c7b1fefb4090c94b9acc34ec804"
+    }
+  ]
+}

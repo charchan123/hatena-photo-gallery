@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-02",
+  "sources": {},
+  "records": [
+    {
+      "gallery_name": "クチベニタケ",
+      "scientific_source_name": "Calostoma japonicum",
+      "fields": {
+        "season": {
+          "value": "山口県の採集・確認記録には、9〜11月のほか、1月、2月、4月の例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.97、Calostoma japonica の採集・確認記録",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "collection_record"
+        }
+      },
+      "scope_notes": "山口県の記録にある学名綴りは C. japonica です。採集月を全国の発生期に置き換えず、国外の別種の菌根データは転用しません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kutibenitake",
+      "published_scientific_name": "Calostoma japonicum",
+      "revision_sha256": "fc3a383749e688656a644075e9914265844f0448498bc815f5aec196ebd16f19"
+    },
+    {
+      "gallery_name": "ホテイシメジ",
+      "scientific_source_name": "Ampulloclitocybe clavipes",
+      "fields": {
+        "season": {
+          "value": "山口県岩国市の羅漢山で、9月に採集・確認された例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.27、Ampulloclitocybe clavipes 種別行",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "collection_record"
+        }
+      },
+      "scope_notes": "1件の地域の採集・確認記録です。生活様式は別資料で確認します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "hoteishimeji",
+      "published_scientific_name": "Ampulloclitocybe clavipes",
+      "revision_sha256": "b96b5aa0988b1a803aedc90663caa1a947845f248c2f65a1e8efe1156496695f"
+    },
+    {
+      "gallery_name": "ヤシャイグチ",
+      "scientific_source_name": "Austroboletus fusisporus",
+      "fields": {
+        "season": {
+          "value": "山口市では8月、9月、10月に採集・確認された例があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.94、Austroboletus fusisporus 種別行",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "collection_record"
+        }
+      },
+      "scope_notes": "旧組合せ名の資料を参照する場合も、基質・宿主の対応を別途確認します。",
+      "status": "display_candidate",
+      "mushroom_master_id": "yashaiguchi",
+      "published_scientific_name": null,
+      "revision_sha256": "3e8aa9286b80e8729d43cfcf441e601da73fd43011cd66634e7b9e3b2f899abb"
+    },
+    {
+      "gallery_name": "オオノウタケ",
+      "scientific_source_name": "Calvatia boninensis",
+      "fields": {
+        "season": {
+          "value": "山口県山陽小野田市の江汐公園では、10月に採集・確認された記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.60、Calvatia boninensis 種別行",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "collection_record"
+        }
+      },
+      "scope_notes": "単独の地域記録です。全国の発生期はこの記録だけでは判断できません。",
+      "status": "display_candidate",
+      "mushroom_master_id": "oonoutake",
+      "published_scientific_name": null,
+      "revision_sha256": "320403724d956ad7efbe27966f73278526f2db877ce06f5fb19962470cee407a"
+    },
+    {
+      "gallery_name": "カエンタケ",
+      "scientific_source_name": "Podostroma cornu-damae",
+      "fields": {
+        "season": {
+          "value": "山口県岩国市の寂地山で、9月に採集・確認された記録があります。",
+          "source_ids": [
+            "yamaguchi-fungi"
+          ],
+          "source_location": "p.144、Podostroma cornu-damae 種別行、図版XIII-225",
+          "evidence_status": "regional_checklist",
+          "evidence_kind": "collection_record"
+        }
+      },
+      "scope_notes": "山口県内の記録です。生木に近い発生を寄生または特定の栄養様式と解釈するには別の資料が必要です。",
+      "status": "display_candidate",
+      "mushroom_master_id": "kaentake",
+      "published_scientific_name": "Podostroma cornu-damae",
+      "revision_sha256": "1db6924580236af406cce1b532422ea3a7e14422786aedb23209d7d31d70e215"
+    }
+  ]
+}
