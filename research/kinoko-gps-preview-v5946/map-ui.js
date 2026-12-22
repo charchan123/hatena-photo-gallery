@@ -245,7 +245,8 @@
     if(a){
      buttons.append(btn('開く',()=>showSaved(r),'primary'));
      const current=(review?M.selected()?.id:selectedId)===r.id;
-     const use=btn(current?'選択中':review?'一時表示':'探索で使う',()=>selectRegion(r,!review));use.disabled=current||!!review&&!S.reference(r);buttons.append(use);
+     const browse=current&&!review&&phase==='ready'&&!live&&a.source.kind==='local';
+     const use=btn(browse?'実地形を表示':current?'選択中':review?'一時表示':'探索で使う',()=>selectRegion(r,!review));use.disabled=current&&!browse||!!review&&!S.reference(r);buttons.append(use);
      const check=btn('整合性確認',async()=>{if(!modeGuard())return;busy(true);el('mProgressTitle').textContent='地図の整合性を確認中';el('mPause').disabled=true;try{const v=await S.audit(r.id,p=>{el('mCounts').textContent='正常 '+p.done+' 枚・不良 '+p.failed+' 枚';el('mBar').max=Math.max(1,a.items.length);el('mBar').value=p.done+p.failed});if(selectedId===r.id){normalRegion=v;M.install(v)};message(v.active.failed?'不足・破損 '+v.active.failed+' 枚を検出しました。':'全タイルの整合性を確認しました。')}catch(e){err(e)}finally{busy(false);tab('list')}});check.disabled=!canWrite();buttons.append(check)
     }
     if(j){

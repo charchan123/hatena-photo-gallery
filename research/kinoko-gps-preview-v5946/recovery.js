@@ -1,6 +1,6 @@
 'use strict';
 // Installed once from vault.js. Neither the catalog key nor a decryption key is retained.
-function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,dec,equal,error,ident,time,finite,list,str,pointOK}){
+function installRecovery({dbOpen,read,authorize,random,hexOK,unhex,enc,dec,equal,error,ident,time,finite,list,str}){
  const SLOT='checkpoint-463',DOMAIN='kinoko/demo/checkpoint/v1',MAX=8*1024**2;
  const dlg=$('rescue'),pass=$('rescueKey'),again=$('rescueAgain'),result=$('rescueResult'),bar=$('safety');
  let owner=null,pending=false,epoch=0,unlocked=null,busy=false,queue=Promise.resolve(),timer,opening=false;
@@ -61,6 +61,7 @@ function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,
     !['normal','bad','lost','noalt','jump','still'].includes(r.mode)||![1,5,20,60,120].includes(r.speed)||
     ![0,3600,10800,18000].includes(r.simLimit)||!finite(r.elapsed,0,20001)||r.lastSample!==Math.floor(r.elapsed)||
     !finite(r.metres,0,100000)||!finite(r.walked,0,lengthM)||!['','位置飛び','信号消失','精度低下'].includes(r.problem)||
+    !(r.localChoice===null||Array.isArray(r.localChoice)&&r.localChoice.length===2&&ident(r.localChoice[0])&&/^pack-[0-9a-f]{64}$/.test(r.localChoice[1]))||
     !MapStore.referenceOK(r.mapChoice)||!MapStore.referenceOK(r.mapStart)||
     !list(r.samples,22000,a=>Array.isArray(a)&&a.length===6&&a.every((x,i)=>Number.isFinite(x)||i===4&&x===null))||
     !list(r.altitudes,24000,a=>Array.isArray(a)&&a.length===2&&finite(a[0],0,r.elapsed)&&(a[1]===null||finite(a[1],-1000,10000)))||
@@ -76,6 +77,7 @@ function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,
  function save(){
   if(!active()||owner.closing)return queue;
   const o=owner;
+  const attempt=++o.attempt;
   let bytes,at;
   try{
    const r=check(demoEvidence.checkpoint());at=clock(r.elapsed);
@@ -84,14 +86,16 @@ function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,
   o.message='途中保存中…';status();
   // New random salt + new key per unlock. Allocate IV synchronously, even aborted writes consume it.
   const seq=++o.counter;
-  const box={salt:o.salt,rev:random(16),iv:o.prefix+seq.toString(16).padStart(8,'0')};
+  let box;
+  try{box={salt:o.salt,rev:random(16),iv:o.prefix+seq.toString(16).padStart(8,'0')}}
+  catch{bytes.fill(0);o.failed=true;o.message='乱数生成失敗・途中保存できません';status();return queue}
   queue=queue.then(async()=>{
    try{
     if(seq>0xffffffff||o.conflict)fail('conflict');
     box.cipher=await crypto.subtle.encrypt(params(box),o.key,bytes);
     const next={slot:SLOT,current:box,previous:o.good};
-    await replace(o.expected,next,()=>!o.cancelled);
-    o.expected=next;o.good=box;o.failed=false;o.message='途中保存済み '+at+'  ›';
+    await replace(o.expected,next,()=>!o.conflict);
+    o.expected=next;o.good=box;if(attempt===o.attempt){o.failed=false;o.message='途中保存済み '+at+'  ›'}
     if(o===owner)pending=true
    }catch(e){
     if(e.message==='conflict')o.conflict=true;
@@ -111,7 +115,7 @@ function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,
   if(phase==='running'){demoEvidence.pause();phase='paused'}
   save();pending=true;
   for(const d of document.querySelectorAll('dialog[open]'))d.close();
-  reset();status();
+  reset();window.KinokoMaps?.leaveReview();status();
   queue.then(()=>{
    if(o.failed)notice='最後の保存に失敗。保存済み分を確認してください';
    if(!document.hidden)probe()
@@ -176,20 +180,25 @@ function installRecovery({dbOpen,read,authorize,validate,random,hexOK,unhex,enc,
      if(catalog){unlocked={expected:r};$('rescueDelete').hidden=false;arm()}
      return
     }
-    map=MapStore.resolveReference(record.mapChoice,await MapStore.list())
+    const rows=await MapStore.list();
+    map=MapStore.resolveReference(record.mapChoice,rows);
+    if(record.localChoice&&!record.mapChoice){
+     const [id,source]=record.localChoice;
+     map.region=rows.find(x=>x.id===id&&x.active?.source.kind==='local'&&x.active.source.id===source&&x.active.status==='complete')||null
+    }
    }
    const salt=random(32),k=await key(pw,salt,'encrypt');
    if(!valid())return;
    if(!equal(await slot(),r))fail('conflict');
    if(!valid())return;
-   unlocked={expected:r,record,good,map,key:k,salt,counter:0,prefix:random(8),failed:false,message:'途中保存を準備中'};
+   unlocked={expected:r,record,good,map,key:k,salt,attempt:0,counter:0,prefix:random(8),failed:false,message:'途中保存を準備中'};
    if(!r){activate('start');return}
    $('rescueForm').hidden=true;$('rescueChoices').hidden=false;$('rescueDelete').hidden=false;
    $('rescueContinue').hidden=$('rescueEnd').hidden=record.phase==='done';
    $('rescueInfo').textContent=record.day+'　'+clock(record.elapsed)+' ／ '+Math.round(record.metres)+' m ／ 発見 '+record.discoveries.length+'件';
    result.textContent=(fallback?'最新記録に異常。前の正常な保存時点です。':'')+
     ({paused:'一時停止中',running:'探索中に中断',done:'終了済み・履歴未保存'})[record.phase]+
-    '。'+(record.mapChoice&&!map.region?'同じ地図が見つかりません。':'')+'中断中の経路は補いません。';
+    '。'+((record.localChoice||record.mapChoice)&&!map.region?'同じ地図が見つかりません。':'')+'中断中の経路は補いません。';
    arm()
   }catch(e){if(id===epoch)result.textContent=error(e)}
   finally{pw='';if(id===epoch)disable(false)}

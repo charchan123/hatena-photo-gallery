@@ -390,6 +390,7 @@ $('apply').onclick=()=>{
  if(phase==='ready')simLimit=Number($('durationChoice').value)||0;
  const previousMode=mode;alertMode=$('alertMode').value;speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
  if(!live&&phase==='running'&&mode!==previousMode)sample();
+ if(!live&&phase!=='ready')window.Rescue?.save();
  if(phase==='ready'){
   fix=null;elevations=[];problem='';gap=false;
   if(['lost','jump','bad'].includes(mode))sample();
@@ -644,6 +645,8 @@ const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toStrin
 let pins,selected,draft,activeSession,day,dirty,markers=[],focusGuide=null;
 function resetExtras(){
  $('ok').onclick=null;
+ for(const id of ['title','question','hint'])$(id).replaceChildren();
+ const chart=$('chart');chart.getContext('2d').clearRect(0,0,chart.width,chart.height);
  pins=[];markers=[];selected=draft=focusGuide=null;activeSession=uid();day='';dirty=false;
  $('pinForm').reset();$('pinNotice').textContent='';$('headingStatus').textContent='';
  for(const id of ['entries','related','suggestions','pinInfo','pinTitle','pinMemo','pinFacts','guideStatus','storageInfo','bookStatus'])$(id).replaceChildren()
@@ -809,6 +812,8 @@ const demoEvidence=(()=>{
    return {schema:1,source:'built-in-simulation-v1',id:activeSession,day,phase,mode,speed,simLimit,elapsed,metres,walked,lastSample,
     startedAt:session.startedAt,endedAt:session.endedAt,savedAt:Date.now(),pauses:session.pauses,
     mapStart:session.mapStart,mapChoice:MapStore.reference(MapRender.selected()),
+    // A real-only pack may already be selected when returning to simulation. Identity only, never a fix.
+    localChoice:MapRender.matchesMode(true)?[MapRender.selected().id,MapRender.selected().active.source.id]:null,
     problem,gap,samples,start:idx(start),end:idx(fix),track:segments.map(s=>s.map(idx)),
     altitudes:elevations.map(([t,h])=>[t,h]),
     discoveries:pins.map(p=>({id:p.id,point:idx(p.p),kind:p.kind,name:p.name,guideId:p.guideId,memo:p.memo,foundAt:p.foundAt}))}

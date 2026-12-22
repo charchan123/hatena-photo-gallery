@@ -41,7 +41,7 @@ def run(p,tmp):
     report('synthetic GeoTIFF -> local KMAP -> UI: exact center, extent, no synthetic overlay permission')
     t.evaluate('KinokoVault.storageUsage()')
     assert row(t) is None
-    t.evaluate('clearInterval(timer);begin();advance(60);finishDemo();window.validDemo=demoEvidence.capture();render()')
+    t.evaluate('clearInterval(timer);live=false;reset();begin();advance(60);finishDemo();window.validDemo=demoEvidence.capture();render()')
     results=t.evaluate("""async()=>{
       const g=testGuards,d=validDemo,attempt=async(fn)=>{try{await fn();return 'accepted'}catch(e){return e.message}};
       g.validate(d);

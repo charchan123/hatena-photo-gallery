@@ -51,6 +51,7 @@ def press(t,id):
  bounded(t,id)
  r=geom(t,id)['rect'];t.touchscreen.tap((r[0]+r[2])/2,(r[1]+r[3])/2)
  t.wait_for_timeout(70)
+ if id=='toggle' and t.locator('#rescue').is_visible():tap(t,'rescueSkip')
 def screenshot(t,name):
  # Crop to the visual viewport when the OS-inset discrepancy is injected.
  t.screenshot(path=SHOTS/(name+'.png'),clip={'x':0,'y':0,'width':t.viewport_size['width'],'height':int(t.evaluate('visualViewport.height'))},scale='css')
@@ -106,7 +107,7 @@ def fix_tests(p,tmp,base):
  for k,cse in enumerate(CASES):
   case(t,cdp,cse)
   for l in [0,1,2]:
-   level(t,l);bounded(t,'replayPlay','replayFirst','replayLast','replaySeek','replaySpeed')
+   level(t,l);bounded(t,'replayPlay','replayFirst','replayLast','replaySeek','replaySpeed','backExplore','replayHistory','replayLock')
   press(t,'replayFirst');check(t,'elapsed===0')
   press(t,'replayPlay');t.wait_for_timeout(260);check(t,"elapsed>0")
   press(t,'replayPlay')
