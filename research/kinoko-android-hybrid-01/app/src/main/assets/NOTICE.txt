@@ -1,0 +1,1 @@
+Kotlin standard library 2.2.21 · Copyright JetBrains s.r.o. and Kotlin contributors · Apache 2.0

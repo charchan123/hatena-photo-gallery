@@ -192,7 +192,7 @@ class Recorder:Service() {
         fun action(op:String)=PendingIntent.getService(this,track.id.hashCode(),
             Intent(this,Recorder::class.java).setAction(op).putExtra("run",track.id),flags)
         val state=if(track.paused) "一時停止中" else "探索中"
-        val b=Notification.Builder(this,CHANNEL).setSmallIcon(jp.kinoko.hybrid.R.drawable.leaf)
+        val b=Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_menu_mylocation)
             .setContentTitle((if(track.real) "GPS " else "合成 ")+state)
             .setContentText("${track.elapsed(tick())/60000}分 ・ ${track.status}　タップで戻る")
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
