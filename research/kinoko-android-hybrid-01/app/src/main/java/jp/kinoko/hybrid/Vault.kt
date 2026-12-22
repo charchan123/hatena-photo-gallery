@@ -9,7 +9,6 @@ import java.security.spec.X509EncodedKeySpec
 object Vault {
     private const val alias="kinoko.demo.01"
     private var writer:Store?=null
-    @Volatile var endedId:String?=null
     private fun dir(c:Context)=c.noBackupFilesDir
     fun exists(c:Context)=(0..1).any { File(dir(c),"demo$it.bin").exists() }
     private fun keys()=KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -32,7 +31,6 @@ object Vault {
     fun save(c:Context,d:Demo) {
         val s=writer ?: run { check(!exists(c)); make(c).also { writer=it } }
         s.save(d)
-        if(d.rows.lastOrNull()?.kind==4) endedId=d.id
     }
     fun restore(c:Context):Pair<Track,Boolean> {
         val s=make(c)
@@ -42,7 +40,6 @@ object Vault {
     }
     fun clear(c:Context) {
         writer=null
-        endedId=null
         for(n in 0..1) File(dir(c),"demo$n.bin").let { check(!it.exists() || it.delete()) }
         keys().deleteEntry(alias)
     }

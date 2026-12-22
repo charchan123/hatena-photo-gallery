@@ -1,0 +1,31 @@
+import zipfile,sys,subprocess,re,xml.etree.ElementTree as et,pathlib
+apk,tools=sys.argv[1],pathlib.Path(sys.argv[2])
+def run(exe,*args):return subprocess.check_output([str(tools/exe),*args,apk],text=True)
+report=run('aapt','dump','badging')
+assert set(re.findall(r"uses-permission: name='android.permission.([^']+)'",report))=={
+    'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','POST_NOTIFICATIONS'}
+assert "sdkVersion:'30'" in report and "targetSdkVersion:'36'" in report
+assert "jp.kinoko.hybrid.preview01" in report
+assert 'v3 scheme (APK Signature Scheme v3): true' in run('apksigner','verify','--verbose','--min-sdk-version','30','--max-sdk-version','36')
+run('zipalign','-c','4')
+root=pathlib.Path(__file__).resolve().parents[1]/'app/src/main'
+with zipfile.ZipFile(apk) as z:
+    assert not z.testzip()
+    for name in z.namelist():
+        assert not name.lower().endswith(('.jks','.p12','.pem','.kmap','.so','.keystore','.jpg','.png','.txt.bak'))
+        if name.startswith('assets/'):assert z.read(name)==(root/name).read_bytes()
+print('PASS APK signature v3 API 30..36, alignment, ZIP, 5 permissions, ABI-neutral DEX, assets match')
+manifest=et.parse(root/'AndroidManifest.xml')
+ns='{http://schemas.android.com/apk/res/android}'
+app=manifest.find('application')
+assert app.get(ns+'allowBackup')=='false' and app.get(ns+'fullBackupContent')=='false'
+assert app.find('service').get(ns+'exported')=='false' and not app.findall('receiver')
+kt='\n'.join(p.read_text() for p in root.rglob('*.kt'))
+for item in ['addJavascriptInterface','Log.','println(','START_STICKY','getLastKnownLocation','HttpURLConnection','android.webkit.GeolocationPermissions','startActivity(intent)']:
+    assert item not in kt,item
+for item in ['allowFileAccess=false','allowContentAccess=false','blockNetworkLoads=true','FLAG_SECURE','START_NOT_STICKY','noBackupFilesDir','if (t.real) return','check(!real)','setWebContentsDebuggingEnabled(false)']:
+    assert item in kt,item
+web='\n'.join(p.read_text() for p in (root/'assets').glob('*.js'))
+for item in ['console.','localStorage','indexedDB','geolocation','WebSocket','innerHTML','XMLHttpRequest','eval(']:assert item not in web,item
+assert web.count('fetch(')==1 and "fetch('area.kmap'" in web
+print('PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes')

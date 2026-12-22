@@ -40,7 +40,7 @@ object Session {
             val ok=runCatching { Vault.save(app,data) }.isSuccess
             ui.post {
                 writes--
-                if (current===t) message=if(ok) "合成記録を暗号化済み" else "保存失敗・前の確定分を保持"
+                if (current===t || current==null && t.ended) message=if(ok) (if(t.ended) "終了・合成記録は復元から確認" else "合成記録を暗号化済み") else "保存失敗・前の確定分を保持"
             }
         }
     }
@@ -119,13 +119,6 @@ class Recorder:Service() {
             save()
             Session.current=null
             Session.message="合成終了・保存を確認中"
-            val id=track.id
-            Session.worker.execute {
-                val ok=Vault.endedId==id
-                Session.ui.post {
-                    if(Session.current==null) Session.message=if(ok) "終了・合成記録は復元から確認" else "終了保存失敗・前の確定分を確認"
-                }
-            }
         }
         if(reason.isNotEmpty()) Session.message=reason
         Session.service=null

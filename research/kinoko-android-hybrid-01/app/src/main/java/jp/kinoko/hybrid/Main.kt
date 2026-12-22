@@ -23,12 +23,14 @@ class Main: Activity() {
     private lateinit var bar:LinearLayout
     private lateinit var status:TextView
     private var loaded=false
+    private var broken=false
     private var active=false
     private var menu=""
     private var seen:Track?=null
     private var sent=0
     private var pins=0
     private var generation=0
+    private var wasStopped=false
     private var review:Track?=null
     private var help=""
     @Volatile private var pack:ByteArray?=null
@@ -64,7 +66,8 @@ class Main: Activity() {
     }
     private fun browser() {
         loaded=false; sent=0; pins=0; seen=null; generation++
-        if(::web.isInitialized) { root.removeView(web); web.destroy() }
+        if(::web.isInitialized && !broken) { root.removeView(web); web.destroy() }
+        broken=false
         WebView.setWebContentsDebuggingEnabled(false)
         web=WebView(this).apply {
             isSaveEnabled=false
@@ -106,7 +109,7 @@ class Main: Activity() {
                 }
                 override fun onRenderProcessGone(v:WebView,detail:RenderProcessGoneDetail):Boolean {
                     if(v===web && !isDestroyed) {
-                        loaded=false
+                        loaded=false; broken=true
                         root.removeView(v)
                         v.destroy()
                         help="表示が停止。メニューから再読込"
@@ -123,19 +126,22 @@ class Main: Activity() {
     }
     override fun onResume() {
         super.onResume()
-        Session.visible=true; active=true
-        web.onResume()
+        wasStopped=false; Session.visible=true; active=true
+        if(!broken) web.onResume()
         h.post(refresh)
     }
     override fun onPause() {
         active=false; Session.visible=false
         h.removeCallbacksAndMessages(null)
-        web.onPause()
+        // Drop the view copy, including real tracks, before leaving the visible activity.
+        blank()
+        if(!broken) web.onPause()
         super.onPause()
     }
     override fun onStop() {
         super.onStop()
-        if(review!=null) { review=null; blank() }
+        wasStopped=true
+        if(review!=null) { review=null; help=""; blank() }
     }
     private fun blank() {
         if(loaded) web.evaluateJavascript("resetView()",null)
@@ -143,7 +149,7 @@ class Main: Activity() {
     }
     override fun onDestroy() {
         h.removeCallbacksAndMessages(null)
-        root.removeView(web); web.destroy(); super.onDestroy()
+        if(!broken) { root.removeView(web); web.destroy() }; super.onDestroy()
     }
     private fun action(label:String,op:()->Unit) {
         val b=Button(this).apply {
@@ -167,7 +173,7 @@ class Main: Activity() {
             2 -> browser()
             3 -> if (Session.current==null && !Session.busy && Session.writes==0 && Session.pending==null)
                 confirm("消去","合成記録2世代と鍵を削除します。復元できません。") {
-                    if(Session.current==null && Session.writes==0 && !Session.busy) {
+                    if(Session.current==null && Session.pending==null && Session.writes==0 && !Session.busy) {
                         review=null; blank()
                         Session.message=if(runCatching { Vault.clear(this) }.isSuccess) "消去しました" else "消去失敗"
                     }
@@ -187,6 +193,7 @@ class Main: Activity() {
         if(missing.isNotEmpty()) { requestPermissions(missing.toTypedArray(),3);return }
         if(!ready(real)) { help="位置情報と通知をONにしてください";return }
         review=null
+        help=""
         Session.pending=t?:Track(real,tick())
         runCatching { startForegroundService(Intent(this,Recorder::class.java).setAction("begin")) }
             .onFailure { Session.pending=null; help="サービス開始不可" }
@@ -205,12 +212,13 @@ class Main: Activity() {
         if(result!=RESULT_OK || Session.busy) return
         val c=applicationContext
         if(code==UNLOCK && Session.current==null && Session.writes==0) {
+            wasStopped=false
             Session.busy=true
             Session.worker.execute {
                 val value=runCatching { Vault.restore(c) }.getOrNull()
                 Session.ui.post {
                     Session.busy=false
-                    if(!isDestroyed && active && Session.current==null) {
+                    if(!isDestroyed && !isFinishing && !lock.isDeviceLocked && Session.current==null && !wasStopped) {
                         review=value?.first
                         help=when {
                             value==null -> "認証または復元失敗・元データを保持"
@@ -274,12 +282,20 @@ class Main: Activity() {
                     action("復元") { recover() }
                 }
                 "run","paused" -> {
-                    if(mode=="run") action("＋発見") { Session.service?.command("mark") }
+                    if(mode=="run") action("＋発見") { if(Session.current?.valid()==true) Session.service?.command("mark") else help="測位を待ってください" }
                     action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
                     action("終了") { confirm("終了","探索を終了します。実GPSの経路は消えます。") { Session.service?.command("end") } }
                 }
                 "review","history" -> {
-                    if(mode=="review") action("再開") { review?.let { start(false,it) } }
+                    if(mode=="review") {
+                        action("再開") { review?.let { start(false,it) } }
+                        action("終了") {
+                            confirm("終了","測位せずに復元分を確定します。") {
+                                review?.let { it.finish(tick(),utc()); Session.save(this,it) }
+                                review=null; blank()
+                            }
+                        }
+                    }
                     action("閉じる") { review=null; blank() }
                 }
             }
