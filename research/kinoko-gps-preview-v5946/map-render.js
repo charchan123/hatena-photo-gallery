@@ -55,7 +55,7 @@
  }
  function matchesMode(real){
   if(!selected)return false;
-  return real?selected.active.source.kind==='local':selected.active.source.kind==='sample'||selected.active.source.kind==='pack-synthetic'||!!selected.active.source.demoAnchor
+  return real?selected.active.source.kind==='local':selected.active.source.kind==='sample'||selected.active.source.kind==='pack-synthetic'
  }
  function demoOrigin(){
   const a=selected?.active.source.demoAnchor;
@@ -69,13 +69,13 @@
  function within(version,p){return !!p&&p[0]>=version.bounds[0]&&p[0]<=version.bounds[2]&&p[1]>=version.bounds[1]&&p[1]<=version.bounds[3]}
  function visibleFor(o,min,max,version){
   const wanted=Math.round(Math.log2(o.size*cam.z/256)),zoom=Math.max(min,Math.min(max,wanted)),n=2**zoom,side=o.size*cam.z/n;
-  if(!Number.isFinite(side)||side<26||side>8192)return {tiles:[],zoom,wanted,reason:'zoom'};
+  if(!Number.isFinite(side)||side<0.1||side>8192)return {tiles:[],zoom,wanted,reason:'zoom'};
   const left=(o.u+cam.x/o.size)*n-W/2/side,top=(o.v+cam.y/o.size)*n-H/2/side;
   const [w,e,nn,ss]=viewBounds();
   const xmin=Math.floor((o.u+w/o.size)*n),xmax=Math.ceil((o.u+e/o.size)*n),ymin=Math.floor((o.v+nn/o.size)*n),ymax=Math.ceil((o.v+ss/o.size)*n);
-  if((xmax-xmin)*(ymax-ymin)>90)return {tiles:[],zoom,wanted,reason:'zoom'};
+  if(!version.items?.length)return {tiles:[],zoom,wanted,reason:'zoom'};
   const tiles=[];
-  for(let x=xmin;x<xmax;x++)for(let y=ymin;y<ymax;y++){
+  for(let x=Math.max(xmin,Math.floor(version.bounds[0]*n));x<Math.min(xmax,Math.ceil(version.bounds[2]*n));x++)for(let y=Math.max(ymin,Math.floor(version.bounds[1]*n));y<Math.min(ymax,Math.ceil(version.bounds[3]*n));y++){
    if(y<0||y>=n)continue;
    const xx=(x%n+n)%n,t=(x-left)*side,l=(y-top)*side;
    const [rx,ry]=rotateXY(t+side/2-W/2,l+side/2-H/2),half=side/2*(Math.abs(Math.cos(angle*rad))+Math.abs(Math.sin(angle*rad)));
@@ -115,12 +115,25 @@
    const k=t.item.key;if(!cache.has(k)&&!pending.has(k)&&!failed.has(k))load(t,generation)
   }
  }
+ function browseOrigin(){
+  if(!matchesMode(true))return null;
+  const [u,v]=selected.active.center;
+  return {u,v,size:WORLD*Math.cos(S.latlon(u,v)[0]*rad)}
+ }
+ function overview(){
+  const a=browseOrigin(),o=origin||a,box=mapWindow();
+  const width=Math.max(40,W-36),height=Math.max(40,box.lower-box.upper);
+  const extent=2*selected.active.radius*o.size/a.size*(Math.abs(Math.sin(angle*rad))+Math.abs(Math.cos(angle*rad)));
+  const z=Math.min(width,height)/extent*.96;
+  const [dx,dy]=inverseXY(0,(H-box.upper-box.lower)/2/z);
+  return {x:(a.u-o.u)*o.size+dx,y:(a.v-o.v)*o.size+dy,z}
+ }
  function paint(){
   drawGrid();const status=$('mapStatus'),credit=$('credit');status.hidden=false;credit.hidden=true;status.toggleAttribute('data-alert',live);
   if(!matchesMode(live)){
    visible=[];prune();status.textContent=selected?'選択地図は別モード・相対表示':'地図なし・相対表示';return
   }
-  const v=selected.active,p=normalPoint(live,fix),o=live?origin:demoOrigin();
+  const v=selected.active,p=normalPoint(live,fix),o=live?(origin||browseOrigin()):demoOrigin();
   if(!o){visible=[];prune();status.textContent='保存地図選択済み・測位待ち';return}
   const result=visibleFor(o,v.min,v.max,v);visible=result.tiles;prune();
   let count=0;bg.save();bg.translate(W/2,H/2);bg.rotate(-angle*rad);bg.translate(-W/2,-H/2);
@@ -133,11 +146,11 @@
   bg.restore();pump();
   const inside=within(v,p),problem=v.status==='damaged'||visible.some(t=>failed.has(t.item.key));
   status.textContent=!inside?'保存範囲外・相対表示':problem?'地図欠損・相対表示併用':!visible.length?'保存縮尺外・相対表示':count<visible.length?'保存地図 読込中':result.reason==='limit'?'表示上限・一部相対表示':'オフライン地図 · z'+result.zoom+(result.wanted!==result.zoom?'（拡縮）':'');
-  if(!inside&&count)status.textContent='保存範囲外・地図境界を表示';
-  if(!live&&v.source.demoAnchor){const statusText=status.textContent;if(!inside||problem)status.textContent=statusText+'｜実地形＋合成';else status.textContent=W<350?'実地形＋合成｜'+statusText.replace('オフライン地図','オフライン'):'実地形＋合成GPS｜'+statusText;}
+  if(!inside&&count)status.textContent='現在地は保存範囲外・地図閲覧中';
+  if(live&&!p)status.textContent=problem?'地図欠損・未測位':!visible.length?'地図の表示範囲外・未測位':count?'保存地図 · 未測位 · z'+result.zoom:'保存地図 読込中・未測位';
   if(restoredRecord)status.textContent=(window.KinokoMaps?.reviewNotice()||'履歴地図')+'｜'+status.textContent;
   status.toggleAttribute('data-alert',!inside||problem||!visible.length);
   if(count){credit.hidden=false;credit.textContent=v.source.kind==='sample'||v.source.kind==='pack-synthetic'?'架空地図・実地図ではない':'出典：'+v.source.attribution;credit.removeAttribute('href');credit.title=v.source.attribution;if(v.source.demoAnchor){const interval=result.zoom<=14?100:result.zoom<=16?50:20;if(W<500&&v.source.attribution==='NASA/NGA SRTM・USGS EROS / GeoVista資料（加工）')credit.textContent=W<350?'SRTM · USGS':'SRTM · USGS/NASA/NGA';else credit.textContent+=' · 等高線 '+interval+'m';}credit.style.cursor='default'}
  }
- window.MapRender=Object.freeze({sampleCanvas,sampleBlob,sourceBlob,install,paint,matchesMode,selected:()=>selected,release,normalPoint,demoOrigin,stats:()=>({visible:visible.length,decoded:cache.size,pending:pending.size,failed:failed.size})});
+ window.MapRender=Object.freeze({browseOrigin,overview,sampleCanvas,sampleBlob,sourceBlob,install,paint,matchesMode,selected:()=>selected,release,normalPoint,demoOrigin,stats:()=>({visible:visible.length,decoded:cache.size,pending:pending.size,failed:failed.size})});
 })();

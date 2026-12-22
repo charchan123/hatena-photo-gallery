@@ -44,6 +44,7 @@ const source=Object.freeze({
 let elevations,alertMode,phase,mode,speed,elapsed,metres,walked,fix,start,segments,gap,problem,lastSample,cam,view;
 let followAnchor=null,simLimit=0,simStarted=0,savedNotice=false;
 function reset(keepVault=false){
+ window.Rescue?.detach();
  window.FieldUI?.clear();window.KinokoVoice?.clear();touches.clear();downAt=null;followAnchor=null;simLimit=0;simStarted=0;savedNotice=false;
  window.KinokoReplay?.clear();if(restoredRecord&&!keepVault)window.KinokoVault?.dropSession();
  const leavingReview=!!restoredRecord;
@@ -139,7 +140,7 @@ function render(){
  if(live&&wakeWanted&&run&&wakeState)$('state').textContent+='・'+wakeState;
  if(live&&wakeWanted&&run&&wakeState&&wakeState!=='点灯中'&&!$('warning').textContent)$('warning').textContent=wakeState+'・消灯に注意';
  if(live&&run&&start&&!problem&&v.d>=200&&!$('warning').textContent)$('warning').textContent='出発から直線200 m以上（仮）';
- window.FieldUI?.sync();updateCompass();draw();requestTurn();
+ window.FieldUI?.sync();window.Rescue?.status();updateCompass();draw();requestTurn();
 }
 const terrain=$('terrain'),route=$('route'),bg=terrain.getContext('2d'),ctx=route.getContext('2d');
 let W,H,dpr,topPad,compact;
@@ -207,6 +208,7 @@ function label(c,str,x,y,size,color,halo='#ebf3e3'){
  c.font='bold '+size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.strokeStyle=halo;c.lineWidth=3;c.strokeText(str,x,y);c.fillStyle=color;c.fillText(str,x,y)
 }
 function paintLand(){
+ if(!live&&window.MapRender?.matchesMode(true)){drawGrid();$('mapStatus').hidden=false;$('credit').hidden=true;$('mapStatus').textContent='合成GPS・実地形は非表示';return}
  if(restoredRecord&&window.KinokoMaps?.gridReview()){
   drawGrid();$('mapStatus').hidden=false;$('mapStatus').setAttribute('data-alert','');$('mapStatus').textContent=KinokoMaps.reviewNotice();$('credit').hidden=true;return
  }
@@ -267,7 +269,12 @@ function paintLand(){
 }
 function draw(){
  if(!W)return;
- const next=view==='manual'&&cam?cam:frame();
+ const browse=live&&window.MapRender?.matchesMode(true);
+ $('center').disabled=live&&!fix;
+ $('fit').title=browse&&!fix?'選択地図の全体':'経路全体';
+ $('fit').setAttribute('aria-label',$('fit').title);
+ $('mOverview').hidden=!browse;
+ const next=view==='manual'&&cam?cam:browse&&(view==='region'||!fix)?MapRender.overview():frame();
  if(!cam||cam.mapAngle!==angle||live&&!!origin!==cam.hasOrigin||next.x!==cam.x||next.y!==cam.y||next.z!==cam.z||view==='manual'){cam=next;paintLand()}else if(live&&(cam.realPhase!==phase||cam.sample!==fix)){paintLand()}
  cam.mapAngle=angle;
  if(live){cam.realPhase=phase;cam.hasOrigin=!!origin;cam.sample=fix}
@@ -289,8 +296,7 @@ function draw(){
  const [x,y]=pos(fix),[a,b]=pos(start||fix),sep=Math.hypot(x-a,y-b);
  if(start&&sep>10&&!problem)path(ctx,[[x,y],[a,b]],'#a66220',2.6,[7,7]);
  const r=fix.accuracy*cam.z;
- if(!problem){
-  if(!live)disc(ctx,x,y,Math.max(24,r),'#2984ef27');
+ if(!problem&&Number.isFinite(r)&&r>0){
   disc(ctx,x,y,r,'#2984ef30','#2574c577');
  }
  if(sep>29&&start){
@@ -313,8 +319,15 @@ function draw(){
   ctx.strokeStyle='white';ctx.lineWidth=3;ctx.lineJoin='round';ctx.stroke(arrow);ctx.restore()
  }else disc(ctx,x,y,11,problem?'#697970':'#287eee','white',4);
  ctx.shadowBlur=0;
- if(!problem&&r<13)disc(ctx,x,y,r,'transparent','#dceeffaa',1.2);
  drawPins();
+ // One geographic radius, including under a pin/arrow. The text stays readable below one pixel.
+ if(!problem&&Number.isFinite(r)&&r>0){
+  ctx.save();ctx.lineWidth=r<2?.7:1.5;
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.strokeStyle=r<14?'#fff':'#095ab5';ctx.stroke();
+  if(r<14){ctx.setLineDash([2,2]);ctx.strokeStyle='#073f83';ctx.stroke()}
+  ctx.restore()
+ }
 }
 let stamp=performance.now();
 function tick(){
@@ -335,17 +348,19 @@ function begin(){
  if(phase==='ready'){demoEvidence.begin();dirty=true;savedNotice=false;simStarted=Date.now();followAnchor=null;view='follow'}else if(phase==='paused')demoEvidence.resume();
  phase='running';stamp=performance.now();
  if(!start){fix=null;if(!lastSample)elevations=[];if(!live)day=new Date().toLocaleDateString('ja-JP')}
- sample();render()
+ if(gap&&start){elevations.push([elapsed,null]);directionBreak()}else sample();
+ render();window.Rescue?.save()
 }
 $('toggle').onclick=()=>{
  tick();
  if(phase==='done'&&live){requestStart();return}
  if(phase==='done'){
-  const go=()=>{const keep=speed,duration=simLimit;reset();speed=keep;simLimit=duration;begin()};
+  const go=()=>Rescue.discardActive(()=>{const keep=speed,duration=simLimit;reset();speed=keep;simLimit=duration;Rescue.start()});
   if(dirty)confirmAction('記録を破棄しますか？','先に「探索を保存」で暗号化保存できます。','新しく開始',go);else go();
   return
  }
- if(phase==='running'){directionBreak();if(live)pauseLive();else{demoEvidence.pause();phase='paused';render()}}else begin()
+ if(phase==='ready'&&!live){Rescue.start();return}
+ if(phase==='running'){directionBreak();if(live)pauseLive();else{demoEvidence.pause();phase='paused';render();Rescue.save()}}else begin()
 };
 function confirmAction(title,hint,ok,action){
  $('question').textContent=title;$('hint').textContent=hint;$('ok').textContent=ok;
@@ -356,7 +371,7 @@ function ask(ending){
  ending?(live?'測位と地図通信を停止します。記録はこの画面でのみ確認できます。':'終了後も記録した経路を確認できます。'):'今回の記録を破棄し、合成GPSに戻ります。',
  ending?'終了する':'リセット',()=>{
  if(ending){directionBreak();if(live){pauseLive();phase='done'}else finishDemo();view='auto';render()}
- else {live=false;reset()}
+ else Rescue.discardActive(()=>{live=false;reset()})
  })
 }
 $('end').onclick=()=>{tick();ask(true)};
@@ -375,6 +390,7 @@ $('apply').onclick=()=>{
  if(phase==='ready')simLimit=Number($('durationChoice').value)||0;
  const previousMode=mode;alertMode=$('alertMode').value;speed=Number($('speed').value);mode=$('scenario').value;$('panel').close();
  if(!live&&phase==='running'&&mode!==previousMode)sample();
+ if(!live&&phase!=='ready')window.Rescue?.save();
  if(phase==='ready'){
   fix=null;elevations=[];problem='';gap=false;
   if(['lost','jump','bad'].includes(mode))sample();
@@ -384,8 +400,9 @@ $('apply').onclick=()=>{
 };
 $('reset').onclick=()=>{$('panel').close();ask(false)};
 for(const modal of document.querySelectorAll('dialog:not(#drawer)'))modal.onclose=()=>{stamp=performance.now()};
-$('center').onclick=()=>{view='follow';followAnchor=null;draw()};
-$('fit').onclick=()=>{view='auto';draw()};
+$('center').onclick=()=>{if(live&&!fix)return;view='follow';followAnchor=null;draw()};
+$('fit').onclick=()=>{view=live&&!fix?'region':'auto';draw()};
+$('mOverview').onclick=()=>{if(live&&MapRender.matchesMode(true)&&!window.kinokoMapBusy){$('mapManager').close();view='region';draw()}};
 function zoom(f,x=W/2,y=H/2){
  const z=clamp(cam.z*f,live?.0004:.08,9);
  if(view==='follow'){cam.z=z;draw();return}
@@ -514,7 +531,7 @@ function activate(){
  if(!live||document.hidden||phase==='running')return;
  demoEvidence.reset();
  if(phase==='done'){const k=wakeWanted;reset();wakeWanted=k}
- if(phase==='ready'){view='follow';followAnchor=null}
+ if(phase==='ready'){if(!['manual','region'].includes(view))view='follow';followAnchor=null}
  phase='running';epoch=performance.now()-elapsed*1000;
  received=performance.now();monitorStart=Date.now();problem='測位待ち';gap=!!start;
  const g=++generation;
@@ -575,20 +592,30 @@ function applySettings(){
   }
   render()
  }
- if(next!==live&&phase!=='ready')confirmAction('モードを切り替えますか？','今回の探索を終了して画面内の記録を破棄します。','破棄して変更',change);
+ if(next!==live&&phase!=='ready')confirmAction('モードを切り替えますか？','今回の探索を終了して画面内の記録を破棄します。','破棄して変更',()=>Rescue.discardActive(change));
  else change();
  return true
 }
 function interrupt(){if(live&&phase==='running')pauseLive()}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()});
-window.addEventListener('pagehide',()=>{if(live){live=false;reset();for(const d of document.querySelectorAll('dialog[open]'))d.close()}});
+window.addEventListener('pagehide',interrupt);
+window.addEventListener('pageshow',()=>{if(live&&phase==='paused')render()});
+document.addEventListener('resume',()=>{if(live&&phase==='paused')render()});
 document.addEventListener('freeze',interrupt);
 window.addEventListener('freeze',interrupt);
 // Normalized Mercator projection, kept from Preview 4.1. No external map fetch code.
 const merc=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*rad))/Math.PI)/2];
 function projectReal(p){
  const [u,v]=merc(p.lat,p.lon);
- if(!origin)origin={u,v,size:2*Math.PI*R*Math.cos(p.lat*rad)};
+ if(!origin){
+  const old=MapRender.browseOrigin();
+  origin={u,v,size:2*Math.PI*R*Math.cos(p.lat*rad)};
+  if(view==='manual'&&cam&&old){
+   cam.x=(old.u+cam.x/old.size-u)*origin.size;
+   cam.y=(old.v+cam.y/old.size-v)*origin.size;
+   cam.z*=old.size/origin.size
+  }
+ }
  const du=u-origin.u;
  p.x=(du-Math.round(du))*origin.size;
  p.y=(v-origin.v)*origin.size
@@ -618,6 +645,8 @@ const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toStrin
 let pins,selected,draft,activeSession,day,dirty,markers=[],focusGuide=null;
 function resetExtras(){
  $('ok').onclick=null;
+ for(const id of ['title','question','hint'])$(id).replaceChildren();
+ const chart=$('chart');chart.getContext('2d').clearRect(0,0,chart.width,chart.height);
  pins=[];markers=[];selected=draft=focusGuide=null;activeSession=uid();day='';dirty=false;
  $('pinForm').reset();$('pinNotice').textContent='';$('headingStatus').textContent='';
  for(const id of ['entries','related','suggestions','pinInfo','pinTitle','pinMemo','pinFacts','guideStatus','storageInfo','bookStatus'])$(id).replaceChildren()
@@ -704,7 +733,7 @@ $('pinForm').onsubmit=e=>{
   kind:!name&&category!=='目印'?'不明・候補名':category,guideId:focusGuide,memo:$('memo').value.trim()};
  const i=pins.findIndex(p=>p.id===item.id);
  if(i<0)pins.push(item);else pins[i]=item;
- dirty=true;$('editor').close();render();if($('book').open)listPins();details(item)
+ dirty=true;Rescue.save();$('editor').close();render();if($('book').open)listPins();details(item)
 };
 function details(item){
  selected=item;
@@ -727,7 +756,7 @@ function details(item){
 }
 $('editPin').onclick=()=>{$('pinDetail').close();edit(selected)};
 $('dropPin').onclick=()=>!restoredRecord&&confirmAction('この発見を削除しますか？','現在表示している探索から外します。','削除',()=>{
- pins=pins.filter(p=>p.id!==selected.id);dirty=true;$('pinDetail').close();
+ pins=pins.filter(p=>p.id!==selected.id);dirty=true;Rescue.save();$('pinDetail').close();
  if($('book').open)listPins();render()
 });
 function book(){if(restoredRecord)window.KinokoReplay?.pause();listPins();$('book').showModal()}
@@ -771,6 +800,48 @@ const demoEvidence=(()=>{
   resume(){const p=session?.pauses.at(-1);if(p?.open){p.resumedAt=Math.max(p.pausedAt,Date.now());p.open=false}},
   finish(){if(session&&!live){this.resume();session.endedAt=Math.max(session.startedAt,Date.now())}},
   eligible(){return !!session&&!session.invalid&&!live&&!!session.endedAt&&!restoredRecord},
+  checkpoint(){
+   if(!session||session.invalid||live||restoredRecord||!['running','paused','done'].includes(phase)||
+      elevations.some(a=>a.length!==2)||pins.some(p=>p.session!==activeSession||p.synthetic!==true))throw Error('source');
+   // Only trusted built-in samples can enter this array. Store samples once and refer to them by index.
+   const ids=new Map(),samples=session.samples.map((p,i)=>{
+    ids.set(JSON.stringify(p),i);
+    return [p.demoMetres,p.time,p.x,p.y,p.alt,p.accuracy];
+   });
+   const idx=p=>{if(!p)return null;const i=ids.get(JSON.stringify(pack(p)));if(i===undefined)throw Error('source');return i};
+   return {schema:1,source:'built-in-simulation-v1',id:activeSession,day,phase,mode,speed,simLimit,elapsed,metres,walked,lastSample,
+    startedAt:session.startedAt,endedAt:session.endedAt,savedAt:Date.now(),pauses:session.pauses,
+    mapStart:session.mapStart,mapChoice:MapStore.reference(MapRender.selected()),
+    // A real-only pack may already be selected when returning to simulation. Identity only, never a fix.
+    localChoice:MapRender.matchesMode(true)?[MapRender.selected().id,MapRender.selected().active.source.id]:null,
+    problem,gap,samples,start:idx(start),end:idx(fix),track:segments.map(s=>s.map(idx)),
+    altitudes:elevations.map(([t,h])=>[t,h]),
+    discoveries:pins.map(p=>({id:p.id,point:idx(p.p),kind:p.kind,name:p.name,guideId:p.guideId,memo:p.memo,foundAt:p.foundAt}))}
+  },
+  recover(r,region){
+   if(live||phase!=='ready'||restoredRecord||r.source!=='built-in-simulation-v1')throw Error('source');
+   // Never admit a GPS object as evidence, even through the restoration path.
+   const samples=r.samples.map(([s,t,x,y,alt,accuracy])=>{
+    if(!Number.isFinite(s)||s<0||s>lengthM||!Number.isInteger(t)||t<0||t>r.elapsed)throw Error('source');
+    for(const m of ['normal','still','noalt']){
+     const p=source.sample(s,t,m);
+     if(Math.abs(p.x-x)<1e-7&&Math.abs(p.y-y)<1e-7&&p.alt===alt&&p.accuracy===accuracy)return {...p,demoMetres:s}
+    }
+    throw Error('source')
+   });
+   const ref=i=>{if(!Number.isInteger(i)||!samples[i])throw Error('format');return samples[i]};
+   const lines=r.track.map(s=>s.map(ref)),first=r.start===null?null:ref(r.start),last=r.end===null?null:ref(r.end);
+   const discoveries=r.discoveries.map(d=>({id:d.id,name:d.name,guideId:d.guideId,memo:d.memo,kind:d.kind,foundAt:d.foundAt,session:r.id,synthetic:true,p:ref(d.point)}));
+   reset();
+   session={token:{},startedAt:r.startedAt,endedAt:r.endedAt,pauses:r.pauses,samples,mapStart:r.mapStart};
+   for(const p of samples)known.set(p,{token:session.token,value:Object.freeze(snapshot(p))});
+   activeSession=r.id;day=r.day;simStarted=r.startedAt;simLimit=r.simLimit;mode=r.mode;speed=r.speed;
+   elapsed=r.elapsed;metres=r.metres;walked=r.walked;lastSample=r.lastSample;problem=r.problem;
+   segments=lines;fix=last;start=first;elevations=r.altitudes;pins=discoveries;dirty=true;
+   phase=r.phase==='done'?'done':'paused';gap=phase==='paused'||r.gap;
+   if(r.phase==='running')session.pauses.push({pausedAt:r.savedAt,elapsed,open:true,resumedAt:null});
+   view='auto';MapRender.install(region);render()
+  },
   capture(){
    if(!this.eligible()||phase!=='done'||!start||!fix||pins.some(p=>p.session!==activeSession||!p.synthetic))throw Error('source');
    const now=Math.max(session.endedAt,Date.now());
@@ -782,7 +853,7 @@ const demoEvidence=(()=>{
   }
  });
 })();
-function finishDemo(){demoEvidence.finish();phase='done'}
+function finishDemo(){demoEvidence.finish();phase='done';window.Rescue?.save()}
 function restoreVaultRecord(r,mapReview){
  if(live||phase!=='ready')throw Error('source');
  reset();restoredRecord=r;phase='done';day=r.day;elapsed=r.elapsed;walked=r.walked;
@@ -807,7 +878,7 @@ $('pastTab').onclick=()=>{
  if(live||phase==='running'||phase==='paused')return;
  if(restoredRecord){window.KinokoVault?.returnList();return}
  if(phase!=='ready'){
-  $('book').close();confirmAction('保存済み記録を開きますか？','画面の未保存記録を破棄します。','開く',()=>{reset();window.KinokoVault?.openRestore()});
+  $('book').close();confirmAction('保存済み記録を開きますか？','画面の未保存記録を破棄します。','開く',()=>Rescue.discardActive(()=>{reset();window.KinokoVault?.openRestore()}));
  }else window.KinokoVault?.openRestore();
 };
 $('vaultLock').onclick=()=>window.KinokoVault?.lock();
@@ -874,7 +945,7 @@ function updateCompass(){
  button.setAttribute('aria-label',button.title);
  $('headingStatus').textContent=(headUp?'進行方向固定':'北固定')+'・'+directionStatus()+
   (heading===null?'':' '+Math.round(heading)%360+'°');
- $('map').setAttribute('aria-label',(live?'実GPS':window.MapRender?.selected()?.active?.source.demoAnchor?'実地形・合成GPS':'架空の森')+'・'+(headUp?'進行方向固定':'北固定'));
+ $('map').setAttribute('aria-label',(live?'実GPS':'架空の森')+'・'+(headUp?'進行方向固定':'北固定'));
  const v=fix&&start?vector(fix,start):null;
  $('arrow').style.transform='rotate('+((v?.deg||0)-angle)+'deg)';
 }

@@ -88,6 +88,7 @@
  $('graphUnknown').onclick=book;
  $('showProfile').onclick=()=>show(2);$('graphClose').onclick=()=>show(1);
  $('sim').onclick=()=>{
+  $('protectMenu').hidden=live||!!restoredRecord||!window.Rescue?.available();
   $('pastOpen').disabled=live||phase==='running'||phase==='paused';
   $('menuHint').textContent=live?'実GPSは画面内のみ。非表示で測位を停止します。':$('pastOpen').disabled?'履歴は探索終了後に開けます。':'合成GPSの記録だけを暗号化して保存します。';
   drawer.showModal()

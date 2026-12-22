@@ -1,0 +1,47 @@
+PASS actual 15s periodic timer advanced encrypted generation
+PASS five-minute inactivity handler (triggered manually), reauthentication and fractional time
+PASS process killed during unconcluded discovery encryption: prior commit restored, uncommitted pin absent
+PASS explicit interrupted exploration finish + single archive
+PASS 600s paused checkpoint; previous generation present
+PASS reload + wrong passphrase rejected; encrypted catalog unchanged; same map and missing fix
+PASS SIGKILL after discovery commit; offline restart, original pin + memo and active session restored
+PASS 1h freeze lock, reauthentication, paused recovery
+PASS 3h complete browser close + offline reopen
+PASS quota fault and interrupted transaction after put retained prior ciphertext, recovery bytes 1500665
+PASS 5h including 17999s forced termination, exact state digest, gap separation and altitude pin
+PASS atomic archive + removal, no duplicate after reload, 5h replay to clean exploration
+PASS two tabs: second stale revision refused without overwrite
+PASS corrupt newest authenticated generation -> prior 50s; manual lock, discard cancel + confirm
+6 tiles; 10628 image bytes; package 11710 bytes
+5.9 Preview 4.6.3 / c4b9c40c5d158adad5d9b4bd
+PASS synthetic GeoTIFF -> local KMAP -> UI: exact center, extent, no synthetic overlay permission
+PASS source, extra position field, live add/commit, live transition before put rejected; vault remains empty
+PASS pre-fix zoom, pan, fit, no watch/marker, offline, 152 tiles
+PASS out of bounds browse and recenter, BFCache events retain paused memory, zero writes
+PASS real-scale radius at 0.3/1/4 px per metre, 0/45/90 degrees, 1/4/10/30 m, 100 m and unavailable rejected. Reload message, no auto watch or archive.
+PASS phone conditional orientation, denial fallback operation: ['portrait-primary']
+PASS phone-landscape conditional orientation, denial fallback operation: ['portrait-primary']
+PASS tablet conditional orientation, denial fallback operation: []
+PASS browser conditional orientation, denial fallback operation: []
+PASS 4.6.1 baseline visible under simulated visual-height mismatch {'visible': True, 'hits': [True, True, True, True, True], 'rect': [15.71875, 720, 287.28125, 764], 'visual': [393, 774], 'enabled': True, 'scroll': 0}
+Browser display mode: browser (standalone geometry simulated)
+PASS oppo-bars start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-safe-text start/running/paused/ended × 3 levels, real taps and observation
+PASS aquos start/running/paused/ended × 3 levels, real taps and observation
+PASS narrow start/running/paused/ended × 3 levels, real taps and observation
+PASS keyboard-sized start/running/paused/ended × 3 levels, real taps and observation
+PASS landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS short-landscape start/running/paused/ended × 3 levels, real taps and observation
+PASS tablet start/running/paused/ended × 3 levels, real taps and observation
+PASS desktop start/running/paused/ended × 3 levels, real taps and observation
+PASS oppo-bars replay × 3 levels, play/pause/seek/first/last
+PASS oppo-safe-text replay × 3 levels, play/pause/seek/first/last
+PASS aquos replay × 3 levels, play/pause/seek/first/last
+PASS narrow replay × 3 levels, play/pause/seek/first/last
+PASS keyboard-sized replay × 3 levels, play/pause/seek/first/last
+PASS landscape replay × 3 levels, play/pause/seek/first/last
+PASS short-landscape replay × 3 levels, play/pause/seek/first/last
+PASS tablet replay × 3 levels, play/pause/seek/first/last
+PASS desktop replay × 3 levels, play/pause/seek/first/last
+PASS 4.6.2 -> 4.6.3, 4 maps (96 blobs), 8 histories incl 5h. SHA-256 plaintext + ciphertext + map blobs, index, salts, IVs, voice, selected, manifest unchanged. Failed update safe, replay, graph pins, offline relaunch OK.
+PASS 4.5.1 -> 4.6.3, 2 maps (96 blobs), 5 histories incl 5h. SHA-256 plaintext + ciphertext + map blobs, index, salts, IVs, voice, selected, manifest unchanged. Failed update safe, replay, graph pins, offline relaunch OK.

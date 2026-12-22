@@ -31,7 +31,7 @@
   const r=$('sheet').getBoundingClientRect(),a=$('replayControls').hidden?$('exploreActions'):$('replayControls');
   const q=a.getBoundingClientRect();
   $('displayInfo').textContent=(matchMedia('(display-mode: standalone)').matches?'standalone':'browser')+
-   ' / layout '+innerWidth+'×'+innerHeight+' / visual '+Math.round(vpWidth())+'×'+Math.round(window.visualViewport?.height||innerHeight)+
+   ' / '+(root.dataset.rotation||'端末の向きに追従')+' / layout '+innerWidth+'×'+innerHeight+' / visual '+Math.round(vpWidth())+'×'+Math.round(window.visualViewport?.height||innerHeight)+
    ' / panel bottom '+Math.round(r.bottom)+' / actions '+Math.round(q.top)+'–'+Math.round(q.bottom);
  });
  function vpWidth(){return window.visualViewport?.width||innerWidth}
@@ -40,15 +40,22 @@
  let orientationLocked=false,orientationPending=false,orientationAttempt=-Infinity;
  async function preferPortrait(){
   const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  const phone=(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<=600;
+  const phone=(matchMedia('(any-pointer: coarse)').matches||navigator.maxTouchPoints>0)&&Math.min(screen.width,screen.height)<600;
   const o=screen.orientation;
   if(!standalone||!phone||document.hidden||!o?.lock){if(orientationLocked&&(!standalone||!phone)){try{o?.unlock();}catch{}orientationLocked=false}return}
   if(orientationPending||orientationLocked||performance.now()-orientationAttempt<2000)return;
   orientationPending=true;orientationAttempt=performance.now();
-  try{await o.lock('portrait-primary');orientationLocked=true}catch{/* denied: responsive layout remains usable */}
+  try{
+   await o.lock('portrait-primary');orientationLocked=true;
+   root.dataset.rotation='縦固定を要求済み';
+  }catch{root.dataset.rotation='縦固定不可・端末の自動回転設定を確認'}
   finally{orientationPending=false}
  }
  window.addEventListener('pageshow',preferPortrait);document.addEventListener('visibilitychange',()=>{if(!document.hidden){orientationLocked=false;orientationAttempt=-Infinity;preferPortrait()}});
+ screen.orientation?.addEventListener?.('change',()=>{
+  if(screen.orientation.type.startsWith('landscape')){orientationLocked=false;preferPortrait()}
+ });
+ document.addEventListener('resume',()=>{orientationLocked=false;preferPortrait()});
  window.addEventListener('resize',preferPortrait);document.addEventListener('pointerdown',preferPortrait,{passive:true});
  preferPortrait();
  const MiB=1024**2,fmt=n=>Number.isFinite(n)?(n/MiB).toFixed(2)+' MiB':'取得不能';

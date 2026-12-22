@@ -1,11 +1,11 @@
 """Build the offline Windows bundle from an allowlist, independent of working files."""
 import argparse, hashlib, json, pathlib, zipfile
 ROOT=pathlib.Path(__file__).resolve().parent
-NAME='kinoko-gps-preview-v59462'
+NAME='kinoko-gps-preview-v59463'
 EXTRA="""package-integrity.json start-pwa.cmd serve-pwa.mjs
 build-terrain.cmd build-terrain-gui.py build-terrain.py convert-map.cmd convert-map.py
-fuji-terrain-demo.kmap SOURCE-LICENSE.md README.md UPDATE46.md FIELD46.md
-RESULTS46.md PROGRESS46.md FIX461.md FIX462.md CHECKLIST-OPPO462.md CHECKLIST-AQUOS462.md TEST-OUTPUT462.txt""".split()
+fuji-terrain-demo.kmap SOURCE-LICENSE.md README.md GUIDE463.md RECOVERY463.md ANDROID463.md SECURITY463.md
+RESULTS463.md CHECKLIST-OPPO463.md CHECKLIST-AQUOS463.md""".split()
 
 def bundle(dest):
     shell=json.loads((ROOT/'package-integrity.json').read_text())['files']
@@ -16,7 +16,7 @@ def bundle(dest):
     data['SHA256SUMS.txt']=''.join(f'{sha}  {n}\n' for n,sha in hashes.items()).encode()
     with zipfile.ZipFile(dest,'w') as z:
         for name,b in data.items():
-            el=zipfile.ZipInfo(NAME+'/'+name,(2026,12,20,0,0,0))
+            el=zipfile.ZipInfo(NAME+'/'+name,(2026,12,23,0,0,0))
             el.compress_type=zipfile.ZIP_DEFLATED
             z.writestr(el,b)
     with zipfile.ZipFile(dest) as z:

@@ -41,6 +41,7 @@ def tap(t,id):
   if t.locator('#graphClose').is_visible():t.locator('#graphClose').click()
   else:t.locator('#handle').click()
  t.locator('#'+id).click(timeout=7000)
+ if id=='toggle' and t.locator('#rescue').is_visible():t.locator('#rescueSkip').click(timeout=3500)
  if id=='sim' and t.locator('#drawer').is_visible():t.locator('#settingsOpen').click()
 def check(t,expr):assert t.evaluate(expr),expr
 def state(t):return t.locator('#vaultState').inner_text()+' '+t.locator('#vaultError').inner_text()

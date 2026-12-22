@@ -1,7 +1,7 @@
 'use strict';
 (() => {
  const $p=id=>document.getElementById(id),dialog=$p('pwaDialog');
- const scope='/kinoko-pwa/', version='5.9 Preview 4.6.2';
+ const scope='/kinoko-pwa/', version='5.9 Preview 4.6.3';
  let registration=null,installPrompt=null,initialBuild=null,active=null,waiting=null,checking=false;
  let previousController=null,activationPending=false;
  window.kinokoPwaUpdateLock=false;
@@ -11,7 +11,7 @@
   $p('pwaState').textContent=message;
   $p('pwaState').dataset.ready=String(ready);
   $p('pwaBadge').dataset.ready=String(ready);
-  $p('pwaBadge').textContent=ready?'4.6.2 · オフライン準備完了':'4.6.2 · 準備が必要';
+  $p('pwaBadge').textContent=ready?'4.6.3 · オフライン準備完了':'4.6.3 · 準備が必要';
   $p('pwaMessage').textContent=detail;
  };
  function controls(){
