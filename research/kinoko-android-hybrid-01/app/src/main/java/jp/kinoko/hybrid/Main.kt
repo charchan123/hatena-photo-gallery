@@ -387,9 +387,9 @@ class Main: Activity() {
                     action("実GPS") { realStart() }
                 }
                 "run","paused" -> {
-                    if(mode=="run") action("＋発見") { val before=t?.marks?.size
+                    if(mode=="run") action("＋発見") { val before=Session.current?.marks?.size
                         Session.service?.command("mark")
-                        help=if(before==t?.marks?.size) "登録不可 ・ ${t?.status}。次の有効点を待ってください" else "" }
+                        help=if(before==Session.current?.marks?.size) "登録不可 ・ ${t?.status}。次の有効点を待ってください" else "" }
                     action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
                     action("終了") { confirm("終了","探索を終了します。実GPSの経路は消えます。") { Session.service?.command("end") } }
                 }
@@ -409,6 +409,7 @@ class Main: Activity() {
             action("メニュー") { options() }
         }
         if(!loaded || web.url!=PAGE) return
+        if(help.startsWith("登録不可") && t?.valid()==true) help=""
         if(t==null) { if(seen!=null) blank(); return }
         if(seen!==t) { blank(); seen=t }
         val p=t.path
@@ -433,7 +434,11 @@ class Main: Activity() {
         data.put("points",points).put("marks",marks).put("more",sent<p.size)
         val epoch=generation
         web.evaluateJavascript("receive($data)") {
-            if(epoch==generation && seen===t && it!="true") { sent=0; pins=0 }
+            if(epoch==generation && seen===t && it!="true") {
+                sent=0; pins=0
+                help="画面の再同期中。続く場合はメニュー → 画面を再読込"
+                return@evaluateJavascript
+            }
             if(epoch==generation && seen===t && sent<p.size && active) h.post { render() }
         }
     }

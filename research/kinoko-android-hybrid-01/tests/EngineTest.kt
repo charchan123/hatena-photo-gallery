@@ -6,6 +6,7 @@ import java.security.KeyPairGenerator
 import kotlin.math.abs
 
 fun main(){
+    exportTrace()
     val gen=KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }
     val pair=gen.generateKeyPair()
     val dir=Files.createTempDirectory("demo").toFile()

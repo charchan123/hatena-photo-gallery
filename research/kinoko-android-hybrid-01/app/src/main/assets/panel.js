@@ -1,30 +1,41 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const put=(id,v)=>{el(id).textContent=v};
+let center=null,view="follow",lastRender="",drawCount=0,loadId=0;
+const fingers=new Map();
 let track=[],marks=[],s=null,area=null,z=18,version=0;
 const tiles=new Map(),seek=el('seek');
 function resetView(){
-  track=[];marks=[];s=null;seek.hidden=true;z=area?area.max:18;render()
+  track=[];marks=[];s=null;view="follow";center=null;lastRender="";fingers.clear();seek.hidden=true;z=area?area.max:18;render()
 }
 function receive(data){
   if(data.v!==1)return false;
-  if(!data.from){track=[];marks=[]}
+  if(!data.from){
+    track=[];marks=[];lastRender="";
+    if(!s||s.real!==data.real){view="follow";center=null;z=data.real&&area?area.max:18}
+  }
   if(data.from!==track.length)return false;
   track.push(...data.points);marks.push(...data.marks);
   s=data;
   seek.hidden=s.mode!=='history'||track.length<2;
   seek.max=Math.max(0,track.length-1);
   if(!data.from||data.points.length)seek.value=seek.max;
-  if(!data.more)render();
+  if(!data.more){
+    if(data.accepted!=null&&track.length!==data.accepted)return false;
+    render()
+  }
   return true
 }
 async function loadArea(){
+  const job=++loadId;
   try{
     const r=await fetch('area.kmap',{cache:'no-store'});
     const a=await parsePack(await r.blob());
     if(a.index.size>320)throw Error();
     for(const e of a.index.values()) await validateBlob(await packBlob(a,e),e.sha256);
-    area=a;z=a.max;tiles.clear();render()
+    if(job!==loadId)return;
+    area=a;if(!s||s.real){z=a.max;view="follow";center=null}
+    tiles.clear();lastRender="";render()
   }catch{put('source','地図を確認できません')}
 }
 function fit(id){
@@ -49,8 +60,19 @@ function line(g,points,xy,color,width){
 async function draw(points,f,valid){
   const epoch=++version,[g,w,h]=fit('map'),real=s&&s.real;
   const pack=area&&(!s||real)?area:null;
+  drawCount++;
+  const focus=f?merc(f[0],f[1]):pack?pack.planCenter||pack.demoAnchor||[(pack.bounds[0]+pack.bounds[2])/2,(pack.bounds[1]+pack.bounds[3])/2]:[.5,.5];
+  if(view==="all"&&points.length){
+    let x0=1,y0=1,x1=0,y1=0;
+    for(const p of points){
+      const [x,y]=merc(p[0],p[1]);
+      x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+    }
+    center=[(x0+x1)/2,(y0+y1)/2];
+    z=Math.max(0,Math.min(pack?pack.max:18,Math.floor(Math.log2(Math.min(
+      Math.max(40,w-140)/Math.max(1e-10,x1-x0),Math.max(40,h-184)/Math.max(1e-10,y1-y0))/256))));
+  }else if(view==="follow"||!center)center=focus;
   const scale=2**z*256;
-  const center=f?merc(f[0],f[1]):pack?pack.planCenter||pack.demoAnchor||[(pack.bounds[0]+pack.bounds[2])/2,(pack.bounds[1]+pack.bounds[3])/2]:[.5,.5];
   const left=center[0]*scale-w/2,top=center[1]*scale-h/2;
   const xy=p=>{const v=merc(p[0],p[1]);return [v[0]*scale-left,v[1]*scale-top]};
   const px=scale/(WORLD*Math.cos((f?f[0]:0)*Math.PI/180));
@@ -64,18 +86,28 @@ async function draw(points,f,valid){
     if(!t){
       t=pack?await createImageBitmap(await packBlob(pack,{z,x,y})):sampleCanvas(z,x,y,'topo');
       if(epoch!==version)return;
-      if(tiles.size>=32)tiles.delete(tiles.keys().next().value);
+      if(tiles.size>=32){const key=tiles.keys().next().value;tiles.get(key).close?.();tiles.delete(key)}
       tiles.set(k,t)
     }
     g.drawImage(t,Math.floor(x*256-left),Math.floor(y*256-top),257,257);shown++
   }
-  put('source',pack?(shown?pack.attribution+' ・ z'+z:'地図範囲外・相対表示'):real?'地図なし・相対表示':area?'合成専用地図・実地図は非表示':'架空の森・合成地図');
+  const label=pack?(shown?pack.attribution:'地図範囲外・相対表示'):real?'地図なし・相対表示':area?'合成専用地図・実地図は非表示':'架空の森・合成地図';
+  put('source',label+' ・ z'+z+' ・ '+({follow:f?'追従':'中央',free:'手動',all:'全体'}[view])+' ・ 幅約'+Math.round(w/px)+'m');
   if(!f)return;
-  line(g,points,xy,'white',6);line(g,points,xy,'#107159',3.5);
-  dot(g,...xy(points[0]),6,'#164d39');
-  if(valid)dot(g,w/2,h/2,f[2]*px,"#177ac62a","#177ac6");
-  dot(g,w/2,h/2,4,valid?'#1075bf':'#778682');
-  marks.forEach((i,j)=>{if(points[i])dot(g,...xy(points[i]),10,'#b54a24','white',j+1)})
+  line(g,points,xy,'white',7);line(g,points,xy,'#107159',4);
+  dot(g,...xy(points[0]),7,'#164d39','#fff','S');
+  for(let i=1;i<points.length;i++)if(points[i][5]!==points[i-1][5])
+    dot(g,...xy(points[i]),5,'#a35913');
+  marks.forEach((i,j)=>{
+    if(!points[i])return;
+    const [x,y]=xy(points[i]);
+    g.beginPath();g.moveTo(x,y);g.lineTo(x,y-15);g.lineWidth=2;g.strokeStyle='#ac421e';g.stroke();
+    dot(g,x,y-24,10,'#b54a24','white',j+1)
+  });
+  const [x,y]=xy(f),r=f[2]*px;
+  if(valid)dot(g,x,y,r,'#177ac62a','#0065bd');
+  dot(g,x,y,valid?Math.min(4,Math.max(1,r*.4)):4,valid?'#1075bf':'#778682',valid&&r<5?'#1075bf':'#fff');
+  if(valid&&r<5)put('accuracy','±'+Math.ceil(f[2])+' m（拡大推奨）')
 }
 function graph(points){
   const [g,w,h]=fit('graph'),vals=points.map(p=>p[3]).filter(Number.isFinite);
@@ -90,19 +122,53 @@ function render(){
   const valid=s&&(s.valid||history);
   const n=Math.floor((history&&f?f[6]:s?s.ms:0)/1000);
   put('clock',[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':'));
-  put('mode',s?((s.real?'実GPS':'合成')+' ・ '+({run:'探索中',paused:'一時停止',review:'復元',history:'振り返り'}[s.mode]||'準備中')):'待機中');
-  put('state',s?s.status:'探索を開始してください');
+  put('mode',s?((s.real?'実GPS':s.faults?'異常試験':'通常合成')+' ・ '+({run:'探索中',paused:'一時停止',review:'復元',history:'振り返り'}[s.mode]||'準備中')):'待機中');
+  put('state',s?s.status:'下のボタンから探索を開始');
+  put('fixes',s?'有効 '+track.length+'点 ・ '+(s.segments??f?.[5]??0)+'区間':'');
+  put('plan',s?.faults&&s.mode==='run'?s.next:'');
   put('alt',f&&f[3]!==null?Math.round(f[3])+' m':'— m');
-  put('accuracy',f?(valid?'':'最終 ')+'±'+Math.ceil(f[2])+' m':'未測位');
-  put('time','最終測位　'+(f?new Date(f[4]).toTimeString().slice(0,8):'—'));
+  put('accuracy',f?(valid?'':'最終 ')+'±'+Math.ceil(f[2])+' m'+(valid&&f[2]*256*2**z/(WORLD*Math.cos(f[0]*Math.PI/180))<5?'（拡大推奨）':''):'未測位');
+  put('time','最終有効　'+(f?new Date(f[4]).toTimeString().slice(0,8):'—'));
   const angle=s?Math.round(s.angle||0)%360:0;
   put('home',f&&!history?'出発地点　'+Math.round(s.home)+' m'+(s.home>=1?' ・ '+['北','北東','東','南東','南','南西','西','北西'][Math.round(angle/45)%8]+' '+angle+'°':'')+(valid?'':'（最終点）'):history?'振り返り ・ 合計値表示':'出発地点　—');
   put('distance',Math.round(s?s.distance:0)+' m');put('count',marks.length+' 件');
+  const key=[points.length,marks.length,valid,s?.real,z,view,center,innerWidth,innerHeight,el('map').clientHeight].join('|');
+  if(key===lastRender)return;
+  lastRender=key;
   graph(points);draw(points,f,valid).catch(()=>put('source','地図の描画に失敗'))
 }
 function zoom(d){
   const a=area&&(!s||s.real)?area:null;
-  z=Math.min(a?a.max:18,Math.max(a?a.min:14,z+d));render()
+  if(view==="all")view="free";
+  z=Math.min(a?a.max:18,Math.max(a?a.min:1,z+d));render()
 }
+const canvas=el('map');
+let baseline=null,frame=0;
+function gesture(){
+  const [a,b]=[...fingers.values()];
+  if(!a||!center)return null;
+  const rect=canvas.getBoundingClientRect();
+  return {x:(a.x+(b||a).x)/2-rect.left-rect.width/2,y:(a.y+(b||a).y)/2-rect.top-rect.height/2,
+    dist:b?Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)):0,z,center}
+}
+canvas.onpointerdown=e=>{
+  if(fingers.size>=2)return;
+  canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);baseline=gesture()
+};
+canvas.onpointermove=e=>{
+  if(!fingers.has(e.pointerId)||!baseline)return;
+  fingers.set(e.pointerId,e);
+  const a=baseline,b=gesture(),pack=area&&(!s||s.real)?area:null;
+  if(!b)return;
+  if(a.dist)z=Math.max(pack?pack.min:1,Math.min(pack?pack.max:18,a.z+Math.round(Math.log2(b.dist/a.dist))));
+  view='free';
+  center=a.center.map((c,i)=>Math.min(1,Math.max(0,c+((i?a.y:a.x)/2**a.z-(i?b.y:b.x)/2**z)/256)));
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})
+};
+canvas.onlostpointercapture=canvas.onpointerup=canvas.onpointercancel=e=>{
+  if(fingers.delete(e.pointerId))baseline=gesture()
+};
+el('follow').onclick=()=>{view='follow';z=area&&(!s||s.real)?area.max:18;render()};
+el('all').onclick=()=>{if(track.length){view='all';render()}};
 el('plus').onclick=()=>zoom(1);el('minus').onclick=()=>zoom(-1);
 seek.oninput=render;window.onresize=render;resetView();

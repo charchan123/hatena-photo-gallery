@@ -50,6 +50,59 @@ with sync_playwright() as pw:
     assert w.locator('#clock').inner_text()!='00:11:20'
     snap('03-review')
     print('PASS synthetic, reload/resync, bad cursor, 5 sizes, gap, history seek')
+    if os.getenv("SYNTHETIC_FIXTURE"):
+        cases=[json.loads(v) for v in pathlib.Path(os.environ['SYNTHETIC_FIXTURE']).read_text().splitlines()]
+        for data in cases:
+            w.reload()
+            for n in range(0,len(data['points']),300):
+                q=data.copy()
+                q.update(points=data['points'][n:n+300],marks=[m for m in data['marks'] if n<=m<n+300],more=n+300<len(data['points']))
+                q['from']=n
+                push(q)
+            assert w.evaluate('track')==data['points'] and w.evaluate('marks')==data['marks']
+            assert w.locator('#distance').inner_text()==str(round(data['distance']))+' m'
+            assert w.locator('#count').inner_text()==str(len(data['marks']))+' 件'
+            assert str(data['accepted'])+'点' in w.locator('#fixes').inner_text()
+            ms=w.evaluate("""()=>{const start=performance.now();for(let i=0;i<12;i++){lastRender='';render()}return (performance.now()-start)/12}""")
+            tick=dict(data,points=[],marks=[],ms=data['ms']+1000)
+            tick['from']=len(data['points'])
+            draws=w.evaluate("drawCount")
+            push(tick);assert w.evaluate("drawCount")==draws
+            print("PASS native -> browser",data['ms']//1000,'s',data['accepted'],'points',data['segments'],'segments',len(data['marks']),'marks',round(ms,2),'ms/redraw (12 calls), idle redraws 0')
+            if data['ms']==60000:
+                snap("01-trail")
+                assert w.evaluate("""()=>{const c=canvas,d=c.width/c.clientWidth,g=c.getContext('2d'),p=g.getImageData(c.width/2+8*d,c.height/2-2,5*d,4).data;for(let i=0;i<p.length;i+=4)if(p[i+2]>p[i]+100)return true;return false}""")
+                assert w.evaluate("""()=>{const c=canvas,g=c.getContext('2d'),p=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=0;i<p.length;i+=4)if(p[i]===16&&p[i+1]===113&&p[i+2]===89)n++;return n>80}""")
+                box=w.locator('#map').bounding_box()
+                x,y=box['width']/2,box['y']+box['height']/2
+                w.mouse.move(x,y);w.mouse.down();w.mouse.move(x+55,y+40,steps=3);w.mouse.up()
+                assert w.evaluate("view==='free'")
+                w.click('#follow')
+                cdp=w.context.new_cdp_session(w)
+                cdp.send("Emulation.setTouchEmulationEnabled",{"enabled":True,"maxTouchPoints":2})
+                def fingers(kind,r):
+                    samples=[dict(x=x+dx,y=y,id=i+1) for i,dx in enumerate([-r,r])] if r else []
+                    cdp.send("Input.dispatchTouchEvent",dict(type=kind,touchPoints=samples))
+                for start,end,expected in [(75,32,17),(32,75,18)]:
+                    fingers("touchStart",start);fingers("touchMove",end);fingers("touchEnd",0)
+                    w.wait_for_timeout(140)
+                    assert w.evaluate('z')==expected,w.evaluate('z')
+                w.click('#follow')
+                assert w.evaluate("view==='follow'&&center[0]===merc(...track.at(-1))[0]")
+                for width,height in [(320,480),(360,590),(390,690),(412,732)]:
+                    w.set_viewport_size(dict(width=width,height=height))
+                    w.evaluate("document.body.style.fontSize='20px'")
+                    assert w.evaluate("document.body.scrollWidth<=innerWidth&&document.querySelector('footer').getBoundingClientRect().bottom<=innerHeight+1")
+                w.set_viewport_size(dict(width=390,height=690))
+                print('PASS route/accuracy pixels, pan, two-touch pinch both ways, follow, 4 widths with 20px body')
+            if data['ms']==45000:snap('02-gap')
+            if data['ms']==180000:
+                w.click('#all');snap('06-segments')
+            if data['ms']==600000:
+                w.click('#all');snap('07-overview')
+                push(dict(data,mode='history',status='終了',valid=False))
+                w.eval_on_selector('#seek','e=>{e.value=75;e.dispatchEvent(new Event("input"))}')
+                snap('03-review')
     for i,filename in enumerate(sys.argv[1:]):
         raw=pathlib.Path(filename).read_bytes()
         n=struct.unpack('<I',raw[8:12])[0];h=json.loads(raw[12:12+n])

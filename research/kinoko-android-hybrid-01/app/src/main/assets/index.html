@@ -10,7 +10,7 @@ header{padding:10px 13px;color:white;background:#104f3f;gap:6px}header b{font-si
 main{position:relative;min-height:95px;flex:1;overflow:hidden;background:#e9eee1}
 canvas{width:100%;height:100%;display:block}
 button,.card,#north,#source{background:#fffffff5;color:inherit;box-shadow:0 1px 6px #18362829;border:0;border-radius:12px}
-button{width:43px;height:43px;font-size:23px;margin-top:6px}button:active{background:#bde5d8}
+button{width:44px;height:44px;font-size:23px;margin-top:6px}button:active{background:#bde5d8}
 #zoom{position:absolute;right:11px;bottom:30px;display:flex;flex-direction:column}
 #north{position:absolute;right:11px;top:12px;width:43px;text-align:center;font:bold 11px system-ui;padding:4px}
 .card{position:absolute;left:12px;top:12px;padding:9px 12px}
@@ -23,13 +23,26 @@ section{padding:9px 14px 6px;border-top:1px solid #d7dfd6}
 #seek{width:100%;accent-color:#187457}
 @media(max-height:490px){#graph{height:40px}header,section,footer{padding:4px 10px}#north{display:none}strong{font-size:17px}#zoom{flex-direction:row;bottom:23px}.card{padding:4px}}
 @media(max-height:335px){section,header{display:none}}
+
+#map{touch-action:none}
+#zoom button:nth-child(n+3){font:bold 13px system-ui}
+#fixes{font-weight:700;font-size:13px;color:#185942}
+#plan{font-size:12px;color:#993720}
+.card,#source,#north{pointer-events:none}
+#home{max-width:75%}
+#source{font-size:10px}
+#zoom{bottom:34px}
+@media(max-height:595px){#north{display:none} #graph{height:47px} .card{padding:5px 7px} #zoom{top:4px;bottom:auto;right:6px} #zoom button{margin-top:3px}}
+@media(max-height:490px){#zoom{flex-direction:row;top:auto;bottom:27px;gap:3px}#home{bottom:80px;left:5px}#graph{height:28px} #mode{font-size:11px}header b{font-size:14px} .card{left:6px;top:6px}}
+@media(max-height:400px){#graph,#north,header small{display:none} #home{display:none} #zoom{right:4px} #zoom button{width:39px;height:38px}}
+@media(max-width:350px){header,footer{padding:5px 7px}header b{font-size:14px}strong{font-size:17px}#mode{font-size:11px}footer div+div{padding-left:3%}}
 </style></head>
-<body><header><b>探索ナビ <small>HYBRID 0.1</small></b><span id="mode">待機中</span></header>
+<body><header><b>探索ナビ <small>HYBRID 0.2</small></b><span id="mode">待機中</span></header>
 <main><canvas id="map"></canvas><div class="card"><small>GPS 高度</small><strong id="alt">— m</strong><span id="accuracy">未測位</span></div>
 <div id="north">N<svg viewBox="0 0 32 32"><path d="M16 1L8 18L16 15L24 18Z" fill="#c34531"/><path d="M16 31L8 18L16 15L24 18Z" stroke="#86958e" fill="white"/></svg></div>
-<div id="zoom"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button></div>
+<div id="zoom"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="follow">追従</button><button id="all">全体</button></div>
 <div id="home" class="card">出発地点　—</div><div id="source">架空の森・合成地図</div></main>
 <section><div class="line" id="info"><span id="state">探索を開始してください</span><small id="time">最終測位　—</small></div>
-<canvas id="graph"></canvas><input type="range" hidden id="seek" min="0" value="0" aria-label="振り返り"></section>
+<div class="line"><span id="fixes"></span><span id="plan"></span></div><canvas id="graph"></canvas><input type="range" hidden id="seek" min="0" value="0" aria-label="振り返り"></section>
 <footer><div><small>探索時間</small><strong id="clock">00:00:00</strong></div><div><small>累積距離</small><strong id="distance">0 m</strong></div><div><small>発見</small><strong id="count">0 件</strong></div></footer>
 <script src="map.js"></script><script src="panel.js"></script></body></html>
