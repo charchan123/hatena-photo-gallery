@@ -8,3 +8,5 @@ draft/kinoko-android-hybrid-02 の最新コミットを取得し、継承した 
 4. Main・Recorder・Vault・Manifest・FrameworkTest。合成と実測の権限/サービス種別を分離。許可直後の継続、通知即時要求、自動保存の最終成功、復元・新規・消去確認、鍵準備を実装。python tests/framework.py がAPI 30/36合計12件成功。OS上の認証・通知・復元は未確認。次は地図・描画負荷。
 5. Main・index・panel・Trace/EngineTest/unit/panel。二指ピンチ、パン、全体・追従、経路の切断と発見ピン、時刻だけの再描画抑止。SYNTHETIC_FIXTUREを同じパスにしてunit.sh → panel.py。Chromeでネイティブ合成列の全点/距離/発見・描画画素・2指・4幅・両地図成功、外部0。端末WebView負荷は未確認。次は別IDの署名確認。
 6. ID preview02、versionCode 2、試験鍵で通常APKと別のAVD専用テストをビルド。build_apk.py・Gradle・tests・WINDOWS・SIGNING更新。署名v3/6権限/同一ID別署名の事前拒否、Robolectric計16件成功。鍵の継続管理・OSでの更新拒否は未完了。再開時は配布APKの指紋とSHAを照合し、鍵の再利用を仮定しない。次はOS結果の集計・納品検査。
+7. README・DESIGN・SECURITY・CAUSES・RESULTS、START-HERE、OPPO/AQUOS・tests/sheets.py を更新。通常と開発ZIPの展開・CRC・SHA・漏れ検査、360pxで両記録表各26行の集計を確認。新規API 30/36 AVDでインストールを再試行したがOS初期化未成立。次回はこのブランチの最新HEADを照合し、RESULTS.md の再現手順と端末別記録表から再開。実機・継続鍵は保留。旧版・PWAは削除しない。
+   追加切り分け　権限拒否後の許可をAndroidの結果処理経由でテストし、最終Robolectric 18件成功。試験側の修正詳細はRESULTS.md。開発ソースの再ビルドで11項目一致。

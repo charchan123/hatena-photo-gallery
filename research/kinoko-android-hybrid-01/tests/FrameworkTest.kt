@@ -256,4 +256,39 @@ class FrameworkTest {
         c.destroy()
         a.pause().stop().destroy()
     }
+
+    @Test fun permissionResultConsumesOneExplicitStart() {
+        enable()
+        Shadows.shadowOf(app).denyPermissions(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val screen=a.get()
+        val start=Main::class.java.getDeclaredMethod("start",Boolean::class.javaPrimitiveType,
+            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType).apply { isAccessible=true }
+        // Robolectric only. A direct callback leaves Activity's request-in-flight flag set.
+        val dispatch=Activity::class.java.getDeclaredMethod("dispatchRequestPermissionsResult",
+            Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
+        fun reply(value:Int) {
+            val intent=Intent()
+                .putExtra("android.content.pm.extra.REQUEST_PERMISSIONS_NAMES",arrayOf(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION))
+                .putExtra("android.content.pm.extra.REQUEST_PERMISSIONS_RESULTS",intArrayOf(value,value))
+            dispatch.invoke(screen,3,intent)
+        }
+        // A grant callback on its own cannot issue a service request.
+        reply(0)
+        check(Session.pending==null)
+        start.invoke(screen,true,null,false,true)
+        reply(-1)
+        check(Session.pending==null)
+        start.invoke(screen,true,null,false,true)
+        a.pause()
+        enable()
+        reply(0)
+        check(Session.pending==null)
+        a.resume().visible()
+        check(Session.pending?.real==true && Session.current==null)
+        Session.pending=null
+        reply(0)
+        check(Session.pending==null)
+        a.pause().stop().destroy()
+    }
 }

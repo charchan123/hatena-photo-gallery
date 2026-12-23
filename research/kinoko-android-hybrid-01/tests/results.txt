@@ -20,10 +20,9 @@ PASS native -> browser 180 s 26 points 5 segments 1 marks 0.88 ms/redraw (12 cal
 PASS 富士山・公開実地形サンプル 119 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 PASS 掛川市街地・実GPS試験用 152 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 external requests 0 errors []
-Time: 43.189
+Time: 29.097
 
-OK (16 tests)
-
+OK (18 tests)
 PASS APK signature v3 API 30..36, alignment, ZIP, 6 permissions, ABI-neutral DEX, assets match
 PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
 Signer #1 certificate SHA-256 digest: b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0
@@ -38,3 +37,7 @@ application-label:'探索ナビ Hybrid 0.2 試験版'
 071fc9b0b4040aee9a6ae0a8923e383c39cb0363385c85f3bd35e54c533dca54 kinoko-hybrid-02.apk
 Local update preflight: same ID, second trial signer
 REJECT signer mismatch
+PASS original signed APK payload equals rebuilt SDK output: 11 entries
+REJECT versionCode did not increase (local same-key preflight)
+AVD API30: package missing, settings not initialized, StorageManager null, package missing
+AVD API36: package missing, device still booting. Neither installed. No OS pass.
