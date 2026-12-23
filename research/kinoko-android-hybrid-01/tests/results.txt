@@ -9,3 +9,8 @@ PASS 掛川市街地・実GPS試験用 152 tiles, digest+decode, corruption reje
 external requests 0 errors []
 PASS APK signature v3 API 30..36, alignment, ZIP, 5 permissions, ABI-neutral DEX, assets match
 PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+RESUME: ccef678, signed APK SHA256 17dff6bd1467dc0ba1bb2a058ec5d2437305a1bfbc4ea6651b1814cdc21d6ef3
+PASS original signed APK payload equals rebuilt SDK output: 10 entries
+PASS Robolectric 4.16.1 / JUnit 4.13.2 / API 30 and 36 / FrameworkTest
+OK (12 tests)
+Framework shadows only. Physical device, emulated Android OS and hardware-backed authentication are separate checks.
