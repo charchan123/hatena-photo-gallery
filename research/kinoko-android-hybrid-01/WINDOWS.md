@@ -3,12 +3,12 @@
 ## 配布APKを試す場合
 
 1. 同梱のSHA256SUMS.txtで配布元の値と照合します。PCで全展開し、APKのあるフォルダーでPowerShellを開きます。
-2. 下記の先頭のコマンドでSHA-256を確認します。SDK導入済みなら署名も照合できます。試験用証明書のSHA-256は 5065f821d0bf4d88d132ad4de30c0140b19e2654e83ef59a352a0152f5879291 です。不一致は中止してください。
+2. 下記の先頭のコマンドでSHA-256を確認します。SDK導入済みなら署名も照合できます。0.2試験用証明書のSHA-256は b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0 です。不一致は中止してください。
 
 ```powershell
-Get-FileHash .\kinoko-hybrid-01.apk -Algorithm SHA256
+Get-FileHash .\kinoko-hybrid-02.apk -Algorithm SHA256
 $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
-& "$sdk\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs .\kinoko-hybrid-01.apk
+& "$sdk\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs .\kinoko-hybrid-02.apk
 ```
 
 3. USBで対象の試験端末のダウンロードフォルダーへAPKだけをコピーします。端末の「ファイル」から選択し、表示名と入手元を確認。必要な場合だけそのアプリからのインストールを一時許可し、直後に戻します。OSの保護機能・Play Protectを一括解除しないでください。警告や管理上の禁止がある場合は中断します。
@@ -17,14 +17,14 @@ $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
 ```powershell
 & "$sdk\platform-tools\adb.exe" devices
 $serial = Read-Host '対象の試験端末シリアル'
-& "$sdk\platform-tools\adb.exe" -s $serial install .\kinoko-hybrid-01.apk
+& "$sdk\platform-tools\adb.exe" -s $serial install .\kinoko-hybrid-02.apk
 ```
 
-5. Wi-Fiとモバイル通信をOFF。画面ロックあり、位置情報ONでまず合成開始。許可後はもう一度開始。実GPSボタンには触れず、端末別のチェックシートに沿って試します。許可を拒否した場合は開始されません。Android 11では独立した通知の実行時許可はありません。Android 13以降では通知を許可します。
+5. Wi-Fiとモバイル通信をOFF。PIN等の画面ロックを用意し「通常合成」→「開始」。位置情報はOFFでも可能。初回の通知許可は60秒以内に完了。実GPSボタンには触れず、端末別のチェックシートに沿って試します。許可を拒否した場合は開始されません。Android 11では独立した通知の実行時許可はありません。Android 13以降では通知を許可します。
 
 ## ソースからの再現
 
-配布APKを使うだけなら開発環境は不要です。Windows用コマンド自体は未実行。実ビルドはLinux、OpenJDK 21、Kotlin CLI 2.2.21、Android SDK Platform 36 r02、Build Tools 36.0.0、Python 3.12で行いました。SDKの公式パッケージとリポジトリ記載の照合値も確認済みです。JDK、SDK、Kotlinの導入には別途ネット接続が必要です。APK実行のためのアカウントやAPIキーはありません。
+配布APKを使うだけなら開発環境は不要です。Windows用コマンド自体は未実行。実ビルドはLinux、OpenJDK 21、Kotlin CLI 2.2.21、Android SDK Platform 36 r02、Build Tools 36.0.0、Python 3.12で行いました。0.1で用意したSDKを再利用しています。JDK、SDK、Kotlinの導入には別途ネット接続が必要です。APK実行のためのアカウントやAPIキーはありません。
 
 Android StudioのSDK Managerで Android SDK Platform 36、Build-Tools 36.0.0、Platform-Tools を用意し、JDK 21のbinをPATHに設定します。公式の [Kotlin compiler 2.2.21](https://github.com/JetBrains/kotlin/releases/tag/v2.2.21) を展開し、Python 3.12を用意。展開済みソースで build_apk.py のあるフォルダーを開いてください。以下のパスは実際の配置に合わせます。
 
@@ -40,7 +40,7 @@ if (-not (Test-Path -LiteralPath $env:TRIAL_KEYSTORE)) {
 }
 py -3.12 .\build_apk.py
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-Get-FileHash .\build\kinoko-hybrid-01.apk -Algorithm SHA256
+Get-FileHash .\build\kinoko-hybrid-02.apk -Algorithm SHA256
 ```
 
 パスワードは対話入力し、鍵・パスワードをソース、配布フォルダー、チャット、コマンド引数に残さないでください。Windowsのフォルダー名は短く、ASCIIかつ空白なしを推奨。スクリプトはaapt2、Kotlin、D8、zipalign、apksignerを呼びます。ビルド結果は署名やZIP時刻によってバイト単位では変わります。
@@ -54,3 +54,5 @@ Gradle用設定も収録。別経路としてAndroid Studioでsettings.gradle.kt
 - 同じ鍵の更新ではパッケージを固定し、Gradle設定とbuild_apk.pyのversionCodeを両方増やします。署名と配布ハッシュを照合後、試験端末で更新します。異なる署名での更新拒否を無理に解除しないでください。正式配布前に地域・OSの開発者確認制度を再確認します。
 
 [SDK](https://developer.android.com/tools) ／ [署名の仕組み](https://developer.android.com/studio/publish/app-signing) ／ [配布方式](https://developer.android.com/distribute/marketing-tools/alternative-distribution) ／ [開発者確認](https://developer.android.com/developer-verification)
+
+別鍵で手元ビルドしたものは今回の0.2へ上書き不可。0.1、PWA、今回の0.2を残す場合は新しいIDを利用。SIGNING.md の引き継ぎ手順を参照。試験用テストAPKの追加インストールは不要。

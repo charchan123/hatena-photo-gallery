@@ -12,13 +12,20 @@ import java.util.concurrent.Executors
 fun tick() = SystemClock.elapsedRealtime()
 fun utc() = System.currentTimeMillis()
 fun Context.allowed(p:String) = checkSelfPermission(p)==PERMISSION_GRANTED
-const val CHANNEL="record01"
+const val CHANNEL="record02"
 fun Context.noticeOK():Boolean {
     val n=getSystemService(NotificationManager::class.java)!!
     return n.areNotificationsEnabled() && n.getNotificationChannel(CHANNEL)?.importance!=NotificationManager.IMPORTANCE_NONE
 }
-fun Context.ready(real:Boolean) = allowed(if(real) ACCESS_FINE_LOCATION else ACCESS_COARSE_LOCATION)
-    && getSystemService(LocationManager::class.java)!!.isLocationEnabled && noticeOK()
+fun Context.problem(real:Boolean):String?=when {
+    Build.VERSION.SDK_INT>=33 && !allowed(POST_NOTIFICATIONS) -> "設定 → このアプリ → 通知を許可してください"
+    !noticeOK() -> "通知設定で「探索の記録」をONにしてください"
+    real && !allowed(ACCESS_COARSE_LOCATION) -> "設定 → このアプリ → 位置情報を使用中に許可してください"
+    real && !allowed(ACCESS_FINE_LOCATION) -> "位置情報の「正確な位置情報」をONにしてください"
+    real && !getSystemService(LocationManager::class.java)!!.isLocationEnabled -> "端末の位置情報をONにしてください"
+    else -> null
+}
+fun Context.ready(real:Boolean)=problem(real)==null
 
 // Confined to the application main looper, except immutable snapshots sent to one writer.
 object Session {
@@ -31,16 +38,24 @@ object Session {
     val ui=Handler(Looper.getMainLooper())
     var writes=0
     var busy=false
+    var savedAt:Long?=null
+    var savedPoints=0
+    var saveFailed=false
+    fun resetSave() { savedAt=null; savedPoints=0; saveFailed=false }
     fun save(c:Context,t:Track) {
         if (t.real) return
         val data=t.checkpoint(tick())
+        val count=t.path.size
         val app=c.applicationContext
         writes++
         worker.execute {
-            val ok=runCatching { Vault.save(app,data) }.isSuccess
+            val done=runCatching { Vault.save(app,data); utc() }.getOrNull()
             ui.post {
                 writes--
-                if (current===t || current==null && t.ended) message=if(ok) (if(t.ended) "終了・合成記録は復元から確認" else "合成記録を暗号化済み") else "保存失敗・前の確定分を保持"
+                saveFailed=done==null
+                if(done!=null) { savedAt=done; savedPoints=count }
+                if(t.ended && current==null && message=="合成終了・保存を確認中" && writes==0)
+                    message=if(done==null) "終了時保存に失敗。直前の確定分のみ" else "合成終了。復元で内容を確認できます"
             }
         }
     }
@@ -60,21 +75,26 @@ class Recorder:Service() {
             val t=Session.pending
             Session.pending=null
             if (t==null || !Session.visible || !ready(t.real) || t.ended || stopped) {
-                Session.message="開始できません。権限・位置情報設定を確認"
+                Session.message=t?.let { problem(it.real) } ?: "開始を取り消しました。画面を開いて開始してください"
                 stopSelf()
                 return START_NOT_STICKY
             }
             track=t
             try {
-                startForeground(1,notification(),FOREGROUND_SERVICE_TYPE_LOCATION)
+                val kind=when {
+                    t.real -> FOREGROUND_SERVICE_TYPE_LOCATION
+                    Build.VERSION.SDK_INT>=34 -> android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                    else -> 0
+                }
+                startForeground(1,notification(),kind)
                 Session.service=this
                 Session.current=t
                 if (t.paused) t.resume(tick(),utc())
-                Session.message=if(t.real) "実GPS・終了すると消去" else "合成・保存準備中"
+                Session.message=if(t.real) "実GPS・終了すると消去" else "通知欄の「探索の記録」から戻れます"
                 if (t.real) listen() else t.sample(tick(),utc())
                 save()
                 h.post(pulse)
-            } catch (_:Exception) { stop("開始失敗・設定を確認") }
+            } catch (_:Exception) { stop("記録サービス開始失敗。権限と端末の制限を確認してください") }
         } else if (::track.isInitialized && i?.getStringExtra("run")==track.id) {
             if (i.action=="pause" || i.action=="end") command(i.action!!)
         } else if (!::track.isInitialized) stopSelf()
@@ -97,9 +117,9 @@ class Recorder:Service() {
                 "resume" -> {
                     if(!track.paused || !Session.visible || !ready(track.real)) return
                     track.resume(tick(),utc())
-                    if(track.real) listen()
+                    if(track.real) listen() else track.sample(tick(),utc())
                 }
-                "mark" -> if(Session.visible && track.valid()) track.mark(tick(),utc()) else return
+                "mark" -> if(Session.visible) track.mark(tick(),utc()) else return
                 else -> return
             }
             save()
@@ -140,7 +160,7 @@ class Recorder:Service() {
         val l=object:LocationListener {
             override fun onLocationChanged(p:Location) {
                 if(listener!==this || stopped || track.paused) return
-                if(!p.hasAccuracy()) return track.missing("精度不明")
+                if(!p.hasAccuracy()) return track.badAccuracy(p.time)
                 track.live(Fix(p.latitude,p.longitude,p.accuracy.toDouble(),
                     if(p.hasAltitude() && p.altitude.isFinite()) p.altitude else null,
                     p.time,p.elapsedRealtimeNanos/1000000),tick())
@@ -190,6 +210,7 @@ class Recorder:Service() {
             .setContentText("${track.elapsed(tick())/60000}分 ・ ${track.status}　タップで戻る")
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
+        if(Build.VERSION.SDK_INT>=31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
         if(!track.paused) b.addAction(0,"一時停止",action("pause"))
         else b.addAction(0,"再開画面",open)
         return b.addAction(0,"終了",action("end")).build()

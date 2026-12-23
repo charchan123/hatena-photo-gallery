@@ -2,7 +2,7 @@
 from pathlib import Path
 from zipfile import ZipFile
 import sys,hashlib
-expected='17dff6bd1467dc0ba1bb2a058ec5d2437305a1bfbc4ea6651b1814cdc21d6ef3'
+expected='071fc9b0b4040aee9a6ae0a8923e383c39cb0363385c85f3bd35e54c533dca54'
 apk,base,dex=map(Path,sys.argv[1:])
 assert hashlib.sha256(apk.read_bytes()).hexdigest()==expected
 with ZipFile(apk) as a,ZipFile(base) as b:

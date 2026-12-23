@@ -6,6 +6,7 @@ import java.security.KeyPairGenerator
 import kotlin.math.abs
 
 fun main(){
+    exportTrace()
     val gen=KeyPairGenerator.getInstance("RSA").apply { initialize(2048) }
     val pair=gen.generateKeyPair()
     val dir=Files.createTempDirectory("demo").toFile()
@@ -53,30 +54,48 @@ fun main(){
         damage(File(dir,"demo0.bin"))
         check(runCatching { Store(dir,pair.public).read(pair.private) }.isFailure)
         println("PASS duplicate suppression, wrong key, quota injection, orphan temp, one/both corrupted")
-        for(hours in listOf(1,3,5)){
+        val a=Track(false,90000,faults=true)
+        val statuses=mutableSetOf<String>()
+        for(i in 0..180) {
+            val at=90000L+i*1000
+            a.age(at); a.sample(at,at); statuses+=a.status
+            if(i==25)a.visibility(false,at)
+            if(i==55)a.visibility(true,at)
+            if(!a.valid()){val m=a.marks.size;a.mark(at,at);check(m==a.marks.size)}
+        }
+        check(statuses.containsAll(listOf("信号消失","精度低下","古い測位","位置飛び","静止","測位中")))
+        check(a.rejected==6 && a.received==32 && a.segments==5 && a.lastHidden.contains("有効 +1"))
+        val again=Track.restore(a.checkpoint(270000))
+        check(again.path==a.path && again.metres==a.metres && again.faults && again.rejected==6)
+        check(a.metres<200 && a.path.zipWithNext().none{ (p,q)->p.segment==q.segment && q.elapsed-p.elapsed>5000 })
+        println("PASS faults $statuses, 5 segments, isolated hidden interval, replay")
+        val delayed=Track(false,200000)
+        delayed.sample(200000,0); delayed.mark(230000,0); delayed.sample(230000,1)
+        check(delayed.path.size==2 && delayed.segments==2 && delayed.metres==0.0 && delayed.marks.isEmpty())
+        for(minutes in listOf(10,30,60,180,300)){
             val start=System.nanoTime()
-            val t=Track(false,0)
+            val boot=86400000L; val t=Track(false,boot)
             val s=Store(dir,pair.public)
             var count=0;var total=0L
-            val end=hours*3600000L
-            for(ms in 0..end step 5000L){
-                t.sample(ms,1760000000000L+ms)
-                if(ms%600000==0L)t.mark(ms,1760000000000L+ms)
+            val end=minutes*60000L
+            for(ms in 0..end step 1000L){
+                t.age(boot+ms); t.sample(boot+ms,1760000000000L+ms)
+                if(ms%600000==0L)t.mark(boot+ms,1760000000000L+ms)
                 if(ms%15000==0L){
-                    s.save(t.checkpoint(ms))
+                    s.save(t.checkpoint(boot+ms))
                     total+=File(dir,"demo${count%2}.bin").length();count++
                 }
             }
             val restored=Track.restore(Store(dir,pair.public).read(pair.private).first)
             check(restored.paused && restored.elapsed(end*2)==end && restored.path==t.path &&
                 restored.marks==t.marks && restored.metres==t.metres)
-            check(t.path.last().segment>1 && t.path.size==hours*690+1)
+            check(t.segments==1 && t.path.size==minutes*12+1 && t.rejected==0 && t.marks.size==minutes/10+1 && t.valid())
             restored.resume(end+1000,0); restored.sample(end+7000,0)
             check(restored.path.last().segment>t.path.last().segment)
             restored.finish(end+8000,0)
             val done=Track.restore(restored.checkpoint(end+10000))
             done.resume(end+11000,0);check(done.ended)
-            println("PASS ${hours}h simulated points=${t.path.size} segments=${t.path.last().segment} saves=$count bytesWritten=$total twoSlots=${dir.listFiles()!!.sumOf{it.length()}} runMs=${(System.nanoTime()-start)/1000000}")
+            println("PASS ${minutes}min simulated metres=${t.metres.toInt()} marks=${t.marks.size} heapUsed=${Runtime.getRuntime().totalMemory()-Runtime.getRuntime().freeMemory()} points=${t.path.size} segments=${t.path.last().segment} saves=$count bytesWritten=$total twoSlots=${dir.listFiles()!!.sumOf{it.length()}} runMs=${(System.nanoTime()-start)/1000000}")
         }
     }finally {dir.deleteRecursively()}
 }

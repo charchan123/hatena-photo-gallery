@@ -18,7 +18,40 @@ fun vector(a: Fix, b: Fix): Pair<Double, Double> {
     return 12742017.6*asin(sqrt(h.coerceIn(0.0,1.0))) to (Math.toDegrees(bearing)+360)%360
 }
 
-class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toString()) {
+class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toString(), val faults:Boolean=false) {
+    init { require(!(real && faults)) }
+    var received=0
+        private set
+    var lastReceived:Long?=null
+        private set
+    val rejected get()=received-path.size
+    val segments get()=path.lastOrNull()?.segment ?: 0
+    private fun receipt(time:Long) { received++; lastReceived=time }
+    fun badAccuracy(time:Long) { receipt(time); missing("精度不明") }
+    fun ageMs(now:Long):Long? = if(path.isEmpty()) null else
+        max(0L,(if(real) now else elapsed(now))-lastTick)
+    private data class Snapshot(val time:Long, val n:Int, val rx:Int, val metres:Double, val segments:Int)
+    private var hidden:Snapshot?=null
+    var lastHidden="非表示の記録なし"
+        private set
+    fun visibility(show:Boolean, now:Long) {
+        if(!show && hidden==null) hidden=Snapshot(now,path.size,received,metres,segments)
+        if(show) hidden?.let {
+            val d=path.size-it.n
+            lastHidden="直前の非表示 ${(now-it.time)/1000}秒　受信 +${received-it.rx} / 有効 +$d\n累積 +${(metres-it.metres).roundToInt()} m ・ 区間 +${segments-it.segments}" +
+                if(d==0) "　採用なし" else "　点番号 ${it.n+1}〜${path.size}"
+            hidden=null
+        }
+    }
+    fun scenario(now:Long):String {
+        if(!faults)return ""
+        val sec=(elapsed(now)/1000%180).toInt()
+        val stages=listOf(30 to "信号消失",55 to "復帰",70 to "精度低下",85 to "復帰",
+            100 to "古い測位",110 to "復帰",120 to "位置飛び",125 to "復帰",
+            140 to "静止",160 to "移動再開",210 to "信号消失")
+        val next=stages.first { it.first>sec }
+        return "次は${next.second}（約${next.first-sec}秒後）"
+    }
     val path = ArrayList<Sample>()
     val marks = ArrayList<Mark>()
     var paused = false
@@ -40,11 +73,15 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     fun elapsed(now: Long) = base + if (paused || ended) 0 else max(0,now-since)
     fun missing(reason: String) { status = reason; gap = true }
     fun age(now: Long) {
-        if (!paused && !ended && !gap && now-lastTick>20000) missing("信号消失")
+        // Real fixes use boot time. Synthetic replay and fixes use active session time.
+        val at = if (real) now else elapsed(now)
+        if (!paused && !ended && !gap && at-lastTick>20000) missing("信号消失")
     }
     fun live(f: Fix, now: Long) {
         require(real)
-        if (paused || ended || f.tick<since || f.tick<=lastTick) return
+        if (paused || ended) return
+        receipt(f.utc)
+        if (f.tick<since || f.tick<=lastTick) return
         if (now-f.tick !in 0..20000) return missing("時刻異常")
         accept(f, elapsed(f.tick))
     }
@@ -82,15 +119,22 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         when(r.kind) {
             0 -> {
                 require(!real)
-                val q=t/160000.0
+                val phase=(t/1000%180).toInt()
+                if(faults && phase in 30..54) return missing("信号消失")
+                val stale=faults && phase in 100..109
+                receipt(if(stale) r.utc-30000 else r.utc)
+                if(stale) return missing("古い測位")
+                val stationary=faults && phase in 140..159
+                val motion=if(faults) t-20000*(t/180000)-(t%180000-140000).coerceIn(0,20000) else t
+                val q=motion/160000.0
                 // Deterministic loop on the fictitious equatorial grid. No mock device provider.
                 val x=190*sin(q)
                 val y=145*(1-cos(q))+24*sin(2*q)
-                when ((t/1000)%600) {
-                    in 90..104 -> missing("信号消失")
-                    in 180..189 -> missing("精度低下")
-                    else -> accept(Fix(y/111195,x/111195,6.0,780+32*sin(q*1.8),r.utc,t),t)
-                }
+                val accuracy=if(faults && phase in 70..84) 75.0 else 6.0
+                val jump=faults && phase in 120..124
+                if(jump && (gap || path.isEmpty())) return missing("位置飛び")
+                accept(Fix(y/111195,(x+if(jump) 800 else 0)/111195,accuracy,780+32*sin(q*1.8),r.utc,t),t)
+                if(stationary && !gap) status="静止"
             }
             1 -> missing("一時停止")
             2 -> missing("再測位待ち")
@@ -100,6 +144,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         }
     }
     fun mark(now: Long, utc: Long) {
+        age(now)
         if (valid()) applyRow(Row(elapsed(now),utc,3))
     }
     fun pause(now: Long, utc: Long) {
@@ -116,10 +161,10 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     }
     fun checkpoint(now: Long): Demo {
         check(!real)
-        return Demo(id,elapsed(now),journal.toList())
+        return Demo(id,elapsed(now),journal.toList(),faults)
     }
     companion object {
-        fun restore(d: Demo): Track = Track(false,0,d.id).apply {
+        fun restore(d: Demo): Track = Track(false,0,d.id,d.faults).apply {
             d.rows.forEach { applyRow(it) }
             base=d.elapsed
             ended=d.rows.lastOrNull()?.kind==4
@@ -128,4 +173,4 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         }
     }
 }
-data class Demo(val id:String,val elapsed:Long,val rows:List<Row>)
+data class Demo(val id:String,val elapsed:Long,val rows:List<Row>,val faults:Boolean=false)

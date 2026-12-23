@@ -45,7 +45,10 @@ class FrameworkTest {
         Shadows.shadowOf(app).denyPermissions(ACCESS_FINE_LOCATION)
         check(!app.ready(true) && app.ready(false))
         Shadows.shadowOf(app).denyPermissions(ACCESS_COARSE_LOCATION)
-        check(!app.ready(false))
+        check(app.ready(false))
+        Shadows.shadowOf(gps).setLocationEnabled(false)
+        check(app.ready(false))
+        Shadows.shadowOf(notifications).setNotificationsEnabled(false)
         val c=service()
         Session.pending=Track(false,tick())
         c.get().onStartCommand(Intent("begin"),0,1)
@@ -118,6 +121,7 @@ class FrameworkTest {
         enable()
         val a=Robolectric.buildActivity(Main::class.java).setup()
         val c=service()
+        SystemClock.sleep(90000)
         val t=Track(false,tick())
         Session.pending=t
         val svc=c.get()
@@ -134,7 +138,7 @@ class FrameworkTest {
         val loop=Shadows.shadowOf(Looper.getMainLooper())
         a.pause().stop()
         loop.idleFor(16,java.util.concurrent.TimeUnit.SECONDS)
-        check(!Session.visible && t.path.size>=4)
+        check(!Session.visible && t.path.size>=4 && t.segments==1 && t.metres>10 && t.valid())
         svc.onStartCommand(pause,0,2)
         val before=t.path.size
         loop.idleFor(6,java.util.concurrent.TimeUnit.SECONDS)
@@ -174,6 +178,7 @@ class FrameworkTest {
         enable()
         val a=Robolectric.buildActivity(Main::class.java).setup()
         val c=service()
+        SystemClock.sleep(90000)
         val t=Track(false,tick())
         Session.pending=t
         c.get().onStartCommand(Intent("begin"),0,1)
@@ -191,10 +196,11 @@ class FrameworkTest {
         check(shadow.lastEvaluatedJavascript=="resetView()")
         val loop=Shadows.shadowOf(Looper.getMainLooper())
         loop.idleFor(12,java.util.concurrent.TimeUnit.SECONDS)
-        check(t.path.size>=3 && Session.current===t)
+        check(t.path.size>=3 && t.segments==1 && t.metres>5 && Session.current===t)
         lock.setIsDeviceLocked(false)
         power.setIsInteractive(true)
         a.restart().start().resume().visible()
+        check(t.lastHidden.contains("有効 +2"))
         w.reload()
         w.webViewClient.onPageFinished(w,url)
         val call=shadow.lastEvaluatedJavascript
@@ -206,6 +212,83 @@ class FrameworkTest {
         Session.worker.submit {}.get()
         loop.idle()
         c.destroy()
+        a.pause().stop().destroy()
+    }
+
+    @Test fun cancelAuthenticationPreservesArchive() {
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val f=java.io.File(app.noBackupFilesDir,"demo0.bin")
+        val dummy=byteArrayOf(2,4,9)
+        f.writeBytes(dummy)
+        try {
+            val callback=Main::class.java.getDeclaredMethod("onActivityResult",Int::class.javaPrimitiveType,
+                Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
+            callback.invoke(a.get(),9,android.app.Activity.RESULT_CANCELED,null)
+            check(f.readBytes().contentEquals(dummy) && Session.pending==null && Session.current==null && !Session.busy)
+            callback.invoke(a.get(),9,android.app.Activity.RESULT_OK,null)
+            Session.worker.submit {}.get()
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            check(f.readBytes().contentEquals(dummy) && Session.pending==null && Session.current==null && !Session.busy)
+        } finally { f.delete();a.pause().stop().destroy() }
+    }
+
+    @Test fun syntheticWithoutLocationAndAfterTaskRemoval() {
+        enable()
+        Shadows.shadowOf(app).denyPermissions(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION)
+        Shadows.shadowOf(gps).setLocationEnabled(false)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val c=service()
+        val t=Track(false,tick())
+        Session.pending=t
+        val svc=c.get()
+        svc.onStartCommand(Intent("begin"),0,1)
+        check(Session.current===t && t.path.size==1)
+        a.pause().stop()
+        svc.onTaskRemoved(Intent())
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        loop.idleFor(31,java.util.concurrent.TimeUnit.SECONDS)
+        check(t.path.size==7 && t.segments==1 && t.metres>30 && t.valid())
+        a.restart().start().resume().visible()
+        check(t.lastHidden.contains("有効 +6"))
+        svc.command("end")
+        Session.worker.submit {}.get()
+        loop.idle()
+        c.destroy()
+        a.pause().stop().destroy()
+    }
+
+    @Test fun permissionResultConsumesOneExplicitStart() {
+        enable()
+        Shadows.shadowOf(app).denyPermissions(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val screen=a.get()
+        val start=Main::class.java.getDeclaredMethod("start",Boolean::class.javaPrimitiveType,
+            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType).apply { isAccessible=true }
+        // Robolectric only. A direct callback leaves Activity's request-in-flight flag set.
+        val dispatch=Activity::class.java.getDeclaredMethod("dispatchRequestPermissionsResult",
+            Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
+        fun reply(value:Int) {
+            val intent=Intent()
+                .putExtra("android.content.pm.extra.REQUEST_PERMISSIONS_NAMES",arrayOf(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION))
+                .putExtra("android.content.pm.extra.REQUEST_PERMISSIONS_RESULTS",intArrayOf(value,value))
+            dispatch.invoke(screen,3,intent)
+        }
+        // A grant callback on its own cannot issue a service request.
+        reply(0)
+        check(Session.pending==null)
+        start.invoke(screen,true,null,false,true)
+        reply(-1)
+        check(Session.pending==null)
+        start.invoke(screen,true,null,false,true)
+        a.pause()
+        enable()
+        reply(0)
+        check(Session.pending==null)
+        a.resume().visible()
+        check(Session.pending?.real==true && Session.current==null)
+        Session.pending=null
+        reply(0)
+        check(Session.pending==null)
         a.pause().stop().destroy()
     }
 }

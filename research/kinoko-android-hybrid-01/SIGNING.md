@@ -1,0 +1,21 @@
+# 0.2 試験署名と引き継ぎ
+
+|対象|applicationId / versionCode|署名証明書 SHA-256|
+|---|---|---|
+|0.1|jp.kinoko.hybrid.preview01 / 1|5065f821d0bf4d88d132ad4de30c0140b19e2654e83ef59a352a0152f5879291|
+|0.2|jp.kinoko.hybrid.preview02 / 2|b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0|
+
+旧証明書は旧APKから再検証した。0.1秘密鍵は回収できず。0.2は一時的なRSA 3072試験鍵で署名。署名用秘密鍵の永続保管・引き渡しは行っていない。同じ鍵での次回更新は保証できず、別IDでの共存を前提にする。どちらの端末でも0.1やPWAを削除しない。端末の復号鍵は別の鍵で移行できない。
+
+## 次に所有者のPCで行う独立工程
+
+1. 今回のAPKを検証し終えてから、継続用に別の固定IDを決める。正式版はさらに別管理。WINDOWS.md の keytool 例で専用PKCS12を所有者がローカル作成。チャットやリポジトリへの鍵・秘密値の入力禁止。自動同期対象外の暗号化ドライブを使用。
+2. 暗号化した別媒体2本に保管し物理的に分ける。パスワードは鍵と分けてパスワード管理ツールに保存。公開台帳に担当者、復旧担当、ID、alias、証明書SHA-256、有効期日、最新versionCodeだけを記録。
+3. 予備PCへバックアップを復旧し keytool -list -v -keystore で対象ファイルを指定。指紋と期限を照合。検証用アプリを同じ鍵で署名して空端末で旧版→新版の上書きと認証後の合成記録を確認。復旧テスト前に唯一の原本を廃棄しない。
+4. 毎回同じIDと鍵で versionCode を増やす。versionName は画面・資料と合わせ、build_apk.py と app/build.gradle.kts の両方を変更。保存形式やAAD/鍵別名は互換性確認なしに変更しない。署名照合と全テスト後に限定共有。紛失・不一致なら配布を止め、アンインストールや保護解除を促さず別IDでの再出発を判断。
+
+## 誤鍵検査
+
+BUILD_TOOLS に36.0.0の場所を指定し python tests/check_update.py 旧.apk 候補.apk を実行。両方をapksignerで検証、ID・署名者1名・指紋・版の増加を比較。0.2を別の試験鍵で再署名した同一ID候補は REJECT signer mismatch、0.1→0.2 は SEPARATE application ID。署名ローテーションには非対応。この事前検査とAndroidのパッケージ管理による更新拒否は別試験。端末では空のテスト用AVD限定で正規試験版を入れ、別鍵同一ID版の adb install -r が署名不整合になることを確認する。別鍵APKを通常配布しない。
+
+[Android アプリ署名](https://developer.android.com/studio/publish/app-signing) ／ [更新](https://developer.android.com/google/play/app-updates)
