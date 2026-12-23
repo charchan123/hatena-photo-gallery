@@ -127,11 +127,13 @@ class Main: Activity() {
     override fun onResume() {
         super.onResume()
         wasStopped=false; Session.visible=true; active=true
+        Session.current?.visibility(true,tick())
         if(!broken) web.onResume()
         h.post(refresh)
     }
     override fun onPause() {
         active=false; Session.visible=false
+        Session.current?.visibility(false,tick())
         h.removeCallbacksAndMessages(null)
         // Drop the view copy, including real tracks, before leaving the visible activity.
         blank()
@@ -163,9 +165,28 @@ class Main: Activity() {
         AlertDialog.Builder(this).setTitle(label).setMessage(text)
             .setNegativeButton("戻る",null).setPositiveButton(label){_,_->op();render()}.show()
     }
+    private fun time(ms:Long?)=ms?.let { java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.JAPAN).format(java.util.Date(it)) } ?: "—"
+    private fun diagnostics() {
+        val t=Session.current?:review
+        val msg=buildString {
+            appendLine("記録サービス　"+if(Session.service!=null) "稼働中" else "停止")
+            if(t!=null) {
+                val f=t.path.lastOrNull()?.fix
+                appendLine("受信 ${t.received}　有効 ${t.path.size}　除外 ${t.rejected}")
+                appendLine("最終受信点の測位 ${time(t.lastReceived)}")
+                appendLine("最終有効 ${time(f?.utc)}　経過 ${t.ageMs(tick())?.div(1000) ?: "—"}秒")
+                appendLine("有効点の精度 ±${f?.accuracy?.toInt() ?: "—"} m ・ ${t.status}")
+                appendLine("累積 ${t.metres.toInt()} m　${t.segments}区間　発見 ${t.marks.size}件")
+                appendLine(t.lastHidden)
+                if(t.faults) appendLine(t.scenario(tick()))
+            }
+        }
+        AlertDialog.Builder(this).setTitle("診断 ・ 開いた時点").setMessage(msg).setPositiveButton("閉じる",null).show()
+    }
     private fun options() {
-        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","閉じる")
+        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","閉じる")
         AlertDialog.Builder(this).setItems(titles){_,n-> when(n) {
+            4 -> diagnostics()
             0 -> runCatching { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                 .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true),PICK) }
                 .onFailure { help="ファイル選択不可" }
@@ -180,7 +201,7 @@ class Main: Activity() {
                 } else help="探索・保存の完了を待ってください"
         } }.show()
     }
-    private fun start(real:Boolean,t:Track?=null) {
+    private fun start(real:Boolean,t:Track?=null,faults:Boolean=false) {
         if(!active || Session.busy || Session.pending!=null || Session.current!=null || Session.writes>0) return
         if(!real && !lock.isDeviceSecure) { help="合成保存には端末の画面ロック設定が必要"; return }
         if(!real && t==null && Vault.exists(this)) { help="合成記録あり。復元またはメニューで消去";return }
@@ -194,7 +215,7 @@ class Main: Activity() {
         if(!ready(real)) { help="位置情報と通知をONにしてください";return }
         review=null
         help=""
-        Session.pending=t?:Track(real,tick())
+        Session.pending=t?:Track(real,tick(),faults=faults)
         runCatching { startForegroundService(Intent(this,Recorder::class.java).setAction("begin")) }
             .onFailure { Session.pending=null; help="サービス開始不可" }
     }
@@ -278,6 +299,7 @@ class Main: Activity() {
             when(mode) {
                 "idle" -> {
                     action("合成開始") { confirm("開始","位置情報サービスの試験です。位置情報をONにし、概算位置と通知を許可してください。端末のGPSは読みません。") { start(false) } }
+                    action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。") { start(false,faults=true) } }
                     action("実GPS") { confirm("実測開始","正確な位置と通知の許可が必要です。画面を消しても測位を試みます。記録は終了・プロセス停止で消えます。") { start(true) } }
                     action("復元") { recover() }
                 }
@@ -307,7 +329,8 @@ class Main: Activity() {
         val p=t.path
         val data=JSONObject().put("v",1).put("real",t.real).put("mode",mode)
             .put("ms",t.elapsed(tick())).put("status",t.status).put("valid",t.valid())
-            .put("distance",t.metres).put("from",sent)
+            .put("faults",t.faults).put("next",t.scenario(tick())).put("accepted",p.size)
+            .put("segments",t.segments).put("distance",t.metres).put("from",sent)
         if(p.isNotEmpty()) {
             val (d,deg)=vector(p.last().fix,p.first().fix)
             data.put("home",d).put("angle",deg)

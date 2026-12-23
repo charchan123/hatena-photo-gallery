@@ -99,7 +99,7 @@ class Recorder:Service() {
                     track.resume(tick(),utc())
                     if(track.real) listen()
                 }
-                "mark" -> if(Session.visible && track.valid()) track.mark(tick(),utc()) else return
+                "mark" -> if(Session.visible) track.mark(tick(),utc()) else return
                 else -> return
             }
             save()
@@ -140,7 +140,7 @@ class Recorder:Service() {
         val l=object:LocationListener {
             override fun onLocationChanged(p:Location) {
                 if(listener!==this || stopped || track.paused) return
-                if(!p.hasAccuracy()) return track.missing("精度不明")
+                if(!p.hasAccuracy()) return track.badAccuracy(p.time)
                 track.live(Fix(p.latitude,p.longitude,p.accuracy.toDouble(),
                     if(p.hasAltitude() && p.altitude.isFinite()) p.altitude else null,
                     p.time,p.elapsedRealtimeNanos/1000000),tick())

@@ -9,7 +9,7 @@ import java.security.spec.MGF1ParameterSpec
 
 // A fresh content key per generation. Public key is sufficient to commit.
 class Store(private val dir:File, private val publicKey:PublicKey, private val free:()->Long={ dir.usableSpace }) {
-    private val aad="jp.kinoko.hybrid.preview01/demo/1".toByteArray()
+    private val aad="jp.kinoko.hybrid.preview02/demo/2".toByteArray()
     private fun wrapCipher(mode:Int,key:Key) = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding").apply {
         init(mode,key,OAEPParameterSpec("SHA-256","MGF1",MGF1ParameterSpec.SHA1,PSource.PSpecified.DEFAULT))
     }
@@ -24,7 +24,7 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
         val rev=revision+1
         val bytes=ByteArrayOutputStream()
         DataOutputStream(bytes).use { out ->
-            out.writeLong(rev); out.writeUTF(d.id); out.writeLong(d.elapsed); out.writeInt(d.rows.size)
+            out.writeLong(rev); out.writeUTF(d.id); out.writeLong(d.elapsed); out.writeBoolean(d.faults); out.writeInt(d.rows.size)
             d.rows.forEach { out.writeLong(it.elapsed); out.writeLong(it.utc); out.writeByte(it.kind) }
         }
         val key=KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
@@ -54,6 +54,7 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
         val rev=stream.readLong()
         val id=stream.readUTF()
         val elapsed=stream.readLong()
+        val faults=stream.readBoolean()
         val count=stream.readInt()
         require(rev>0 && count in 0..50000 && elapsed>=0)
         var time=0L
@@ -64,7 +65,7 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
             r
         }
         require(stream.read()==-1)
-        return rev to Demo(id,elapsed,rows)
+        return rev to Demo(id,elapsed,rows,faults)
     }
     fun read(key:PrivateKey):Pair<Demo,Boolean> {
         val files=(0..1).filter { slot(it).isFile }
