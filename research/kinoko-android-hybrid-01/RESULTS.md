@@ -6,7 +6,7 @@
 
 |対象|確認内容|
 |---|---|
-|直接ビルド|Kotlin 2.2.21、OpenJDK 21、SDK 36、Build Tools 36.0.0でコンパイル、D8、aapt2、zipalign、RSA 3072試験署名。API 30〜36指定でapksigner v3成功。旧v1・v2は付与していない|
+|直接ビルド|Kotlin 2.2.21、OpenJDK 21、SDK 36、Build Tools 36.0.0でコンパイル、D8、aapt2、zipalign、RSA 3072試験署名。API 30〜36指定でapksigner v3成功。API 30以上での検証表示はv3。META-INFには署名関連ファイルも存在|
 |APK静的検査|min 30、target 36、versionCode 1、独立ID、5権限、DEX形式・ABI専用.soなし。ARM64実行は未確認。ZIPのCRCと全assetsをソースと照合|
 |JVM単体試験|球面距離、方位、静止ゆらぎ、精度、飛び、欠測、遅延点、休止、時計巻き戻し、実測の保存拒否、合成への実測注入拒否|
 |JVM保存|標準JCEのテスト鍵で重複抑止、誤鍵、空き容量0の注入、中断を模した残存一時ファイル、最新1バイト破損と両世代破損を試験。新しいStoreインスタンスで再読込。Android Keystore認証、物理容量不足、突然の電源断とは別|
@@ -44,3 +44,9 @@ adb -s "$AVD" shell am instrument -w jp.kinoko.test01/jp.kinoko.avd.Smoke
 ```
 
 テストは権限付与済みで合成セッションをテスト側から明示開始する。権限ダイアログや本体の確認ボタンを通らない。端末ロックを設定していない場合は暗号化の成功を判定しない。WebViewロード、画面の非表示、再読込、通知中のサービスを切り分ける。実GPSプロバイダを呼び出さない。
+
+## 中断後の照合
+
+再開基準は #232 ccef678cfcda23253011cdb60cb91b50400e2e85、Gitツリー2f29611e3d8c5658398d708e9829eba2423f6b72。ローカルの履歴IDは異なるが全ツリーが一致し、作業差分なし。インストール用とInstrumentation用APK、試験地図、エミュレーター構成を回収。前の一時領域の署名秘密鍵・画面例・SDKは消失。秘密鍵は再生成せず、元の署名付きAPKを配布する。Windows手順の指紋が一致。テスト専用APKは配布しない。
+
+回収APKは684,878バイト、SHA-256 は 17dff6bd1467dc0ba1bb2a058ec5d2437305a1bfbc4ea6651b1814cdc21d6ef3。復旧したSDKでbuild_apk.pyと同じ入力・設定を使い署名前まで再コンパイルし、tests/compare_payload.py に回収APK、aapt2出力、D8出力を渡して照合。署名関連3ファイルを除く10項目（classes.dex、マニフェスト、リソース3、assets 5）がすべて一致。tests/audit.py と apksigner、JVMとブラウザ試験を再実行し合格。経路件数・世代サイズ等は前回と同値。画面例は同じWebView用資材をブラウザで撮り直したもので、下部のAndroid操作列は含まない。
