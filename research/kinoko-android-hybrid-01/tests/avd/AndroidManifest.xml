@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jp.kinoko.test01">
+    <application android:label="Hybrid AVD check" android:allowBackup="false"/>
+    <instrumentation android:name="jp.kinoko.avd.Smoke" android:targetPackage="jp.kinoko.hybrid.preview01"/>
+</manifest>
