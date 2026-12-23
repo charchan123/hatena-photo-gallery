@@ -65,7 +65,7 @@ class Smoke:Instrumentation() {
             await("hidden"){!Session.visible}
             var n=0
             main { n=t.path.size }
-            await("hidden samples"){t.path.size>n && t===Session.current}
+            await("hidden samples"){t.path.size>=n+3 && t.segments==1 && t.metres>10 && t.valid() && t===Session.current}
             main { Session.service!!.command("pause") }
             await("pause"){t.paused}
             await("save finished"){Session.writes==0}

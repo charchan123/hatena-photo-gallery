@@ -3,9 +3,9 @@ apk,tools=sys.argv[1],pathlib.Path(sys.argv[2])
 def run(exe,*args):return subprocess.check_output([str(tools/exe),*args,apk],text=True)
 report=run('aapt','dump','badging')
 assert set(re.findall(r"uses-permission: name='android.permission.([^']+)'",report))=={
-    'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','POST_NOTIFICATIONS'}
+    'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','FOREGROUND_SERVICE_SPECIAL_USE','POST_NOTIFICATIONS'}
 assert "sdkVersion:'30'" in report and "targetSdkVersion:'36'" in report
-assert "jp.kinoko.hybrid.preview01" in report
+assert "jp.kinoko.hybrid.preview02" in report
 assert 'v3 scheme (APK Signature Scheme v3): true' in run('apksigner','verify','--verbose','--min-sdk-version','30','--max-sdk-version','36')
 run('zipalign','-c','4')
 root=pathlib.Path(__file__).resolve().parents[1]/'app/src/main'
@@ -14,7 +14,7 @@ with zipfile.ZipFile(apk) as z:
     for name in z.namelist():
         assert not name.lower().endswith(('.jks','.p12','.pem','.kmap','.so','.keystore','.jpg','.png','.txt.bak'))
         if name.startswith('assets/'):assert z.read(name)==(root/name).read_bytes()
-print('PASS APK signature v3 API 30..36, alignment, ZIP, 5 permissions, ABI-neutral DEX, assets match')
+print('PASS APK signature v3 API 30..36, alignment, ZIP, 6 permissions, ABI-neutral DEX, assets match')
 manifest=et.parse(root/'AndroidManifest.xml')
 ns='{http://schemas.android.com/apk/res/android}'
 app=manifest.find('application')

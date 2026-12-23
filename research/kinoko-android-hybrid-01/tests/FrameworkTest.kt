@@ -214,4 +214,46 @@ class FrameworkTest {
         c.destroy()
         a.pause().stop().destroy()
     }
+
+    @Test fun cancelAuthenticationPreservesArchive() {
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val f=java.io.File(app.noBackupFilesDir,"demo0.bin")
+        val dummy=byteArrayOf(2,4,9)
+        f.writeBytes(dummy)
+        try {
+            val callback=Main::class.java.getDeclaredMethod("onActivityResult",Int::class.javaPrimitiveType,
+                Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
+            callback.invoke(a.get(),9,android.app.Activity.RESULT_CANCELED,null)
+            check(f.readBytes().contentEquals(dummy) && Session.pending==null && Session.current==null && !Session.busy)
+            callback.invoke(a.get(),9,android.app.Activity.RESULT_OK,null)
+            Session.worker.submit {}.get()
+            Shadows.shadowOf(Looper.getMainLooper()).idle()
+            check(f.readBytes().contentEquals(dummy) && Session.pending==null && Session.current==null && !Session.busy)
+        } finally { f.delete();a.pause().stop().destroy() }
+    }
+
+    @Test fun syntheticWithoutLocationAndAfterTaskRemoval() {
+        enable()
+        Shadows.shadowOf(app).denyPermissions(ACCESS_COARSE_LOCATION,ACCESS_FINE_LOCATION)
+        Shadows.shadowOf(gps).setLocationEnabled(false)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val c=service()
+        val t=Track(false,tick())
+        Session.pending=t
+        val svc=c.get()
+        svc.onStartCommand(Intent("begin"),0,1)
+        check(Session.current===t && t.path.size==1)
+        a.pause().stop()
+        svc.onTaskRemoved(Intent())
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        loop.idleFor(31,java.util.concurrent.TimeUnit.SECONDS)
+        check(t.path.size==7 && t.segments==1 && t.metres>30 && t.valid())
+        a.restart().start().resume().visible()
+        check(t.lastHidden.contains("有効 +6"))
+        svc.command("end")
+        Session.worker.submit {}.get()
+        loop.idle()
+        c.destroy()
+        a.pause().stop().destroy()
+    }
 }

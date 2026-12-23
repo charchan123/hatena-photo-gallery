@@ -7,3 +7,4 @@ draft/kinoko-android-hybrid-02 の最新コミットを取得し、継承した 
 3. Track/Store/Recorder/Main と tests/EngineTest.kt・unit.sh。通常・異常を分離、受信/有効/除外と非表示中の実差分を追加。sh tests/unit.sh 成功。10/30/60/180/300分相当で121/361/721/2161/3601点、各1区間。異常周期は5区間で復元一致。OSスリープは別試験。次は権限・復元。
 4. Main・Recorder・Vault・Manifest・FrameworkTest。合成と実測の権限/サービス種別を分離。許可直後の継続、通知即時要求、自動保存の最終成功、復元・新規・消去確認、鍵準備を実装。python tests/framework.py がAPI 30/36合計12件成功。OS上の認証・通知・復元は未確認。次は地図・描画負荷。
 5. Main・index・panel・Trace/EngineTest/unit/panel。二指ピンチ、パン、全体・追従、経路の切断と発見ピン、時刻だけの再描画抑止。SYNTHETIC_FIXTUREを同じパスにしてunit.sh → panel.py。Chromeでネイティブ合成列の全点/距離/発見・描画画素・2指・4幅・両地図成功、外部0。端末WebView負荷は未確認。次は別IDの署名確認。
+6. ID preview02、versionCode 2、試験鍵で通常APKと別のAVD専用テストをビルド。build_apk.py・Gradle・tests・WINDOWS・SIGNING更新。署名v3/6権限/同一ID別署名の事前拒否、Robolectric計16件成功。鍵の継続管理・OSでの更新拒否は未完了。再開時は配布APKの指紋とSHAを照合し、鍵の再利用を仮定しない。次はOS結果の集計・納品検査。

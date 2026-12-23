@@ -1,16 +1,40 @@
+points=13 segments=1 distance=74.5846585688935 marks=61/61
 PASS geometry, jitter, accuracy, jump, gap, stale fix, clock rollback, live journal denial
 PASS duplicate suppression, wrong key, quota injection, orphan temp, one/both corrupted
-PASS 1h simulated points=691 segments=13 saves=241 bytesWritten=1575838 twoSlots=25368 runMs=234
-PASS 3h simulated points=2071 segments=37 saves=721 bytesWritten=13613002 twoSlots=74736 runMs=559
-PASS 5h simulated points=3451 segments=61 saves=1201 bytesWritten=37498486 twoSlots=124104 runMs=494
+PASS faults [測位中, 信号消失, 精度低下, 古い測位, 位置飛び, 静止], 5 segments, isolated hidden interval, replay
+PASS 10min simulated metres=611 marks=2 heapUsed=31970600 points=121 segments=1 saves=41 bytesWritten=57294 twoSlots=4800 runMs=292
+PASS 30min simulated metres=1900 marks=4 heapUsed=5283472 points=361 segments=1 saves=121 bytesWritten=417968 twoSlots=13028 runMs=544
+PASS 60min simulated metres=3797 marks=7 heapUsed=21536400 points=721 segments=1 saves=241 bytesWritten=1576079 twoSlots=25370 runMs=616
+PASS 180min simulated metres=11452 marks=19 heapUsed=8286688 points=2161 segments=1 saves=721 bytesWritten=13613723 twoSlots=74738 runMs=1729
+PASS 300min simulated metres=19109 marks=31 heapUsed=32190368 points=3601 segments=1 saves=1201 bytesWritten=37499687 twoSlots=124106 runMs=2586
 PASS synthetic, reload/resync, bad cursor, 5 sizes, gap, history seek
+PASS native -> browser 60 s 13 points 1 segments 2 marks 1.13 ms/redraw (12 calls), idle redraws 0
+PASS route/accuracy pixels, pan, two-touch pinch both ways, follow, 4 widths with 20px body
+PASS native -> browser 600 s 121 points 1 segments 3 marks 0.7 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 1800 s 361 points 1 segments 5 marks 3.58 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 3600 s 721 points 1 segments 8 marks 4.65 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 10800 s 2161 points 1 segments 20 marks 6.66 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 18000 s 3601 points 1 segments 32 marks 5.05 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 45 s 6 points 1 segments 1 marks 1.7 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 180 s 26 points 5 segments 1 marks 0.88 ms/redraw (12 calls), idle redraws 0
 PASS 富士山・公開実地形サンプル 119 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 PASS 掛川市街地・実GPS試験用 152 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 external requests 0 errors []
-PASS APK signature v3 API 30..36, alignment, ZIP, 5 permissions, ABI-neutral DEX, assets match
+Time: 43.189
+
+OK (16 tests)
+
+PASS APK signature v3 API 30..36, alignment, ZIP, 6 permissions, ABI-neutral DEX, assets match
 PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
-RESUME: ccef678, signed APK SHA256 17dff6bd1467dc0ba1bb2a058ec5d2437305a1bfbc4ea6651b1814cdc21d6ef3
-PASS original signed APK payload equals rebuilt SDK output: 10 entries
-PASS Robolectric 4.16.1 / JUnit 4.13.2 / API 30 and 36 / FrameworkTest
-OK (12 tests)
-Framework shadows only. Physical device, emulated Android OS and hardware-backed authentication are separate checks.
+Signer #1 certificate SHA-256 digest: b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0
+package: name='jp.kinoko.hybrid.preview02' versionCode='2' versionName='0.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
+application-label:'探索ナビ Hybrid 0.2 試験版'
+071fc9b0b4040aee9a6ae0a8923e383c39cb0363385c85f3bd35e54c533dca54 kinoko-hybrid-02.apk
+Local update preflight: same ID, second trial signer
+REJECT signer mismatch
