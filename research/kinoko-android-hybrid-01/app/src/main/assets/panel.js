@@ -1,10 +1,10 @@
 'use strict';
 const el=id=>document.getElementById(id);
 const put=(id,v)=>{el(id).textContent=v};
-let track=[],marks=[],s=null,area=null,z=17,version=0;
+let track=[],marks=[],s=null,area=null,z=18,version=0;
 const tiles=new Map(),seek=el('seek');
 function resetView(){
-  track=[];marks=[];s=null;seek.hidden=true;z=area?area.max:17;render()
+  track=[];marks=[];s=null;seek.hidden=true;z=area?area.max:18;render()
 }
 function receive(data){
   if(data.v!==1)return false;
@@ -73,8 +73,8 @@ async function draw(points,f,valid){
   if(!f)return;
   line(g,points,xy,'white',6);line(g,points,xy,'#107159',3.5);
   dot(g,...xy(points[0]),6,'#164d39');
-  if(valid)dot(g,w/2,h/2,f[2]*px,'#177ac62a','#3287bb');
-  dot(g,w/2,h/2,6,valid?'#1075bf':'#778682');
+  if(valid)dot(g,w/2,h/2,f[2]*px,"#177ac62a","#177ac6");
+  dot(g,w/2,h/2,4,valid?'#1075bf':'#778682');
   marks.forEach((i,j)=>{if(points[i])dot(g,...xy(points[i]),10,'#b54a24','white',j+1)})
 }
 function graph(points){

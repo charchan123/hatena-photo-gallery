@@ -40,7 +40,9 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     fun elapsed(now: Long) = base + if (paused || ended) 0 else max(0,now-since)
     fun missing(reason: String) { status = reason; gap = true }
     fun age(now: Long) {
-        if (!paused && !ended && !gap && now-lastTick>20000) missing("信号消失")
+        // Real fixes use boot time. Synthetic replay and fixes use active session time.
+        val at = if (real) now else elapsed(now)
+        if (!paused && !ended && !gap && at-lastTick>20000) missing("信号消失")
     }
     fun live(f: Fix, now: Long) {
         require(real)
@@ -100,6 +102,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         }
     }
     fun mark(now: Long, utc: Long) {
+        age(now)
         if (valid()) applyRow(Row(elapsed(now),utc,3))
     }
     fun pause(now: Long, utc: Long) {
