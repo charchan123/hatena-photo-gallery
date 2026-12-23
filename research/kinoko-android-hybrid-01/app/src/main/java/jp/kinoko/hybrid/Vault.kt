@@ -7,7 +7,7 @@ import java.io.File
 import java.security.spec.X509EncodedKeySpec
 
 object Vault {
-    private const val alias="kinoko.demo.01"
+    private const val alias="kinoko.demo.02"
     private var writer:Store?=null
     private fun dir(c:Context)=c.noBackupFilesDir
     fun exists(c:Context)=(0..1).any { File(dir(c),"demo$it.bin").exists() }
@@ -28,6 +28,10 @@ object Vault {
         return Store(dir(c),plain)
     }
     // Single worker. Never overwrite unexamined files left after a restart.
+    fun prepare(c:Context) {
+        check(!exists(c))
+        writer=make(c)
+    }
     fun save(c:Context,d:Demo) {
         val s=writer ?: run { check(!exists(c)); make(c).also { writer=it } }
         s.save(d)
@@ -41,6 +45,7 @@ object Vault {
     fun clear(c:Context) {
         writer=null
         for(n in 0..1) File(dir(c),"demo$n.bin").let { check(!it.exists() || it.delete()) }
+        File(dir(c),".demo-new").let { check(!it.exists() || it.delete()) }
         keys().deleteEntry(alias)
     }
 }

@@ -4,9 +4,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <application android:allowBackup="false" android:fullBackupContent="false"
         android:dataExtractionRules="@xml/exclude" android:usesCleartextTraffic="false"
-        android:label="探索ナビ Hybrid 試験版" android:icon="@drawable/leaf"
+        android:label="探索ナビ Hybrid 0.2 試験版" android:icon="@drawable/leaf"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name="jp.kinoko.hybrid.Main" android:exported="true"
             android:screenOrientation="portrait" android:launchMode="singleTop"
@@ -17,6 +18,9 @@
             </intent-filter>
         </activity>
         <service android:name="jp.kinoko.hybrid.Recorder" android:exported="false"
-            android:foregroundServiceType="location" android:stopWithTask="false"/>
+            android:foregroundServiceType="location|specialUse" android:stopWithTask="false">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="User-controlled offline trail simulator for visible long-running screen-off continuity tests. No device location in simulation."/>
+        </service>
     </application>
 </manifest>

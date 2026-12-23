@@ -33,6 +33,11 @@ class Main: Activity() {
     private var wasStopped=false
     private var review:Track?=null
     private var help=""
+    private data class Request(val real:Boolean,val faults:Boolean,val at:Long)
+    private var requesting:Request?=null
+    private var permitted:Request?=null
+    private var archive=false
+    private var foregroundEpoch=0
     @Volatile private var pack:ByteArray?=null
     private val h=Handler(Looper.getMainLooper())
     private val lock by lazy { getSystemService(KeyguardManager::class.java)!! }
@@ -129,10 +134,12 @@ class Main: Activity() {
         wasStopped=false; Session.visible=true; active=true
         Session.current?.visibility(true,tick())
         if(!broken) web.onResume()
+        archive=Vault.exists(this)
         h.post(refresh)
+        continueStart()
     }
     override fun onPause() {
-        active=false; Session.visible=false
+        foregroundEpoch++; active=false; Session.visible=false
         Session.current?.visibility(false,tick())
         h.removeCallbacksAndMessages(null)
         // Drop the view copy, including real tracks, before leaving the visible activity.
@@ -147,7 +154,7 @@ class Main: Activity() {
     }
     private fun blank() {
         if(loaded) web.evaluateJavascript("resetView()",null)
-        seen=null; sent=0; pins=0
+        generation++; seen=null; sent=0; pins=0
     }
     override fun onDestroy() {
         h.removeCallbacksAndMessages(null)
@@ -155,7 +162,7 @@ class Main: Activity() {
     }
     private fun action(label:String,op:()->Unit) {
         val b=Button(this).apply {
-            text=label; textSize=13f; isAllCaps=false; setPadding(0,0,0,0)
+            text=label; textSize=13f; setAutoSizeTextTypeUniformWithConfiguration(10,15,1,android.util.TypedValue.COMPLEX_UNIT_SP); isAllCaps=false; setPadding(0,0,0,0)
             setTextColor(green)
             setOnClickListener { help=""; op(); render() }
         }
@@ -166,11 +173,23 @@ class Main: Activity() {
             .setNegativeButton("戻る",null).setPositiveButton(label){_,_->op();render()}.show()
     }
     private fun time(ms:Long?)=ms?.let { java.text.SimpleDateFormat("HH:mm:ss",java.util.Locale.JAPAN).format(java.util.Date(it)) } ?: "—"
+    private fun saving():String=when {
+        Session.current?.real==true -> "実GPS ・ 保存なし"
+        Session.busy -> "処理中…"
+        Session.writes>0 -> "合成を暗号化保存中…"
+        Session.saveFailed -> "保存失敗 ・ 空き容量と端末ロックを確認"
+        Session.current!=null -> "自動保存 約15秒ごと ・ 最終成功 ${time(Session.savedAt)}（${Session.savedPoints}点）"
+        review!=null -> "認証済み ・ 復元 ${review?.path?.size}点"
+        archive -> "合成記録あり ・ 復元で認証して確認"
+        else -> "通常合成を選択 ・ 位置の許可は不要"
+    }
     private fun diagnostics() {
         val t=Session.current?:review
         val msg=buildString {
             appendLine("記録サービス　"+if(Session.service!=null) "稼働中" else "停止")
+            appendLine(saving())
             if(t!=null) {
+                if(!t.real && Session.current!=null) appendLine("最終保存成功 ${time(Session.savedAt)}　${Session.savedPoints}点")
                 val f=t.path.lastOrNull()?.fix
                 appendLine("受信 ${t.received}　有効 ${t.path.size}　除外 ${t.rejected}")
                 appendLine("最終受信点の測位 ${time(t.lastReceived)}")
@@ -192,44 +211,97 @@ class Main: Activity() {
                 .onFailure { help="ファイル選択不可" }
             1 -> { pack=null; browser() }
             2 -> browser()
-            3 -> if (Session.current==null && !Session.busy && Session.writes==0 && Session.pending==null)
-                confirm("消去","合成記録2世代と鍵を削除します。復元できません。") {
-                    if(Session.current==null && Session.pending==null && Session.writes==0 && !Session.busy) {
-                        review=null; blank()
-                        Session.message=if(runCatching { Vault.clear(this) }.isSuccess) "消去しました" else "消去失敗"
-                    }
-                } else help="探索・保存の完了を待ってください"
-        } }.show()
+            3 -> erase()
+        }; render() }.show()
     }
-    private fun start(real:Boolean,t:Track?=null,faults:Boolean=false) {
-        if(!active || Session.busy || Session.pending!=null || Session.current!=null || Session.writes>0) return
-        if(!real && !lock.isDeviceSecure) { help="合成保存には端末の画面ロック設定が必要"; return }
-        if(!real && t==null && Vault.exists(this)) { help="合成記録あり。復元またはメニューで消去";return }
+    private fun erase() {
+        if(Session.current!=null || Session.busy || Session.pending!=null || Session.writes>0) {
+            help="探索・保存の完了を待ってください";return
+        }
+        if(!Vault.exists(this)) { help="保存済みの合成記録なし";return }
+        confirm("消去","0.2の合成記録1件（経路・発見・前世代）と復号鍵を削除します。元に戻せません。新規探索は消去後に選んでください。") {
+            if(Session.current==null && Session.pending==null && Session.writes==0 && !Session.busy) {
+                review=null; blank(); Session.busy=true
+                val c=applicationContext
+                Session.worker.execute {
+                    val ok=runCatching { Vault.clear(c) }.isSuccess
+                    Session.ui.post {
+                        Session.busy=false; Session.resetSave()
+                        Session.message=if(ok) "消去しました。通常合成または異常試験を選択" else "消去失敗。残存データを確認"
+                        if(!isDestroyed) render()
+                    }
+                }
+            }
+        }
+    }
+    private fun start(real:Boolean,t:Track?=null,faults:Boolean=false,ask:Boolean=true) {
+        if(!active || Session.busy || Session.pending!=null || Session.current!=null || Session.writes>0) {
+            help="探索中または処理中。先に終了または完了を確認"; return
+        }
+        if(!real && t==null && Vault.exists(this)) { help="復元で確認後、新規には「消去」が必要です";return }
+        if(!real && !lock.isDeviceSecure) { help="端末設定でPINなどの画面ロックを設定してください"; return }
         val missing=mutableListOf<String>()
-        if(!allowed(ACCESS_COARSE_LOCATION) || real && !allowed(ACCESS_FINE_LOCATION)) {
-            missing+=ACCESS_COARSE_LOCATION
-            if(real) missing+=ACCESS_FINE_LOCATION
+        if(real && (!allowed(ACCESS_COARSE_LOCATION) || !allowed(ACCESS_FINE_LOCATION))) {
+            missing+=ACCESS_COARSE_LOCATION; missing+=ACCESS_FINE_LOCATION
         }
         if(Build.VERSION.SDK_INT>=33 && !allowed(POST_NOTIFICATIONS)) missing+=POST_NOTIFICATIONS
-        if(missing.isNotEmpty()) { requestPermissions(missing.toTypedArray(),3);return }
-        if(!ready(real)) { help="位置情報と通知をONにしてください";return }
-        review=null
-        help=""
-        Session.pending=t?:Track(real,tick(),faults=faults)
-        runCatching { startForegroundService(Intent(this,Recorder::class.java).setAction("begin")) }
-            .onFailure { Session.pending=null; help="サービス開始不可" }
+        if(missing.isNotEmpty() && ask && t==null) {
+            requesting=Request(real,faults,tick())
+            runCatching { requestPermissions(missing.toTypedArray(),3) }
+                .onFailure { requesting=null; help="権限画面を開けません。アプリ設定を確認" }
+            return
+        }
+        problem(real)?.let { help=it;return }
+        val epoch=foregroundEpoch
+        fun begin() {
+            if(!active || isDestroyed || epoch!=foregroundEpoch || Session.current!=null || Session.pending!=null || lock.isDeviceLocked) {
+                Session.message="開始を取り消しました。画面を開いて再操作してください";return
+            }
+            problem(real)?.let { help=it;return }
+            review=null; help=""; Session.message=""
+            if(!real) Session.resetSave()
+            Session.pending=t?:Track(real,tick(),faults=faults)
+            runCatching { startForegroundService(Intent(this,Recorder::class.java).setAction("begin")) }
+                .onFailure { Session.pending=null; help="記録サービス開始失敗。アプリを開き直してください" }
+        }
+        if(real || t!=null) return begin()
+        Session.busy=true
+        val c=applicationContext
+        Session.worker.execute {
+            val ok=runCatching { Vault.prepare(c) }.isSuccess
+            Session.ui.post {
+                Session.busy=false
+                if(ok) begin() else Session.message="暗号化の初期化失敗。画面ロックと空き容量を確認"
+                if(!isDestroyed) render()
+            }
+        }
+    }
+    private fun continueStart() {
+        if(!active)return
+        val r=permitted ?: return
+        permitted=null
+        if(tick()-r.at !in 0..60000 || lock.isDeviceLocked) { help="許可後の時間切れ。もう一度開始してください"; return }
+        start(r.real,faults=r.faults,ask=false)
     }
     override fun onRequestPermissionsResult(code:Int,ps:Array<out String>,grants:IntArray) {
         super.onRequestPermissionsResult(code,ps,grants)
-        help=if(grants.isNotEmpty() && grants.all { it==0 }) "許可を確認。もう一度開始してください" else "許可不足・開始していません"
+        if(code!=3)return
+        val r=requesting ?: return
+        requesting=null
+        if(grants.isEmpty() || grants.any { it!=0 }) {
+            help=problem(r.real) ?: "許可が取り消されました。開始していません";return
+        }
+        permitted=r
+        continueStart()
     }
     private fun recover() {
         if(!Vault.exists(this)) { help="保存済みの合成記録なし"; return }
         val intent=lock.createConfirmDeviceCredentialIntent("合成記録を開く","端末のロックを解除してください")
-        if(intent==null) help="端末認証不可" else startActivityForResult(intent,UNLOCK)
+        if(intent==null) help="端末認証不可" else runCatching { startActivityForResult(intent,UNLOCK) }.onFailure { help="端末認証画面を開けません" }
     }
     override fun onActivityResult(code:Int,result:Int,data:Intent?) {
         super.onActivityResult(code,result,data)
+        if(code==UNLOCK && result!=RESULT_OK) help="認証中止・未完了。記録は保持しています"
         if(result!=RESULT_OK || Session.busy) return
         val c=applicationContext
         if(code==UNLOCK && Session.current==null && Session.writes==0) {
@@ -242,9 +314,9 @@ class Main: Activity() {
                     if(!isDestroyed && !isFinishing && !lock.isDeviceLocked && Session.current==null && !wasStopped) {
                         review=value?.first
                         help=when {
-                            value==null -> "認証または復元失敗・元データを保持"
+                            value==null -> "復元不可。認証期限・鍵の失効・破損の可能性。消去せず再認証"
                             value.second -> "一方が破損・正常な世代を表示"
-                            else -> "合成記録・自動再開なし"
+                            else -> "合成記録を確認中 ・ 自動再開なし"
                         }
                         render()
                     }
@@ -283,13 +355,19 @@ class Main: Activity() {
             }
         }
     }
+    private fun realStart() {
+        confirm("実測開始","屋外試験専用。正確な位置と通知が必要です。画面消灯中も測位を試みます。終了・プロセス停止で実測は消えます。") { start(true) }
+    }
     private fun render() {
         if(!active) return
         val t=Session.current?:review
-        status.text=help.ifEmpty { if(Session.busy || Session.writes>0) "処理中…" else Session.message.ifEmpty { "オフライン試験用　実GPSは保存されません" } }
+        if(t==null && !Session.busy && Session.writes==0) archive=Vault.exists(this)
+        val note=help.ifEmpty { if(t==null) Session.message else "" }
+        val label=listOf(note,saving()).filter { it.isNotEmpty() }.joinToString("／")
+        if(status.text!=label) status.text=label
         val mode=when {
             Session.busy || Session.pending!=null || t==null && Session.writes>0 -> "wait"
-            t==null -> "idle"
+            t==null -> if(archive) "saved" else "idle"
             review!=null -> if(t.ended) "history" else "review"
             t.paused -> "paused"
             else -> "run"
@@ -297,14 +375,21 @@ class Main: Activity() {
         if(menu!=mode) {
             menu=mode; bar.removeAllViews()
             when(mode) {
-                "idle" -> {
-                    action("合成開始") { confirm("開始","位置情報サービスの試験です。位置情報をONにし、概算位置と通知を許可してください。端末のGPSは読みません。") { start(false) } }
-                    action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。") { start(false,faults=true) } }
-                    action("実GPS") { confirm("実測開始","正確な位置と通知の許可が必要です。画面を消しても測位を試みます。記録は終了・プロセス停止で消えます。") { start(true) } }
+                "saved" -> {
                     action("復元") { recover() }
+                    action("新規") { confirm("消去へ","保存枠は1件です。先に復元で内容を確認できます。新規の合成探索には次の画面で消去が必要です。") { erase() } }
+                    action("消去") { erase() }
+                    action("実GPS") { realStart() }
+                }
+                "idle" -> {
+                    action("通常合成") { confirm("開始","架空の森で約5秒ごとに合成。試験地図は隠れます。通知を許可してください。端末のGPSは使いません。約15秒ごとに自動保存します。") { start(false) } }
+                    action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。") { start(false,faults=true) } }
+                    action("実GPS") { realStart() }
                 }
                 "run","paused" -> {
-                    if(mode=="run") action("＋発見") { if(Session.current?.valid()==true) Session.service?.command("mark") else help="測位を待ってください" }
+                    if(mode=="run") action("＋発見") { val before=t?.marks?.size
+                        Session.service?.command("mark")
+                        help=if(before==t?.marks?.size) "登録不可 ・ ${t?.status}。次の有効点を待ってください" else "" }
                     action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
                     action("終了") { confirm("終了","探索を終了します。実GPSの経路は消えます。") { Session.service?.command("end") } }
                 }
