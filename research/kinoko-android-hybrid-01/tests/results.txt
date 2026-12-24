@@ -52,3 +52,6 @@ application-label:'探索ナビ Hybrid 0.2.1 試験版'
 3ccf12f37de659929ea2a0d7b4c9906ee28d548c04c3ff0161da7643b5e13827 kinoko-hybrid-021.apk
 PASS original signed APK payload equals rebuilt SDK output: 11 entries
 AVD not run. Acceleration check 3: KVM requires a CPU that supports vmx or svm; /dev/kvm missing.
+Host JVM real duration ms=60053 samples=13 segments=1 metres=74.63528790661162
+Same ID, different certificate: REJECT signer mismatch
+0.2 to 0.2.1: SEPARATE application ID

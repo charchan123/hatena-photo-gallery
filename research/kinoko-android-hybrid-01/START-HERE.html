@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src 'self' file:;style-src 'unsafe-inline';base-uri 'none'">
-<title>はじめに ｜ 探索ナビ Hybrid 0.2</title>
+<title>はじめに ｜ 探索ナビ Hybrid 0.2.1</title>
 <style>
 *{box-sizing:border-box}body{font:16px/1.75 system-ui;color:#193f34;background:#f4f5ed;margin:0}
 main{max-width:900px;margin:auto;padding:22px 16px 50px}header{color:white;background:#124c40;padding:28px;border-radius:20px}
@@ -9,20 +9,23 @@ small{letter-spacing:.08em;color:#c3e9d2}p{margin:8px 0}section{background:white
 a{color:#065747;font-weight:650;overflow-wrap:anywhere}nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}nav a{flex:auto;text-decoration:none;text-align:center;border-radius:11px;padding:13px 10px;background:#0e604c;color:white}
 strong{color:#9e4018}article{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}img{width:100%;border-radius:12px}figure{margin:0}figcaption{font-size:13px}code{overflow-wrap:anywhere}
 @media(max-width:540px){article{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}figure{flex:0 0 78%;scroll-snap-align:start}section{padding:10px 14px}}
-</style><main><header><small>ANDROID 11–16　 /　合成 GPS 試験</small><h1>探索ナビ Hybrid 0.2</h1>最初の1分で、青い精度円と緑の経路が見えるか確かめます。</header>
-<section><h2>1　0.1を残したままインストール</h2>
-<p>ZIPをすべて展開し、<a href="kinoko-hybrid-02.apk">kinoko-hybrid-02.apk</a> を端末の「ファイル」から開きます。表示名は「探索ナビ Hybrid 0.2 試験版」。旧版とPWAの削除・データ消去は不要です。</p>
+</style><main><header><small>ANDROID 11–16　 /　合成 GPS 試験</small><h1>探索ナビ Hybrid 0.2.1</h1>消灯中の5分間に何点残るかを調べます。</header>
+<section><h2>1　0.1と0.2を残してインストール</h2>
+<p>ZIPをすべて展開し、<a href="kinoko-hybrid-021.apk">kinoko-hybrid-021.apk</a> を端末の「ファイル」から開きます。表示名は「探索ナビ Hybrid 0.2.1 試験版」。旧版とPWAの削除・データ消去は不要です。</p>
 <p><strong>合成GPS専用の再検証です。</strong>「実GPS」は使いません。試験署名の継続更新は保証されません。<a href="docs/WINDOWS.md">導入手順</a> ・ <a href="docs/SIGNING.md">署名と更新</a></p></section>
 <section><h2>2　端末別の記録表を開く</h2>
-<nav><a href="OPPO-02.html">OPPO　Android 16</a><a href="AQUOS-02.html">AQUOS　Android 11</a></nav>
-<p>目安20〜30分。画面ロックを設定し、通信を切ります。「通常合成」→「開始」。通知は許可し、位置情報はOFFでも構いません。地図ファイルは不要です。</p>
-<p>1分で約12〜13点、累積約70〜80mが目安。「＋発見」を3回試します。消灯前後は「メニュー」→「記録の診断」で直前の非表示中の有効点数と距離を比較します。</p>
-<p>約15秒ごとに自動保存。保存済みなら「復元」→端末認証で確認します。「新規」は確認後に0.2の記録を消す手続きです。<strong>復元できないときは消さずに表示文を控えてください。</strong></p></section>
+<nav><a href="OPPO-021.html">OPPO　Android 16</a><a href="AQUOS-021.html">AQUOS　Android 11</a></nav>
+<p>目安25〜30分。OPPOのバッテリー設定は変えません。画面ロックを設定し、通信を切ります。「通常合成」→「開始」。通知は許可し、位置情報はOFFでも構いません。地図ファイルは不要です。</p>
+<p>最初の1分で約12〜13点、累積約70〜80mが目安。「＋発見」で2件を登録します。下の自動保存の時刻も確認します。</p>
+<p><b>① 5分消灯</b>　通常合成を動かしたまま電源ボタンで消灯します。5分後に解除し「メニュー」→「記録の診断」。前1回の有効増が約60点、累積距離が増え、区間増加と大きな欠測がないか確認します。</p>
+<p><b>② 診断を残す</b>　「合成診断をコピー」で記録表へ貼り付けます。画面撮影は全モードで禁止のままです。<strong>不足・記録停止・発熱などがあればここで終了。屋外試験には進まないでください。</strong></p>
+<p><b>③ 5分が正常なら10分</b>　同じ手順で約120点の増加を確認。次に別アプリを2分使って戻り、診断で直前の非表示の有効増を確認します。発見ありの復元手順は端末別の記録表へ。</p>
+<p>約15秒ごとに自動保存。保存済みなら「復元」→端末認証。「新規」は消去確認へ進みます。<strong>復元できないときは消さずに表示文を控えてください。</strong></p></section>
 <section><h2>3　表示の見本</h2><p>実装した地図部分をブラウザで撮影。Androidの下部操作列や通知は含まれません。</p>
 <article>
 <figure><img src="screens/01-trail.png" alt="精度円と経路"><figcaption>通常合成 ・ 1分</figcaption></figure>
 <figure><img src="screens/07-overview.png" alt="全体表示"><figcaption>全体 ・ 10分</figcaption></figure>
 <figure><img src="screens/02-gap.png" alt="異常試験"><figcaption>異常試験 ・ 信号消失</figcaption></figure>
 </article></section>
-<section><h2>開発と検証の資料</h2><p><a href="docs/CAUSES.md">原因と再現</a> ／ <a href="docs/RESULTS.md">検証結果・限界</a> ／ <a href="docs/DESIGN.md">設計</a> ／ <a href="docs/SECURITY.md">記録保護</a> ／ <a href="docs/README.md">変更・移行・残課題</a></p>
-<p><a href="kinoko-hybrid-02-source.zip">開発用ソース</a> ／ <a href="SHA256SUMS.txt">ファイル照合値</a>。資料の .md はテキストエディターでも開けます。</p></section></main></html>
+<section><h2>開発と検証の資料</h2><p><a href="docs/CAUSES.md">原因と再現</a> ／ <a href="docs/FIELD.md">OPPO旧版の結果</a> ／ <a href="docs/POWER.md">電力管理</a> ／ <a href="docs/DIAGNOSIS.md">診断の見方</a> ／ <a href="docs/RESULTS.md">検証結果・限界</a> ／ <a href="docs/DESIGN.md">設計</a> ／ <a href="docs/SECURITY.md">記録保護</a> ／ <a href="docs/README.md">変更・移行・残課題</a></p>
+<p><a href="kinoko-hybrid-021-source.zip">開発用ソース</a> ／ <a href="SHA256SUMS.txt">ファイル照合値</a>。資料の .md はテキストエディターでも開けます。</p></section></main></html>

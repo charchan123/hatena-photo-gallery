@@ -2,13 +2,13 @@
 
 ## 配布APKを試す場合
 
-1. 同梱のSHA256SUMS.txtで配布元の値と照合します。PCで全展開し、APKのあるフォルダーでPowerShellを開きます。
-2. 下記の先頭のコマンドでSHA-256を確認します。SDK導入済みなら署名も照合できます。0.2試験用証明書のSHA-256は b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0 です。不一致は中止してください。
+1. 一括ZIP直下のSHA256SUMS.txtで配布元の値と照合します。PCで全展開し、APKのあるフォルダーでPowerShellを開きます。
+2. 下記の先頭のコマンドでSHA-256を確認します。SDK導入済みなら署名も照合できます。0.2.1試験用証明書のSHA-256は 11a8bff733abab81cf716780fec8215ff60eacf16fc02f2e029cb80be73fee8d です。不一致は中止してください。
 
 ```powershell
-Get-FileHash .\kinoko-hybrid-02.apk -Algorithm SHA256
+Get-FileHash .\kinoko-hybrid-021.apk -Algorithm SHA256
 $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
-& "$sdk\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs .\kinoko-hybrid-02.apk
+& "$sdk\build-tools\36.0.0\apksigner.bat" verify --verbose --print-certs .\kinoko-hybrid-021.apk
 ```
 
 3. USBで対象の試験端末のダウンロードフォルダーへAPKだけをコピーします。端末の「ファイル」から選択し、表示名と入手元を確認。必要な場合だけそのアプリからのインストールを一時許可し、直後に戻します。OSの保護機能・Play Protectを一括解除しないでください。警告や管理上の禁止がある場合は中断します。
@@ -17,10 +17,10 @@ $sdk = Join-Path $env:LOCALAPPDATA 'Android\Sdk'
 ```powershell
 & "$sdk\platform-tools\adb.exe" devices
 $serial = Read-Host '対象の試験端末シリアル'
-& "$sdk\platform-tools\adb.exe" -s $serial install .\kinoko-hybrid-02.apk
+& "$sdk\platform-tools\adb.exe" -s $serial install .\kinoko-hybrid-021.apk
 ```
 
-5. Wi-Fiとモバイル通信をOFF。PIN等の画面ロックを用意し「通常合成」→「開始」。位置情報はOFFでも可能。初回の通知許可は60秒以内に完了。実GPSボタンには触れず、端末別のチェックシートに沿って試します。許可を拒否した場合は開始されません。Android 11では独立した通知の実行時許可はありません。Android 13以降では通知を許可します。
+5. アプリ名「探索ナビ Hybrid 0.2.1 試験版」を確認。Wi-Fiとモバイル通信をOFF。PIN等の画面ロックを用意し「通常合成」→「開始」。位置情報はOFFでも可能。初回の通知許可は60秒以内に完了。実GPSボタンには触れず、端末別のチェックシートに沿って試します。許可を拒否した場合は開始されません。Android 11では独立した通知の実行時許可はありません。Android 13以降では通知を許可します。
 
 ## ソースからの再現
 
@@ -40,7 +40,7 @@ if (-not (Test-Path -LiteralPath $env:TRIAL_KEYSTORE)) {
 }
 py -3.12 .\build_apk.py
 if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-Get-FileHash .\build\kinoko-hybrid-02.apk -Algorithm SHA256
+Get-FileHash .\build\kinoko-hybrid-021.apk -Algorithm SHA256
 ```
 
 パスワードは対話入力し、鍵・パスワードをソース、配布フォルダー、チャット、コマンド引数に残さないでください。Windowsのフォルダー名は短く、ASCIIかつ空白なしを推奨。スクリプトはaapt2、Kotlin、D8、zipalign、apksignerを呼びます。ビルド結果は署名やZIP時刻によってバイト単位では変わります。
@@ -55,4 +55,4 @@ Gradle用設定も収録。別経路としてAndroid Studioでsettings.gradle.kt
 
 [SDK](https://developer.android.com/tools) ／ [署名の仕組み](https://developer.android.com/studio/publish/app-signing) ／ [配布方式](https://developer.android.com/distribute/marketing-tools/alternative-distribution) ／ [開発者確認](https://developer.android.com/developer-verification)
 
-別鍵で手元ビルドしたものは今回の0.2へ上書き不可。0.1、PWA、今回の0.2を残す場合は新しいIDを利用。SIGNING.md の引き継ぎ手順を参照。試験用テストAPKの追加インストールは不要。
+別鍵で手元ビルドしたものは今回の0.2.1へ上書き不可。0.1、0.2、PWA、今回の0.2.1を残す場合は新しいIDを利用。SIGNING.md の引き継ぎ手順を参照。試験用テストAPKの追加インストールは不要。
