@@ -26,8 +26,47 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         private set
     val rejected get()=received-path.size
     val segments get()=path.lastOrNull()?.segment ?: 0
-    private fun receipt(time:Long) { received++; lastReceived=time }
-    fun badAccuracy(time:Long) { receipt(time); missing("精度不明") }
+    var generated=0;private set
+    private var trials=0
+    private var maxGen=0L
+    private var genAt:Long?=null
+    private var rxAt:Long?=null
+    private var maxRx=0L
+    private var gapCount=0
+    private var gaps=0L
+    private var validAt:Long?=null
+    private val reasons=linkedMapOf<String,Int>()
+    private var hiddenTotal=0L
+    private fun receipt(time:Long,at:Long) {
+        received++;lastReceived=time
+        rxAt?.let {maxRx=maxOf(maxRx,at-it)}
+        rxAt=at
+    }
+    private fun reject(reason:String,split:Boolean=true) {
+        reasons[reason]=(reasons[reason]?:0)+1
+        if(split) missing(reason)
+    }
+    private fun openGap(active:Long):Long {
+        val delta=active-(validAt?:0L)
+        return if(delta>7500 && !ended && !paused) delta-5000 else 0L
+    }
+    fun gapMs(now:Long)=gaps+openGap(elapsed(now))
+    private fun settle(at:Long) {
+        val duration=at-(validAt?:0L)
+        if(duration>7500) {gapCount++;gaps+=duration-5000}
+        validAt=at
+    }
+    fun summary(now:Long)=buildString {
+        val active=elapsed(now)
+        appendLine("探索累計 ${active/1000}秒　有効 ${path.size}点 ・ ${segments}区間")
+        if(!real) appendLine("予定 ${1+active/5000} ・ 生成 $generated ・ 無信号 ${trials-generated} ・ 生成最大 ${maxGen}ms")
+        appendLine("受信 $received ・ 除外 $rejected ・ 受信最大 ${maxRx}ms")
+        if(reasons.isNotEmpty())appendLine(reasons.entries.joinToString(" "){ "${it.key} ${it.value}" })
+        appendLine("欠測 ${gapCount+if(openGap(active)>0)1 else 0}回 ・ ${gapMs(now)}ms")
+        appendLine("画面非表示計 ${(hiddenTotal+(hidden?.let{now-it.time}?:0))/1000}秒")
+        appendLine(lastHidden)
+    }
+    fun badAccuracy(time:Long,now:Long) { receipt(time,elapsed(now)); reject("精度不明") }
     fun ageMs(now:Long):Long? = if(path.isEmpty()) null else
         max(0L,(if(real) now else elapsed(now))-lastTick)
     private data class Snapshot(val time:Long, val n:Int, val rx:Int, val metres:Double, val segments:Int)
@@ -40,6 +79,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
             val d=path.size-it.n
             lastHidden="直前の非表示 ${(now-it.time)/1000}秒　受信 +${received-it.rx} / 有効 +$d\n累積 +${(metres-it.metres).roundToInt()} m ・ 区間 +${segments-it.segments}" +
                 if(d==0) "　採用なし" else "　点番号 ${it.n+1}〜${path.size}"
+            hiddenTotal+=now-it.time
             hidden=null
         }
     }
@@ -80,21 +120,21 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     fun live(f: Fix, now: Long) {
         require(real)
         if (paused || ended) return
-        receipt(f.utc)
-        if (f.tick<since || f.tick<=lastTick) return
-        if (now-f.tick !in 0..20000) return missing("時刻異常")
+        receipt(f.utc,elapsed(now))
+        if (f.tick<since || f.tick<=lastTick) return reject("過去・重複",false)
+        if (now-f.tick !in 0..20000) return reject("時刻異常")
         accept(f, elapsed(f.tick))
     }
     private fun accept(f: Fix, t: Long) {
         if (f.lat !in -85.05112878..85.05112878 || f.lon !in -180.0..180.0 ||
-            !f.accuracy.isFinite() || f.accuracy<=0) return missing("測位不能")
-        if (f.accuracy>35) return missing("精度低下")
+            !f.accuracy.isFinite() || f.accuracy<=0) return reject("測位不能")
+        if (f.accuracy>35) return reject("精度低下")
         val prev = path.lastOrNull()?.fix
         if (prev!=null && !gap) {
             val dt = (f.tick-prev.tick)/1000.0
             if (dt>7.5) missing("受信間隔超過")
             if (vector(prev,f).first>max(15.0,dt*3.5+max(f.accuracy,prev.accuracy)))
-                return missing("位置飛び")
+                return reject("位置飛び")
         }
         if (gap) { segment++; anchor=f }
         val a = checkNotNull(anchor)
@@ -103,6 +143,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         lastTick=f.tick
         gap=false
         status=if (f.accuracy>15) "精度注意" else "測位中"
+        settle(t)
         path.add(Sample(f,segment,t))
     }
     fun valid() = !gap && !paused && !ended
@@ -122,11 +163,15 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
             0 -> {
                 require(!real)
                 lastGenerated=t
+                trials++
                 val phase=(t/1000%180).toInt()
                 if(faults && phase in 30..54) return missing("信号消失")
                 val stale=faults && phase in 100..109
-                receipt(if(stale) r.utc-30000 else r.utc)
-                if(stale) return missing("古い測位")
+                generated++
+                genAt?.let { maxGen=maxOf(maxGen,t-it) }
+                genAt=t
+                receipt(if(stale) r.utc-30000 else r.utc,t)
+                if(stale) return reject("古い測位")
                 val stationary=faults && phase in 140..159
                 val motion=if(faults) t-20000*(t/180000)-(t%180000-140000).coerceIn(0,20000) else t
                 val q=motion/160000.0
@@ -135,14 +180,14 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
                 val y=145*(1-cos(q))+24*sin(2*q)
                 val accuracy=if(faults && phase in 70..84) 75.0 else 6.0
                 val jump=faults && phase in 120..124
-                if(jump && (gap || path.isEmpty())) return missing("位置飛び")
+                if(jump && (gap || path.isEmpty())) return reject("位置飛び")
                 accept(Fix(y/111195,(x+if(jump) 800 else 0)/111195,accuracy,780+32*sin(q*1.8),r.utc,t),t)
                 if(stationary && !gap) status="静止"
             }
-            1 -> missing("一時停止")
-            2 -> missing("再測位待ち")
+            1 -> { settle(t); missing("一時停止") }
+            2 -> { validAt=t; missing("再測位待ち") }
             3 -> if (path.isNotEmpty()) marks.add(Mark("$id-${marks.size+1}",path.lastIndex,t))
-            4 -> missing("終了")
+            4 -> { settle(t); missing("終了") }
             else -> error("schema")
         }
     }

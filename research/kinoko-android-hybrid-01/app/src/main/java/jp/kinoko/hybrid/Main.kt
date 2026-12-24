@@ -27,6 +27,7 @@ class Main: Activity() {
     private var active=false
     private var menu=""
     private var seen:Track?=null
+    private var acknowledged:Int?=null
     private var sent=0
     private var pins=0
     private var generation=0
@@ -66,11 +67,13 @@ class Main: Activity() {
         root.addView(status); root.addView(bar)
         setContentView(root)
         getSystemService(NotificationManager::class.java)!!.createNotificationChannel(
-            NotificationChannel(CHANNEL,"探索の記録",NotificationManager.IMPORTANCE_LOW))
+            NotificationChannel(CHANNEL,"探索の記録",NotificationManager.IMPORTANCE_LOW).apply { setSound(null,null) })
+        getSystemService(NotificationManager::class.java)!!.createNotificationChannel(
+            NotificationChannel(EVENTS,"開始・終了・警告",NotificationManager.IMPORTANCE_DEFAULT))
         browser()
     }
     private fun browser() {
-        loaded=false; sent=0; pins=0; seen=null; generation++
+        loaded=false; sent=0; acknowledged=null; pins=0; seen=null; generation++
         if(::web.isInitialized && !broken) { root.removeView(web); web.destroy() }
         broken=false
         WebView.setWebContentsDebuggingEnabled(false)
@@ -107,7 +110,7 @@ class Main: Activity() {
                 }
                 override fun onPageFinished(v:WebView,url:String) {
                     if(v===web && url==PAGE && v.url==PAGE) {
-                        loaded=true; sent=0; pins=0; seen=null
+                        loaded=true; sent=0; acknowledged=null; pins=0; seen=null
                         if(pack!=null) v.evaluateJavascript("loadArea()",null)
                         render()
                     }
@@ -154,7 +157,7 @@ class Main: Activity() {
     }
     private fun blank() {
         if(loaded) web.evaluateJavascript("resetView()",null)
-        generation++; seen=null; sent=0; pins=0
+        generation++; seen=null; sent=0; acknowledged=null; pins=0
     }
     override fun onDestroy() {
         h.removeCallbacksAndMessages(null)
@@ -185,22 +188,42 @@ class Main: Activity() {
     }
     private fun diagnostics() {
         val t=Session.current?:review
+        val now=tick()
+        val svc=Session.service
         val msg=buildString {
-            appendLine("記録サービス　"+if(Session.service!=null) "稼働中" else "停止")
-            appendLine(saving())
+            appendLine("Hybrid 0.2.1 ・ "+when {
+                t==null -> "待機"
+                t.real -> "実GPS"
+                t.faults -> "異常試験"
+                else -> "通常合成"
+            })
+            appendLine("FGS "+(if(svc!=null)"稼働中" else "停止")+" ・ プロセス内開始 ${Session.runs}回")
+            appendLine(Session.lifecycle+" ・ 自動再開なし")
+            appendLine(svc?.report(now) ?: Session.lastPower)
             if(t!=null) {
-                if(!t.real && Session.current!=null) appendLine("最終保存成功 ${time(Session.savedAt)}　${Session.savedPoints}点")
+                append(t.summary(now))
+                appendLine("累積 ${t.metres.toInt()}m ・ 発見 ${t.marks.size}件 ・ ${t.status}")
                 val f=t.path.lastOrNull()?.fix
-                appendLine("受信 ${t.received}　有効 ${t.path.size}　除外 ${t.rejected}")
-                appendLine("最終受信点の測位 ${time(t.lastReceived)}")
-                appendLine("最終有効 ${time(f?.utc)}　経過 ${t.ageMs(tick())?.div(1000) ?: "—"}秒")
-                appendLine("有効点の精度 ±${f?.accuracy?.toInt() ?: "—"} m ・ ${t.status}")
-                appendLine("累積 ${t.metres.toInt()} m　${t.segments}区間　発見 ${t.marks.size}件")
-                appendLine(t.lastHidden)
-                if(t.faults) appendLine(t.scenario(tick()))
+                appendLine("最終受信点 ${time(t.lastReceived)} ・ 有効 ${time(f?.utc)}")
+                appendLine("有効点の経過 ${t.ageMs(now)?.div(1000) ?: "—"}秒 ・ ±${f?.accuracy?.toInt() ?: "—"}m")
+                val ack=acknowledged.takeIf { seen===t && loaded }
+                appendLine("Web受領 ${ack?:"未確認"} ・ ネイティブとの差 ${ack?.let {t.path.size-it} ?: "—"}")
+            }
+            if(t?.real==false && svc!=null) {
+                appendLine("保存 成功${Session.successes} 失敗${Session.failures} 処理中${Session.writes}")
+                appendLine("最終成功 ${time(Session.savedAt)} ・ ${Session.savedPoints}点 ・ 最大待ち込み ${Session.maxSave}ms")
             }
         }
-        AlertDialog.Builder(this).setTitle("診断 ・ 開いた時点").setMessage(msg).setPositiveButton("閉じる",null).show()
+        val box=AlertDialog.Builder(this).setTitle("記録の診断 ・ 開いた時点")
+            .setMessage(msg).setPositiveButton("閉じる",null)
+        if(t!=null && !t.real)box.setNeutralButton("合成診断をコピー"){_,_->
+            if(active && !lock.isDeviceLocked && (Session.current===t || review===t))
+                runCatching {
+                    getSystemService(ClipboardManager::class.java)!!.setPrimaryClip(
+                        ClipData.newPlainText("合成試験",msg))
+                }.onFailure { help="コピーできませんでした" }
+        }
+        box.create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE); show() }
     }
     private fun options() {
         val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","閉じる")
@@ -382,8 +405,8 @@ class Main: Activity() {
                     action("実GPS") { realStart() }
                 }
                 "idle" -> {
-                    action("通常合成") { confirm("開始","架空の森で約5秒ごとに合成。試験地図は隠れます。通知を許可してください。端末のGPSは使いません。約15秒ごとに自動保存します。") { start(false) } }
-                    action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。") { start(false,faults=true) } }
+                    action("通常合成") { confirm("開始","架空の森で約5秒ごとに合成。試験地図は隠れます。通知を許可してください。端末のGPSは使いません。消灯中はCPUを保持し電池を消費します。約15秒ごとに自動保存します。") { start(false) } }
+                    action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。消灯中はCPUを保持します。") { start(false,faults=true) } }
                     action("実GPS") { realStart() }
                 }
                 "run","paused" -> {
@@ -413,7 +436,7 @@ class Main: Activity() {
         if(t==null) { if(seen!=null) blank(); return }
         if(seen!==t) { blank(); seen=t }
         val p=t.path
-        val data=JSONObject().put("v",1).put("real",t.real).put("mode",mode)
+        val data=JSONObject().put("v",1).put("ackCount",true).put("real",t.real).put("mode",mode)
             .put("ms",t.elapsed(tick())).put("status",t.status).put("valid",t.valid())
             .put("faults",t.faults).put("next",t.scenario(tick())).put("accepted",p.size)
             .put("segments",t.segments).put("distance",t.metres).put("from",sent)
@@ -434,12 +457,17 @@ class Main: Activity() {
         data.put("points",points).put("marks",marks).put("more",sent<p.size)
         val epoch=generation
         web.evaluateJavascript("receive($data)") {
-            if(epoch==generation && seen===t && it!="true") {
-                sent=0; pins=0
+            if(epoch!=generation || seen!==t)return@evaluateJavascript
+            if(it?.toIntOrNull()!=stop) {
+                sent=0; acknowledged=null; pins=0
                 help="画面の再同期中。続く場合はメニュー → 画面を再読込"
                 return@evaluateJavascript
             }
-            if(epoch==generation && seen===t && sent<p.size && active) h.post { render() }
+            if(!data.getBoolean("more")) {
+                acknowledged=stop
+                if(help.startsWith("画面の再同期"))help=""
+            }
+            if(sent<p.size && active) h.post { render() }
         }
     }
 }
