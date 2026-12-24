@@ -3,9 +3,9 @@ apk,tools=sys.argv[1],pathlib.Path(sys.argv[2])
 def run(exe,*args):return subprocess.check_output([str(tools/exe),*args,apk],text=True)
 report=run('aapt','dump','badging')
 assert set(re.findall(r"uses-permission: name='android.permission.([^']+)'",report))=={
-    'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','FOREGROUND_SERVICE_SPECIAL_USE','POST_NOTIFICATIONS'}
+    'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','FOREGROUND_SERVICE_SPECIAL_USE','POST_NOTIFICATIONS','WAKE_LOCK'}
 assert "sdkVersion:'30'" in report and "targetSdkVersion:'36'" in report
-assert "jp.kinoko.hybrid.preview02" in report
+assert "jp.kinoko.hybrid.preview021" in report
 assert 'v3 scheme (APK Signature Scheme v3): true' in run('apksigner','verify','--verbose','--min-sdk-version','30','--max-sdk-version','36')
 run('zipalign','-c','4')
 root=pathlib.Path(__file__).resolve().parents[1]/'app/src/main'
@@ -14,7 +14,7 @@ with zipfile.ZipFile(apk) as z:
     for name in z.namelist():
         assert not name.lower().endswith(('.jks','.p12','.pem','.kmap','.so','.keystore','.jpg','.png','.txt.bak'))
         if name.startswith('assets/'):assert z.read(name)==(root/name).read_bytes()
-print('PASS APK signature v3 API 30..36, alignment, ZIP, 6 permissions, ABI-neutral DEX, assets match')
+print('PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match')
 manifest=et.parse(root/'AndroidManifest.xml')
 ns='{http://schemas.android.com/apk/res/android}'
 app=manifest.find('application')
@@ -29,3 +29,13 @@ web='\n'.join(p.read_text() for p in (root/'assets').glob('*.js'))
 for item in ['console.','localStorage','indexedDB','geolocation','WebSocket','innerHTML','XMLHttpRequest','eval(']:assert item not in web,item
 assert web.count('fetch(')==1 and "fetch('area.kmap'" in web
 print('PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes')
+assert "versionCode='3' versionName='0.2.1'" in report
+assert "application-label:'探索ナビ Hybrid 0.2.1 試験版'" in report
+assert 'clearFlags(' not in kt and 'FLAG_KEEP_SCREEN_ON' not in kt
+assert 'if(t!=null && !t.real)box.setNeutralButton' in kt and kt.count('setPrimaryClip(')==1
+assert 'lease.reconcile(!track.real && !track.paused && !track.ended && !interactive' in kt
+assert 'setReferenceCounted(false)' in kt and 'PARTIAL_WAKE_LOCK' in kt
+with zipfile.ZipFile(apk) as z:
+    dex=z.read('classes.dex')
+    assert all(x not in dex for x in [b'jp/kinoko/avd',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
+print('PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers')

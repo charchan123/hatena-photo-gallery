@@ -12,7 +12,21 @@ import java.util.concurrent.Executors
 fun tick() = SystemClock.elapsedRealtime()
 fun utc() = System.currentTimeMillis()
 fun Context.allowed(p:String) = checkSelfPermission(p)==PERMISSION_GRANTED
-const val CHANNEL="record02"
+const val CHANNEL="record021"
+const val EVENTS="events021"
+fun Context.signal(title:String,warning:Boolean=false) {
+    runCatching {
+        if(!noticeOK())return
+        val manager=getSystemService(NotificationManager::class.java)!!
+        val open=PendingIntent.getActivity(this,0,Intent(this,Main::class.java),PendingIntent.FLAG_IMMUTABLE)
+        val event=Notification.Builder(this,EVENTS)
+            .setSmallIcon(android.R.drawable.ic_menu_mylocation)
+            .setVisibility(Notification.VISIBILITY_PRIVATE)
+            .setContentTitle(title).setContentIntent(open).setAutoCancel(true)
+        if(!warning)event.setTimeoutAfter(6000)
+        manager.notify(if(warning) 3 else 2,event.build())
+    }
+}
 fun Context.noticeOK():Boolean {
     val n=getSystemService(NotificationManager::class.java)!!
     return n.areNotificationsEnabled() && n.getNotificationChannel(CHANNEL)?.importance!=NotificationManager.IMPORTANCE_NONE
@@ -34,24 +48,36 @@ object Session {
     var message=""
     var visible=false
     var service:Recorder?=null
+    var lifecycle="このプロセスでは未開始"
+    var lastPower="CPU保持なし"
+    var runs=0
     val worker=Executors.newSingleThreadExecutor()
     val ui=Handler(Looper.getMainLooper())
     var writes=0
     var busy=false
     var savedAt:Long?=null
     var savedPoints=0
+    var successes=0
+    var failures=0
+    var maxSave=0L
     var saveFailed=false
-    fun resetSave() { savedAt=null; savedPoints=0; saveFailed=false }
+    fun resetSave() { successes=0;failures=0;maxSave=0; savedAt=null; savedPoints=0; saveFailed=false }
     fun save(c:Context,t:Track) {
         if (t.real) return
         val data=t.checkpoint(tick())
         val count=t.path.size
         val app=c.applicationContext
+        val queued=tick()
         writes++
         worker.execute {
             val done=runCatching { Vault.save(app,data); utc() }.getOrNull()
             ui.post {
                 writes--
+                maxSave=maxOf(maxSave,tick()-queued)
+                if(done==null) {
+                    failures++
+                    if(!saveFailed)app.signal("自動保存に失敗しました。アプリを確認",true)
+                } else successes++
                 saveFailed=done==null
                 if(done!=null) { savedAt=done; savedPoints=count }
                 if(t.ended && current==null && message=="合成終了・保存を確認中" && writes==0)
@@ -65,6 +91,30 @@ class Recorder:Service() {
     private val gps by lazy { getSystemService(LocationManager::class.java)!! }
     private var listener: LocationListener?=null
     private val h=Handler(Looper.getMainLooper())
+    private val screen by lazy { ScreenMonitor(this) { screenChanged() } }
+    internal val lease=Lease { screen.newToken() }
+    private lateinit var stats:RunStats
+    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now)
+    private fun screenChanged() {
+        if(stopped || Session.service!==this)return
+        try { syncPower(tick()) } catch(_:Exception) { stop("電源監視エラー・停止") }
+    }
+    private fun syncPower(now:Long) {
+        val interactive=screen.interactive
+        stats.screen(interactive,screen.displayState==android.view.Display.STATE_OFF,screen.idle,
+            now,SystemClock.uptimeMillis())
+        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now)
+    }
+    private fun shutdown() {
+        stopped=true
+        h.removeCallbacksAndMessages(null)
+        runCatching { lease.reconcile(false,tick()) }
+        if(::track.isInitialized) {
+            runCatching { screen.close() }
+            Session.lastPower=lease.summary(tick())
+        }
+        unlisten()
+    }
     private var saved=0L
     private var notice=0L
     private var stopped=false
@@ -89,11 +139,17 @@ class Recorder:Service() {
                 startForeground(1,notification(),kind)
                 Session.service=this
                 Session.current=t
+                Session.runs++
+                Session.lifecycle="明示開始・稼働中"
                 if (t.paused) t.resume(tick(),utc())
                 Session.message=if(t.real) "実GPS・終了すると消去" else "通知欄の「探索の記録」から戻れます"
+                stats=RunStats(t,tick())
+                screen.open(h)
+                syncPower(tick())
                 if (t.real) listen() else t.sample(tick(),utc())
                 save()
                 h.post(pulse)
+                signal("探索を開始しました")
             } catch (_:Exception) { stop("記録サービス開始失敗。権限と端末の制限を確認してください") }
         } else if (::track.isInitialized && i?.getStringExtra("run")==track.id) {
             if (i.action=="pause" || i.action=="end") command(i.action!!)
@@ -122,15 +178,20 @@ class Recorder:Service() {
                 "mark" -> if(Session.visible) track.mark(tick(),utc()) else return
                 else -> return
             }
+            if(op=="pause" || op=="resume") {
+                syncPower(tick())
+                h.removeCallbacks(pulse)
+                h.post(pulse)
+            }
             save()
             update()
         } catch (_:Exception) { stop("権限・サービスを確認") }
     }
     private fun stop(reason:String) {
         if (stopped) return
-        stopped=true
-        h.removeCallbacksAndMessages(null)
-        unlisten()
+        shutdown()
+        if(reason.isEmpty()) signal("探索を終了しました") else signal("探索サービスが停止しました",true)
+        Session.lifecycle=reason.ifEmpty { "明示終了" }
         track.finish(tick(),utc())
         if (track.real) {
             Session.current=null
@@ -146,9 +207,10 @@ class Recorder:Service() {
         stopSelf()
     }
     override fun onDestroy() {
-        h.removeCallbacksAndMessages(null)
-        unlisten()
+        if(!stopped)shutdown()
         if(Session.service===this) {
+            signal("探索サービスが停止しました",true)
+            Session.lifecycle="サービス破棄・自動再開なし"
             Session.service=null
             Session.current=null
             Session.message="サービス停止・自動再開なし"
@@ -160,10 +222,11 @@ class Recorder:Service() {
         val l=object:LocationListener {
             override fun onLocationChanged(p:Location) {
                 if(listener!==this || stopped || track.paused) return
-                if(!p.hasAccuracy()) return track.badAccuracy(p.time)
+                if(!p.hasAccuracy()) return track.badAccuracy(p.time,tick())
                 track.live(Fix(p.latitude,p.longitude,p.accuracy.toDouble(),
                     if(p.hasAltitude() && p.altitude.isFinite()) p.altitude else null,
                     p.time,p.elapsedRealtimeNanos/1000000),tick())
+                stats.observe(tick())
             }
             override fun onProviderDisabled(provider:String) {
                 if(listener===this) track.missing("GPS無効")
@@ -183,15 +246,19 @@ class Recorder:Service() {
             try {
                 if(!ready(track.real)) return stop("権限または設定変更・停止")
                 val now=tick()
+                syncPower(now)
+                stats.pulse(now)
                 if(!track.paused) {
                     track.age(now)
                     if(!track.real) {
                         track.sample(now,utc())
+                        stats.observe(now)
                         if(now-saved>=15000 && Session.writes==0) save()
                     }
                 }
-                if(now-notice>=5000) update()
-                h.postDelayed(this,1000)
+                if(!track.paused && now-notice>=5000) update()
+                val delay=when { track.paused -> 15000L; track.real -> 1000L; else -> track.nextDelay(tick()) }
+                h.postDelayed(this,delay)
             } catch (_:Exception) { stop("サービス停止") }
         }
     }
@@ -206,7 +273,7 @@ class Recorder:Service() {
             Intent(this,Recorder::class.java).setAction(op).putExtra("run",track.id),flags)
         val state=if(track.paused) "一時停止中" else "探索中"
         val b=Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle((if(track.real) "GPS " else "合成 ")+state)
+            .setContentTitle((if(track.real) "GPS " else "合成 ")+state+(if(lease.held)" ・ CPU保持中" else ""))
             .setContentText("${track.elapsed(tick())/60000}分 ・ ${track.status}　タップで戻る")
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)

@@ -24,7 +24,7 @@ function receive(data){
     if(data.accepted!=null&&track.length!==data.accepted)return false;
     render()
   }
-  return true
+  return data.ackCount?track.length:true
 }
 async function loadArea(){
   const job=++loadId;
@@ -91,7 +91,7 @@ async function draw(points,f,valid){
     }
     g.drawImage(t,Math.floor(x*256-left),Math.floor(y*256-top),257,257);shown++
   }
-  const label=pack?(shown?pack.attribution:'地図範囲外・相対表示'):real?'地図なし・相対表示':area?'合成専用地図・実地図は非表示':'架空の森・合成地図';
+  const label=pack?(shown?pack.attribution:'地図範囲外・相対表示'):real?'地図なし・相対表示':area?'合成中のため実地図は非表示':'架空の森・合成地図';
   put('source',label+' ・ z'+z+' ・ '+({follow:f?'追従':'中央',free:'手動',all:'全体'}[view])+' ・ 幅約'+Math.round(w/px)+'m');
   if(!f)return;
   line(g,points,xy,'white',7);line(g,points,xy,'#107159',4);

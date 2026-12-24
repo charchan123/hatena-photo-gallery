@@ -20,7 +20,9 @@ aside{position:sticky;top:0;background:#124d3f;color:white;padding:10px;border-r
 </style><h1>'''+title+'''</h1><aside></aside><p>各項目の下で判定を選択。外部送信・自動保存はありません。画面を閉じる前に末尾で結果をコピーしてください。</p>''']
     def field(label):
         html.append('<label>'+label+'<input autocomplete="off"></label>')
-    for x in ['OS・省電力設定','開始時刻・電池 %','終了時刻・電池 %','別アプリの前後（点・距離・区間）と非表示中の増分','消灯の前後（点・距離・区間）と非表示中の増分','保存前と復元後（点・距離・発見・区間）']:field(x)
+    for x in ['OS・省電力設定','開始時刻・電池 %','終了時刻・電池 %','試験時間・発熱・通知音','保存前と復元後（点・距離・発見・区間）']:field(x)
+    for x in ['5分 消灯前後（点・距離・区間）／診断文','10分 消灯前後（点・距離・区間）／診断文','別アプリ前後／診断文','失敗時の比較設定・変更前と復帰確認']:
+        html.append('<label>'+x+'<textarea class="result" rows="4" autocomplete="off"></textarea></label>')
     idx=0
     for line in lines[1:]:
         if line.startswith('## '):html.append('<h2>'+escape(line[3:])+'</h2>')
@@ -39,10 +41,10 @@ function count(){
 }
 document.onchange=count;count();
 document.querySelector('button').onclick=()=>{
- const lines=[document.title,aside.textContent,...Array.from(document.querySelectorAll('input'),e=>e.parentNode.firstChild.data+'　'+e.value),
+ const lines=[document.title,aside.textContent,...Array.from(document.querySelectorAll('input,textarea.result'),e=>e.parentNode.firstChild.data+'　'+e.value),
  ...items.map(e=>e.value+'　'+e.parentNode.querySelector('b').textContent+e.parentNode.childNodes[1].textContent),'自由コメント・改善要望',document.getElementById('memo').value];
  const r=document.getElementById('report');r.value=lines.join('\\n');r.focus();r.select()
 };
 </script></html>''')
-    (out/(key+'-02.html')).write_text('\n'.join(html))
+    (out/(key+'-021.html')).write_text('\n'.join(html))
     print(key,idx)
