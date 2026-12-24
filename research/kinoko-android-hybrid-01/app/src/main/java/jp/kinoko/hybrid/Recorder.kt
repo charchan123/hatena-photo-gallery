@@ -34,6 +34,9 @@ object Session {
     var message=""
     var visible=false
     var service:Recorder?=null
+    var lifecycle="このプロセスでは未開始"
+    var lastPower="CPU保持なし"
+    var runs=0
     val worker=Executors.newSingleThreadExecutor()
     val ui=Handler(Looper.getMainLooper())
     var writes=0
@@ -65,6 +68,26 @@ class Recorder:Service() {
     private val gps by lazy { getSystemService(LocationManager::class.java)!! }
     private var listener: LocationListener?=null
     private val h=Handler(Looper.getMainLooper())
+    private val screen by lazy { ScreenMonitor(this) { screenChanged() } }
+    internal val lease=Lease { screen.newToken() }
+    private fun screenChanged() {
+        if(stopped || Session.service!==this)return
+        try { syncPower(tick()) } catch(_:Exception) { stop("電源監視エラー・停止") }
+    }
+    private fun syncPower(now:Long) {
+        val interactive=screen.interactive
+        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now)
+    }
+    private fun shutdown() {
+        stopped=true
+        h.removeCallbacksAndMessages(null)
+        runCatching { lease.reconcile(false,tick()) }
+        if(::track.isInitialized) {
+            runCatching { screen.close() }
+            Session.lastPower=lease.summary(tick())
+        }
+        unlisten()
+    }
     private var saved=0L
     private var notice=0L
     private var stopped=false
@@ -89,8 +112,12 @@ class Recorder:Service() {
                 startForeground(1,notification(),kind)
                 Session.service=this
                 Session.current=t
+                Session.runs++
+                Session.lifecycle="明示開始・稼働中"
                 if (t.paused) t.resume(tick(),utc())
                 Session.message=if(t.real) "実GPS・終了すると消去" else "通知欄の「探索の記録」から戻れます"
+                screen.open(h)
+                syncPower(tick())
                 if (t.real) listen() else t.sample(tick(),utc())
                 save()
                 h.post(pulse)
@@ -122,15 +149,19 @@ class Recorder:Service() {
                 "mark" -> if(Session.visible) track.mark(tick(),utc()) else return
                 else -> return
             }
+            if(op=="pause" || op=="resume") {
+                syncPower(tick())
+                h.removeCallbacks(pulse)
+                h.post(pulse)
+            }
             save()
             update()
         } catch (_:Exception) { stop("権限・サービスを確認") }
     }
     private fun stop(reason:String) {
         if (stopped) return
-        stopped=true
-        h.removeCallbacksAndMessages(null)
-        unlisten()
+        shutdown()
+        Session.lifecycle=reason.ifEmpty { "明示終了" }
         track.finish(tick(),utc())
         if (track.real) {
             Session.current=null
@@ -146,9 +177,9 @@ class Recorder:Service() {
         stopSelf()
     }
     override fun onDestroy() {
-        h.removeCallbacksAndMessages(null)
-        unlisten()
+        if(!stopped)shutdown()
         if(Session.service===this) {
+            Session.lifecycle="サービス破棄・自動再開なし"
             Session.service=null
             Session.current=null
             Session.message="サービス停止・自動再開なし"
@@ -183,6 +214,7 @@ class Recorder:Service() {
             try {
                 if(!ready(track.real)) return stop("権限または設定変更・停止")
                 val now=tick()
+                syncPower(now)
                 if(!track.paused) {
                     track.age(now)
                     if(!track.real) {
@@ -190,8 +222,9 @@ class Recorder:Service() {
                         if(now-saved>=15000 && Session.writes==0) save()
                     }
                 }
-                if(now-notice>=5000) update()
-                h.postDelayed(this,1000)
+                if(!track.paused && now-notice>=5000) update()
+                val delay=when { track.paused -> 15000L; track.real -> 1000L; else -> track.nextDelay(tick()) }
+                h.postDelayed(this,delay)
             } catch (_:Exception) { stop("サービス停止") }
         }
     }

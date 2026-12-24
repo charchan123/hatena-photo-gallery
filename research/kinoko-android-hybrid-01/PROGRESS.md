@@ -4,3 +4,4 @@ draft/kinoko-android-hybrid-021 の末尾から再開。research/kinoko-android-
 
 1. #233 の最新HEAD c1109a1266750e40b103e616b32aeaaddbb354bb と既存ツリー・SDK・試験資材・署名証明書を照合。秘密鍵は回収できず、新規IDで試験。KVMなし（emulator -accel-check = 3）、前回と同じため長時間AVD再試行を省く。OPPO観察は FIELD.md。次は時計・サービスの調査。
 2. CAUSES.md、tests/SleepBaseline.kt。公式仕様とコードを照合。0.2で遅延注入により+8点・区間+3を再現。OPPO原因未確定。次は合成の消灯時に限定したCPU保持と期限管理。
+3. Lease・ScreenMonitor・Recorder・Track・Manifest、POWER.md、LeaseTest、unit.sh。CPU保持と遅延時の1点限定生成を実装。JVMで1/2/5/10/30分・1/3/5時間相当、失効と更新例外の解放を確認。OS実時間は未確認。次は画面別診断・コピーと通知。

@@ -92,7 +92,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         val prev = path.lastOrNull()?.fix
         if (prev!=null && !gap) {
             val dt = (f.tick-prev.tick)/1000.0
-            if (dt>20) missing("信号消失")
+            if (dt>7.5) missing("受信間隔超過")
             if (vector(prev,f).first>max(15.0,dt*3.5+max(f.accuracy,prev.accuracy)))
                 return missing("位置飛び")
         }
@@ -106,11 +106,13 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         path.add(Sample(f,segment,t))
     }
     fun valid() = !gap && !paused && !ended
+    private var lastGenerated=-5000L
+    fun nextDelay(now:Long)=(5000-(elapsed(now)-lastGenerated)).coerceIn(1,5000)
     fun sample(now: Long, utc: Long) {
         require(!real)
         if (paused || ended) return
         val t=elapsed(now)
-        if (t-(journal.lastOrNull { it.kind==0 }?.elapsed ?: -5000)<5000) return
+        if (t-lastGenerated<5000) return
         applyRow(Row(t,utc,0))
     }
     private fun applyRow(r: Row) {
@@ -119,6 +121,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         when(r.kind) {
             0 -> {
                 require(!real)
+                lastGenerated=t
                 val phase=(t/1000%180).toInt()
                 if(faults && phase in 30..54) return missing("信号消失")
                 val stale=faults && phase in 100..109
