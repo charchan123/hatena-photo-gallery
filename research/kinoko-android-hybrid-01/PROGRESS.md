@@ -8,3 +8,4 @@ draft/kinoko-android-hybrid-021 の末尾から再開。research/kinoko-android-
 4. RunStats/Track/Main/Recorder・panel.js・Manifest・ビルド識別子、DIAGNOSIS.md。消灯前後3回、非表示、欠測、保存、画面受領の診断と合成限定コピー、イベント通知を実装。Gaps.kt で290秒休止注入、発見・欠測つきの復号一致を確認。FLAG_SECUREを維持。次は回帰と署名APK照合。
 5. FrameworkTest・panel.py・audit.py・compare_payload.py・results.txtを更新。Robolectric API30/36各11件、5分間の+60点と取得更新・解放を確認。両試験地図とWeb受領数照合、描画と暗号化復元回帰成功。Android OS・実機は未確認。次は導入資料と端末別試験。
 6. 署名済み試験APKを生成し別ビルド11項目の一致と別署名の検出を確認。JVM実時間60.053秒13点。RESULTS、README、署名・導入・セキュリティ資料、案内、2機種の記録表と生成スクリプトを整備。次はZIP展開・入力操作とGitHub保存の照合。
+7. 一括ZIP 25項目とソースZIP 55項目で展開・CRC・SHA-256・ファイル一覧を照合。通常APKは1個、テストAPKと鍵なし。監査コード自身の鍵検出用文字列が配布検査に反応したため、比較値を分割表記し同じ検査を再実行。360pxで案内ページのリンク・画像、端末別19項目ずつの操作・集計・診断文とコメント出力に成功、外部要求0。最終コミットとZIPハッシュはPR本文に記載。次はOPPO初期設定のまま5分の実機検証。実機・OS・電池は未判定、合成が失敗したら長時間・屋外へ進まない。
