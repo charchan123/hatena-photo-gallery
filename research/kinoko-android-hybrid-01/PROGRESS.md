@@ -3,3 +3,4 @@
 draft/kinoko-android-hybrid-021 の末尾から再開。research/kinoko-android-hybrid-01 が継承したプロジェクト。変更一覧は各コミットの git show --stat。0.2の履歴は #233 固定。途中の旧版資料・検査値は更新が済むまで0.2用。実測永続化、公開、旧PRや本番の変更は禁止。
 
 1. #233 の最新HEAD c1109a1266750e40b103e616b32aeaaddbb354bb と既存ツリー・SDK・試験資材・署名証明書を照合。秘密鍵は回収できず、新規IDで試験。KVMなし（emulator -accel-check = 3）、前回と同じため長時間AVD再試行を省く。OPPO観察は FIELD.md。次は時計・サービスの調査。
+2. CAUSES.md、tests/SleepBaseline.kt。公式仕様とコードを照合。0.2で遅延注入により+8点・区間+3を再現。OPPO原因未確定。次は合成の消灯時に限定したCPU保持と期限管理。

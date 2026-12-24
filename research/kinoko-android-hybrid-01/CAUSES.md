@@ -1,24 +1,31 @@
-# OPPO 0.1 からの切り分け
+# 画面消灯試験の切り分け
 
-報告は約50分の合成試験。25/51はチェック済み数で、未確認や対象外を含む。消灯やアプリ切替後の状態保持と測位の連続性は別々に判定する。
+## 0.2の観察とコード
 
-## 4症状を結ぶ時刻の不一致
+FIELD.md の観察値では約300秒で8点・区間+3。復元時の102点一致と地図の描画成功は別試験。画面が同じ状態で戻っただけではサービス稼働を証明できない。ColorOSの設定は変更されていない。
 
-旧Recorderは端末起動からのミリ秒を毎秒 age(now) に渡す。合成の lastTick は探索開始から休止を除いたミリ秒。端末起動から20秒以上経ってから開始すると、次の監視で新鮮な点も失効し、5秒ごとの受信で一瞬だけ復帰する。実GPSでは比較元も端末起動基準。時刻設定や地図選択を変えてもこの差は解消しない。
+0.2のRecorderはSTART_NOT_STICKYの前面サービス。合成はメインLooperのHandler.postDelayedで約1秒ごとにage、sampleを呼ぶ。合成点は前回から探索経過で5秒以上のときだけ1件生成。Handlerは深いスリープを除くuptimeMillisが基準。探索のelapsedRealtimeはスリープを含む。実行できなかった区間で時計だけ進む構造。0.1で起きていた時計基準の混同は0.2で修正され、合成の鮮度比較は休止を除く探索経過同士、実測は起動経過同士。WakeLockはなかった。通知付きFGSはCPUの連続稼働を保証しない。Coroutine・常時ポーリングへの置換だけではサスペンドに対応できない。
 
-#232 の Track.kt に tests/ClockRegression.kt を組み合わせ、起動1日後に開始、毎秒監視→合成受信→発見、壁時計を逆行させた。旧版では **13点、13区間、累積0 m、発見13/61、終了コード1**。各区間が1点しかなく線を引けず、毎回距離の基準も初期化される。直線距離は最初と最後の点を比較するため伸びる。鮮度が失われる間は発見も拒否され、精度円を描く条件も偽になる。さらに旧z17では赤道上の6mは約5pxで半径6pxの現在地の下に隠れる。旧JVM長時間試験は毎秒のageを通らず、サービス模擬試験も経過の短い端末で点数を主に確認したため見逃した。
+別要因としてメインスレッドの遅延がある。保存時にイベント列をコピーする処理は同じスレッド。暗号化・書込と地図ファイル読出しは別の単一ワーカーを共有。書込待ちの間に定期保存を見送るが、合成生成自体を待たせる制御ではない。WebViewが非表示の間は画面列を捨て、再同期は300点ずつ。描画の遅れとネイティブ側での点の欠落は別に判定する。
 
-再現方法（プロジェクト直下）
+## 仮説と次の観測
 
-    kotlinc app/src/main/java/jp/kinoko/hybrid/Track.kt tests/ClockRegression.kt -include-runtime -d clock.jar
-    java -jar clock.jar
+|候補|診断の見方|
+|---|---|
+|CPUサスペンド|消灯中の経過とuptimeの差が大きく、監視の最大間隔も伸び、生成が不足。差は端末全体の推定でアプリ停止時間の直接測定ではない|
+|メイン処理の停滞・OSやメーカー制御|uptimeとの差は小さいのに監視間隔が伸びる。保存遅延や設定差も比較。ColorOS固有と断定しない|
+|実測プロバイダ・権限|監視は動くが実測受信が増えない。実測コールバックはOS依存で、合成の5秒タイマーとは独立|
+|採用処理|受信だけ増えて採用は増えない。精度・飛び・時刻等の除外内訳を確認。異常試験の無信号は生成・受信なし|
+|画面同期|ネイティブ有効点に対しWeb応答点が少ない。復帰直後の再送中は待ち、再読込後に再比較|
+|サービス終了|通知消失と待機画面、保存分だけ復元可能。自動再始動なし。プロセス外に診断を保存しないため、終了理由が分からないことがある|
 
-## 再現と推定を分ける
+## 参照した資料（2026-12-24）
 
-旧版は許可結果で再操作を要求し、合成にも位置情報ON・概算許可を要求。保存がある時は開始を阻止するが、先に権限案内を出す。公開地図選択自体は開始判定にない。通知は低重要度でOS表示時刻は記録されていない。初回失敗、通知の遅れ、OPPO固有の描画負荷の直接原因は未特定。復元は操作されておらず失敗と断定できない。実機ログ・実地点は取得していない。
+- [Handler](https://developer.android.com/reference/android/os/Handler#postDelayed(java.lang.Runnable,long)) ／ [SystemClock](https://developer.android.com/reference/android/os/SystemClock) ／ [画面の非対話状態](https://developer.android.com/reference/android/content/Intent#ACTION_SCREEN_OFF)
+- [DozeとApp Standby](https://developer.android.com/training/monitoring-device-state/doze-standby) ／ [WakeLockの扱い](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/best-practices) ／ [タイムアウト](https://developer.android.com/reference/android/os/PowerManager.WakeLock)
+- [FGSの用途と種別](https://developer.android.com/develop/background-work/services/fgs/service-types) ／ [通知チャンネル](https://developer.android.com/develop/ui/views/notifications/channels) ／ [画面の保護](https://developer.android.com/security/fraud-prevention/activities)
+- [OPPO公式・アプリ別の管理例](https://www.oppo.com/content/dam/oppo/jp/mkt/accessories/watch-free/other/oppo_watch_free_user_guide.pdf#page=7) は他製品向けの旧例。現行A5の項目名・制御内容や本件への関与を証明するものではない。
 
-## 0.2での照合
+## 遅延の再現
 
-同じ試験を毎回 unit.sh の先頭で実行。1分後の13点が1区間になり、累積74.5846585688935m、発見61/61。開始直後を含み1秒ごとに押したテストで、同じ点に複数の発見が付く。これはボタンを押す手の速さやUI遅延を計測した値ではない。
-
-Recorderからは合成の探索経過で鮮度を検査し、端末起動時刻に依存しない。実測は従来の単調時計を維持。20秒を超える実際の空白は別区間にし、距離に足さず、発見を拒否する。復元は合成イベントから同一の区間・点列・距離・発見を再構成する。WebViewへは採用済み点だけを転送。JS側の地図投影に距離計算は依存しない。0.2のブラウザではネイティブモデルの出力を読み込み、緑の経路・青い精度円の画素も確認。旧端末での全事象がこれだけで解決したかは再検証を要する。
+0.2のTrackに毎秒の監視を175秒与え、次の5分は5,10,100,105,195,200,295,300秒の8回だけ監視を実行。tests/SleepBaseline.kt の結果は36→44点、1→4区間、距離+19.55m。点と区間の症状は再現できた。遅延時刻を意図的に選んだ試験で、実機の+31mとは異なる。実機の原因を特定した試験ではない。復帰時の一括生成は禁止。新版も処理が実際に止まれば同様に欠測を残す。
