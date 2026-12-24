@@ -103,6 +103,13 @@ with sync_playwright() as pw:
                 push(dict(data,mode='history',status='終了',valid=False))
                 w.eval_on_selector('#seek','e=>{e.value=75;e.dispatchEvent(new Event("input"))}')
                 snap('03-review')
+        faults=cases[-1]
+        assert w.evaluate("d=>receive({...d,ackCount:true})",faults)==faults['accepted']
+        assert w.evaluate("d=>receive({...d,ackCount:true,accepted:999})",faults)==False
+        assert w.evaluate("d=>receive({...d,ackCount:true})",faults)==26
+        assert w.evaluate("""()=>{let moves=0,lines=0; const g={beginPath(){},stroke(){},moveTo(){moves++},lineTo(){lines++}};
+            line(g,track,p=>[p[6],p[3]],'green',3);return moves===5&&lines===21}""")
+        print('PASS numeric WebView acknowledgement, mismatch refusal, gap graph path 5 starts / 21 line segments')
     for i,filename in enumerate(sys.argv[1:]):
         raw=pathlib.Path(filename).read_bytes()
         n=struct.unpack('<I',raw[8:12])[0];h=json.loads(raw[12:12+n])
@@ -117,7 +124,7 @@ with sync_playwright() as pw:
         lat,lon=w.evaluate('latlon(...(area.planCenter||area.demoAnchor||[(area.bounds[0]+area.bounds[2])/2,(area.bounds[1]+area.bounds[3])/2]))')
         # Exercise the volatile rendering channel with artificial coordinates from the map header.
         push(dict(d,real=True,points=[[lat,lon,10,None,1760000000000,1,0]],marks=[],distance=0,angle=0,home=0,ms=0))
-        w.wait_for_function('document.getElementById("source").textContent.includes("・ z")')
+        w.locator("#source").filter(has_text="・ z").wait_for(state="visible")
         z=w.evaluate('z')
         w.click('#minus');w.wait_for_timeout(300)
         assert w.evaluate('z')==z-1

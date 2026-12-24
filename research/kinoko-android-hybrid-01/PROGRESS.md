@@ -6,3 +6,4 @@ draft/kinoko-android-hybrid-021 の末尾から再開。research/kinoko-android-
 2. CAUSES.md、tests/SleepBaseline.kt。公式仕様とコードを照合。0.2で遅延注入により+8点・区間+3を再現。OPPO原因未確定。次は合成の消灯時に限定したCPU保持と期限管理。
 3. Lease・ScreenMonitor・Recorder・Track・Manifest、POWER.md、LeaseTest、unit.sh。CPU保持と遅延時の1点限定生成を実装。JVMで1/2/5/10/30分・1/3/5時間相当、失効と更新例外の解放を確認。OS実時間は未確認。次は画面別診断・コピーと通知。
 4. RunStats/Track/Main/Recorder・panel.js・Manifest・ビルド識別子、DIAGNOSIS.md。消灯前後3回、非表示、欠測、保存、画面受領の診断と合成限定コピー、イベント通知を実装。Gaps.kt で290秒休止注入、発見・欠測つきの復号一致を確認。FLAG_SECUREを維持。次は回帰と署名APK照合。
+5. FrameworkTest・panel.py・audit.py・compare_payload.py・results.txtを更新。Robolectric API30/36各11件、5分間の+60点と取得更新・解放を確認。両試験地図とWeb受領数照合、描画と暗号化復元回帰成功。Android OS・実機は未確認。次は導入資料と端末別試験。

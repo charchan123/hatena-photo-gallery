@@ -291,4 +291,79 @@ class FrameworkTest {
         check(Session.pending==null)
         a.pause().stop().destroy()
     }
+
+    @Test fun timedCpuHoldOnlyForScreenOffSimulation() {
+        enable()
+        val power=Shadows.shadowOf(app.getSystemService(PowerManager::class.java)!!)
+        power.setIsInteractive(true)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val c=service()
+        val svc=c.get()
+        val t=Track(false,tick())
+        Session.pending=t
+        svc.onStartCommand(Intent("begin"),0,1)
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        fun waitSec(n:Long)=loop.idleFor(n,java.util.concurrent.TimeUnit.SECONDS)
+        fun state(wanted:Boolean) {
+            val report=svc.report(tick())
+            check((if(wanted)"CPU保持 あり" else "CPU保持 なし") in report) {report}
+        }
+        val events=notifications.getNotificationChannel(EVENTS)
+        check(events.importance==NotificationManager.IMPORTANCE_DEFAULT)
+        check(notifications.getNotificationChannel(CHANNEL).importance==NotificationManager.IMPORTANCE_LOW)
+        a.pause().stop()
+        waitSec(10)
+        state(false)
+        power.setIsInteractive(false)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        loop.idle()
+        val n=t.path.size
+        waitSec(300)
+        state(true)
+        check(t.path.size-n==60 && t.segments==1 && t.metres>250)
+        check("取得2" in svc.report(tick()))
+        power.setIsInteractive(true)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+        loop.idle()
+        state(false)
+        val msg=svc.report(tick())
+        check("予定 60 ・ 生成 60" in msg && "（+60）" in msg) {msg}
+        a.restart().start().resume().visible()
+        power.setIsInteractive(false)
+        waitSec(5);state(true)
+        svc.command("pause");state(false)
+        power.setIsInteractive(true)
+        svc.command("resume")
+        power.setIsInteractive(false)
+        waitSec(5);state(true)
+        svc.command("end");state(false)
+        check(Session.service==null && "CPU保持 なし" in Session.lastPower)
+        Session.worker.submit {}.get();loop.idle()
+        c.destroy()
+        a.pause().stop().destroy()
+    }
+    @Test fun releaseOnServiceDeathAndDenial() {
+        enable()
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val power=Shadows.shadowOf(app.getSystemService(PowerManager::class.java)!!)
+        power.setIsInteractive(false)
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        for(i in 0..2) {
+            enable()
+            val c=service()
+            val svc=c.get()
+            Session.pending=Track(i==2,tick())
+            svc.onStartCommand(Intent("begin"),0,1)
+            check(("CPU保持 あり" in svc.report(tick()))==(i!=2))
+            if(i==1) {
+                Shadows.shadowOf(notifications).setNotificationsEnabled(false)
+                loop.idleFor(6,java.util.concurrent.TimeUnit.SECONDS)
+                check(Session.service==null)
+            }
+            c.destroy()
+            check("CPU保持 なし" in Session.lastPower)
+            Session.worker.submit {}.get();loop.idle()
+        }
+        a.pause().stop().destroy()
+    }
 }

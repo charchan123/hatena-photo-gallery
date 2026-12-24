@@ -29,3 +29,13 @@ web='\n'.join(p.read_text() for p in (root/'assets').glob('*.js'))
 for item in ['console.','localStorage','indexedDB','geolocation','WebSocket','innerHTML','XMLHttpRequest','eval(']:assert item not in web,item
 assert web.count('fetch(')==1 and "fetch('area.kmap'" in web
 print('PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes')
+assert "versionCode='3' versionName='0.2.1'" in report
+assert "application-label:'探索ナビ Hybrid 0.2.1 試験版'" in report
+assert 'clearFlags(' not in kt and 'FLAG_KEEP_SCREEN_ON' not in kt
+assert 'if(t!=null && !t.real)box.setNeutralButton' in kt and kt.count('setPrimaryClip(')==1
+assert 'lease.reconcile(!track.real && !track.paused && !track.ended && !interactive' in kt
+assert 'setReferenceCounted(false)' in kt and 'PARTIAL_WAKE_LOCK' in kt
+with zipfile.ZipFile(apk) as z:
+    dex=z.read('classes.dex')
+    assert all(x not in dex for x in [b'jp/kinoko/avd',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN PRIVATE KEY'])
+print('PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers')
