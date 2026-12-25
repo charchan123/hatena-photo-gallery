@@ -1,31 +1,15 @@
-# 画面消灯試験の切り分け
+# 601秒と540秒を分けて読む
 
-## 0.2の観察とコード
+0.2.1の Lease.retire は各取得について経過を0〜300000msに切り詰めて合計し、表示で秒未満を切り捨てる。取得が2回で最初240秒、次361秒なら240+300=540秒。表示の丸めだけで61秒は消えない。最終状態が解放済みでも過去の有効時間を証明しない。旧失効は確認時に isHeld が偽だった回数。途中の無効化やCPU休止の回数ではない。
 
-FIELD.md の観察値では約300秒で8点・区間+3。復元時の102点一致と地図の描画成功は別試験。画面が同じ状態で戻っただけではサービス稼働を証明できない。ColorOSの設定は変更されていない。
+例として次のような系列が両立する。240秒に更新、以後361秒の間に289.141秒休止すると稼働時計の増分は71.859秒。AOSPの時間指定取得はHandlerで解放を予約するため、300秒の稼働期限にまだ達せず、復帰時に保持表示のまま解放できる。定期監視の次の更新自体も遅れる。これは集計の再現例で、端末上の時系列の復元ではない。Doze中のロック無視、OEM制御、更新遅延、イベント通知の遅延、メインスレッド混雑も区別する。elapsedRealtime−uptimeMillis の増分は深い休止の推定。画面OFF、非対話、Doze、Activity非表示は同義ではない。
 
-0.2のRecorderはSTART_NOT_STICKYの前面サービス。合成はメインLooperのHandler.postDelayedで約1秒ごとにage、sampleを呼ぶ。合成点は前回から探索経過で5秒以上のときだけ1件生成。Handlerは深いスリープを除くuptimeMillisが基準。探索のelapsedRealtimeはスリープを含む。実行できなかった区間で時計だけ進む構造。0.1で起きていた時計基準の混同は0.2で修正され、合成の鮮度比較は休止を除く探索経過同士、実測は起動経過同士。WakeLockはなかった。通知付きFGSはCPUの連続稼働を保証しない。Coroutine・常時ポーリングへの置換だけではサスペンドに対応できない。
+## OS要件と選択
 
-別要因としてメインスレッドの遅延がある。保存時にイベント列をコピーする処理は同じスレッド。暗号化・書込と地図ファイル読出しは別の単一ワーカーを共有。書込待ちの間に定期保存を見送るが、合成生成自体を待たせる制御ではない。WebViewが非表示の間は画面列を捨て、再同期は300点ずつ。描画の遅れとネイティブ側での点の欠落は別に判定する。
+- 11は画面から明示起動。実測だけlocation型、正確な位置と端末位置ONを必須とする。12以降は背景からの新規開始に制約。13以降は通知許可も本アプリの開始条件。14以降は型別権限と使用中権限の起動時検査に注意。合成は位置を用いずAPI 30〜33で型0、34以降は用途記載のspecialUse。Play審査未実施。15のdataSync等の時間枠、16のジョブ割当は今回の直接測位に稼働保証を与えない。
+- App Standbyの非使用判定と端末のDozeは別。FGSでもDozeやメーカーの停止を防ぐ保証なし。Androidの除外対象はDozeでも部分ロックを使えるが制限が全廃されない。標準設定一覧のみ案内。直接除外要求は主要機能への支障・配布ポリシーの検討が必要で、現状は実測で必要性未立証。自動変更、アラーム、再起動なし。OPPOのアプリ別設定と標準除外の同一性は不明。
+- Activity再生成、Web描画プロセス再生成では同じサービスから再送できる。サービス終了だけではアプリプロセス終了記録は出ない。旧プロセスの一時カウンタは再起動で失われる。終了情報なしで低メモリ、例外、OS停止等を断定しない。
 
-## 仮説と次の観測
+## 調査資料　2026-12-26
 
-|候補|診断の見方|
-|---|---|
-|CPUサスペンド|消灯中の経過とuptimeの差が大きく、監視の最大間隔も伸び、生成が不足。差は端末全体の推定でアプリ停止時間の直接測定ではない|
-|メイン処理の停滞・OSやメーカー制御|uptimeとの差は小さいのに監視間隔が伸びる。保存遅延や設定差も比較。ColorOS固有と断定しない|
-|実測プロバイダ・権限|監視は動くが実測受信が増えない。実測コールバックはOS依存で、合成の5秒タイマーとは独立|
-|採用処理|受信だけ増えて採用は増えない。精度・飛び・時刻等の除外内訳を確認。異常試験の無信号は生成・受信なし|
-|画面同期|ネイティブ有効点に対しWeb応答点が少ない。復帰直後の再送中は待ち、再読込後に再比較|
-|サービス終了|通知消失と待機画面、保存分だけ復元可能。自動再始動なし。プロセス外に診断を保存しないため、終了理由が分からないことがある|
-
-## 参照した資料（2026-12-24）
-
-- [Handler](https://developer.android.com/reference/android/os/Handler#postDelayed(java.lang.Runnable,long)) ／ [SystemClock](https://developer.android.com/reference/android/os/SystemClock) ／ [画面の非対話状態](https://developer.android.com/reference/android/content/Intent#ACTION_SCREEN_OFF)
-- [DozeとApp Standby](https://developer.android.com/training/monitoring-device-state/doze-standby) ／ [WakeLockの扱い](https://developer.android.com/develop/background-work/background-tasks/awake/wakelock/best-practices) ／ [タイムアウト](https://developer.android.com/reference/android/os/PowerManager.WakeLock)
-- [FGSの用途と種別](https://developer.android.com/develop/background-work/services/fgs/service-types) ／ [通知チャンネル](https://developer.android.com/develop/ui/views/notifications/channels) ／ [画面の保護](https://developer.android.com/security/fraud-prevention/activities)
-- [OPPO公式・アプリ別の管理例](https://www.oppo.com/content/dam/oppo/jp/mkt/accessories/watch-free/other/oppo_watch_free_user_guide.pdf#page=7) は他製品向けの旧例。現行A5の項目名・制御内容や本件への関与を証明するものではない。
-
-## 遅延の再現
-
-0.2のTrackに毎秒の監視を175秒与え、次の5分は5,10,100,105,195,200,295,300秒の8回だけ監視を実行。tests/SleepBaseline.kt の結果は36→44点、1→4区間、距離+19.55m。点と区間の症状は再現できた。遅延時刻を意図的に選んだ試験で、実機の+31mとは異なる。実機の原因を特定した試験ではない。復帰時の一括生成は禁止。新版も処理が実際に止まれば同様に欠測を残す。
+[Doze・除外条件](https://developer.android.com/training/monitoring-device-state/doze-standby) ／ [Handler](https://developer.android.com/reference/android/os/Handler) ／ [AOSP PowerManager.java の acquire(long)](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/core/java/android/os/PowerManager.java) ／ [WakeLock](https://developer.android.com/reference/android/os/PowerManager.WakeLock) ／ [PowerManager](https://developer.android.com/reference/android/os/PowerManager) ／ [設定](https://developer.android.com/reference/android/provider/Settings) ／ [FGS変更](https://developer.android.com/develop/background-work/services/fgs/changes) ／ [FGS種別](https://developer.android.com/develop/background-work/services/fgs/service-types) ／ [OPPO公式・旧ColorOS設定例](https://support.oppo.com/sa-en/answer/?aid=2020322)。OPPOの参照はA5の実装の証明には使えない。
