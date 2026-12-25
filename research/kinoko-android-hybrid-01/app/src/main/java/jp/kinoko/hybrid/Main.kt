@@ -47,6 +47,8 @@ class Main: Activity() {
     override fun onCreate(state:Bundle?) {
         super.onCreate(state)
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        val app=applicationContext
+        Session.worker.execute { runCatching { Store.expire(app.noBackupFilesDir,utc()) } }
         window.setDecorFitsSystemWindows(false)
         root=LinearLayout(this).apply {
             orientation=LinearLayout.VERTICAL
@@ -136,14 +138,18 @@ class Main: Activity() {
         super.onResume()
         wasStopped=false; Session.visible=true; active=true
         Session.current?.visibility(true,tick())
+        Session.service?.event("表示")
         if(!broken) web.onResume()
         archive=Vault.exists(this)
+        if(archive && Session.runs==0 && review==null && help.isEmpty() && Session.message.isEmpty())
+            help="合成保存あり。前回中断の可能性があります。「復元」で確認。最終保存後は失われた可能性があります"
         h.post(refresh)
         continueStart()
     }
     override fun onPause() {
         foregroundEpoch++; active=false; Session.visible=false
         Session.current?.visibility(false,tick())
+        Session.service?.event("非表示")
         h.removeCallbacksAndMessages(null)
         // Drop the view copy, including real tracks, before leaving the visible activity.
         blank()
@@ -200,7 +206,8 @@ class Main: Activity() {
             appendLine(environmentReport())
             appendLine("FGS "+(if(svc!=null)"稼働中" else "停止")+" ・ プロセス内開始 ${Session.runs}回")
             appendLine(Session.lifecycle+" ・ 自動再開なし")
-            appendLine(svc?.report(now) ?: Session.lastPower)
+            appendLine("現プロセス起動推定 "+stamp(ExitHistory.boot))
+            appendLine(svc?.report(now) ?: if(review!=null)"復元表示・現在は測位なし" else Session.lastPower)
             if(t!=null) {
                 append(t.summary(now))
                 appendLine("累積 ${t.metres.toInt()}m ・ 発見 ${t.marks.size}件 ・ ${t.status}")
@@ -211,9 +218,11 @@ class Main: Activity() {
                 appendLine("Web受領 ${ack?:"未確認"} ・ ネイティブとの差 ${ack?.let {t.path.size-it} ?: "—"}")
             }
             if(t?.real==false && svc!=null) {
+                appendLine("診断保存 "+when { Session.noteFailed->"未確定・失敗";Session.successes==0->"準備中";else->"成功" })
                 appendLine("保存 成功${Session.successes} 失敗${Session.failures} 処理中${Session.writes}")
                 appendLine("最終成功 ${time(Session.savedAt)} ・ ${Session.savedPoints}点 ・ 最大待ち込み ${Session.maxSave}ms")
             }
+            if(t!=null && !t.real)t.recoveredReport?.let { appendLine("\n【認証復元分・現在とは別集計】");append(it) }
         }
         val box=AlertDialog.Builder(this).setTitle("記録の診断 ・ 開いた時点")
             .setMessage(msg).setPositiveButton("閉じる",null)
@@ -352,7 +361,8 @@ class Main: Activity() {
                         help=when {
                             value==null -> "復元不可。認証期限・鍵の失効・破損の可能性。消去せず再認証"
                             value.second -> "一方が破損・正常な世代を表示"
-                            else -> "合成記録を確認中 ・ 自動再開なし"
+                            value.first.ended -> "終了済みの合成記録 ・ メニューで診断確認"
+                            else -> "中断記録を復元 ・ 停止中。メニューで診断確認。最終保存後は不明"
                         }
                         render()
                     }
@@ -434,7 +444,7 @@ class Main: Activity() {
                         action("再開") { review?.let { start(false,it) } }
                         action("終了") {
                             confirm("終了","測位せずに復元分を確定します。") {
-                                review?.let { it.finish(tick(),utc()); Session.save(this,it) }
+                                review?.let { it.finish(tick(),utc()); Session.save(this,it,Checkpoint("",0,utc(),"終了","復元分を測位せず確定")) }
                                 review=null; blank()
                             }
                         }

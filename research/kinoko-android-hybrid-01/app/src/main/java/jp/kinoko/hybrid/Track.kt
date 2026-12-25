@@ -20,6 +20,7 @@ fun vector(a: Fix, b: Fix): Pair<Double, Double> {
 
 class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toString(), val faults:Boolean=false) {
     init { require(!(real && faults)) }
+    var recoveredReport:String?=null
     var received=0
         private set
     var lastReceived:Long?=null
