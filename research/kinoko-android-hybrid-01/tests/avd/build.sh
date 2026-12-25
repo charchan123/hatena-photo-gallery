@@ -14,4 +14,4 @@ k=$KOTLIN_HOME/bin/kotlinc
 (cd "$d" && zip -q test.apk classes.dex)
 "$b"/zipalign 4 "$d/test.apk" "$d/aligned.apk"
 mkdir -p build
-"$b"/apksigner sign --ks "$TRIAL_KEYSTORE" --ks-pass "file:$TRIAL_PASS_FILE" --out build/avd-only021.apk "$d/aligned.apk"
+"$b"/apksigner sign --ks "$TRIAL_KEYSTORE" --ks-pass "file:$TRIAL_PASS_FILE" --out build/avd-only022.apk "$d/aligned.apk"

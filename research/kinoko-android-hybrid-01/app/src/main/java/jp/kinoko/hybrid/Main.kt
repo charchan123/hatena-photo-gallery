@@ -191,12 +191,13 @@ class Main: Activity() {
         val now=tick()
         val svc=Session.service
         val msg=buildString {
-            appendLine("Hybrid 0.2.1 ・ "+when {
+            appendLine("Hybrid 0.2.2 ・ "+when {
                 t==null -> "待機"
                 t.real -> "実GPS"
                 t.faults -> "異常試験"
                 else -> "通常合成"
             })
+            appendLine(environmentReport())
             appendLine("FGS "+(if(svc!=null)"稼働中" else "停止")+" ・ プロセス内開始 ${Session.runs}回")
             appendLine(Session.lifecycle+" ・ 自動再開なし")
             appendLine(svc?.report(now) ?: Session.lastPower)
@@ -225,10 +226,22 @@ class Main: Activity() {
         }
         box.create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE); show() }
     }
+    private fun backgroundInfo() {
+        AlertDialog.Builder(this).setTitle("バックグラウンド動作診断")
+            .setMessage(environmentReport()).setPositiveButton("閉じる",null)
+            .setNeutralButton("電池最適化の一覧"){_,_->
+                val settings=Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+                runCatching { this@Main.startActivity(settings) }.onFailure {
+                    help="一覧を開けません。アプリ情報のバッテリー欄を確認してください"
+                    render()
+                }
+            }.create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE); show() }
+    }
     private fun options() {
-        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","閉じる")
+        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","バックグラウンド動作診断","閉じる")
         AlertDialog.Builder(this).setItems(titles){_,n-> when(n) {
             4 -> diagnostics()
+            5 -> backgroundInfo()
             0 -> runCatching { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                 .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true),PICK) }
                 .onFailure { help="ファイル選択不可" }
