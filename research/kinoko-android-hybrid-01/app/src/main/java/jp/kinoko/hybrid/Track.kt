@@ -60,6 +60,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         val active=elapsed(now)
         appendLine("探索累計 ${active/1000}秒　有効 ${path.size}点 ・ ${segments}区間")
         if(!real) appendLine("予定 ${1+active/5000} ・ 生成 $generated ・ 無信号 ${trials-generated} ・ 生成最大 ${maxGen}ms")
+        if(real)appendLine("測位→受信 最大${delayMax}ms ・ 5秒超 $delayed")
         appendLine("受信 $received ・ 除外 $rejected ・ 受信最大 ${maxRx}ms")
         if(reasons.isNotEmpty())appendLine(reasons.entries.joinToString(" "){ "${it.key} ${it.value}" })
         appendLine("欠測 ${gapCount+if(openGap(active)>0)1 else 0}回 ・ ${gapMs(now)}ms")
@@ -117,10 +118,16 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         val at = if (real) now else elapsed(now)
         if (!paused && !ended && !gap && at-lastTick>20000) missing("信号消失")
     }
+    private var delayMax=0L
+    private var delayed=0
     fun live(f: Fix, now: Long) {
         require(real)
         if (paused || ended) return
         receipt(f.utc,elapsed(now))
+        if(now>=f.tick) {
+            delayMax=maxOf(delayMax,now-f.tick)
+            if(now-f.tick>5000L)delayed++
+        }
         if (f.tick<since || f.tick<=lastTick) return reject("過去・重複",false)
         if (now-f.tick !in 0..20000) return reject("時刻異常")
         accept(f, elapsed(f.tick))

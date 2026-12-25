@@ -94,24 +94,33 @@ class Recorder:Service() {
     private val screen by lazy { ScreenMonitor(this) { screenChanged() } }
     internal val lease=Lease { screen.newToken() }
     private lateinit var stats:RunStats
-    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now)
+    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now,SystemClock.uptimeMillis())
     private fun screenChanged() {
         if(stopped || Session.service!==this)return
-        try { syncPower(tick()) } catch(_:Exception) { stop("電源監視エラー・停止") }
+        try {
+            val now=tick()
+            syncPower(now)
+            // Re-evaluate an overdue sample at the next power transition.
+            // Never replay undispatched points or start a stopped session.
+            if(!track.real && !track.paused && track.nextDelay(now)<=1L) {
+                h.removeCallbacks(pulse)
+                h.post(pulse)
+            }
+        } catch(_:Exception) { stop("電源監視エラー・停止") }
     }
     private fun syncPower(now:Long) {
         val interactive=screen.interactive
         stats.screen(interactive,screen.displayState==android.view.Display.STATE_OFF,screen.idle,
             now,SystemClock.uptimeMillis())
-        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now)
+        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now,SystemClock.uptimeMillis())
     }
     private fun shutdown() {
         stopped=true
         h.removeCallbacksAndMessages(null)
-        runCatching { lease.reconcile(false,tick()) }
+        runCatching { lease.reconcile(false,tick(),SystemClock.uptimeMillis()) }
         if(::track.isInitialized) {
             runCatching { screen.close() }
-            Session.lastPower=lease.summary(tick())
+            Session.lastPower=lease.summary(tick(),SystemClock.uptimeMillis())
         }
         unlisten()
     }
@@ -273,7 +282,7 @@ class Recorder:Service() {
             Intent(this,Recorder::class.java).setAction(op).putExtra("run",track.id),flags)
         val state=if(track.paused) "一時停止中" else "探索中"
         val b=Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle((if(track.real) "GPS " else "合成 ")+state+(if(lease.held)" ・ CPU保持中" else ""))
+            .setContentTitle((if(track.real) "GPS " else "合成 ")+state+(if(lease.held)" ・ CPU保持要求中" else ""))
             .setContentText("${track.elapsed(tick())/60000}分 ・ ${track.status}　タップで戻る")
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
