@@ -1,12 +1,13 @@
-# 0.2.1 試験署名と引き継ぎ
+# 0.2.2 試験署名と引き継ぎ
 
 |対象|applicationId / versionCode|署名証明書 SHA-256|
 |---|---|---|
 |0.1|jp.kinoko.hybrid.preview01 / 1|5065f821d0bf4d88d132ad4de30c0140b19e2654e83ef59a352a0152f5879291|
 |0.2|jp.kinoko.hybrid.preview02 / 2|b1a41c8290719d9408334b2211c54470cd1fcfff1aa60f606bf6947cf24352e0|
 |0.2.1|jp.kinoko.hybrid.preview021 / 3|11a8bff733abab81cf716780fec8215ff60eacf16fc02f2e029cb80be73fee8d|
+|0.2.2|jp.kinoko.hybrid.preview022 / 4|b010ed0841ab855a4dd0b7ace93c87457fc12e468f3bed180e52b2c9fb662c36|
 
-旧証明書は旧APKから再検証した。0.1と0.2の秘密鍵は回収できず。0.2.1は一時的なRSA 3072試験鍵で署名。署名用秘密鍵の永続保管・引き渡しは行っていない。同じ鍵での次回更新は保証できず、別IDでの共存を前提にする。どちらの端末でも0.1・0.2やPWAを削除しない。端末の復号鍵は別の鍵で移行できない。
+0.2.1の試験鍵は前回破棄、旧版は別管理。0.2.2は一時的なRSA 3072試験鍵で署名。署名用秘密鍵の永続保管・引き渡しは行っていない。同じ鍵での次回更新は保証できず、別IDでの共存を前提にする。どちらの端末でも0.1・0.2・0.2.1やPWAを削除しない。端末の復号鍵は別の鍵で移行できない。
 
 ## 次に所有者のPCで行う独立工程
 
@@ -17,13 +18,13 @@
 
 ## 誤鍵検査
 
-BUILD_TOOLS に36.0.0の場所を指定し python tests/check_update.py 旧.apk 候補.apk を実行。両方をapksignerで検証、ID・署名者1名・指紋・版の増加を比較。今回0.2.1を別の試験鍵で再署名した同一ID候補は REJECT signer mismatch、0.2→0.2.1 は SEPARATE application ID。署名ローテーションには非対応。この事前検査とAndroidのパッケージ管理による更新拒否は別試験。端末では空のテスト用AVD限定で正規試験版を入れ、別鍵同一ID版の adb install -r が署名不整合になることを確認する。別鍵APKを通常配布しない。
+BUILD_TOOLS に36.0.0の場所を指定し python tests/check_update.py 旧.apk 候補.apk を実行。両方をapksignerで検証、ID・署名者1名・指紋・版の増加を比較。同一ID・別鍵の候補の期待値は REJECT signer mismatch、今回の0.2.1→0.2.2 は SEPARATE application ID。署名ローテーションには非対応。この事前検査とAndroidのパッケージ管理による更新拒否は別試験。端末では空のテスト用AVD限定で正規試験版を入れ、別鍵同一ID版の adb install -r が署名不整合になることを確認する。別鍵APKを通常配布しない。
 
 [Android アプリ署名](https://developer.android.com/studio/publish/app-signing) ／ [更新](https://developer.android.com/google/play/app-updates)
 
 ## 継続版の導入リハーサル
 
-所有者のPCでのみ実施する。WINDOWS.mdの生成例で初回だけ鍵を作成。復旧時は新規作成せず保管済みの鍵を指定する。0.2.1の試験鍵を求める必要はない。独立した家族用IDを両ビルド設定へ反映し、監査スクリプトの期待値・テストtargetPackageも合わせる。端末の署名鍵と探索記録を守るKeystoreは別系統。PC側の鍵を復旧しても端末内の復号鍵は戻らない。移行は合成データのみで検証し、実探索データには別途の承認と独立した暗号化バックアップ・復旧試験が必要。
+所有者のPCでのみ実施する。WINDOWS.mdの生成例で初回だけ鍵を作成。復旧時は新規作成せず保管済みの鍵を指定する。0.2.2の試験鍵を求める必要はない。独立した家族用IDを両ビルド設定へ反映し、監査スクリプトの期待値・テストtargetPackageも合わせる。端末の署名鍵と探索記録を守るKeystoreは別系統。PC側の鍵を復旧しても端末内の復号鍵は戻らない。移行は合成データのみで検証し、実探索データには別途の承認と独立した暗号化バックアップ・復旧試験が必要。
 
     keytool -list -v -keystore <保管したPKCS12のパス>
     py -3.12 build_apk.py
@@ -36,4 +37,4 @@ BUILD_TOOLS に36.0.0の場所を指定し python tests/check_update.py 旧.apk 
 
     adb -s <空の試験端末> install -r 新.apk
 
-旧鍵紛失時は同じIDで配布し直さず作業を止める。鍵・パスワードをチャットやリポジトリで受け渡さない。0.2.1はこの手順で作る継続版の更新元にしない。
+旧鍵紛失時は同じIDで配布し直さず作業を止める。鍵・パスワードをチャットやリポジトリで受け渡さない。0.2.2はこの手順で作る継続版の更新元にしない。
