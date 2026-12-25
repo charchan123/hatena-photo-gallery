@@ -46,7 +46,7 @@ fun main(){
         check(Store(dir,pair.public).read(pair.private).first==d2)
         check(runCatching{Store(dir,pair.public).read(gen.generateKeyPair().private)}.isFailure)
         check(runCatching{Store(dir,pair.public){0L}.save(d1)}.isFailure)
-        File(dir,".demo-new").writeBytes(byteArrayOf(1))
+        File(dir,".demo0.bin-new").writeBytes(byteArrayOf(1))
         check(Store(dir,pair.public).read(pair.private).first==d2)
         fun damage(f:File) {val b=f.readBytes();b[b.lastIndex]=(b.last().toInt() xor 1).toByte();f.writeBytes(b)}
         damage(file)

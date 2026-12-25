@@ -39,3 +39,9 @@ with zipfile.ZipFile(apk) as z:
     dex=z.read('classes.dex')
     assert all(x not in dex for x in [b'jp/kinoko/avd',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
 print('PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers')
+for x in ['getTraceInputStream','getDescription(','getSerial(','ANDROID_ID','getAccounts(', 'ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS','setExactAndAllowWhileIdle','AlarmManager','Build.SERIAL']:
+    assert x not in kt,x
+for x in ['getHistoricalProcessExitReasons(null,0,16)','processStateSummary?.contentEquals','check(!track.real)','Store.expire','if (!track.real) Session.save','ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS']:
+    assert x in kt,x
+assert 'android.permission.INTERNET' not in report and 'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS' not in report
+print('PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm')

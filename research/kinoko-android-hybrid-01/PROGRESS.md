@@ -6,3 +6,4 @@ draft/kinoko-android-hybrid-022 の最新コミット、research/kinoko-android-
 2. Environment、Main、両ビルドと試験IDを0.2.2用に変更。標準設定一覧のみ手動で開く。権限7のまま。旧版の設定は別IDに継承されない前提。機種固有画面は未確認。次は保持・測位の時計。
 3. Lease・ScreenMonitor・RunStats・Recorder・Track更新。上限で消えた時間を分離し、電源遷移時に期限を再判定。SDK36コンパイル成功。実Dozeと電池は未検証。次は合成診断の暗号化と終了照合。
 4. Checkpoint・ExitHistory・Store・Vault・Activity・サービスを接続。API36でコンパイル。暗号化した合成情報だけを2世代・7日管理、履歴をランダム値と時間で照合。OSが情報を残さない場合は不明。実端末認証未検証。次は異常注入。
+5. JVM・Chromium回帰成功。Robolectric既存22件成功後に追加試験が内部プロパティ参照でコンパイル不可、公開診断での確認に直しAPI30/36計26件成功。模擬10分各+120、Doze観測、実測コピー不可を確認。Android OS上の深い休止は未確認。次は長時間・配布監査の集計。
