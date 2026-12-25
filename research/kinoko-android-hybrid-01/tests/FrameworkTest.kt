@@ -366,4 +366,60 @@ class FrameworkTest {
         }
         a.pause().stop().destroy()
     }
+    @Test fun powerSettingsAndLongWindow() {
+        enable()
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val pm=Shadows.shadowOf(app.getSystemService(PowerManager::class.java)!!)
+        val am=Shadows.shadowOf(app.getSystemService(ActivityManager::class.java)!!)
+        pm.setIsInteractive(true)
+        pm.setIsPowerSaveMode(true)
+        pm.setIgnoringBatteryOptimizations(app.packageName,false)
+        am.setBackgroundRestricted(true)
+        val flags=app.powerFlags()
+        check("除外 いいえ" in flags && "省電力 はい" in flags && "背景制限 はい" in flags){flags}
+        pm.setIgnoringBatteryOptimizations(app.packageName,true)
+        am.setBackgroundRestricted(false)
+        check("除外 はい" in app.environmentReport())
+        val c=service()
+        val svc=c.get()
+        val t=Track(false,tick())
+        Session.pending=t
+        svc.onStartCommand(Intent("begin"),0,1)
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        loop.idle()
+        a.pause().stop()
+        val n=t.path.size
+        pm.setIsInteractive(false)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        loop.idle()
+        loop.idleFor(245,java.util.concurrent.TimeUnit.SECONDS)
+        pm.setIsDeviceIdleMode(true)
+        loop.idleFor(355,java.util.concurrent.TimeUnit.SECONDS)
+        check("Doze はい" in app.powerFlags())
+        pm.setIsDeviceIdleMode(false)
+        pm.setIsInteractive(true)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+        loop.idle()
+        val msg=svc.report(tick())
+        check(t.path.size-n==120 && t.segments==1 && "記録率 100.0%" in msg && "Doze 観測あり" in msg && "取得3 解放3" in msg) {msg}
+        svc.command("end")
+        check("CPU保持 なし" in Session.lastPower)
+        Session.worker.submit {}.get();loop.idle()
+        c.destroy();a.destroy()
+    }
+    @Test fun liveNeverCreatesCheckpointsOrCopies() {
+        enable()
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val t=Track(true,tick())
+        val count=Session.writes
+        Session.save(app,t)
+        check(Session.writes==count)
+        Session.current=t
+        Main::class.java.getDeclaredMethod("diagnostics").apply{isAccessible=true}.invoke(a.get())
+        val dialog=org.robolectric.shadows.ShadowAlertDialog.getLatestAlertDialog()
+        check(dialog.getButton(DialogInterface.BUTTON_NEUTRAL).visibility!=View.VISIBLE)
+        dialog.dismiss()
+        Session.current=null
+        a.pause().stop().destroy()
+    }
 }

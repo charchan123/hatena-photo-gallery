@@ -2,11 +2,11 @@ points=13 segments=1 distance=74.5846585688935 marks=61/61
 PASS geometry, jitter, accuracy, jump, gap, stale fix, clock rollback, live journal denial
 PASS duplicate suppression, wrong key, quota injection, orphan temp, one/both corrupted
 PASS faults [測位中, 信号消失, 精度低下, 古い測位, 位置飛び, 静止], 5 segments, isolated hidden interval, replay
-PASS 10min simulated metres=611 marks=2 heapUsed=35084072 points=121 segments=1 saves=41 bytesWritten=57294 twoSlots=4800 runMs=81
-PASS 30min simulated metres=1900 marks=4 heapUsed=6839912 points=361 segments=1 saves=121 bytesWritten=417968 twoSlots=13028 runMs=411
-PASS 60min simulated metres=3797 marks=7 heapUsed=23092840 points=721 segments=1 saves=241 bytesWritten=1576079 twoSlots=25370 runMs=351
-PASS 180min simulated metres=11452 marks=19 heapUsed=10142456 points=2161 segments=1 saves=721 bytesWritten=13613723 twoSlots=74738 runMs=981
-PASS 300min simulated metres=19109 marks=31 heapUsed=35178736 points=3601 segments=1 saves=1201 bytesWritten=37499687 twoSlots=124106 runMs=872
+PASS 10min simulated metres=611 marks=2 heapUsed=32433680 points=121 segments=1 saves=41 bytesWritten=57294 twoSlots=4800 runMs=187
+PASS 30min simulated metres=1900 marks=4 heapUsed=4578472 points=361 segments=1 saves=121 bytesWritten=417968 twoSlots=13028 runMs=165
+PASS 60min simulated metres=3797 marks=7 heapUsed=20307112 points=721 segments=1 saves=241 bytesWritten=1576079 twoSlots=25370 runMs=131
+PASS 180min simulated metres=11452 marks=19 heapUsed=7185904 points=2161 segments=1 saves=721 bytesWritten=13613723 twoSlots=74738 runMs=1050
+PASS 300min simulated metres=19109 marks=31 heapUsed=33605872 points=3601 segments=1 saves=1201 bytesWritten=37499687 twoSlots=124106 runMs=2020
 PASS simulated 1min +12 active points, 1 timed locks released, no overlap after renewal
 PASS simulated 2min +24 active points, 1 timed locks released, no overlap after renewal
 PASS simulated 5min +60 active points, 2 timed locks released, no overlap after renewal
@@ -18,29 +18,39 @@ PASS simulated 300min +3600 active points, 76 timed locks released, no overlap a
 PASS forced expiry, reacquire, renewal error, idempotent shutdown
 Injected 300s: points=36 -> 44, deltaMetres=19.54990831566002, segments=4
 PASS independent screen duration and suspension delta, no burst, gap+mark encrypted recovery, real callback counters
+PASS note integrity, matching revision, independent damage, atomic fallback, quota, expiry, two marks and altitude/segments
+PASS OS exit attribution with token, time, missing, duplicate, normal and same-process guards
+PASS simulated 601s +63/120 52.5%, two splits, no backfill, old cap 540s vs request 601s and suspend estimate 289141ms, 3 windows
+PASS simulated delayed real provider batch, per-fix time vs delivery clock, stale rejected, RAM only
+PASS child JVM halt after 1201 track writes and 1200 diagnostic writes, 3601 fixes, two marks, reject stale note, matched recovery after corruption
+Host JVM real duration ms=60011 samples=13 segments=1 metres=74.59700734369802
 PASS synthetic, reload/resync, bad cursor, 5 sizes, gap, history seek
-PASS native -> browser 60 s 13 points 1 segments 2 marks 1.2 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 60 s 13 points 1 segments 2 marks 0.54 ms/redraw (12 calls), idle redraws 0
 PASS route/accuracy pixels, pan, two-touch pinch both ways, follow, 4 widths with 20px body
-PASS native -> browser 600 s 121 points 1 segments 3 marks 2.42 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 1800 s 361 points 1 segments 5 marks 2.74 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 3600 s 721 points 1 segments 8 marks 2.38 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 10800 s 2161 points 1 segments 20 marks 6.74 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 18000 s 3601 points 1 segments 32 marks 6.42 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 45 s 6 points 1 segments 1 marks 3.69 ms/redraw (12 calls), idle redraws 0
-PASS native -> browser 180 s 26 points 5 segments 1 marks 2.34 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 600 s 121 points 1 segments 3 marks 2.7 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 1800 s 361 points 1 segments 5 marks 0.88 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 3600 s 721 points 1 segments 8 marks 6.98 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 10800 s 2161 points 1 segments 20 marks 6.97 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 18000 s 3601 points 1 segments 32 marks 6.13 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 45 s 6 points 1 segments 1 marks 0.81 ms/redraw (12 calls), idle redraws 0
+PASS native -> browser 180 s 26 points 5 segments 1 marks 0.92 ms/redraw (12 calls), idle redraws 0
 PASS numeric WebView acknowledgement, mismatch refusal, gap graph path 5 starts / 21 line segments
 PASS 富士山・公開実地形サンプル 119 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 PASS 掛川市街地・実GPS試験用 152 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation
 external requests 0 errors []
-Time: 59.955
+Time: 47.822
 
-OK (22 tests)
+OK (26 tests)
 
 PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
 PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
 PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
-Signer #1 certificate SHA-256 digest: 11a8bff733abab81cf716780fec8215ff60eacf16fc02f2e029cb80be73fee8d
-package: name='jp.kinoko.hybrid.preview021' versionCode='3' versionName='0.2.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+PASS original signed APK payload equals rebuilt SDK output: 10 entries
+SEPARATE application ID
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: b010ed0841ab855a4dd0b7ace93c87457fc12e468f3bed180e52b2c9fb662c36
+package: name='jp.kinoko.hybrid.preview022' versionCode='4' versionName='0.2.2' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
 uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
 uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
 uses-permission: name='android.permission.FOREGROUND_SERVICE'
@@ -48,10 +58,6 @@ uses-permission: name='android.permission.FOREGROUND_SERVICE_LOCATION'
 uses-permission: name='android.permission.POST_NOTIFICATIONS'
 uses-permission: name='android.permission.FOREGROUND_SERVICE_SPECIAL_USE'
 uses-permission: name='android.permission.WAKE_LOCK'
-application-label:'探索ナビ Hybrid 0.2.1 試験版'
-3ccf12f37de659929ea2a0d7b4c9906ee28d548c04c3ff0161da7643b5e13827 kinoko-hybrid-021.apk
-PASS original signed APK payload equals rebuilt SDK output: 11 entries
-AVD not run. Acceleration check 3: KVM requires a CPU that supports vmx or svm; /dev/kvm missing.
-Host JVM real duration ms=60053 samples=13 segments=1 metres=74.63528790661162
-Same ID, different certificate: REJECT signer mismatch
-0.2 to 0.2.1: SEPARATE application ID
+application-label:'探索ナビ Hybrid 0.2.2 試験版'
+27b05a5e39d7959e9e1b7605b0fdd2984ed3e1908955eff291313e58099c2fb3 kinoko-hybrid-022.apk
+AVD not run: emulator -accel-check 3, vmx/svm unavailable, /dev/kvm missing

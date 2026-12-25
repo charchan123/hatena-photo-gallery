@@ -26,6 +26,7 @@ class ScreenMonitor(private val app:Context, private val change:()->Unit) {
         val filter=IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
             addAction(Intent.ACTION_SCREEN_ON)
             addAction(PowerManager.ACTION_DEVICE_IDLE_MODE_CHANGED)
+            addAction(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED)
         }
         if(Build.VERSION.SDK_INT>=33)app.registerReceiver(receiver,filter,Context.RECEIVER_NOT_EXPORTED)
         else app.registerReceiver(receiver,filter)
@@ -41,6 +42,11 @@ class ScreenMonitor(private val app:Context, private val change:()->Unit) {
         private val lock=power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"Kinoko:OfflineSimulation")
             .apply { setReferenceCounted(false) }
         override val held get()=lock.isHeld
+        override fun watch(change:(Boolean)->Unit) {
+            if(Build.VERSION.SDK_INT>=33) runCatching {
+                lock.setStateListener(app.mainExecutor) { on -> change(on) }
+            }
+        }
         override fun acquire(ms:Long)=lock.acquire(ms)
         override fun release()=lock.release()
     }

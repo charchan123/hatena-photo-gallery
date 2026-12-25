@@ -12,8 +12,8 @@ import java.util.concurrent.Executors
 fun tick() = SystemClock.elapsedRealtime()
 fun utc() = System.currentTimeMillis()
 fun Context.allowed(p:String) = checkSelfPermission(p)==PERMISSION_GRANTED
-const val CHANNEL="record021"
-const val EVENTS="events021"
+const val CHANNEL="record022"
+const val EVENTS="events022"
 fun Context.signal(title:String,warning:Boolean=false) {
     runCatching {
         if(!noticeOK())return
@@ -61,8 +61,9 @@ object Session {
     var failures=0
     var maxSave=0L
     var saveFailed=false
-    fun resetSave() { successes=0;failures=0;maxSave=0; savedAt=null; savedPoints=0; saveFailed=false }
-    fun save(c:Context,t:Track) {
+    var noteFailed=false
+    fun resetSave() { noteFailed=false; successes=0;failures=0;maxSave=0; savedAt=null; savedPoints=0; saveFailed=false }
+    fun save(c:Context,t:Track,n:Checkpoint?=null) {
         if (t.real) return
         val data=t.checkpoint(tick())
         val count=t.path.size
@@ -70,9 +71,11 @@ object Session {
         val queued=tick()
         writes++
         worker.execute {
-            val done=runCatching { Vault.save(app,data); utc() }.getOrNull()
+            val result=runCatching { Vault.save(app,data,n) }.getOrNull()
+            val done=result?.first
             ui.post {
                 writes--
+                noteFailed=result?.second!=true
                 maxSave=maxOf(maxSave,tick()-queued)
                 if(done==null) {
                     failures++
@@ -94,24 +97,63 @@ class Recorder:Service() {
     private val screen by lazy { ScreenMonitor(this) { screenChanged() } }
     internal val lease=Lease { screen.newToken() }
     private lateinit var stats:RunStats
-    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now)
+    private var began=0L
+    private val events=ArrayDeque<String>()
+    private var lastState=""
+    fun event(name:String) {
+        if(!::track.isInitialized || track.real)return
+        if(events.size>=12)events.removeFirst()
+        events.addLast(stamp(utc())+" "+name)
+    }
+    private fun snapshot():Checkpoint {
+        check(!track.real)
+        val state=when {
+            track.ended && Session.lifecycle=="明示終了" -> "終了"
+            stopped -> "サービス停止"
+            track.paused -> "一時停止"
+            else -> "探索中"
+        }
+        val now=tick()
+        val body=buildString {
+            appendLine(powerFlags())
+            appendLine("FGS "+Session.lifecycle)
+            appendLine(report(now))
+            appendLine(track.summary(now))
+            appendLine("発見 ${track.marks.size}件 ・ 累積 ${track.metres.toInt()}m")
+            appendLine("今回保存前 成功${Session.successes} 失敗${Session.failures}")
+            append(events.joinToString("\n"))
+        }
+        return Checkpoint(ExitHistory.current,began,utc(),state,body)
+    }
+    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now,SystemClock.uptimeMillis())
     private fun screenChanged() {
         if(stopped || Session.service!==this)return
-        try { syncPower(tick()) } catch(_:Exception) { stop("電源監視エラー・停止") }
+        try {
+            val now=tick()
+            syncPower(now)
+            // Re-evaluate an overdue sample at the next power transition.
+            // Never replay undispatched points or start a stopped session.
+            if(!track.real && !track.paused && track.nextDelay(now)<=1L) {
+                h.removeCallbacks(pulse)
+                h.post(pulse)
+            }
+        } catch(_:Exception) { stop("電源監視エラー・停止") }
     }
     private fun syncPower(now:Long) {
         val interactive=screen.interactive
+        val state="対話$interactive Doze${screen.idle}"
+        if(state!=lastState) { lastState=state;event(state) }
         stats.screen(interactive,screen.displayState==android.view.Display.STATE_OFF,screen.idle,
             now,SystemClock.uptimeMillis())
-        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now)
+        lease.reconcile(!track.real && !track.paused && !track.ended && !interactive,now,SystemClock.uptimeMillis())
     }
     private fun shutdown() {
         stopped=true
         h.removeCallbacksAndMessages(null)
-        runCatching { lease.reconcile(false,tick()) }
+        runCatching { lease.reconcile(false,tick(),SystemClock.uptimeMillis()) }
         if(::track.isInitialized) {
             runCatching { screen.close() }
-            Session.lastPower=lease.summary(tick())
+            Session.lastPower=lease.summary(tick(),SystemClock.uptimeMillis())
         }
         unlisten()
     }
@@ -144,6 +186,11 @@ class Recorder:Service() {
                 if (t.paused) t.resume(tick(),utc())
                 Session.message=if(t.real) "実GPS・終了すると消去" else "通知欄の「探索の記録」から戻れます"
                 stats=RunStats(t,tick())
+                if(!t.real) {
+                    began=utc()
+                    ExitHistory.begin(this)
+                    event("FGS開始")
+                }
                 screen.open(h)
                 syncPower(tick())
                 if (t.real) listen() else t.sample(tick(),utc())
@@ -158,7 +205,7 @@ class Recorder:Service() {
     }
     private fun save() {
         saved=tick()
-        if (!track.real) Session.save(this,track)
+        if (!track.real) Session.save(this,track,runCatching { snapshot() }.getOrNull())
     }
     fun command(op:String) {
         if(stopped) return
@@ -178,6 +225,7 @@ class Recorder:Service() {
                 "mark" -> if(Session.visible) track.mark(tick(),utc()) else return
                 else -> return
             }
+            event(op)
             if(op=="pause" || op=="resume") {
                 syncPower(tick())
                 h.removeCallbacks(pulse)
@@ -197,7 +245,9 @@ class Recorder:Service() {
             Session.current=null
             Session.message="実GPS終了・記録を消去"
         } else {
+            event("FGS停止")
             save()
+            ExitHistory.close(this)
             Session.current=null
             Session.message="合成終了・保存を確認中"
         }
@@ -212,6 +262,12 @@ class Recorder:Service() {
             signal("探索サービスが停止しました",true)
             Session.lifecycle="サービス破棄・自動再開なし"
             Session.service=null
+            if(!track.real) {
+                if(!track.paused)track.pause(tick(),utc())
+                event("サービス破棄")
+                save()
+                ExitHistory.close(this)
+            }
             Session.current=null
             Session.message="サービス停止・自動再開なし"
         }
@@ -273,7 +329,7 @@ class Recorder:Service() {
             Intent(this,Recorder::class.java).setAction(op).putExtra("run",track.id),flags)
         val state=if(track.paused) "一時停止中" else "探索中"
         val b=Notification.Builder(this,CHANNEL).setSmallIcon(android.R.drawable.ic_menu_mylocation)
-            .setContentTitle((if(track.real) "GPS " else "合成 ")+state+(if(lease.held)" ・ CPU保持中" else ""))
+            .setContentTitle((if(track.real) "GPS " else "合成 ")+state+(if(lease.held)" ・ CPU保持要求中" else ""))
             .setContentText("${track.elapsed(tick())/60000}分 ・ ${track.status}　タップで戻る")
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
