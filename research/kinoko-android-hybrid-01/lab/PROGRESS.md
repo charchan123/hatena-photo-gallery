@@ -13,3 +13,4 @@ draft/kinoko-android-lab-01 の research/kinoko-android-hybrid-01/lab。各段�
 5. lab/replay.sh 成功。24分28秒の高度・距離は周回式と一致。更新短縮による物理的な改善は不明。次は自動計測と鍵復元。
 5b. 51870372935でAPI30/36起動、APK、FGS、WebView再同期、非表示、停止成功。ただし初回ゲストにロックなしで保存不成立、force-idleが255。専用AVDのみdeepをenableして比較、実行後破棄。
 6. 独立ID lab01。連続消灯/普段使い、電池、任意申告、終了超過、発見2件、通知世代を追加。APK署名・静的検査、JVMとChromium成功。OSはエミュレータの人工位置を追加し別試行。Robolectricと認証復元結果は次報。
+6b. Robolectricのstart参照を新しい引数へ修正し30件合格。51871069913のAPI36で模擬配送成功、30はコンソールで2点条件未達。30だけOSテストプロバイダに切替。電源名の履歴誤検出を切り分け、実時間5分を追加。

@@ -263,7 +263,7 @@ class FrameworkTest {
         val a=Robolectric.buildActivity(Main::class.java).setup()
         val screen=a.get()
         val start=Main::class.java.getDeclaredMethod("start",Boolean::class.javaPrimitiveType,
-            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType).apply { isAccessible=true }
+            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType,Trial::class.java).apply { isAccessible=true }
         // Robolectric only. A direct callback leaves Activity's request-in-flight flag set.
         val dispatch=Activity::class.java.getDeclaredMethod("dispatchRequestPermissionsResult",
             Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
@@ -276,10 +276,10 @@ class FrameworkTest {
         // A grant callback on its own cannot issue a service request.
         reply(0)
         check(Session.pending==null)
-        start.invoke(screen,true,null,false,true)
+        start.invoke(screen,true,null,false,true,null)
         reply(-1)
         check(Session.pending==null)
-        start.invoke(screen,true,null,false,true)
+        start.invoke(screen,true,null,false,true,null)
         a.pause()
         enable()
         reply(0)
