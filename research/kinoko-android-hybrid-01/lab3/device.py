@@ -188,7 +188,13 @@ def mixed():
         def at(sec):
             while not guest.done() and time.monotonic()-started<sec:time.sleep(1)
         try:
+            def unfinished():
+                if guest.done():
+                    result=guest.result()
+                    emit("early",errors=stages(result),ok=False,span=int(time.monotonic()-started))
+                    raise SystemExit("mixed stopped before final verification")
             at(4)
+            unfinished()
             other='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
             at(15)
             other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
@@ -196,12 +202,15 @@ def mixed():
             at(24)
             started_peer="Status: ok" in sh("am","start","-W","-n",peer+"/.Peer")
             at(35)
+            unfinished()
             radio.change(sh,emit,0,True,True)
             # Local guest loopback only. Neither APK has any network permission.
             echo=bool(re.search(r"\b3 (?:packets )?received,",sh("ping","-c","3","127.0.0.1")))
             at(54)
+            unfinished()
             radio.change(sh,emit,1,False,True)
             at(87)
+            unfinished()
             try:count=int(sh("run-as",peer,"cat","files/count"))
             except (ValueError,sp.SubprocessError):count=0
             overlap=started_peer and 2<=count<=25
@@ -223,10 +232,12 @@ def mixed():
                     k=second//120
                     radio.change(sh,emit,k+1,*sequence[(k-1)%len(sequence)])
             at(1570)
+            unfinished()
             sh("input","keyevent","224")
             sh("wm","dismiss-keyguard")
             sh("am","start","-W","-a","android.settings.SETTINGS")
             at(1690)
+            unfinished()
             sh("am","start","-W","-n",pkg+"/jp.kinoko.hybrid.Main")
             outcome=guest.result()
             rows=re.findall(r"mixedStat=([0-9,]+)",outcome)
@@ -438,7 +449,7 @@ if plan=="upgrade":
     proof=smoke("proof")
     emit("migration",ok="fixture=pass" in proof,errors=stages(proof))
     expect("fixture=pass" in proof,"synthetic fields 120 fallback 117 wrong domain low capacity")
-plans={"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()

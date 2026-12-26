@@ -229,6 +229,7 @@ class Smoke:Instrumentation() {
                 var maxOpen=0L
                 step="mixed time"
                 for(i in 1..360){
+                    step="mixed schedule"
                     Thread.sleep(maxOf(1L,begin+i*5000L-tick()))
                     // Each fixture exists in RAM at actual capture time. No catch-up generation.
                     check(tick()-begin-i*5000L<1000)
@@ -237,6 +238,7 @@ class Smoke:Instrumentation() {
                         time=utc();elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()
                     }
                     queued.add(sample)
+                    step="mixed service"
                     main {
                         check(Session.service===svc && Session.current===t && !Vault.exists(c))
                         if(!Session.visible) { if(pm.isInteractive)lit++ else dark++ }
@@ -246,6 +248,7 @@ class Smoke:Instrumentation() {
                         }
                     }
                     if(i in 40..74 || i in 120..238)continue
+                    step="mixed delivery"
                     for(q in queued) {
                         manager.setTestProviderLocation("gps",q)
                         if(queued.size>1)Thread.sleep(25)

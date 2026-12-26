@@ -12,7 +12,7 @@ public final class Peer extends Activity implements LocationListener {
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        if (!Build.HARDWARE.startsWith("ranchu") || Build.VERSION.SDK_INT != 37) {finish();return;}
+        if (!(Build.HARDWARE.startsWith("ranchu") || Build.MODEL.contains("sdk")) || Build.VERSION.SDK_INT != 37) {finish();return;}
         manager=getSystemService(LocationManager.class);
         manager.requestLocationUpdates("gps",1000,0,this);
     }

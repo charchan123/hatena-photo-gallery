@@ -19,6 +19,7 @@ if [[ "$API" = 37 ]]; then
   if [[ -z "$image" ]]; then image=$(echo "$available" | head -n1); fi
   test -n "$image"
 fi
+if grep -qE "^(mixed|api|qpr) " lab3/request; then image="system-images;android-37.2;google_apis;x86_64"; test "$API" = 37; fi
 echo "Chosen image $image"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
@@ -26,7 +27,7 @@ avd=KinokoThree$API
 export ANDROID_AVD_HOME="$RUNNER_TEMP/labavds"
 mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -n "$avd" -p "$ANDROID_AVD_HOME/$avd.avd" -k "$image"
-printf '\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n' >> "$ANDROID_AVD_HOME/$avd.avd/config.ini"
+printf '\nhw.wifi=yes\nhw.bluetooth=yes\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n' >> "$ANDROID_AVD_HOME/$avd.avd/config.ini"
 umask 077
 d=$(mktemp -d)
 export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/pass"
