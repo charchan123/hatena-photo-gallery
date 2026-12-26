@@ -168,7 +168,7 @@ for level in ("COARSE","FINE"):
 sh("cmd","location","set-location-enabled","true")
 if api=="30": sh('appops','set',pkg,'android:mock_location','allow')
 with cf.ThreadPoolExecutor(1) as pool:
-    if plan=="overlap":
+    if plan in ("mixed","overlap"):
         peer="jp.kinoko.peer"
         expect(install("peer-only"),"install independent artificial listener")
         for level in ("COARSE","FINE"):sh("pm","grant",peer,"android.permission.ACCESS_"+level+"_LOCATION")
@@ -224,10 +224,10 @@ def mixed():
                     raise SystemExit("mixed stopped before final verification")
             at(4)
             unfinished()
-            other='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
+            other='Status: ok' in sh('am','start','-W','-n',peer+'/.Peer')
             at(15)
-            other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
-            emit("switch",state="settings",ok=other)
+            other=other and any(peer+"/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
+            emit("switch",state="peer",ok=other)
             at(40)
             unfinished()
             radio.change(sh,emit,0,True,True)
@@ -236,6 +236,11 @@ def mixed():
             at(85)
             unfinished()
             radio.change(sh,emit,1,False,True)
+            at(100)
+            unfinished()
+            try:count=int(sh("run-as",peer,"cat","files/count"))
+            except (ValueError,sp.SubprocessError):count=0
+            emit("overlap",peer=count,ok=count>=2)
             at(110)
             sh("dumpsys","battery","unplug")
             sh("input","keyevent","223")
@@ -255,7 +260,7 @@ def mixed():
             unfinished()
             sh("input","keyevent","224")
             sh("wm","dismiss-keyguard")
-            sh("am","start","-W","-a","android.settings.SETTINGS")
+            sh("am","start","-W","-n",peer+"/.Peer")
             at(1690)
             unfinished()
             sh("am","start","-W","-n",pkg+"/jp.kinoko.hybrid.Main")
@@ -263,11 +268,11 @@ def mixed():
             rows=re.findall(r"mixedStat=([0-9,]+)",outcome)
             passed='mixed=pass' in outcome
             emit("mixed",values=rows,ok=passed,errors=stages(outcome))
-            return passed and other and observed==25
+            return passed and other and observed==25 and count>=2
         finally:
             sh("dumpsys","battery","reset")
-            sh("input","keyevent","224")
-            sh("wm","dismiss-keyguard")
+            radio.attempt(sh,"input","keyevent","224")
+            radio.attempt(sh,"wm","dismiss-keyguard")
             radio.reset(sh)
             sh("settings","put","system","screen_off_timeout","60000")
 mixed_ok=True

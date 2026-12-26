@@ -19,7 +19,7 @@ if [[ "$API" = 37 ]]; then
   if [[ -z "$image" ]]; then image=$(echo "$available" | head -n1); fi
   test -n "$image"
 fi
-if grep -qE "^(api|qpr|regular) " lab3/request; then image="system-images;android-37.2;default;x86_64"; test "$API" = 37; fi
+if grep -qE "^(api|qpr|regular|mixed) " lab3/request; then image="system-images;android-37.2;default;x86_64"; test "$API" = 37; fi
 echo "Chosen image $image"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
@@ -44,7 +44,7 @@ python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
 unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest image DEX",$1}'
 bash tests/avd/build.sh
 if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
-if grep -q "^overlap " lab3/request; then bash tests/peer/build.sh; fi
+if grep -qE "^(overlap|mixed) " lab3/request; then bash tests/peer/build.sh; fi
 df -h .
 echo "AVD screen-off tests use only artificial data"
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
