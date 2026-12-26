@@ -46,6 +46,7 @@ bash tests/avd/build.sh
 if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
 if grep -q "^mixed " lab3/request; then bash tests/peer/build.sh; fi
 df -h .
+echo "AVD screen-off tests use only artificial data"
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
   grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :
   exit 1

@@ -209,8 +209,11 @@ def mixed():
             emit("switch",state="settings",ok=other)
             at(24)
             started_peer="Status: ok" in sh("am","start","-W","-n",peer+"/.Peer")
-            at(35)
+            at(40)
             unfinished()
+            try:partial=int(sh("run-as",peer,"cat","files/count"))
+            except (ValueError,sp.SubprocessError):partial=0
+            emit("overlap",peer=partial,fgs="isForeground=true" in sh("dumpsys","activity","services",pkg))
             radio.change(sh,emit,0,True,True)
             # Local guest loopback only. Neither APK has any network permission.
             echo=bool(re.search(r"\b3 (?:packets )?received,",sh("ping","-c","3","127.0.0.1")))
