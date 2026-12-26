@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab02-duration
+  group: kinoko-avd-lab02-endurance
   cancel-in-progress: false
 jobs:
   test:
