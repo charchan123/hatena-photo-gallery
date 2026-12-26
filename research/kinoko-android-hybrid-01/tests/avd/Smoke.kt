@@ -199,6 +199,90 @@ class Smoke:Instrumentation() {
                 finish(Activity.RESULT_OK,Bundle().apply {putString("controlled","pass")})
                 return
             }
+            if(phase=="mixed"){
+                step="mixed isolated setup"
+                check(!Vault.exists(c))
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                val manager=c.getSystemService(LocationManager::class.java)!!
+                val pm=c.getSystemService(PowerManager::class.java)!!
+                manager.addTestProvider("gps",false,true,false,false,true,true,true,3,1)
+                manager.setTestProviderEnabled("gps",true)
+                await("visible for mixed"){Session.visible && c.ready(true)}
+                val t=Track(true,tick())
+                main {
+                    Session.pending=t
+                    a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                }
+                await("mixed listener"){Session.current===t && Session.service!=null}
+                val svc=Session.service!!
+                val begin=tick()
+                val queued=ArrayList<Location>()
+                var lit=0;var dark=0;var hiddenStale=0;var resumed=0
+                var maxOpen=0L
+                step="mixed time"
+                for(i in 1..360){
+                    Thread.sleep(maxOf(1L,begin+i*5000L-tick()))
+                    // Each fixture exists in RAM at actual capture time. No catch-up generation.
+                    check(tick()-begin-i*5000L<1000)
+                    val sample=Location("gps").apply {
+                        latitude=0.002;longitude=0.001+6.0*i/111195;accuracy=5f;altitude=700.0+i
+                        time=utc();elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()
+                    }
+                    queued.add(sample)
+                    main {
+                        check(Session.service===svc && Session.current===t && !Vault.exists(c))
+                        if(!Session.visible) { if(pm.isInteractive)lit++ else dark++ }
+                        if(i==55 || i==160){
+                            if(t.current(tick())==null)hiddenStale++
+                            maxOpen=maxOf(maxOpen,t.gapMs(tick()))
+                        }
+                    }
+                    if(i in 40..74 || i in 120..238)continue
+                    for(q in queued) {
+                        manager.setTestProviderLocation("gps",q)
+                        if(queued.size>1)Thread.sleep(25)
+                    }
+                    queued.clear()
+                    if(i==76 || i==240) {
+                        Thread.sleep(450)
+                        main { if(t.current(tick())!=null && t.path.size==i)resumed++ }
+                    }
+                }
+                Thread.sleep(900)
+                step="mixed results"
+                main {
+                    val maxDelay=t.path.maxOfOrNull{it.receivedTick-it.fix.tick}?:0
+                    val old=t.path.count{it.receivedTick-it.fix.tick>20000}
+                    sendStatus(1,Bundle().apply {
+                        putString("mixedStat",listOf(tick()-begin,t.received,t.path.size,old,t.segments,t.metres.toInt(),maxDelay,
+                            maxOpen,t.gapMs(tick()),lit,dark,hiddenStale,resumed).joinToString(","))
+                    })
+                    check(t.path.size==360 && t.received==360 && t.segments==1 && t.metres in 2153.0..2155.0)
+                    check(t.gapMs(tick())==0L && hiddenStale==2 && resumed==2 && old>=140 && lit>=10 && dark>=200)
+                    check(t.current(tick())!=null && Session.visible && !Vault.exists(c))
+                    svc.command("mark")
+                    check(t.marks.single().index==359)
+                }
+                await("mixed WebView sync"){
+                    view(a.window.decorView)?.evaluateJavascript("typeof track!=='undefined' && track.length===360 && marks[0]===359 && track[359][3]===1060"){if(it=="true")count=360}
+                    count==360
+                }
+                main {svc.command("pause")}
+                check(t.paused)
+                Thread.sleep(5050)
+                manager.setTestProviderLocation("gps",Location("gps").apply {
+                    latitude=0.002;longitude=0.001;accuracy=5f;time=utc();elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()
+                })
+                Thread.sleep(550)
+                main {
+                    check(t.received==360 && t.path.size==360 && t.current(tick())==null)
+                    svc.command("end")
+                    check(Session.current==null && !Vault.exists(c) && Session.writes==0)
+                }
+                manager.removeTestProvider("gps")
+                finish(Activity.RESULT_OK,Bundle().apply{putString("mixed","pass")})
+                return
+            }
             if(phase=="queued"){
                 step="guest isolation"
                 val previous=Vault.restore(c).first

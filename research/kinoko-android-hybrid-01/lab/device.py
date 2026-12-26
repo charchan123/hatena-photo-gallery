@@ -168,6 +168,53 @@ with cf.ThreadPoolExecutor(1) as pool:
     print("AVD provider accepted two, no archive", "provider=pass" in provider,
           re.findall(r'(?:failed|type)=([a-zA-Z ]+)',provider),flush=True)
 sh("am","force-stop",pkg)
+def mixed():
+    # Before setting a disposable credential. All device state belongs to this fresh AVD.
+    sh("appops","set",pkg,"android:mock_location","allow")
+    sh('settings','put','system','screen_off_timeout','360000')
+    with cf.ThreadPoolExecutor(1) as pool:
+        guest=pool.submit(smoke,'mixed',30)
+        for _ in range(35):
+            if guest.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
+            time.sleep(1)
+        started=time.monotonic()
+        def at(sec):
+            while not guest.done() and time.monotonic()-started<sec:time.sleep(1)
+        try:
+            at(4)
+            other='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
+            at(15)
+            other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
+            emit("switch",state="settings",ok=other)
+            at(110)
+            sh("dumpsys","battery","unplug")
+            sh("input","keyevent","223")
+            for second in range(120,1561,60):
+                at(second)
+                if guest.done():break
+                active="isForeground=true" in sh("dumpsys","activity","services",pkg)
+                dark="mWakefulness=Asleep" in sh("dumpsys","power")
+                emit("mixedSample",span=second,fgs=active,dark=dark,ok=active and dark)
+            at(1570)
+            sh("input","keyevent","224")
+            sh("wm","dismiss-keyguard")
+            sh("am","start","-W","-a","android.settings.SETTINGS")
+            at(1690)
+            sh("am","start","-W","-n",pkg+"/jp.kinoko.hybrid.Main")
+            outcome=guest.result()
+            rows=re.findall(r"mixedStat=([0-9,]+)",outcome)
+            passed='mixed=pass' in outcome
+            emit("mixed",values=rows,ok=passed,errors=stages(outcome))
+            return passed and other
+        finally:
+            sh("dumpsys","battery","reset")
+            sh("input","keyevent","224")
+            sh("wm","dismiss-keyguard")
+            sh("settings","put","system","screen_off_timeout","60000")
+mixed_ok=True
+if plan=="mixed":
+    mixed_ok=mixed()
+    sh('am','force-stop',pkg)
 expect('error' not in credential('locksettings','set-pin').lower(),'new empty AVD test credential')
 with cf.ThreadPoolExecutor(1) as pool:
     job=pool.submit(smoke)
@@ -335,7 +382,7 @@ def controlled():
         emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
         return ok and valid
 
-plans={"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()
@@ -346,5 +393,5 @@ for minutes in plans[plan]:
 if plan=="api":ok=historical() and ok
 expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
 expect("provider=pass" in provider,"emulator GPS delivery and RAM-only guard")
-expect(ok,"all requested windows verified")
+expect(ok and mixed_ok,"all requested windows verified")
 print("END. No physical suspend claim.")

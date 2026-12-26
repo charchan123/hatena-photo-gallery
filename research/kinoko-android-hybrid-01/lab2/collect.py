@@ -27,9 +27,11 @@ result={'run':int(run),'job':int(job),'sha':sha,'api':int(api),'conclusion':stat
         'events':events,'status':'incomplete'}
 if events:
     result.update(start=events[0]['utc'],lastEvent=events[-1]['utc'],plan=events[0]['plan'])
-    expected={'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
+    expected={'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
     seen=[e['minutes'] for e in events if e['kind']=='verify' and e['ok']]
     clean=all(e.get('ok',True) for e in events)
+    if result['plan']=='mixed':
+        clean=clean and sum(e['kind']=='mixedSample' for e in events)==25 and any(e['kind']=='mixed' for e in events)
     if result['plan']=='stress':
         clean=clean and sum(e['kind']=='recovery' for e in events)==5 and any(e['kind']=='keyloss' for e in events)
     if state=='success' and clean and expected[result['plan']]==seen:result['status']='pass'
