@@ -290,11 +290,57 @@ def historical():
         finally:
             wake()
 
-plans={"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+def controlled():
+    credential("locksettings","verify","--old")
+    ok=True
+    with cf.ThreadPoolExecutor(1) as pool:
+        job=pool.submit(smoke,"controlled")
+        for _ in range(40):
+            if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
+            time.sleep(1)
+        begin=time.monotonic()
+        def sample(state,exempt,deep):
+            actual=idle("get","deep")=="IDLE"
+            is_exempt=pkg in idle("whitelist")
+            active='isForeground=true' in sh('dumpsys','activity','services',pkg)
+            lock=active_lock()
+            passed=active and actual==deep and is_exempt==exempt and lock in ("listed","disabled")
+            emit("controlled",state=state,span=int(time.monotonic()-begin),exempt=is_exempt,deep=actual,lock=lock,fgs=active,lps=lps(),ok=passed)
+            return passed
+        try:
+            idle("enable","deep")
+            for sign in ("-","+"):
+                idle("whitelist",sign+pkg)
+                sh("dumpsys","battery","unplug")
+                sh("input","keyevent","223")
+                time.sleep(6)
+                ok=sample("ordinary",sign=="+",False) and ok
+                idle("force-idle","deep")
+                time.sleep(10)
+                ok=sample("forced",sign=="+",True) and ok
+                idle("unforce")
+                # Leave deep idle explicitly, with the same display state for the reading.
+                idle("disable","deep")
+                time.sleep(6)
+                ok=sample("released",sign=="+",False) and ok
+                sh("dumpsys","battery","reset")
+                wake()
+                idle("enable","deep")
+        finally:
+            idle("unforce")
+            idle("enable","deep")
+            sh("dumpsys","battery","reset")
+        out=job.result()
+        valid="controlled=pass" in out and active_lock()=="absent"
+        emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
+        return ok and valid
+
+plans={"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()
     ok=stress() and ok
+if plan in ("idle","extended"):ok=controlled()
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
 if plan=="api":ok=historical() and ok

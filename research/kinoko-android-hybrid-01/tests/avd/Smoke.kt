@@ -170,6 +170,35 @@ class Smoke:Instrumentation() {
                 finish(Activity.RESULT_OK,Bundle().apply{putString("power","pass")})
                 return
             }
+            if(phase=="controlled") {
+                step="isolated idle"
+                val previous=Vault.restore(c).first
+                check(previous.ended && previous.marks.size==2)
+                Vault.clear(c);Vault.prepare(c)
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                await("idle visible"){Session.visible}
+                val t=Track(false,tick())
+                main {
+                    Session.pending=t
+                    a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                }
+                await("idle service"){Session.service!=null && t.path.isNotEmpty()}
+                val svc=Session.service!!
+                main {svc.command("mark");svc.command("mark")}
+                check(t.marks.size==2)
+                for(i in 1..16) {
+                    Thread.sleep(5000)
+                    main {
+                        check(Session.current===t && Session.service===svc)
+                        sendStatus(1,Bundle().apply{putString("counter",listOf(t.elapsed(tick()),t.path.size,t.gapMs(tick()),if(c.getSystemService(PowerManager::class.java)!!.isDeviceIdleMode)1 else 0).joinToString(","))})
+                    }
+                }
+                main {svc.command("end")}
+                await("complete"){Session.writes==0 && Session.service==null}
+                check(!Session.saveFailed && !Session.noteFailed)
+                finish(Activity.RESULT_OK,Bundle().apply {putString("controlled","pass")})
+                return
+            }
             if(phase=="queued"){
                 step="guest isolation"
                 val previous=Vault.restore(c).first
