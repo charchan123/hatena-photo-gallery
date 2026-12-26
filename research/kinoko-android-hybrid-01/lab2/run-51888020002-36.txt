@@ -1,0 +1,31 @@
+2026-12-26T03:06:57.3510622Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T03:06:57.3511768Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T03:06:57.3512958Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T03:06:57.3514001Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T03:07:23.3126426Z PASS dedicated AVD
+2026-12-26T03:07:35.5594046Z PASS boot API 36
+2026-12-26T03:07:35.7176942Z PASS no previous installation
+2026-12-26T03:07:36.3577056Z PASS install kinoko-lab02
+2026-12-26T03:07:36.4017849Z PASS standalone has no test entry
+2026-12-26T03:07:36.5842627Z PASS no network permission
+2026-12-26T03:07:37.3544491Z PASS install avd-onlylab02
+2026-12-26T03:07:39.3943273Z PASS launch
+2026-12-26T03:07:39.5830554Z PASS notification permission
+2026-12-26T03:08:03.2085853Z AVD provider accepted two, no archive True []
+2026-12-26T03:38:14.9525902Z PASS new empty AVD test credential
+2026-12-26T03:38:19.5982465Z observed foreground True
+2026-12-26T03:38:30.7857511Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T03:38:35.8813173Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T03:38:44.6702121Z held after stop absent
+2026-12-26T03:38:44.6709037Z stage []
+2026-12-26T03:38:44.6709365Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T03:38:44.6709671Z PASS encrypted save
+2026-12-26T03:38:44.7124267Z PASS force stop
+2026-12-26T03:38:50.1674285Z exit history available True
+2026-12-26T03:38:50.1674948Z restore stage []
+2026-12-26T03:38:50.1675599Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T03:38:50.1836341Z PASS no automatic restart
+2026-12-26T03:38:50.1836827Z PASS Android adapter 60 180 600, stale, reorder, pause, end, WebView
+2026-12-26T03:38:50.1837255Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T03:38:50.1837568Z PASS all requested windows verified
+2026-12-26T03:38:50.1837838Z END. No physical suspend claim.
