@@ -7,7 +7,7 @@ import sys,re,json
 sha,run,job,api,state=sys.argv[1:]
 assert re.fullmatch('[0-9a-f]{40}',sha) and run.isdecimal() and job.isdecimal()
 assert api in ('30','36','37') and state in ('success','failure','cancelled','timed_out')
-validkeys=set("""api dark sha kind utc plan minutes span lock fgs state deep exempt lps mIsActive mIsEnabled
+validkeys=set("""api wifi data route bt peer dark sha kind utc plan minutes span lock fgs state deep exempt lps mIsActive mIsEnabled
 mSupportedConfig mEnabledByDefaultConfig mStandbyTimeoutConfig supported ok errors metrics points
 segments missing marks requests releases seconds saved match failures window metres maxGap offMs
 lateMs overMs cpuMs pssKiB enable disable idle standby web restoredPoints restoredMetres restoredMarks

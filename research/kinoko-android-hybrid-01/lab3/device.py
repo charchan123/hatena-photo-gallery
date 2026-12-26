@@ -1,7 +1,7 @@
 """Only a new disposable KinokoThree AVD. Never pass user serials or dump unfiltered OS logs."""
 import sys,subprocess as sp,re,time,pathlib
 serial,api=sys.argv[1:]
-import os,json,datetime
+import os,json,datetime,radio
 plan="short" if os.environ.get("LAB_WINDOWS_SHORT")=="1" else pathlib.Path("lab3/request").read_text().strip().split()[0]
 if os.getenv("LAB_LONG")=="1":
     assert plan=="stages" and api=="37"
@@ -294,10 +294,14 @@ def timed(minutes):
             sh('input','keyevent','223')
             started=time.monotonic()
             observed=0
+            schedule=[(16,True,True),(48,False,True),(82,False,False),(118,True,False),(154,False,False),(187,False,True),(224,True,True)] if plan=='api' else []
             period=300 if minutes>=180 else 60
             while not job.done() and time.monotonic()-started<minutes*60+100:
                 time.sleep(10)
                 span=int(time.monotonic()-started)
+                if schedule and span>=schedule[0][0] and not job.done():
+                    _,wifi,data=schedule.pop(0)
+                    radio.change(sh,emit,7-len(schedule)-1,wifi,data)
                 if span<15 or span//period>observed:
                     observed=span//period
                     emit("sample",minutes=minutes,span=span,lock=active_lock(),fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
@@ -314,6 +318,7 @@ def timed(minutes):
             expect('timed=pass' in outcome,'stop marks save release')
         finally:
             sh('dumpsys','battery','reset')
+            if plan=='api':radio.reset(sh)
             wake()
     credential("locksettings","verify","--old")
     confirm=smoke("verify")
