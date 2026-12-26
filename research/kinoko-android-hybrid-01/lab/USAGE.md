@@ -16,3 +16,7 @@
 - APK SHA-256 は 6eb52196688fa394f799f19b7945c56401fe260a11d487a7fb54f670da8f0c62 。Windowsでは Get-FileHash .\kinoko-lab01.apk -Algorithm SHA256 で確認。キーは使い捨て、同一署名の継続更新不可。将来別途所有者の鍵を準備する。CIも実行ごとに専用鍵を生成するため配布バイナリと署名は異なる。
 - JDK21、Kotlin 2.2.21、SDK36、Build Tools 36.0.0、Python3.11以上。ANDROID_HOME、KOTLIN_HOME、必要ならPLATFORM_JARとBUILD_TOOLSを指定。ソース外の試験用キーストアとパスワードファイルのパスをTRIAL_KEYSTOREとTRIAL_PASS_FILEに設定し、展開直下で python build_apk.py を実行。配布APKへ上書きしない。隔離PCではHOSTS.mdの自動手順が一時鍵を用意する。CIの試験APKは配布対象外。
 - 検証は bash tests/unit.sh、bash lab/replay.sh、python tests/framework.py --download（外部取得は開発機のみ、依存リストのハッシュ照合）。lab/DeliveryStudy.ktとlab/WallTrial.ktはTrack.ktとkotlincでコンパイルし各mainを実行。Web回帰はPlaywright・Chromium、試験用の公開地形パック2個を引数にtests/panel.py。地図パックと開発SDKは配布しない。
+
+### 再ビルドの突合
+
+ソースZIP作成試験で展開後に入力68ファイルをSHA照合し、空の作業場所で再ビルド。同名の全ZIPエントリの展開後バイト列が完全一致（DEX、マニフェスト、資産を含む）。classes.dex SHA-256 は 13c09251b5e042ddce690fa708d0b86fbca7606ac67da8ce01fdbdb6014231a0 。再ビルドしたAPK全体のSHAは異なる。ZIPの時間等も含むバイト単位の再現性は主張しない。配布用の値を使用すること。最終報告とログだけは試験後に追記。

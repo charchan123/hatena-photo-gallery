@@ -1,0 +1,58 @@
+# https://github.com/charchan123/hatena-photo-gallery/actions/runs/51871564435/job/160369759336
+# 1131d56b5fea13d03e2b0307a980719e5490cc46
+KVM (version 12) is installed and usable.
+PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+PASS dedicated AVD
+PASS boot API 30
+PASS no previous installation
+PASS install kinoko-lab01
+PASS install avd-onlylab01
+PASS launch
+AVD provider accepted two, no archive True []
+PASS new empty AVD test credential
+observed foreground True
+during run / forced idle - True exempt False FGS True token listed
+during run / forced idle + True exempt True FGS True token listed
+during screen off / request observed listed
+held after stop absent
+STEP visible
+STEP web ready
+STEP synthetic foreground
+STEP mark
+STEP two marks
+STEP web reload and sync
+STEP hidden
+STEP hidden samples
+STEP pause
+STEP save finished
+STEP ended
+synthetic counts [('missing', '0'), ('points', '6'), ('segments', '1')]
+stage []
+PASS synthetic FGS, WebView, discovery, hidden, pause, end
+PASS encrypted save
+PASS force stop
+exit history available True
+restore stage []
+PASS Keystore open after guest unlock and force stop, marks and report
+PASS no automatic restart
+window seconds 10 lock listed FGS True
+window seconds 60 lock listed FGS True
+window seconds 70 lock listed FGS True
+window seconds 120 lock listed FGS True
+window seconds 130 lock listed FGS True
+window seconds 180 lock listed FGS True
+window seconds 190 lock listed FGS True
+window seconds 240 lock listed FGS True
+window seconds 250 lock listed FGS True
+window seconds 300 lock listed FGS True
+window seconds 310 lock absent FGS False
+timed metrics [('marks', '2'), ('match', 'true'), ('missing', '0'), ('points', '61'), ('releases', '2'), ('requests', '2'), ('saved', '22'), ('seconds', '303'), ('segments', '1')]
+timed stage []
+active after auto stop absent
+PASS timed stop, two marks, save and release
+PASS encrypted five minute result recovered
+PASS emulator GPS delivery and RAM-only guard
+END. No physical suspend claim.
