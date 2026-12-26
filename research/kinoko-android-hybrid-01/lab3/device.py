@@ -41,6 +41,11 @@ def install(apk):
     return r.returncode==0 and "Success" in result
 time.sleep(5)
 print("guest image free KiB",sh("df","-k","/data").splitlines()[-1].split()[3],flush=True)
+for attempt in range(35):
+    if "package:android" in radio.attempt(sh,"pm","list","packages","android").splitlines():break
+    time.sleep(3)
+else:raise SystemExit("package service unavailable")
+expect(True,"package service ready")
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
 for apk in [('before' if plan=='upgrade' else 'kinoko-lab03'),'avd-onlylab03']:
     if apk.startswith("avd"):

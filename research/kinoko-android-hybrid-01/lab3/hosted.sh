@@ -19,7 +19,7 @@ if [[ "$API" = 37 ]]; then
   if [[ -z "$image" ]]; then image=$(echo "$available" | head -n1); fi
   test -n "$image"
 fi
-if grep -qE "^(api|qpr) " lab3/request; then image="system-images;android-37.2;google_apis;x86_64"; test "$API" = 37; fi
+if grep -qE "^(api|qpr) " lab3/request; then image="system-images;android-37.2;default;x86_64"; test "$API" = 37; fi
 echo "Chosen image $image"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
