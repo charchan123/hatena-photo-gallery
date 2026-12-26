@@ -22,9 +22,9 @@ for _ in range(90):
     if sh('getprop','sys.boot_completed')=='1':break
     time.sleep(3)
 expect(sh('getprop','sys.boot_completed')=='1' and sh('getprop','ro.build.version.sdk')==api and sh('getprop','ro.kernel.qemu')=='1','boot API '+api)
-pkg='jp.kinoko.hybrid.lab01'
+pkg='jp.kinoko.hybrid.lab02'
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
-for apk in ['kinoko-lab01','avd-onlylab01']:
+for apk in ['kinoko-lab02','avd-onlylab02']:
     expect('Success' in adb('install','build/'+apk+'.apk',timeout=90),'install '+apk)
 if int(api)>=33:sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
 sh('wm','dismiss-keyguard')
@@ -45,7 +45,7 @@ def wake():
     sh('input','keyevent','66')
     time.sleep(1)
 def smoke(mode="run"):
-    return adb('shell','-n','am','instrument','-w','-e','phase',mode,'jp.kinoko.testlab01/jp.kinoko.avd.Smoke',timeout=410)
+    return adb('shell','-n','am','instrument','-w','-e','phase',mode,'jp.kinoko.testlab02/jp.kinoko.avd.Smoke',timeout=410)
 import concurrent.futures as cf
 # Only the disposable emulator GPS console. No phone, external service or route file.
 for level in ("COARSE","FINE"):

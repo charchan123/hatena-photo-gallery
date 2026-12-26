@@ -4,8 +4,8 @@ import kotlin.math.*
 import java.util.UUID
 
 data class Fix(val lat: Double, val lon: Double, val accuracy: Double, val alt: Double?,
-               val utc: Long, val tick: Long)
-data class Sample(val fix: Fix, val segment: Int, val elapsed: Long)
+               val utc: Long, val tick: Long, val source:String="gps")
+data class Sample(val fix: Fix, val segment: Int, val elapsed: Long, val receivedTick:Long=fix.tick, val receivedUtc:Long=fix.utc)
 data class Mark(val id: String, val index: Int, val elapsed: Long)
 data class Row(val elapsed: Long, val utc: Long, val kind: Int)
 
@@ -63,14 +63,13 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         val active=elapsed(now)
         appendLine("探索累計 ${active/1000}秒　有効 ${path.size}点 ・ ${segments}区間")
         if(!real) appendLine("予定 ${1+active/5000} ・ 生成 $generated ・ 無信号 ${trials-generated} ・ 生成最大 ${maxGen}ms")
-        if(real)appendLine("測位→受信 最大${delayMax}ms ・ 5秒超 $delayed")
+        if(real)appendLine("測位→受信 最大${delayMax}ms ・ 5秒超 $delayed ・ 挿入 $inserted ・ 遅着解消 ${recoveredMs}ms")
         appendLine("受信 $received ・ 除外 $rejected ・ 受信最大 ${maxRx}ms")
         if(reasons.isNotEmpty())appendLine(reasons.entries.joinToString(" "){ "${it.key} ${it.value}" })
         appendLine("欠測 ${gapCount+if(openGap(active)>0)1 else 0}回 ・ ${gapMs(now)}ms")
         appendLine("画面非表示計 ${(hiddenTotal+(hidden?.let{now-it.time}?:0))/1000}秒")
         appendLine(lastHidden)
     }
-    fun badAccuracy(time:Long,now:Long) { receipt(time,elapsed(now)); reject("精度不明") }
     fun ageMs(now:Long):Long? = if(path.isEmpty()) null else
         max(0L,(if(real) now else elapsed(now))-lastTick)
     private data class Snapshot(val time:Long, val n:Int, val rx:Int, val metres:Double, val segments:Int)
@@ -82,7 +81,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         if(show) hidden?.let {
             val d=path.size-it.n
             lastHidden="直前の非表示 ${(now-it.time)/1000}秒　受信 +${received-it.rx} / 有効 +$d\n累積 +${(metres-it.metres).roundToInt()} m ・ 区間 +${segments-it.segments}" +
-                if(d==0) "　採用なし" else "　点番号 ${it.n+1}〜${path.size}"
+                if(d==0) "　採用なし" else if(real) "　受信時点の差分" else "　点番号 ${it.n+1}〜${path.size}"
             hiddenTotal+=now-it.time
             hidden=null
         }
@@ -123,17 +122,79 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     }
     private var delayMax=0L
     private var delayed=0
-    fun live(f: Fix, now: Long) {
+    // The listener identity fences sessions. A pause seals that subscription.
+    // Insertions are permitted anywhere within the open subscription.
+    private var firstOpen=0
+    private var sealedGaps=0L
+    private var sealedCount=0
+    private var sealedDistance=0.0
+    private var invalidSince=-1L
+    var revision=0L; private set
+    private var recoveredMs=0L
+    private var inserted=0
+    fun current(now:Long):Fix? {
+        age(now)
+        return if(valid()) path.lastOrNull()?.fix else null
+    }
+    fun live(f: Fix, now: Long, receivedUtc:Long=f.utc) {
         require(real)
-        if (paused || ended) return
-        receipt(f.utc,elapsed(now))
-        if(now>=f.tick) {
-            delayMax=maxOf(delayMax,now-f.tick)
-            if(now-f.tick>5000L)delayed++
+        if(paused || ended)return
+        receipt(receivedUtc,elapsed(now))
+        age(now)
+        if(f.tick<since || f.tick<0 || f.tick>now)return reject("対象外時刻",false)
+        val delay=now-f.tick
+        delayMax=maxOf(delayMax,delay)
+        if(delay>5000L)delayed++
+        val found=path.binarySearchBy(f.tick, firstOpen){it.fix.tick}
+        if(found>=0)return reject(if(path[found].fix==f)"重複" else "同時刻競合",false)
+        val i=-found-1
+        val append=i==path.size
+        val prev=if(i>firstOpen)path[i-1].fix else null
+        val next=path.getOrNull(i)?.fix
+        fun jump(other:Fix):Boolean {
+            val dt=abs(f.tick-other.tick)/1000.0
+            return vector(other,f).first>max(15.0,dt*3.5+max(f.accuracy,other.accuracy))
         }
-        if (f.tick<since || f.tick<=lastTick) return reject("過去・重複",false)
-        if (now-f.tick !in 0..20000) return reject("時刻異常")
-        accept(f, elapsed(f.tick))
+        val error=when {
+            f.lat !in -85.05112878..85.05112878 || f.lon !in -180.0..180.0 ||
+                !f.accuracy.isFinite() || f.accuracy<=0 || f.alt?.isFinite()==false -> "測位不能"
+            f.accuracy>35 -> "精度低下"
+            prev!=null && jump(prev) || next!=null && jump(next) -> "位置飛び"
+            else -> null
+        }
+        if(error!=null) {
+            val latest=append && f.tick>=invalidSince
+            if(latest) invalidSince=f.tick
+            return reject(error,latest)
+        }
+        val before=gapMs(now)
+        path.add(i,Sample(f,0,elapsed(f.tick),now,receivedUtc))
+        if(!append) {
+            revision++;inserted++
+            for(j in marks.indices)if(marks[j].index>=i)marks[j]=marks[j].copy(index=marks[j].index+1)
+            metres=sealedDistance; gaps=sealedGaps; gapCount=sealedCount
+            validAt=base; anchor=null
+        }
+        // Re-evaluate the open epoch only for backfill. Ordered delivery remains incremental.
+        for(j in (if(append)i else firstOpen)..path.lastIndex) {
+            val row=path[j]
+            val p=row.fix
+            val prior=path.getOrNull(j-1)
+            val split=j==firstOpen || p.tick-prior!!.fix.tick>7500
+            if(split)anchor=p
+            val a=checkNotNull(anchor)
+            val d=vector(a,p).first
+            if(d>=max(4.0,0.85*max(p.accuracy,a.accuracy))) {metres+=d;anchor=p}
+            path[j]=row.copy(segment=(prior?.segment?:0)+if(split)1 else 0)
+            settle(row.elapsed)
+        }
+        recoveredMs+=max(0L,before-gapMs(now))
+        lastTick=path.last().fix.tick
+        if(append && lastTick>invalidSince) {
+            gap=false
+            status=if(f.accuracy>15)"精度注意" else "測位中"
+            age(now)
+        }
     }
     private fun accept(f: Fix, t: Long) {
         if (f.lat !in -85.05112878..85.05112878 || f.lon !in -180.0..180.0 ||
@@ -191,7 +252,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
                 val accuracy=if(faults && phase in 70..84) 75.0 else 6.0
                 val jump=faults && phase in 120..124
                 if(jump && (gap || path.isEmpty())) return reject("位置飛び")
-                accept(Fix(y/111195,(x+if(jump) 800 else 0)/111195,accuracy,780+32*sin(q*1.8),r.utc,t),t)
+                accept(Fix(y/111195,(x+if(jump) 800 else 0)/111195,accuracy,780+32*sin(q*1.8),r.utc,t,"simulation"),t)
                 if(stationary && !gap) status="静止"
             }
             1 -> { settle(t); missing("一時停止") }
@@ -211,6 +272,10 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     }
     fun resume(now: Long, utc: Long) {
         if (!paused || ended) return
+        if(real) {
+            firstOpen=path.size;sealedGaps=gaps;sealedCount=gapCount;sealedDistance=metres
+            invalidSince=-1;anchor=null
+        }
         since=now; paused=false; applyRow(Row(base,utc,2))
     }
     fun finish(now: Long, utc: Long) {

@@ -55,7 +55,7 @@ class Smoke:Instrumentation() {
             }
             if(phase=="timed"){
                 // Only discard this run's own synthetic smoke record, never an end-user install.
-                check(c.packageName=="jp.kinoko.hybrid.lab01")
+                check(c.packageName=="jp.kinoko.hybrid.lab02")
                 val previous=Vault.restore(c).first
                 check(previous.ended && previous.marks.size==2 && previous.recoveredReport?.contains("FGS")==true)
                 Vault.clear(c)

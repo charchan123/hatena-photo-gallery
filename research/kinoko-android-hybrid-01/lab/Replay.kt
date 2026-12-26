@@ -58,7 +58,7 @@ fun main() {
     }
     val live=Track(true,0)
     for(ms in 5000L..35000L step 5000L) live.live(Fix(0.0,0.0,5.0,null,ms,ms),35000)
-    check(live.path.size==5 && live.rejected==2)
+    check(live.path.size==7 && live.rejected==0)
     check(runCatching{live.checkpoint(35000)}.isFailure)
-    println("artificial location callbacks batch=7 accepted=5 stale=2 checkpoint denied")
+    println("artificial location callbacks batch=7 accepted=7 historyOnly=2 checkpoint denied")
 }

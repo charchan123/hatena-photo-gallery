@@ -161,6 +161,7 @@ class Main: Activity() {
         wasStopped=true
         if(review!=null) { review=null; help=""; blank() }
     }
+    private var revision=-1L
     private fun blank() {
         if(loaded) web.evaluateJavascript("resetView()",null)
         generation++; seen=null; sent=0; acknowledged=null; pins=0
@@ -197,7 +198,7 @@ class Main: Activity() {
         val now=tick()
         val svc=Session.service
         val msg=buildString {
-            appendLine("Hybrid Lab 1 ・ "+when {
+            appendLine("Hybrid Lab 2 ・ "+when {
                 t==null -> "待機"
                 t.real -> "実GPS"
                 t.faults -> "異常試験"
@@ -286,7 +287,7 @@ class Main: Activity() {
             help="探索・保存の完了を待ってください";return
         }
         if(!Vault.exists(this)) { help="保存済みの合成記録なし";return }
-        confirm("消去","0.2の合成記録1件（経路・発見・前世代）と復号鍵を削除します。元に戻せません。新規探索は消去後に選んでください。") {
+        confirm("消去","Lab 2の合成記録1件（経路・発見・前世代）と復号鍵を削除します。元に戻せません。新規探索は消去後に選んでください。") {
             if(Session.current==null && Session.pending==null && Session.writes==0 && !Session.busy) {
                 review=null; blank(); Session.busy=true
                 val c=applicationContext
@@ -480,7 +481,11 @@ class Main: Activity() {
         if(!loaded || web.url!=PAGE) return
         if(help.startsWith("登録不可") && t?.valid()==true) help=""
         if(t==null) { if(seen!=null) blank(); return }
-        if(seen!==t) { blank(); seen=t }
+        if(seen!==t) { blank(); seen=t; revision=t.revision }
+        if(revision!=t.revision) {
+            generation++; sent=0; acknowledged=null; pins=0; revision=t.revision
+        }
+        t.age(tick())
         val p=t.path
         val data=JSONObject().put("v",1).put("ackCount",true).put("real",t.real).put("mode",mode)
             .put("ms",t.elapsed(tick())).put("status",t.status).put("valid",t.valid())

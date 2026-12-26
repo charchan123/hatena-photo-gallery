@@ -104,6 +104,7 @@ async function draw(points,f,valid){
     g.beginPath();g.moveTo(x,y);g.lineTo(x,y-15);g.lineWidth=2;g.strokeStyle='#ac421e';g.stroke();
     dot(g,x,y-24,10,'#b54a24','white',j+1)
   });
+  if(real&&!valid)return;
   const [x,y]=xy(f),r=f[2]*px;
   if(valid)dot(g,x,y,r,'#177ac62a','#0065bd');
   dot(g,x,y,valid?Math.min(4,Math.max(1,r*.4)):4,valid?'#1075bf':'#778682',valid&&r<5?'#1075bf':'#fff');
@@ -126,7 +127,7 @@ function render(){
   put('state',s?s.status:'下のボタンから探索を開始');
   put('fixes',s?'有効 '+track.length+'点 ・ '+(s.segments??f?.[5]??0)+'区間':'');
   put('plan',s?.faults&&s.mode==='run'?s.next:'');
-  put('alt',f&&f[3]!==null?Math.round(f[3])+' m':'— m');
+  put('alt',f&&(!s?.real||valid)&&f[3]!==null?Math.round(f[3])+' m':'— m');
   put('accuracy',f?(valid?'':'最終 ')+'±'+Math.ceil(f[2])+' m'+(valid&&f[2]*256*2**z/(WORLD*Math.cos(f[0]*Math.PI/180))<5?'（拡大推奨）':''):'未測位');
   put('time','最終有効　'+(f?new Date(f[4]).toTimeString().slice(0,8):'—'));
   const angle=s?Math.round(s.angle||0)%360:0;

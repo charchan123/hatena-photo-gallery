@@ -295,18 +295,25 @@ class Recorder:Service() {
         val l=object:LocationListener {
             override fun onLocationChanged(p:Location) {
                 if(listener!==this || stopped || track.paused) return
-                if(!p.hasAccuracy()) return track.badAccuracy(p.time,tick())
-                track.live(Fix(p.latitude,p.longitude,p.accuracy.toDouble(),
+                if(p.elapsedRealtimeNanos<=0L)return
+                track.live(Fix(p.latitude,p.longitude,if(p.hasAccuracy())p.accuracy.toDouble() else Double.NaN,
                     if(p.hasAltitude() && p.altitude.isFinite()) p.altitude else null,
-                    p.time,p.elapsedRealtimeNanos/1000000),tick())
+                    p.time,p.elapsedRealtimeNanos/1000000),tick(),utc())
                 stats.observe(tick())
+            }
+            override fun onLocationChanged(locations:MutableList<Location>) {
+                locations.sortedBy { it.elapsedRealtimeNanos }.forEach { onLocationChanged(it) }
             }
             override fun onProviderDisabled(provider:String) {
                 if(listener===this) track.missing("GPS無効")
             }
         }
         listener=l
-        gps.requestLocationUpdates(LocationManager.GPS_PROVIDER,5000L,0f,l,mainLooper)
+        if(Build.VERSION.SDK_INT>=31) {
+            val request=LocationRequest.Builder(5000L).setMinUpdateIntervalMillis(5000L)
+                .setMaxUpdateDelayMillis(0L).setQuality(LocationRequest.QUALITY_HIGH_ACCURACY).build()
+            gps.requestLocationUpdates(LocationManager.GPS_PROVIDER,request,mainExecutor,l)
+        } else gps.requestLocationUpdates(LocationManager.GPS_PROVIDER,5000L,0f,l,mainLooper)
     }
     private fun unlisten() {
         val old=listener

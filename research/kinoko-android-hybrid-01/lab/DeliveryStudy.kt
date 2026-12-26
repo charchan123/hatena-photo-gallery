@@ -10,7 +10,7 @@ private fun compare(label:String,batches:List<Pair<Long,List<Long>>>) {
     var rejected=0
     for((receipt,points) in batches){
         val rows=points.map{ms->Fix(0.0,(ms/5000)*6.0/111195,5.0,750.0,ms,ms)}
-        rows.forEach { current.live(it,receipt) }
+        rows.filter { receipt-it.tick in 0L..20000L }.sortedBy { it.tick }.forEach { current.live(it,receipt) }
         for(f in rows.sortedBy{it.tick}) {
             if(receipt-f.tick !in 0L..120000L || f.tick<=latest || f.tick<0) {
                 rejected++; continue
