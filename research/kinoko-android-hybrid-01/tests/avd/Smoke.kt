@@ -42,6 +42,39 @@ class Smoke:Instrumentation() {
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
             check(c.packageName=="jp.kinoko.hybrid.lab02")
             check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
+            if(phase=="power") {
+                // Isolated app-UID comparison, not the FGS trial. Never run on a phone.
+                val power=c.getSystemService(PowerManager::class.java)!!
+                await("noninteractive"){!power.isInteractive}
+                val lock=power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,"Kinoko:Comparison")
+                lock.setReferenceCounted(false)
+                for(mode in listOf("none","bounded","renew","delivery")) {
+                    step=mode
+                    val start=tick()
+                    val up=SystemClock.uptimeMillis()
+                    var acquisitions=0;var releases=0;var seen=0
+                    fun get(ms:Long){check(!lock.isHeld);lock.acquire(ms);acquisitions++}
+                    fun drop(){if(lock.isHeld){lock.release();releases++}}
+                    val t=Track(false,start)
+                    try {
+                        if(mode=="bounded" || mode=="renew")get(22000)
+                        for(i in 0..3){
+                            if(i>0)Thread.sleep(5000)
+                            if(mode=="renew" && i==2){drop();get(12000)}
+                            if(mode=="delivery")get(1500)
+                            if(lock.isHeld)seen++
+                            t.sample(tick(),utc())
+                            if(mode=="delivery")drop()
+                        }
+                    } finally {drop()}
+                    check(!lock.isHeld && acquisitions==releases)
+                    sendStatus(1,Bundle().apply {
+                        putString("comparison",listOf(mode,tick()-start,SystemClock.uptimeMillis()-up,t.path.size,acquisitions,releases,seen).joinToString(","))
+                    })
+                }
+                finish(Activity.RESULT_OK,Bundle().apply{putString("power","pass")})
+                return
+            }
             if(phase=="delivery") {
                 step="delayed adapter"
                 check(!Vault.exists(c))

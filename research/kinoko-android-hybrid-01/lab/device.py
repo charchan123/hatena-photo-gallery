@@ -58,6 +58,23 @@ def smoke(mode="run",minutes=5):
 import concurrent.futures as cf
 def stages(outcome):
     return re.findall(r'(?:failed|type)=([a-zA-Z ]+)',outcome)
+def lps():
+    if api=="30":return {"supported":"api-unavailable"}
+    tail=sh("dumpsys","power").partition("Low Power Standby Controller:")[2]
+    return dict(re.findall(r"\b(mIsActive|mIsEnabled|mSupportedConfig|mEnabledByDefaultConfig|mStandbyTimeoutConfig)=(true|false|[0-9]+)",tail))
+def compare():
+    try:
+        sh("dumpsys","battery","unplug")
+        sh("input","keyevent","223")
+        time.sleep(3)
+        phase=smoke("power")
+        rows=re.findall(r"comparison=((?:none|bounded|renew|delivery)(?:,[0-9]+){6})",phase)
+        emit("power",results=rows,lps=lps(),ok="power=pass" in phase,errors=stages(phase))
+        return len(rows)==4 and "power=pass" in phase
+    finally:
+        sh("dumpsys","battery","reset")
+        wake()
+
 delivery=smoke("delivery")
 emit("adapter",ok="delivery=pass" in delivery,errors=stages(delivery))
 sh("am","force-stop",pkg)
@@ -100,13 +117,24 @@ with cf.ThreadPoolExecutor(1) as pool:
         sh('input','keyevent','223')
         for sign in ('-','+'):
             idle('whitelist',sign+pkg)
+            def capture(state):
+                emit("idle",state=state,deep=idle("get","deep")=="IDLE",
+                     exempt=pkg in idle("whitelist"),lps=lps(),lock=active_lock(),
+                     fgs="isForeground=true" in sh("dumpsys","activity","services",pkg))
+            if plan=="stress":
+                time.sleep(6)
+                capture("before")
             idle('force-idle','deep')
             time.sleep(5)
             print('during run / forced idle',sign,idle('get','deep')=='IDLE',
                   'exempt',pkg in idle('whitelist'),
                   'FGS','isForeground=true' in sh('dumpsys','activity','services',pkg),
                   'token',active_lock(),flush=True)
+            if plan=="stress": capture("forced")
             idle('unforce')
+            if plan=="stress":
+                time.sleep(3)
+                capture("recovered")
         print('during screen off / request observed', active_lock(),flush=True)
     finally:
         idle('unforce')
@@ -172,8 +200,9 @@ def timed(minutes):
         and "isForeground=true" not in sh("dumpsys","activity","services",pkg))
     emit("verify",minutes=minutes,metrics=v,ok=ok,errors=stages(confirm))
     return ok
-plans={"short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
+if plan=="stress":ok=compare()
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
 expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
