@@ -95,7 +95,7 @@ class Recorder:Service() {
     private var listener: LocationListener?=null
     private val h=Handler(Looper.getMainLooper())
     private val screen by lazy { ScreenMonitor(this) { screenChanged() } }
-    internal val lease=Lease { screen.newToken() }
+    internal val lease=Lease(::tick) { screen.newToken() }
     private lateinit var stats:RunStats
     private var began=0L
     private val events=ArrayDeque<String>()
@@ -125,12 +125,24 @@ class Recorder:Service() {
         }
         return Checkpoint(ExitHistory.current,began,utc(),state,body)
     }
-    fun report(now:Long)=stats.report(now,SystemClock.uptimeMillis())+lease.summary(now,SystemClock.uptimeMillis())
+    fun report(now:Long)=(track.trial?.report(track,now,lease.held)?.plus("\n")?:"")+stats.report(now,SystemClock.uptimeMillis())+lease.summary(now,SystemClock.uptimeMillis())
+    private fun trialPoint(now:Long) {
+        if(track.trial!=null && track.valid() && track.marks.size<2 && track.path.size>track.marks.size)
+            track.mark(now,utc())
+    }
+    private fun due(now:Long):Boolean {
+        val trial=track.trial?:return false
+        if(!trial.observe(now,!screen.interactive && screen.displayState==android.view.Display.STATE_OFF))return false
+        trial.close(now,true,trialInfo())
+        stop("")
+        return true
+    }
     private fun screenChanged() {
         if(stopped || Session.service!==this)return
         try {
             val now=tick()
             syncPower(now)
+            if(due(now))return
             // Re-evaluate an overdue sample at the next power transition.
             // Never replay undispatched points or start a stopped session.
             if(!track.real && !track.paused && track.nextDelay(now)<=1L) {
@@ -191,9 +203,11 @@ class Recorder:Service() {
                     ExitHistory.begin(this)
                     event("FGS開始")
                 }
+                track.trial?.let { val now=tick(); it.arm(now,utc(),trialInfo(),track.elapsed(now)) }
                 screen.open(h)
                 syncPower(tick())
                 if (t.real) listen() else t.sample(tick(),utc())
+                trialPoint(tick())
                 save()
                 h.post(pulse)
                 signal("探索を開始しました")
@@ -210,6 +224,7 @@ class Recorder:Service() {
     fun command(op:String) {
         if(stopped) return
         try {
+            if(track.trial!=null && op=="pause")return stop("")
             when(op) {
                 "end" -> return stop("")
                 "pause" -> {
@@ -240,6 +255,7 @@ class Recorder:Service() {
         shutdown()
         if(reason.isEmpty()) signal("探索を終了しました") else signal("探索サービスが停止しました",true)
         Session.lifecycle=reason.ifEmpty { "明示終了" }
+        track.trial?.close(tick(),false,trialInfo())
         track.finish(tick(),utc())
         if (track.real) {
             Session.current=null
@@ -263,6 +279,7 @@ class Recorder:Service() {
             Session.lifecycle="サービス破棄・自動再開なし"
             Session.service=null
             if(!track.real) {
+                track.trial?.close(tick(),false,trialInfo())
                 if(!track.paused)track.pause(tick(),utc())
                 event("サービス破棄")
                 save()
@@ -304,17 +321,19 @@ class Recorder:Service() {
                 val now=tick()
                 syncPower(now)
                 stats.pulse(now)
+                if(due(now))return
                 if(!track.paused) {
                     track.age(now)
                     if(!track.real) {
                         track.sample(now,utc())
+                        trialPoint(now)
                         stats.observe(now)
                         if(now-saved>=15000 && Session.writes==0) save()
                     }
                 }
                 if(!track.paused && now-notice>=5000) update()
                 val delay=when { track.paused -> 15000L; track.real -> 1000L; else -> track.nextDelay(tick()) }
-                h.postDelayed(this,delay)
+                h.postDelayed(this,track.trial?.let { minOf(delay,maxOf(1L,it.deadline-tick())) }?:delay)
             } catch (_:Exception) { stop("サービス停止") }
         }
     }
@@ -334,8 +353,8 @@ class Recorder:Service() {
             .setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true)
             .setVisibility(Notification.VISIBILITY_PRIVATE)
         if(Build.VERSION.SDK_INT>=31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
-        if(!track.paused) b.addAction(0,"一時停止",action("pause"))
-        else b.addAction(0,"再開画面",open)
+        if(track.trial==null && !track.paused) b.addAction(0,"一時停止",action("pause"))
+        else if(track.paused) b.addAction(0,"再開画面",open)
         return b.addAction(0,"終了",action("end")).build()
     }
 }

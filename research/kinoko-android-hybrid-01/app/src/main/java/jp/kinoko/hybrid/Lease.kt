@@ -8,7 +8,7 @@ interface CpuToken {
 }
 
 // Main looper only. A transition entry describes a request, not CPU execution.
-class Lease(private val create:()->CpuToken) {
+class Lease(private val clock:(()->Long)?=null,private val create:()->CpuToken) {
     companion object { const val TIMEOUT=300_000L; const val RENEW=240_000L }
     private var token:CpuToken?=null
     private var acquired=0L
@@ -16,6 +16,7 @@ class Lease(private val create:()->CpuToken) {
     private var retired=0L
     private var retiredUp=0L
     private var origin=-1L
+    private val callbacks=ArrayDeque<String>()
     private val history=ArrayDeque<String>()
     private var maxLate=0L
     var starts=0; private set
@@ -50,7 +51,15 @@ class Lease(private val create:()->CpuToken) {
         try {
             val next=create()
             fresh=next
-            next.watch { on -> if(token===next) { if(on)enabled++ else disabled++ } }
+            val serial=starts+1
+            next.watch { on ->
+                val current=token===next
+                if(current) { if(on)enabled++ else disabled++ }
+                clock?.let {
+                    if(callbacks.size>=10)callbacks.removeFirst()
+                    callbacks.addLast("+${it()-origin}ms #$serial ${if(on)"有効" else "無効"}${if(current)"" else "（交換・解放済等）"}")
+                }
+            }
             next.acquire(TIMEOUT)
             check(next.held)
             retire(old,now,up,true)
@@ -72,6 +81,7 @@ class Lease(private val create:()->CpuToken) {
         appendLine("要求区間 ${duration(now)}ms ・ 稼働時計 ${awake}ms（CPU保持実効は不明）")
         appendLine("有効通知$enabled 無効通知$disabled（0は未観測） 更新240秒 期限300秒")
         appendLine("更新期超過最大 ${maxOf(maxLate,if(token!=null)now-acquired-RENEW else 0L)}ms")
+        if(callbacks.isNotEmpty())appendLine("通知受領（初回取得基準）"+callbacks.joinToString(" / "))
         if(history.isNotEmpty())append("初回取得から "+history.joinToString("\n"))
     }
 }

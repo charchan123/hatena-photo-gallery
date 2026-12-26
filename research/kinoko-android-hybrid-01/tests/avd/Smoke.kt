@@ -8,10 +8,10 @@ import android.webkit.WebView
 import jp.kinoko.hybrid.*
 import java.util.concurrent.atomic.AtomicReference
 
-// Install only into an empty disposable Android emulator. No live location calls.
+// Install only into an empty disposable Android emulator. Provider phase uses only the emulator console.
 class Smoke:Instrumentation() {
-    override fun onCreate(args:Bundle?) { super.onCreate(args);recover=args?.getString("phase")=="recover";start() }
-    private var recover=false
+    override fun onCreate(args:Bundle?) { super.onCreate(args);phase=args?.getString("phase")?:"run";start() }
+    private var phase="run"
     private var step="launch"
     private fun main(op:()->Unit) {
         val err=AtomicReference<Throwable?>()
@@ -20,7 +20,7 @@ class Smoke:Instrumentation() {
     }
     private fun await(name:String,condition:()->Boolean) {
         step=name
-        for(i in 1..120) {
+        for(i in 1..75) {
             var good=false
             main { good=condition() }
             if(good){sendStatus(1,Bundle().apply{putString("pass",name)});return}
@@ -38,7 +38,7 @@ class Smoke:Instrumentation() {
         try {
             val c=targetContext
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
-            if(recover) {
+            if(phase=="recover") {
                 step="read after guest unlock"
                 check(Session.current==null && Session.service==null)
                 val restored=Vault.restore(c).first
@@ -52,6 +52,22 @@ class Smoke:Instrumentation() {
                 return
             }
             check(!Vault.exists(c))
+            if(phase=="provider") {
+                step="provider foreground"
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                await("provider ready"){Session.visible && c.ready(true)}
+                main {
+                    Session.pending=Track(true,tick())
+                    a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                }
+                await("provider active"){ Session.current?.real==true && Session.service!=null }
+                main { a.moveTaskToBack(true) }
+                await("provider accepted"){ Session.current!!.path.size>=2 && !Session.visible }
+                main { Session.service!!.command("end") }
+                check(!Vault.exists(c) && Session.writes==0)
+                finish(Activity.RESULT_OK,Bundle().apply{putString("provider","pass")})
+                return
+            }
             step="prepare keystore"
             Vault.prepare(c)
             val intent=Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -84,6 +100,11 @@ class Smoke:Instrumentation() {
             var n=0
             main { n=t.path.size }
             await("hidden samples"){t.path.size>=n+5 && t.segments>=1 && t.metres>10 && t.valid() && t===Session.current}
+            sendStatus(1,Bundle().apply {
+                putInt("points",t.path.size)
+                putInt("segments",t.segments)
+                putLong("missing",t.gapMs(tick()))
+            })
             main { Session.service!!.command("pause") }
             await("pause"){t.paused}
             await("save finished"){Session.writes==0}
