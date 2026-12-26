@@ -1,6 +1,6 @@
 # 実行証跡
 
-第3次 25実行、26ジョブを収録。表の成功は記載した範囲だけ。API 37の小版は各ログ先頭のChosen imageで区別する。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
+第3次 26実行、27ジョブを収録。表の成功は記載した範囲だけ。API 37の小版は各ログ先頭のChosen imageで区別する。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
 
 |実行とジョブ|API・試験|対象SHA先頭|結論|備考|
 |---|---|---|---|---|
@@ -8,6 +8,7 @@
 |[51971592880 / 160687525370](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971592880/job/160687525370)|37 short|068900cc19|成功|17.0の短時間試験。端末認証、強制停止、同期|
 |[51971766436 / 160688091742](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091742)|30 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
 |[51971766436 / 160688091943](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091943)|36 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
+|[51972109698 / 160689134711](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972109698/job/160689134711)|37 stages|0a1ab8cfb5|成功|段階試験と後続の長時間枠。各時点は実測表とCSVを参照|
 |[51972175520 / 160689345100](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972175520/job/160689345100)|37 stress|1c1a3122af|成功|異常終了、復元、比較電源、鍵消失|
 |[51972240722 / 160689551618](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972240722/job/160689551618)|37 api|3fad3b5d02|成功|通信切替と時刻調整による遅延人工入力|
 |[51972366965 / 160689954249](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972366965/job/160689954249)|37 mixed|27e3ea2fff|失敗|途中終了。Wi-Fi制御も失敗、原因未確定|
