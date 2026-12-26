@@ -15,6 +15,8 @@ for file in sorted(root.glob("run-*.json")):
         start=at('timedStart')
         verify=at('verify')
         m=e['metrics']
+        # No timed window was established. Keep this in the run evidence only.
+        if not m: continue
         v=verify.get('metrics',{})
         target=12*minutes
         samples=[p for p in events if p['kind']=='sample' and p.get('minutes')==minutes and p['span']<minutes*60-5]

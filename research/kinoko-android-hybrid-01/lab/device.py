@@ -345,6 +345,8 @@ def controlled():
         for _ in range(40):
             if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
             time.sleep(1)
+        # Registration is allowed only in the visible Activity. Wait for the initial marks.
+        time.sleep(5)
         begin=time.monotonic()
         def sample(state,exempt,deep):
             actual=idle("get","deep")=="IDLE"
@@ -387,7 +389,9 @@ ok=True
 if plan=="stress":
     ok=compare()
     ok=stress() and ok
-if plan in ("idle","extended"):ok=controlled()
+if plan in ("idle","extended"):
+    ok=controlled()
+    expect(ok,"independent control finished before timed stage")
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
 if plan=="api":ok=historical() and ok

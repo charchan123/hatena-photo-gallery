@@ -1,0 +1,180 @@
+{
+  "run": 51882845703,
+  "job": 160406038391,
+  "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+  "api": 36,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "start",
+      "utc": "2026-12-26T02:19:22.175623+00:00",
+      "plan": "extended"
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "adapter",
+      "utc": "2026-12-26T02:19:37.372460+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:20:37.060928+00:00",
+      "state": "ordinary",
+      "span": 6,
+      "exempt": false,
+      "deep": false,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:20:47.149836+00:00",
+      "state": "forced",
+      "span": 16,
+      "exempt": false,
+      "deep": true,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:20:53.255113+00:00",
+      "state": "released",
+      "span": 22,
+      "exempt": false,
+      "deep": false,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:21:02.683898+00:00",
+      "state": "ordinary",
+      "span": 31,
+      "exempt": true,
+      "deep": false,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:21:12.775395+00:00",
+      "state": "forced",
+      "span": 41,
+      "exempt": true,
+      "deep": true,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlled",
+      "utc": "2026-12-26T02:21:18.879369+00:00",
+      "state": "released",
+      "span": 47,
+      "exempt": true,
+      "deep": false,
+      "lock": "absent",
+      "fgs": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": false
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "controlEnd",
+      "utc": "2026-12-26T02:21:22.189706+00:00",
+      "ok": false,
+      "values": [],
+      "errors": [
+        "idle service",
+        "IllegalStateException"
+      ]
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "timedStart",
+      "utc": "2026-12-26T02:21:22.231765+00:00",
+      "minutes": 60
+    },
+    {
+      "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+      "api": "36",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T02:21:24.383367+00:00",
+      "minutes": 60,
+      "metrics": {},
+      "lock": "absent",
+      "errors": [
+        "launch",
+        "IllegalStateException"
+      ]
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T02:19:22.175623+00:00",
+  "lastEvent": "2026-12-26T02:21:24.383367+00:00",
+  "plan": "extended"
+}

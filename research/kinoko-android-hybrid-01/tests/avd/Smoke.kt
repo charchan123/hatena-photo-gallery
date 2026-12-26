@@ -184,8 +184,9 @@ class Smoke:Instrumentation() {
                 }
                 await("idle service"){Session.service!=null && t.path.isNotEmpty()}
                 val svc=Session.service!!
-                main {svc.command("mark");svc.command("mark")}
-                check(t.marks.size==2)
+                step="initial visible marks"
+                main {check(Session.visible);svc.command("mark");svc.command("mark");check(t.marks.size==2)}
+                step="idle counters"
                 for(i in 1..16) {
                     Thread.sleep(5000)
                     main {

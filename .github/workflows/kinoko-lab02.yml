@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab02-mixed
+  group: kinoko-avd-lab02-extended36
   cancel-in-progress: false
 jobs:
   test:
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 36]
+        api: [36]
     runs-on: ubuntu-24.04
     timeout-minutes: 345
     env:
