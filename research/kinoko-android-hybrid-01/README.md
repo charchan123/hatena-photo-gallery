@@ -1,3 +1,5 @@
+> **今回の開発はAndroid自動検証 第1次です。** [結果](lab/RESULTS.md)・[試験版の案内](lab/USAGE.md)・[進捗](lab/PROGRESS.md)を先に参照。以下と直下の旧配布資料は0.2.2当時の記録です。
+
 # 探索ナビ Hybrid 0.2.2 試験版
 
 [Draft PR #235](https://github.com/charchan123/hatena-photo-gallery/pull/235) は #234 の 841a060b3f5b92cbb0400f8ca3e96be5219d0c87 を継承。プロジェクト名末尾の01は既存構成を維持。インストールは一括ZIP内の START-HERE.html から。ソースZIP内の同名ファイルは一括配布用原稿。公開地図・APK・鍵はソースには入れない。

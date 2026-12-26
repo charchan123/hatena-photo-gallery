@@ -1,0 +1,26 @@
+Time: 44.093
+OK (30 tests)
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Signer #1 certificate SHA-256 digest: 7c969e9022c05fa9689d86a237e0537100d4240c56a34af5085144d8ef563557
+package: name='jp.kinoko.hybrid.lab01' versionCode='5' versionName='0.2.2-lab1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+6eb52196688fa394f799f19b7945c56401fe260a11d487a7fb54f670da8f0c62 kinoko-lab01.apk
+PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+Host JVM real duration ms=60028 samples=13 segments=1 metres=74.60688638376497
+JVM @55124ms n=12
+JVM @115205ms n=24
+JVM @175225ms n=36
+JVM @235234ms n=48
+JVM @295265ms n=60
+【自動検証 普段使い 5分】観測点・区間・解放条件一致（保存結果は別確認）
+開始時申告 Wi-Fi 未申告 / モバイル 未申告 ・ 消灯条件変化0回
+開始設定 host
+終了設定 host
+窓内 60/60 点（100.0%）・ 予定終了UTC(ms) 1798245596976 ・ 終了観測UTC換算 1798245596998 ・ 超過22ms
+host measured ms=300022 marks=2 segments=1 gap=0

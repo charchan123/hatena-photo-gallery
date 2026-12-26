@@ -34,7 +34,7 @@ class Main: Activity() {
     private var wasStopped=false
     private var review:Track?=null
     private var help=""
-    private data class Request(val real:Boolean,val faults:Boolean,val at:Long)
+    private data class Request(val real:Boolean,val faults:Boolean,val at:Long,val trial:Trial?=null)
     private var requesting:Request?=null
     private var permitted:Request?=null
     private var archive=false
@@ -197,7 +197,7 @@ class Main: Activity() {
         val now=tick()
         val svc=Session.service
         val msg=buildString {
-            appendLine("Hybrid 0.2.2 ・ "+when {
+            appendLine("Hybrid Lab 1 ・ "+when {
                 t==null -> "待機"
                 t.real -> "実GPS"
                 t.faults -> "異常試験"
@@ -246,6 +246,28 @@ class Main: Activity() {
                 }
             }.create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE); show() }
     }
+    private fun automatic() {
+        val box=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(20),dp(8),dp(20),0) }
+        fun choice(title:String,items:List<String>):Spinner {
+            box.addView(TextView(this).apply { text=title })
+            return Spinner(this).apply {
+                adapter=ArrayAdapter(this@Main,android.R.layout.simple_spinner_dropdown_item,items)
+                box.addView(this)
+            }
+        }
+        val times=listOf(5,10,30,60,180,300)
+        val duration=choice("時間",times.map{"$it 分"})
+        val condition=choice("条件",listOf("普段使い・今から","連続消灯・消灯から"))
+        val options=listOf("未申告","ON","OFF")
+        val wifi=choice("Wi-Fi（任意）",options)
+        val data=choice("モバイル通信（任意）",options)
+        box.addView(TextView(this).apply { text="合成のみ。通信は普段のままでOK。通知を許可し、開始表示後、連続消灯は2分以内に消灯。途中点灯で中断。発見2件を自動登録。電池消費に注意。終了後は復元 → メニュー → 記録の診断。" })
+        AlertDialog.Builder(this).setTitle("自動検証").setView(ScrollView(this).apply{addView(box)})
+            .setPositiveButton("開始"){_,_->
+                start(false,trial=Trial(times[duration.selectedItemPosition],condition.selectedItemPosition==1,
+                    wifi.selectedItemPosition,data.selectedItemPosition))
+            }.setNegativeButton("戻る",null).create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE);show() }
+    }
     private fun options() {
         val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","バックグラウンド動作診断","閉じる")
         AlertDialog.Builder(this).setItems(titles){_,n-> when(n) {
@@ -279,7 +301,7 @@ class Main: Activity() {
             }
         }
     }
-    private fun start(real:Boolean,t:Track?=null,faults:Boolean=false,ask:Boolean=true) {
+    private fun start(real:Boolean,t:Track?=null,faults:Boolean=false,ask:Boolean=true,trial:Trial?=null) {
         if(!active || Session.busy || Session.pending!=null || Session.current!=null || Session.writes>0) {
             help="探索中または処理中。先に終了または完了を確認"; return
         }
@@ -291,7 +313,7 @@ class Main: Activity() {
         }
         if(Build.VERSION.SDK_INT>=33 && !allowed(POST_NOTIFICATIONS)) missing+=POST_NOTIFICATIONS
         if(missing.isNotEmpty() && ask && t==null) {
-            requesting=Request(real,faults,tick())
+            requesting=Request(real,faults,tick(),trial)
             runCatching { requestPermissions(missing.toTypedArray(),3) }
                 .onFailure { requesting=null; help="権限画面を開けません。アプリ設定を確認" }
             return
@@ -305,7 +327,7 @@ class Main: Activity() {
             problem(real)?.let { help=it;return }
             review=null; help=""; Session.message=""
             if(!real) Session.resetSave()
-            Session.pending=t?:Track(real,tick(),faults=faults)
+            Session.pending=t?:Track(real,tick(),faults=faults).apply { if(trial!=null)this.trial=trial }
             runCatching { startForegroundService(Intent(this,Recorder::class.java).setAction("begin")) }
                 .onFailure { Session.pending=null; help="記録サービス開始失敗。アプリを開き直してください" }
         }
@@ -326,7 +348,7 @@ class Main: Activity() {
         val r=permitted ?: return
         permitted=null
         if(tick()-r.at !in 0..60000 || lock.isDeviceLocked) { help="許可後の時間切れ。もう一度開始してください"; return }
-        start(r.real,faults=r.faults,ask=false)
+        start(r.real,faults=r.faults,ask=false,trial=r.trial)
     }
     override fun onRequestPermissionsResult(code:Int,ps:Array<out String>,grants:IntArray) {
         super.onRequestPermissionsResult(code,ps,grants)
@@ -409,7 +431,7 @@ class Main: Activity() {
         val t=Session.current?:review
         if(t==null && !Session.busy && Session.writes==0) archive=Vault.exists(this)
         val note=help.ifEmpty { if(t==null) Session.message else "" }
-        val label=listOf(note,saving()).filter { it.isNotEmpty() }.joinToString("／")
+        val label=listOf(note,t?.trial?.label(tick())?:"",saving()).filter { it.isNotEmpty() }.joinToString("／")
         if(status.text!=label) status.text=label
         val mode=when {
             Session.busy || Session.pending!=null || t==null && Session.writes>0 -> "wait"
@@ -428,15 +450,16 @@ class Main: Activity() {
                     action("実GPS") { realStart() }
                 }
                 "idle" -> {
+                    action("自動検証") { automatic() }
                     action("通常合成") { confirm("開始","架空の森で約5秒ごとに合成。試験地図は隠れます。通知を許可してください。端末のGPSは使いません。消灯中はCPUを保持し電池を消費します。約15秒ごとに自動保存します。") { start(false) } }
                     action("異常試験") { confirm("異常試験","3分周期で信号消失・精度低下・古い測位・位置飛び・静止を試します。消灯中はCPUを保持します。") { start(false,faults=true) } }
                     action("実GPS") { realStart() }
                 }
                 "run","paused" -> {
-                    if(mode=="run") action("＋発見") { val before=Session.current?.marks?.size
+                    if(mode=="run" && t?.trial==null) action("＋発見") { val before=Session.current?.marks?.size
                         Session.service?.command("mark")
                         help=if(before==Session.current?.marks?.size) "登録不可 ・ ${t?.status}。次の有効点を待ってください" else "" }
-                    action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
+                    if(t?.trial==null) action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
                     action("終了") { confirm("終了","探索を終了します。実GPSの経路は消えます。") { Session.service?.command("end") } }
                 }
                 "review","history" -> {

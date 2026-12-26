@@ -263,7 +263,7 @@ class FrameworkTest {
         val a=Robolectric.buildActivity(Main::class.java).setup()
         val screen=a.get()
         val start=Main::class.java.getDeclaredMethod("start",Boolean::class.javaPrimitiveType,
-            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType).apply { isAccessible=true }
+            Track::class.java,Boolean::class.javaPrimitiveType,Boolean::class.javaPrimitiveType,Trial::class.java).apply { isAccessible=true }
         // Robolectric only. A direct callback leaves Activity's request-in-flight flag set.
         val dispatch=Activity::class.java.getDeclaredMethod("dispatchRequestPermissionsResult",
             Int::class.javaPrimitiveType,Intent::class.java).apply { isAccessible=true }
@@ -276,10 +276,10 @@ class FrameworkTest {
         // A grant callback on its own cannot issue a service request.
         reply(0)
         check(Session.pending==null)
-        start.invoke(screen,true,null,false,true)
+        start.invoke(screen,true,null,false,true,null)
         reply(-1)
         check(Session.pending==null)
-        start.invoke(screen,true,null,false,true)
+        start.invoke(screen,true,null,false,true,null)
         a.pause()
         enable()
         reply(0)
@@ -421,5 +421,43 @@ class FrameworkTest {
         dialog.dismiss()
         Session.current=null
         a.pause().stop().destroy()
+    }
+
+    @Test fun timedLabStopsAndNeverRestoresArmedState() {
+        enable()
+        val power=Shadows.shadowOf(app.getSystemService(PowerManager::class.java)!!)
+        power.setIsInteractive(true)
+        val a=Robolectric.buildActivity(Main::class.java).setup()
+        val c=service()
+        val t=Track(false,tick()).apply { trial=Trial(5,false) }
+        Session.pending=t
+        val svc=c.get()
+        svc.onStartCommand(Intent("begin"),0,1)
+        val loop=Shadows.shadowOf(Looper.getMainLooper())
+        loop.idleFor(12,java.util.concurrent.TimeUnit.SECONDS)
+        check(t.marks.size==2)
+        power.setIsInteractive(false)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        loop.idleFor(290,java.util.concurrent.TimeUnit.SECONDS)
+        check(t.ended && Session.service==null && Session.current==null)
+        val s=svc.report(tick())
+        check("60/60" in s && "CPU保持 なし" in s) {s}
+        check(Track.restore(t.checkpoint(tick())).trial==null)
+        c.destroy();a.pause().stop().destroy()
+    }
+
+    @Test fun strictTrialRejectsInterruptionsAndLateReturn() {
+        val t=Track(false,0)
+        fun trial()=Trial(5,true).apply { arm(0,1,"test",0);check(!observe(1000,true)) }
+        val early=trial()
+        check(early.observe(5000,false))
+        early.close(5000,true,"test")
+        check("途中点灯" in early.report(t,5000,false))
+        val late=trial()
+        check(late.observe(900000,true))
+        late.close(900000,true,"test")
+        check("終了遅延" in late.report(t,900000,false))
+        check(runCatching{Track(true,0).trial=trial()}.isFailure)
+        check(runCatching{early.report(Track(true,0),0,false)}.isFailure)
     }
 }

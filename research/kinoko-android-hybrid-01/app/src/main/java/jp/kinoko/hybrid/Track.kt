@@ -20,6 +20,8 @@ fun vector(a: Fix, b: Fix): Pair<Double, Double> {
 
 class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toString(), val faults:Boolean=false) {
     init { require(!(real && faults)) }
+    var trial:Trial?=null
+        set(value){require(!real && !faults);field=value}
     var recoveredReport:String?=null
     var received=0
         private set
@@ -230,3 +232,66 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     }
 }
 data class Demo(val id:String,val elapsed:Long,val rows:List<Row>,val faults:Boolean=false)
+
+// A trial is never reconstructed by Track.restore. Only its encrypted summary survives.
+class Trial(val minutes:Int,val strict:Boolean,val wifi:Int=0,val mobile:Int=0) {
+    init { require(minutes in setOf(5,10,30,60,180,300) && wifi in 0..2 && mobile in 0..2) }
+    private val duration=minutes*60000L
+    private var activeAtArm=0L
+    private var armed=-1L
+    private var start=-1L
+    private var origin=0L
+    private var changes=0
+    private var last:Boolean?=null
+    private var reason=""
+    private var finish=-1L
+    private var initial=""
+    private var finalInfo=""
+    val deadline get()=if(start<0)armed+120000 else start+duration
+    val done get()=finish>=0
+    fun arm(now:Long,utc:Long,info:String,active:Long) {
+        activeAtArm=active
+        check(armed<0)
+        armed=now;origin=utc;initial=info
+        if(!strict)start=now
+    }
+    fun observe(now:Long,dark:Boolean):Boolean {
+        if(done)return true
+        if(start<0 && now>=deadline){reason="消灯待ち時間切れ";return true}
+        if(start<0 && dark)start=now
+        if(last!=null && last!=dark)changes++
+        last=dark
+        if(strict && start>=0 && !dark) {
+            reason=if(now<deadline)"途中点灯" else "点灯時に期限到達を検出・連続条件不明"
+            return true
+        }
+        return now>=deadline
+    }
+    fun label(now:Long)=if(start<0)"自動検証・2分以内に消灯" else "自動検証 残り${maxOf(0L,deadline-now)/1000}秒"
+    fun close(now:Long,completed:Boolean,info:String) {
+        if(done)return
+        finish=now;finalInfo=info
+        if(!completed && reason.isEmpty())reason="中断"
+    }
+    fun report(t:Track,now:Long,held:Boolean):String {
+        check(!t.real && !t.faults)
+        val until=if(done)finish else now
+        val wanted=duration/5000
+        val lower=activeAtArm+(start-armed)
+        val count=if(start<0)0 else t.path.count { it.elapsed>=lower && it.elapsed<lower+duration }
+        val late=until-deadline
+        val verdict=when {
+            !done -> "途中の観測・以後は不明"
+            reason!="" -> reason
+            start<0 || late !in 0L..1500L -> "終了遅延または時刻不明・要確認"
+            held || t.marks.size!=2 || t.gapMs(until)>0 || t.segments!=1 || count.toLong()!=wanted -> "要確認"
+            else -> "観測点・区間・解放条件一致（保存結果は別確認）"
+        }
+        val state=listOf("未申告","ON","OFF")
+        return "【自動検証 ${if(strict)"連続消灯" else "普段使い"} ${minutes}分】$verdict\n"+
+            "開始時申告 Wi-Fi ${state[wifi]} / モバイル ${state[mobile]} ・ 消灯条件変化${changes}回\n"+
+            "開始設定 $initial\n終了設定 ${finalInfo.ifEmpty{"未確定"}}\n"+
+            (if(start<0)"測定開始前" else "窓内 $count/$wanted 点（"+String.format(java.util.Locale.ROOT,"%.1f",100.0*count/wanted)+"%）"+
+                "・ 予定終了UTC(ms) ${origin+deadline-armed} ・ 終了観測UTC換算 ${if(done)origin+until-armed else "未確定"} ・ 超過${maxOf(late,0)}ms")
+    }
+}

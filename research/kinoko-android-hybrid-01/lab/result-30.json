@@ -1,0 +1,37 @@
+{
+  "after": "absent",
+  "api": 30,
+  "archive": true,
+  "authenticated": true,
+  "exempt": {
+    "exempt": true,
+    "foreground": true,
+    "idle": true,
+    "request": "listed"
+  },
+  "install": true,
+  "launch": true,
+  "mock": true,
+  "needsReview": false,
+  "notRestarted": true,
+  "restricted": {
+    "exempt": false,
+    "foreground": true,
+    "idle": true,
+    "request": "listed"
+  },
+  "stop": true,
+  "trial": true,
+  "trialMetrics": {
+    "marks": 2,
+    "match": true,
+    "missing": 0,
+    "points": 61,
+    "releases": 2,
+    "requests": 2,
+    "saved": 22,
+    "seconds": 303,
+    "segments": 1
+  },
+  "trialRead": true
+}

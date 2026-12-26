@@ -1,0 +1,25 @@
+points=13 segments=1 distance=74.5846585688935 marks=61/61
+PASS geometry, jitter, accuracy, jump, gap, stale fix, clock rollback, live journal denial
+PASS duplicate suppression, wrong key, quota injection, orphan temp, one/both corrupted
+PASS faults [測位中, 信号消失, 精度低下, 古い測位, 位置飛び, 静止], 5 segments, isolated hidden interval, replay
+PASS 10min simulated metres=611 marks=2 heapUsed=3809360 points=121 segments=1 saves=41 bytesWritten=57294 twoSlots=4800 runMs=58
+PASS 30min simulated metres=1900 marks=4 heapUsed=9330928 points=361 segments=1 saves=121 bytesWritten=417968 twoSlots=13028 runMs=316
+PASS 60min simulated metres=3797 marks=7 heapUsed=25059568 points=721 segments=1 saves=241 bytesWritten=1576079 twoSlots=25370 runMs=177
+PASS 180min simulated metres=11452 marks=19 heapUsed=12227184 points=2161 segments=1 saves=721 bytesWritten=13613723 twoSlots=74738 runMs=1381
+PASS 300min simulated metres=19109 marks=31 heapUsed=37434664 points=3601 segments=1 saves=1201 bytesWritten=37499687 twoSlots=124106 runMs=2446
+PASS simulated 1min +12 active points, 1 timed locks released, no overlap after renewal
+PASS simulated 2min +24 active points, 1 timed locks released, no overlap after renewal
+PASS simulated 5min +60 active points, 2 timed locks released, no overlap after renewal
+PASS simulated 10min +120 active points, 3 timed locks released, no overlap after renewal
+PASS simulated 30min +360 active points, 8 timed locks released, no overlap after renewal
+PASS simulated 60min +720 active points, 16 timed locks released, no overlap after renewal
+PASS simulated 180min +2160 active points, 46 timed locks released, no overlap after renewal
+PASS simulated 300min +3600 active points, 76 timed locks released, no overlap after renewal
+PASS forced expiry, reacquire, renewal error, idempotent shutdown
+Injected 300s: points=36 -> 44, deltaMetres=19.54990831566002, segments=4
+PASS independent screen duration and suspension delta, no burst, gap+mark encrypted recovery, real callback counters
+PASS note integrity, matching revision, independent damage, atomic fallback, quota, expiry, two marks and altitude/segments
+PASS OS exit attribution with token, time, missing, duplicate, normal and same-process guards
+PASS simulated 601s +63/120 52.5%, two splits, no backfill, old cap 540s vs request 601s and suspend estimate 289141ms, 3 windows
+PASS simulated delayed real provider batch, per-fix time vs delivery clock, stale rejected, RAM only
+PASS child JVM halt after 1201 track writes and 1200 diagnostic writes, 3601 fixes, two marks, reject stale note, matched recovery after corruption

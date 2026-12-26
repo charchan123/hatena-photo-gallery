@@ -1,0 +1,6 @@
+normal baseline=12 pts, 1 segments, 66m history=12 pts, 1 segments, 66m liveFresh=true dropped=0
+batch60 baseline=5 pts, 1 segments, 24m history=12 pts, 1 segments, 66m liveFresh=true dropped=0
+batch180 baseline=5 pts, 1 segments, 24m history=25 pts, 1 segments, 144m liveFresh=true dropped=11
+staleOnly baseline=0 pts, 0 segments, 0m history=3 pts, 1 segments, 12m liveFresh=false dropped=0
+missing baseline=2 pts, 1 segments, 6m history=4 pts, 2 segments, 12m liveFresh=true dropped=0
+badOrder baseline=2 pts, 1 segments, 6m history=3 pts, 1 segments, 12m liveFresh=true dropped=3
