@@ -19,7 +19,7 @@ if [[ "$API" = 37 ]]; then
   if [[ -z "$image" ]]; then image=$(echo "$available" | head -n1); fi
   test -n "$image"
 fi
-if grep -qE "^(api|qpr|regular|mixed) " lab3/request; then image="system-images;android-37.2;default;x86_64"; test "$API" = 37; fi
+if grep -qE "^(api|qpr|regular|mixed|home) " lab3/request; then image="system-images;android-37.2;default;x86_64"; test "$API" = 37; fi
 echo "Chosen image $image"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
@@ -34,6 +34,7 @@ export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/
 trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; rm -rf "$d"' EXIT
 adb start-server
 emulator -avd "$avd" -memory 4096 -partition-size 6144 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
+if grep -q "^home " lab3/request; then python3 lab3/home.py; exit; fi
 curl -fsSL --retry 2 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$d/k.zip"
 echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $d/k.zip" | sha256sum -c -
 unzip -q "$d/k.zip" -d "$d"
