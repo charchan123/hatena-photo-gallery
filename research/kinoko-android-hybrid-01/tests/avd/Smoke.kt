@@ -109,7 +109,7 @@ class Smoke:Instrumentation() {
                     slots.maxBy{it.lastModified()}.writeBytes(byteArrayOf(1))
                 }
                 val (t,warn)=Vault.restore(c)
-                if(phase=="damage")check(warn)
+                if(phase=="damage")check(warn && t.marks.size==2 && t.path.size>=2)
                 else check(!warn && t.paused && !t.ended && t.trial==null && t.marks.size==2)
                 check(t.recoveredReport?.contains("FGS")==true)
                 val snapshot=listOf(t.elapsed(tick()),t.path.size,t.marks.size,t.segments,t.metres.toInt()).joinToString(",")

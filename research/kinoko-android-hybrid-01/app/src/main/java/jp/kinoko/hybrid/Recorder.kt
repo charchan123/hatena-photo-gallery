@@ -332,7 +332,10 @@ class Recorder:Service() {
                     track.age(now)
                     if(!track.real) {
                         track.sample(now,utc())
+                        val before=track.marks.size
                         trialPoint(now)
+                        // Commit the automatic discovery without moving the regular save deadline.
+                        if(track.marks.size>before) Session.save(this@Recorder,track,runCatching { snapshot() }.getOrNull())
                         stats.observe(now)
                         if(now-saved>=14900 && Session.writes==0) save()
                     }

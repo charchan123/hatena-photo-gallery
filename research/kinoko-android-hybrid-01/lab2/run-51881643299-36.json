@@ -1,0 +1,435 @@
+{
+  "run": 51881643299,
+  "job": 160402108274,
+  "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+  "api": 36,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "start",
+      "utc": "2026-12-26T02:08:07.623906+00:00",
+      "plan": "stress"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "adapter",
+      "utc": "2026-12-26T02:08:50.214726+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:25.795316+00:00",
+      "state": "before",
+      "deep": false,
+      "exempt": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:31.040663+00:00",
+      "state": "forced",
+      "deep": true,
+      "exempt": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:34.193233+00:00",
+      "state": "recovered",
+      "deep": true,
+      "exempt": false,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:40.338937+00:00",
+      "state": "before",
+      "deep": true,
+      "exempt": true,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "absent",
+      "fgs": false
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:45.586139+00:00",
+      "state": "forced",
+      "deep": true,
+      "exempt": true,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "absent",
+      "fgs": false
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "idle",
+      "utc": "2026-12-26T02:09:48.735302+00:00",
+      "state": "recovered",
+      "deep": true,
+      "exempt": true,
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "lock": "absent",
+      "fgs": false
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "power",
+      "utc": "2026-12-26T02:11:01.807009+00:00",
+      "results": [
+        "none,15002,15002,4,0,0,0",
+        "bounded,15004,15004,4,1,1,4",
+        "renew,15004,15004,4,2,2,4",
+        "delivery,15005,15005,4,4,4,4"
+      ],
+      "lps": {
+        "mIsActive": "false",
+        "mIsEnabled": "false",
+        "mSupportedConfig": "false",
+        "mEnabledByDefaultConfig": "false",
+        "mStandbyTimeoutConfig": "0"
+      },
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "renderer",
+      "utc": "2026-12-26T02:11:28.994798+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "snapshot",
+      "utc": "2026-12-26T02:12:00.436219+00:00",
+      "action": "force",
+      "values": [
+        27955,
+        6,
+        2,
+        1,
+        31,
+        4
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "recovery",
+      "utc": "2026-12-26T02:12:11.591687+00:00",
+      "action": "force",
+      "operation": "continue",
+      "before": [
+        27955,
+        6,
+        2,
+        1,
+        31,
+        4
+      ],
+      "after": [
+        17128,
+        4,
+        2,
+        1,
+        18
+      ],
+      "delta": [
+        10827,
+        2,
+        0
+      ],
+      "ok": true,
+      "exit": [
+        "10"
+      ],
+      "errors": [],
+      "fgs": false,
+      "lock": "absent"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "snapshot",
+      "utc": "2026-12-26T02:12:42.299736+00:00",
+      "action": "kill",
+      "values": [
+        25313,
+        6,
+        2,
+        1,
+        30,
+        4
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "recovery",
+      "utc": "2026-12-26T02:12:44.781206+00:00",
+      "action": "kill",
+      "operation": "close",
+      "before": [
+        25313,
+        6,
+        2,
+        1,
+        30,
+        4
+      ],
+      "after": [
+        15012,
+        4,
+        2,
+        1,
+        18
+      ],
+      "delta": [
+        10301,
+        2,
+        0
+      ],
+      "ok": true,
+      "exit": [
+        "2"
+      ],
+      "errors": [],
+      "fgs": false,
+      "lock": "absent"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "snapshot",
+      "utc": "2026-12-26T02:13:14.946789+00:00",
+      "action": "service",
+      "values": [
+        25094,
+        6,
+        2,
+        1,
+        30,
+        4
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "recovery",
+      "utc": "2026-12-26T02:13:18.363001+00:00",
+      "action": "service",
+      "operation": "inspect",
+      "before": [
+        25094,
+        6,
+        2,
+        1,
+        30,
+        4
+      ],
+      "after": [
+        25098,
+        6,
+        2,
+        1,
+        30
+      ],
+      "delta": [
+        -4,
+        0,
+        0
+      ],
+      "ok": true,
+      "exit": [
+        "unknown"
+      ],
+      "errors": [],
+      "fgs": false,
+      "lock": "absent"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "snapshot",
+      "utc": "2026-12-26T02:13:48.270399+00:00",
+      "action": "trim",
+      "values": [
+        26673,
+        6,
+        2,
+        1,
+        30,
+        4
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "recovery",
+      "utc": "2026-12-26T02:13:50.829153+00:00",
+      "action": "trim",
+      "operation": "inspect",
+      "before": [
+        26673,
+        6,
+        2,
+        1,
+        30,
+        4
+      ],
+      "after": [
+        16397,
+        4,
+        2,
+        1,
+        18
+      ],
+      "delta": [
+        10276,
+        2,
+        0
+      ],
+      "ok": true,
+      "exit": [
+        "10"
+      ],
+      "errors": [],
+      "fgs": false,
+      "lock": "absent"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "snapshot",
+      "utc": "2026-12-26T02:14:19.218763+00:00",
+      "action": "restart",
+      "values": [
+        25363,
+        6,
+        2,
+        1,
+        30,
+        4
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "recovery",
+      "utc": "2026-12-26T02:15:13.579566+00:00",
+      "action": "restart",
+      "operation": "inspect",
+      "before": [
+        25363,
+        6,
+        2,
+        1,
+        30,
+        4
+      ],
+      "after": [
+        15038,
+        4,
+        2,
+        1,
+        18
+      ],
+      "delta": [
+        10325,
+        2,
+        0
+      ],
+      "ok": true,
+      "exit": [
+        "unknown"
+      ],
+      "errors": [],
+      "fgs": false,
+      "lock": "absent"
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "damage",
+      "utc": "2026-12-26T02:15:14.426522+00:00",
+      "ok": true,
+      "errors": [],
+      "values": [
+        "36,1,1,1,0"
+      ]
+    },
+    {
+      "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+      "api": "36",
+      "kind": "keyloss",
+      "utc": "2026-12-26T02:15:15.008179+00:00",
+      "ok": true,
+      "errors": [],
+      "values": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T02:08:07.623906+00:00",
+  "lastEvent": "2026-12-26T02:15:15.008179+00:00",
+  "plan": "stress"
+}

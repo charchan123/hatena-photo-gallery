@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab02-delivery
+  group: kinoko-avd-lab02-controls
   cancel-in-progress: false
 jobs:
   test:
