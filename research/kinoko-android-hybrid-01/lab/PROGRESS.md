@@ -3,3 +3,4 @@
 draft/kinoko-android-lab-01 の research/kinoko-android-hybrid-01/lab。各段階は git show、最終照合値はPR本文を確認。上位の0.2.2資料は比較基準として保持。実測保存・本番適用・外部端末登録は禁止。
 
 1. #235 cd0f112032879ce007d1d3f1bb71cc5ec6f241e6 の資料とコードを照合。旧Androidブランチ4本。731秒は正常、FGS開始1回、生成前に不足。停止主体は不明。次は限定CIと空AVD。外部設定を要求しない。
+2a. public・標準ubuntu-24.04のみ。空AVDと合成限定、秘密不要の専用push試験を用意。actionsの実行結果とローカルTCGは追記予定。

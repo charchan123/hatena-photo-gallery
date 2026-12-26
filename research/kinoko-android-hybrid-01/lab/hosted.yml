@@ -1,0 +1,38 @@
+name: Kinoko disposable AVD lab
+on:
+  push:
+    branches: [draft/kinoko-android-lab-01]
+    paths:
+      - '.github/workflows/kinoko-lab.yml'
+      - 'research/kinoko-android-hybrid-01/lab/run-id'
+permissions:
+  contents: read
+concurrency:
+  group: kinoko-avd-lab
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.repository == 'charchan123/hatena-photo-gallery'
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 36]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      API: ${{ matrix.api }}
+    steps:
+      - name: Fetch only the public trial, without credentials
+        run: |
+          set -euo pipefail
+          git init -q
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/research/kinoko-android-hybrid-01/'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check acceleration and run synthetic-only suite
+        working-directory: research/kinoko-android-hybrid-01
+        run: bash lab/hosted.sh
