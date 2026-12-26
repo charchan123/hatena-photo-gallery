@@ -200,7 +200,13 @@ def mixed():
             def unfinished():
                 if guest.done():
                     result=guest.result()
-                    emit("early",errors=stages(result),ok=False,span=int(time.monotonic()-started))
+                    diag=radio.attempt(sh,"dumpsys","activity","exit-info",pkg)
+                    events=radio.attempt(sh,"logcat","-b","crash","-d","-t","100","-s","AndroidRuntime:E")
+                    classes=re.findall(r"\b(?:java[.]lang[.]|android[.]app[.])([A-Za-z]+(?:Error|Exception))",events)[:4]
+                    exitcodes=re.findall(r"reason=([0-9]+)",diag)[:4]
+                    emit("early",errors=stages(result)+classes,ok=False,span=int(time.monotonic()-started),exit=exitcodes,
+                        fgs='isForeground=true' in radio.attempt(sh,'dumpsys','activity','services',pkg),
+                        state="crash" if "crash" in result.lower() else "ended")
                     raise SystemExit("mixed stopped before final verification")
             at(4)
             unfinished()
