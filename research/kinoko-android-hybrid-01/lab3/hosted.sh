@@ -33,7 +33,7 @@ d=$(mktemp -d)
 export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/pass"
 trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; rm -rf "$d"' EXIT
 adb start-server
-emulator -avd "$avd" -memory 4096 -partition-size 6144 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -feature -Vulkan -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
+emulator -avd "$avd" -memory 4096 -partition-size 6144 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
 if grep -q "^home " lab3/request; then python3 lab3/home.py; exit; fi
 curl -fsSL --retry 2 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$d/k.zip"
 echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $d/k.zip" | sha256sum -c -
@@ -45,7 +45,7 @@ python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
 unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest image DEX",$1}'
 bash tests/avd/build.sh
 if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
-if grep -qE "^(overlap|mixed) " lab3/request; then bash tests/peer/build.sh; fi
+if grep -qE "^(overlap|mixed|regular) " lab3/request; then bash tests/peer/build.sh; fi
 df -h .
 echo "AVD screen-off tests use only artificial data"
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then

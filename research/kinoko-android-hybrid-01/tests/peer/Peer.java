@@ -13,6 +13,7 @@ public final class Peer extends Activity implements LocationListener {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         if (!(Build.HARDWARE.startsWith("ranchu") || Build.MODEL.contains("sdk")) || Build.VERSION.SDK_INT != 37) {finish();return;}
+        if(checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)!=0)return;
         manager=getSystemService(LocationManager.class);
         manager.requestLocationUpdates("gps",1000,0,this);
     }

@@ -52,6 +52,7 @@ for apk in [('before' if plan=='upgrade' else 'kinoko-lab03'),'avd-onlylab03']:
         expect("jp.kinoko.avd" not in sh("pm","list","instrumentation",pkg),"standalone has no test entry")
         expect("android.permission.INTERNET" not in sh("dumpsys","package",pkg).split("requested permissions:")[-1].split("install permissions:")[0],"no network permission")
     expect(install(apk),'install '+apk)
+if plan=='regular':expect(install('peer-only'),'install separate foreground app without granting location')
 if int(api)>=33:sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
 sh('wm','dismiss-keyguard')
 expect('Status: ok' in sh('am','start','-W','-n',pkg+'/jp.kinoko.hybrid.Main'),'launch')
@@ -375,8 +376,8 @@ def timed(minutes):
                     if interaction==0 and span>=45:
                         wake()
                         sh('settings','put','system','screen_off_timeout','180000')
-                        ok='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
-                        emit('other',span=span,ok=ok,fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
+                        ok='Status: ok' in sh('am','start','-W','-n','jp.kinoko.peer/.Peer')
+                        emit('other',state='peer',span=span,ok=ok,fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
                         interaction=1
                     elif interaction==1 and span>=120:
                         sh('input','keyevent','223')
