@@ -1,0 +1,240 @@
+{
+  "run": 51972240722,
+  "job": 160689551618,
+  "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+  "api": 37,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:04:12.960043+00:00",
+      "plan": "api"
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:04:23.200046+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "timedStart",
+      "utc": "2026-12-26T16:05:12.704648+00:00",
+      "minutes": 5
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:05:25.930189+00:00",
+      "minutes": 5,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:05:37.054858+00:00",
+      "span": 0,
+      "wifi": true,
+      "data": true,
+      "route": "wifi",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:06:08.154498+00:00",
+      "span": 1,
+      "wifi": false,
+      "data": true,
+      "route": "cell",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:06:18.195692+00:00",
+      "minutes": 5,
+      "span": 62,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:06:39.298718+00:00",
+      "span": 2,
+      "wifi": false,
+      "data": false,
+      "route": "offline",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:07:26.504795+00:00",
+      "span": 3,
+      "wifi": true,
+      "data": false,
+      "route": "offline",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:07:26.545391+00:00",
+      "minutes": 5,
+      "span": 123,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:07:57.645914+00:00",
+      "span": 4,
+      "wifi": false,
+      "data": false,
+      "route": "offline",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:08:17.688822+00:00",
+      "minutes": 5,
+      "span": 181,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:08:28.800527+00:00",
+      "span": 5,
+      "wifi": false,
+      "data": true,
+      "route": "cell",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:09:15.992764+00:00",
+      "span": 6,
+      "wifi": true,
+      "data": true,
+      "route": "cell",
+      "bt": true,
+      "dark": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:09:26.032742+00:00",
+      "minutes": 5,
+      "span": 250,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:10:16.073687+00:00",
+      "minutes": 5,
+      "span": 300,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T16:10:26.100828+00:00",
+      "minutes": 5,
+      "metrics": {
+        "cpuMs": 3060,
+        "disable": 0,
+        "enable": 2,
+        "failures": 0,
+        "idle": false,
+        "lateMs": 2511,
+        "marks": 2,
+        "match": true,
+        "maxGap": 5002,
+        "metres": 278,
+        "missing": 0,
+        "offMs": 300000,
+        "overMs": 1,
+        "points": 61,
+        "pssKiB": 75745,
+        "releases": 2,
+        "requests": 2,
+        "saved": 23,
+        "seconds": 302,
+        "segments": 1,
+        "standby": false,
+        "window": 60
+      },
+      "lock": "absent",
+      "errors": []
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "verify",
+      "utc": "2026-12-26T16:10:33.856797+00:00",
+      "minutes": 5,
+      "metrics": {
+        "restoredMarks": 2,
+        "restoredMetres": 278,
+        "restoredPoints": 61,
+        "restoredSegments": 1,
+        "web": 61
+      },
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "3fad3b5d02a580bb96f9a6ad25976229da23893b",
+      "api": "37",
+      "kind": "providerHistory",
+      "utc": "2026-12-26T16:10:48.102853+00:00",
+      "ok": true,
+      "dark": true,
+      "values": [
+        "60,60,57,36,12,1,1,1,354,297322"
+      ],
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T16:04:12.960043+00:00",
+  "lastEvent": "2026-12-26T16:10:48.102853+00:00",
+  "plan": "api"
+}
