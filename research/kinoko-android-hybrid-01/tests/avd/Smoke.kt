@@ -209,14 +209,15 @@ class Smoke:Instrumentation() {
                 manager.addTestProvider("gps",false,true,false,false,true,true,true,3,1)
                 manager.setTestProviderEnabled("gps",true)
                 await("visible for mixed"){Session.visible && c.ready(true)}
-                val t=Track(true,tick())
+                val begin=tick()
+                val t=Track(true,begin)
                 main {
                     Session.pending=t
                     a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
                 }
                 await("mixed listener"){Session.current===t && Session.service!=null}
                 val svc=Session.service!!
-                val begin=tick()
+                val setupMs=tick()-begin
                 val queued=ArrayList<Location>()
                 var lit=0;var dark=0;var hiddenStale=0;var resumed=0
                 var maxOpen=0L
@@ -256,7 +257,7 @@ class Smoke:Instrumentation() {
                     val old=t.path.count{it.receivedTick-it.fix.tick>20000}
                     sendStatus(1,Bundle().apply {
                         putString("mixedStat",listOf(tick()-begin,t.received,t.path.size,old,t.segments,t.metres.toInt(),maxDelay,
-                            maxOpen,t.gapMs(tick()),lit,dark,hiddenStale,resumed).joinToString(","))
+                            maxOpen,t.gapMs(tick()),lit,dark,hiddenStale,resumed, setupMs,t.path.firstOrNull()?.elapsed?:0).joinToString(","))
                     })
                     check(t.path.size==360 && t.received==360 && t.segments==1 && t.metres in 2153.0..2155.0)
                     check(t.gapMs(tick())==0L && hiddenStale==2 && resumed==2 && old>=140 && lit>=10 && dark>=200)
