@@ -172,6 +172,10 @@ with cf.ThreadPoolExecutor(1) as pool:
           re.findall(r'(?:failed|type)=([a-zA-Z ]+)',provider),flush=True)
 sh("am","force-stop",pkg)
 def mixed():
+    assert api=="37" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
+    peer="jp.kinoko.peer"
+    expect("Success" in adb("install","build/peer-only.apk"),"install independent artificial listener")
+    for level in ("COARSE","FINE"):sh("pm","grant",peer,"android.permission.ACCESS_"+level+"_LOCATION")
     # Before setting a disposable credential. All device state belongs to this fresh AVD.
     sh("appops","set",pkg,"android:mock_location","allow")
     sh('settings','put','system','screen_off_timeout','360000')
@@ -189,15 +193,35 @@ def mixed():
             at(15)
             other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
             emit("switch",state="settings",ok=other)
+            at(24)
+            started_peer="Status: ok" in sh("am","start","-W","-n",peer+"/.Peer")
+            at(35)
+            radio.change(sh,emit,0,True,True)
+            # Local guest loopback only. Neither APK has any network permission.
+            echo=bool(re.search(r"\b3 (?:packets )?received,",sh("ping","-c","3","127.0.0.1")))
+            at(54)
+            radio.change(sh,emit,1,False,True)
+            at(87)
+            try:count=int(sh("run-as",peer,"cat","files/count"))
+            except (ValueError,sp.SubprocessError):count=0
+            overlap=started_peer and 2<=count<=25
+            emit("peer",peer=count,match=echo,state="visible" if overlap else "unconfirmed")
+            sh("am","start","-W","-a","android.settings.SETTINGS")
             at(110)
             sh("dumpsys","battery","unplug")
             sh("input","keyevent","223")
+            sequence=[(True,True),(False,True),(False,False),(True,False),(False,False),(False,True),(True,True)]
+            observed=0
             for second in range(120,1561,60):
                 at(second)
                 if guest.done():break
                 active="isForeground=true" in sh("dumpsys","activity","services",pkg)
                 dark="mWakefulness=Asleep" in sh("dumpsys","power")
                 emit("mixedSample",span=second,fgs=active,dark=dark,ok=active and dark)
+                if active and dark:observed+=1
+                if second in (120,240,360,480,600,720,840,960,1080,1200,1320,1440):
+                    k=second//120
+                    radio.change(sh,emit,k+1,*sequence[(k-1)%len(sequence)])
             at(1570)
             sh("input","keyevent","224")
             sh("wm","dismiss-keyguard")
@@ -208,11 +232,12 @@ def mixed():
             rows=re.findall(r"mixedStat=([0-9,]+)",outcome)
             passed='mixed=pass' in outcome
             emit("mixed",values=rows,ok=passed,errors=stages(outcome))
-            return passed and other
+            return passed and other and observed==25
         finally:
             sh("dumpsys","battery","reset")
             sh("input","keyevent","224")
             sh("wm","dismiss-keyguard")
+            radio.reset(sh)
             sh("settings","put","system","screen_off_timeout","60000")
 mixed_ok=True
 if plan=="mixed":
