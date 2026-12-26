@@ -30,6 +30,8 @@ if events:
     expected={'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
     seen=[e['minutes'] for e in events if e['kind']=='verify' and e['ok']]
     clean=all(e.get('ok',True) for e in events)
+    if result['plan']=='fiveHours':
+        clean=clean and any(e['kind']=='intermediate' and e['ok'] for e in events)
     if result['plan']=='mixed':
         clean=clean and sum(e['kind']=='mixedSample' for e in events)==25 and any(e['kind']=='mixed' for e in events)
     if result['plan']=='stress':

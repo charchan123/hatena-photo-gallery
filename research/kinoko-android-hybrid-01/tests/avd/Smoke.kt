@@ -439,7 +439,24 @@ class Smoke:Instrumentation() {
                 }
                 await("timed running"){Session.current===t && Session.service!=null}
                 val service=Session.service!!
-                await("auto ended"){t.ended && Session.service==null && Session.writes==0}
+                var sampled=false
+                await("auto ended"){
+                    if(minutes==300 && !sampled && !t.ended) {
+                        val origin=t.trial!!.windowStart
+                        val now=tick()
+                        if(origin>=0 && now-origin>=10800000L){
+                            val start=t.elapsed(origin)
+                            val first=t.path.filter{it.elapsed>=start && it.elapsed<start+10800000L}
+                            sendStatus(1,Bundle().apply{
+                                putString("threeHour",listOf(now-origin,first.size,t.segments,t.marks.size,
+                                    t.gapMs(now),Session.successes,Session.failures,if(Session.service===service)1 else 0,
+                                    first.zipWithNext().maxOfOrNull{(a,b)->b.elapsed-a.elapsed}?:0).joinToString(","))
+                            })
+                            sampled=true
+                        }
+                    }
+                    t.ended && Session.service==null && Session.writes==0
+                }
                 val report=service.report(tick())
                 val count=Regex("取得([0-9]+) 解放([0-9]+)").find(report)!!.groupValues
                 sendStatus(1,Bundle().apply{

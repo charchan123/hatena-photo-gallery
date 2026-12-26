@@ -291,13 +291,20 @@ def timed(minutes):
             sh('input','keyevent','223')
             started=time.monotonic()
             observed=0
+            period=300 if minutes>=180 else 60
             while not job.done() and time.monotonic()-started<minutes*60+100:
                 time.sleep(10)
                 span=int(time.monotonic()-started)
-                if span<15 or span//60>observed:
-                    observed=span//60
+                if span<15 or span//period>observed:
+                    observed=span//period
                     emit("sample",minutes=minutes,span=span,lock=active_lock(),fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
             outcome=job.result()
+            if minutes==300:
+                milestone=re.findall(r"threeHour=([0-9,]+)",outcome)
+                sample=list(map(int,milestone[0].split(","))) if milestone else []
+                stamp=(len(sample)==9 and 10800000<=sample[0]<10810000 and sample[1:5]==[2160,1,2,0]
+                    and sample[5]>0 and sample[6:8]==[0,1] and sample[8]<=7500)
+                emit("intermediate",minutes=180,values=sample,ok=stamp)
             m=numbers(outcome)
             after=active_lock()
             emit("timedEnd",minutes=minutes,metrics=m,lock=after,errors=stages(outcome))
