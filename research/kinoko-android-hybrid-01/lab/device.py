@@ -2,7 +2,7 @@
 import sys,subprocess as sp,re,time,pathlib
 serial,api=sys.argv[1:]
 import os,json,datetime
-plan=pathlib.Path("lab2/request").read_text().strip().split()[0]
+plan="short" if os.environ.get("LAB_WINDOWS_SHORT")=="1" else pathlib.Path("lab2/request").read_text().strip().split()[0]
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def emit(kind,**data):
     print('LAB02 '+json.dumps(dict(sha=os.environ.get("SUBJECT"),api=api,kind=kind,utc=now(),**data),separators=(',',':')),flush=True)

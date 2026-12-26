@@ -24,6 +24,7 @@ def entry():
     os.environ.update(PATH=str(sdk/'platform-tools')+os.pathsep+os.environ['PATH'],
                       BUILD_TOOLS=str(b),PLATFORM_JAR=str(jar))
     os.chdir(home)
+    os.environ["LAB_WINDOWS_SHORT"]="1"
     if x.action=='install-sdk':
         # Only constant package names, use trusted SDK paths and complete licenses interactively.
         run(tools/'sdkmanager.bat','platform-tools','emulator','platforms;android-36',
@@ -56,7 +57,7 @@ def entry():
         with zipfile.ZipFile(d/'t.apk','a') as z:z.write(d/'classes.dex','classes.dex')
         run(b/'zipalign.exe','4',d/'t.apk',d/'aligned.apk')
         run('java','-jar',b/'lib/apksigner.jar','sign','--ks',d/'k.p12','--ks-pass','file:'+str(d/'pwd'),
-            '--out','build/avd-onlylab01.apk',d/'aligned.apk')
+            '--out','build/avd-onlylab02.apk',d/'aligned.apk')
         run(tools/'avdmanager.bat','create','avd','-n',avd,'-k',image,'-p',d/(avd+'.avd'),input='no\n')
         with (d/(avd+'.avd')/'config.ini').open('a') as f:
             f.write('\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n')
