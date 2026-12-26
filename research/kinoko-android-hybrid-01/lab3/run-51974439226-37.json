@@ -1,0 +1,36 @@
+{
+  "run": 51974439226,
+  "job": 160696476995,
+  "sha": "8c272efb4455bed33f34595e3ff9fff53ed5d521",
+  "api": 37,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "8c272efb4455bed33f34595e3ff9fff53ed5d521",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:22:44.294845+00:00",
+      "plan": "overlap"
+    },
+    {
+      "sha": "8c272efb4455bed33f34595e3ff9fff53ed5d521",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:23:04.015880+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "8c272efb4455bed33f34595e3ff9fff53ed5d521",
+      "api": "37",
+      "kind": "overlap",
+      "utc": "2026-12-26T16:23:20.148026+00:00",
+      "peer": 8,
+      "ok": true
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T16:22:44.294845+00:00",
+  "lastEvent": "2026-12-26T16:23:20.148026+00:00",
+  "plan": "overlap"
+}

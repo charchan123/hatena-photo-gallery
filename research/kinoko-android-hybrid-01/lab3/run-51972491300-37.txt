@@ -1,0 +1,38 @@
+2026-12-26T16:04:49.0843336Z Chosen image system-images;android-37.0;default;x86_64
+2026-12-26T16:05:50.4617878Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T16:05:50.4667082Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T16:05:50.4697133Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T16:05:50.4699084Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T16:05:50.4927013Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T16:06:39.5606250Z PASS local update preflight; verify on Android separately
+2026-12-26T16:06:40.4137990Z PASS dedicated AVD
+2026-12-26T16:06:40.4544097Z PASS boot API 37
+2026-12-26T16:06:40.4709263Z PASS no previous installation
+2026-12-26T16:06:40.6730354Z PASS install before
+2026-12-26T16:06:40.7152033Z PASS standalone has no test entry
+2026-12-26T16:06:40.7493361Z PASS no network permission
+2026-12-26T16:06:40.8564570Z PASS install avd-onlylab03
+2026-12-26T16:06:41.8501637Z PASS launch
+2026-12-26T16:06:41.8961508Z PASS notification permission
+2026-12-26T16:07:05.6681801Z AVD provider accepted two, no archive True []
+2026-12-26T16:07:05.9590721Z PASS new empty AVD test credential
+2026-12-26T16:07:09.1081479Z observed foreground True
+2026-12-26T16:07:20.3052831Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T16:07:25.4043292Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T16:07:35.4606100Z held after stop absent
+2026-12-26T16:07:35.4616819Z stage []
+2026-12-26T16:07:35.4617212Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T16:07:35.4617862Z PASS encrypted save
+2026-12-26T16:07:35.5157202Z PASS force stop
+2026-12-26T16:07:41.1095930Z PASS reject mismatched signer
+2026-12-26T16:07:41.2984464Z PASS allow same signer v6 to v7
+2026-12-26T16:07:41.3466961Z PASS reject downgrade
+2026-12-26T16:07:41.6494775Z exit history available True
+2026-12-26T16:07:41.6495849Z restore stage []
+2026-12-26T16:07:41.6496562Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T16:07:41.6648099Z PASS no automatic restart
+2026-12-26T16:07:41.9077558Z PASS synthetic fields 120 fallback 117 wrong domain low capacity
+2026-12-26T16:07:41.9078322Z PASS Android adapter 60 180 600, stale, reorder, pause, end, WebView
+2026-12-26T16:07:41.9078830Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T16:07:41.9079280Z PASS all requested windows verified
+2026-12-26T16:07:41.9079639Z END. No physical suspend claim.

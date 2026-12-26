@@ -1,0 +1,36 @@
+{
+  "run": 51972491300,
+  "job": 160690351482,
+  "sha": "aac7f7c3c0bc46c1a3baa848fc353740e39dffb8",
+  "api": 37,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "aac7f7c3c0bc46c1a3baa848fc353740e39dffb8",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:06:40.410017+00:00",
+      "plan": "upgrade"
+    },
+    {
+      "sha": "aac7f7c3c0bc46c1a3baa848fc353740e39dffb8",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:06:52.824423+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "aac7f7c3c0bc46c1a3baa848fc353740e39dffb8",
+      "api": "37",
+      "kind": "migration",
+      "utc": "2026-12-26T16:07:41.907313+00:00",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T16:06:40.410017+00:00",
+  "lastEvent": "2026-12-26T16:07:41.907313+00:00",
+  "plan": "upgrade"
+}

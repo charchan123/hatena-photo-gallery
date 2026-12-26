@@ -1,0 +1,167 @@
+{
+  "run": 51976819850,
+  "job": 160703980517,
+  "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+  "api": 37,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:42:16.274318+00:00",
+      "plan": "regular"
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:42:32.334197+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "timedStart",
+      "utc": "2026-12-26T16:43:24.038084+00:00",
+      "minutes": 5
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:43:39.237296+00:00",
+      "minutes": 5,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "other",
+      "utc": "2026-12-26T16:44:23.475503+00:00",
+      "state": "peer",
+      "span": 50,
+      "ok": true,
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:44:33.515546+00:00",
+      "minutes": 5,
+      "span": 64,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:45:33.694675+00:00",
+      "minutes": 5,
+      "span": 124,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:46:33.734206+00:00",
+      "minutes": 5,
+      "span": 184,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "return",
+      "utc": "2026-12-26T16:46:56.909026+00:00",
+      "span": 204,
+      "fgs": true,
+      "ok": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:47:36.943032+00:00",
+      "minutes": 5,
+      "span": 247,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:48:36.999539+00:00",
+      "minutes": 5,
+      "span": 307,
+      "lock": "absent",
+      "fgs": false
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T16:48:37.022074+00:00",
+      "minutes": 5,
+      "metrics": {
+        "batteryEnd": 100,
+        "batteryStart": 100,
+        "thermalEnd": 0,
+        "thermalStart": 0,
+        "cpuMs": 6112,
+        "disable": 0,
+        "enable": 3,
+        "failures": 0,
+        "idle": false,
+        "lateMs": 0,
+        "marks": 2,
+        "match": true,
+        "maxGap": 5162,
+        "metres": 278,
+        "missing": 0,
+        "offMs": 168000,
+        "overMs": 1,
+        "points": 60,
+        "pssKiB": 79042,
+        "releases": 3,
+        "requests": 3,
+        "saved": 22,
+        "seconds": 300,
+        "segments": 1,
+        "standby": false,
+        "window": 60
+      },
+      "lock": "absent",
+      "errors": []
+    },
+    {
+      "sha": "c7df37e4e55876de9fcaac76583958ba305f64d0",
+      "api": "37",
+      "kind": "verify",
+      "utc": "2026-12-26T16:48:46.222103+00:00",
+      "minutes": 5,
+      "metrics": {
+        "restoredMarks": 2,
+        "restoredMetres": 278,
+        "restoredPoints": 60,
+        "restoredSegments": 1,
+        "web": 60
+      },
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T16:42:16.274318+00:00",
+  "lastEvent": "2026-12-26T16:48:46.222103+00:00",
+  "plan": "regular"
+}

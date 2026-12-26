@@ -1,0 +1,38 @@
+2026-12-26T16:40:23.5611049Z Chosen image system-images;android-37.2;default;x86_64
+2026-12-26T16:41:42.7630473Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T16:41:42.7659621Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T16:41:42.7681598Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T16:41:42.7713948Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T16:41:42.8049028Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T16:42:16.2783453Z PASS dedicated AVD
+2026-12-26T16:42:16.3157944Z PASS boot API 37
+2026-12-26T16:42:21.3284471Z guest image free KiB 5900016
+2026-12-26T16:42:21.3513293Z PASS package service ready
+2026-12-26T16:42:21.3657029Z PASS no previous installation
+2026-12-26T16:42:21.5546031Z PASS install kinoko-lab03
+2026-12-26T16:42:21.5806545Z PASS standalone has no test entry
+2026-12-26T16:42:21.6415978Z PASS no network permission
+2026-12-26T16:42:21.7230287Z PASS install avd-onlylab03
+2026-12-26T16:42:21.8358325Z PASS install separate foreground app without granting location
+2026-12-26T16:42:22.8207912Z PASS launch
+2026-12-26T16:42:22.8577295Z PASS notification permission
+2026-12-26T16:42:46.1426097Z AVD provider accepted two, no archive True []
+2026-12-26T16:42:46.5230830Z PASS new empty AVD test credential
+2026-12-26T16:42:50.6379862Z observed foreground True
+2026-12-26T16:43:01.8804185Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T16:43:06.9747440Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T16:43:18.3870077Z held after stop absent
+2026-12-26T16:43:18.3908056Z stage []
+2026-12-26T16:43:18.3908266Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T16:43:18.3908721Z PASS encrypted save
+2026-12-26T16:43:18.4350382Z PASS force stop
+2026-12-26T16:43:24.0051561Z exit history available True
+2026-12-26T16:43:24.0069086Z restore stage []
+2026-12-26T16:43:24.0072084Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T16:43:24.0175083Z PASS no automatic restart
+2026-12-26T16:48:37.0226911Z PASS stop marks save release
+2026-12-26T16:48:46.2262893Z PASS window and recovery before next stage
+2026-12-26T16:48:46.2272855Z PASS Android adapter 60 180 600, stale, reorder, pause, end, WebView
+2026-12-26T16:48:46.2273551Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T16:48:46.2274002Z PASS all requested windows verified
+2026-12-26T16:48:46.2274406Z END. No physical suspend claim.
