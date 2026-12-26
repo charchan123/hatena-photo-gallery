@@ -1,0 +1,98 @@
+2026-12-26T16:32:28.5389835Z Chosen image system-images;android-37.2;default;x86_64
+2026-12-26T16:33:52.1292815Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T16:33:52.1294301Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T16:33:52.1313816Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T16:33:52.1336051Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T16:33:52.1761552Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T16:34:27.9837563Z PASS dedicated AVD
+2026-12-26T16:34:28.0331223Z PASS boot API 37
+2026-12-26T16:34:33.0509907Z guest image free KiB 5900080
+2026-12-26T16:34:33.0802887Z PASS package service ready
+2026-12-26T16:34:33.1016055Z PASS no previous installation
+2026-12-26T16:34:33.3418538Z PASS install kinoko-lab03
+2026-12-26T16:34:33.3824799Z PASS standalone has no test entry
+2026-12-26T16:34:33.4732626Z PASS no network permission
+2026-12-26T16:34:33.6091002Z PASS install avd-onlylab03
+2026-12-26T16:34:34.8391834Z PASS launch
+2026-12-26T16:34:34.9013571Z PASS notification permission
+2026-12-26T16:34:59.6798539Z AVD provider accepted two, no archive True []
+2026-12-26T16:35:00.1404577Z PASS new empty AVD test credential
+2026-12-26T16:35:05.7701209Z observed foreground True
+2026-12-26T16:35:16.9834192Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T16:35:22.1075159Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T16:35:32.6234162Z held after stop absent
+2026-12-26T16:35:32.6242154Z stage []
+2026-12-26T16:35:32.6242605Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T16:35:32.6243272Z PASS encrypted save
+2026-12-26T16:35:32.6706383Z PASS force stop
+2026-12-26T16:35:38.2248514Z exit history available True
+2026-12-26T16:35:38.2249465Z restore stage []
+2026-12-26T16:35:38.2250469Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T16:35:38.2437263Z PASS no automatic restart
+2026-12-26T16:39:23.2193264Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2214008Z guest image event am_kill jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2242817Z guest image event am_kill jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2248992Z guest image event am_proc_died jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2254456Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2255143Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2255876Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2256431Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2257041Z guest image event am_kill jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2257686Z guest image event am_kill jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2258758Z guest image event am_proc_died jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2259495Z guest image event am_kill jp.kinoko.hybrid.lab03
+2026-12-26T16:39:23.2260085Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2260701Z guest image event boot_progress_system_run framework
+2026-12-26T16:39:23.2261252Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2262254Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2263549Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2264215Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2264702Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2265220Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2265736Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2266246Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2266722Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2267167Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2267777Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2268266Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2268774Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2269254Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2269729Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2270237Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2270759Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2271331Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2271804Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2272600Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2273255Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2274111Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2274658Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2275134Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2275654Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2276211Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2276720Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2277211Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2277714Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2278204Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2278716Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2279268Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2279762Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2280356Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2280900Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2281486Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2282190Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2282797Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2283315Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2283811Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2284374Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2285213Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2285831Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2286381Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2286907Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2287506Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2288030Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2288589Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2289069Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2290568Z guest image event am_wtf system_server
+2026-12-26T16:39:23.2562908Z guest image exits unknown
+2026-12-26T16:39:23.2894082Z guest image crash types unknown
+2026-12-26T16:39:23.3587775Z FAIL stop marks save release

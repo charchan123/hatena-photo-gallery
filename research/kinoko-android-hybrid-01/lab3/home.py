@@ -16,6 +16,14 @@ print("PASS clean Android guest without application",flush=True)
 try:
     sh("wm","dismiss-keyguard")
     pid=sh("pidof","system_server")
+    # First reproduce without Settings in the foreground.
+    for i in range(2):
+        sh("input","keyevent","223");time.sleep(6)
+        sh("input","keyevent","224");time.sleep(2)
+        sh("wm","dismiss-keyguard");time.sleep(3)
+        sh("input","keyevent","3");time.sleep(8)
+        assert pid==sh("pidof","system_server")
+        print("PASS launcher sleep wake Home",i+1,flush=True)
     for i in range(3):
         assert "Status: ok" in sh("am","start","-W","-a","android.settings.SETTINGS")
         time.sleep(6)
