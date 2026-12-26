@@ -4,7 +4,7 @@
 
 ## OSの差分と判断
 
-- [Androidのビルド表](https://source.android.com/docs/setup/reference/build-numbers)では16がAPI 36、16 QPR2が36.1、17が37、17 QPR2が37.2。OS表示が17だけでは小版を決められない。[SDK設定](https://developer.android.com/about/versions/17/setup-sdk)と実際の sdkmanager 一覧を照合した。Run 51972699668 で37.0と37.2のx86_64を確認。主試験は37.0 default。API 37の起動を実測する。表示名がPixelの仮想機でもTensor、電源回路、無線、メーカー配信のWebViewを再現しない。
+- [Androidのビルド表](https://source.android.com/docs/setup/reference/build-numbers)では16がAPI 36、16 QPR2が36.1、17が37、17 QPR2が37.2。OS表示が17だけでは小版を決められない。[SDK設定](https://developer.android.com/about/versions/17/setup-sdk)と実際の sdkmanager 一覧を照合した。Run 51972699668 で37.0と37.2のx86_64を確認。主試験は37.0 default。37.2 defaultでも起動、アプリ導入、短時間の復元まで確認した。Google APIs版の失敗も試験台帳に残した。表示名がPixelの仮想機でもTensor、電源回路、無線、メーカー配信のWebViewを再現しない。
 - [全アプリの変更](https://developer.android.com/about/versions/17/behavior-changes-all)にメモリ制限、Keystoreの鍵数制限、Bluetoothの再ペアリングなど。QPR2から終了理由17がメモリ制限。37.0では同じ数字を当てはめない。履歴が取得できなければ原因不明のままにする。生の終了説明・トレースは収集しない。アプリ本体はcompile/target 36、min 30のまま。新しい終了コードの名称表示は未対応。
 - [target 37以降](https://developer.android.com/about/versions/17/behavior-changes-17)ではローカルネットワーク保護やメッセージキューの変更も対象。カメラと直接通信しない構成で権限の追加理由はない。Android 17上の互換動作を検査した。target 37での挙動は別途検査が要る。
 - [FGS種別と権限](https://developer.android.com/develop/background-work/services/fgs/service-types)。利用者が画面から開始する。実測経路は位置サービスと位置権限を確認して location FGS、合成は specialUse。通知を表示し、停止経路を用意。実測で正確な位置を利用できないときは精度を保証できない。ACCESS_BACKGROUND_LOCATION、起動時の自動再開、正確なアラームは使わない。[時間制限](https://developer.android.com/develop/background-work/services/fgs/timeout)で示される dataSync 等の枠を location の保証時間に読み替えない。

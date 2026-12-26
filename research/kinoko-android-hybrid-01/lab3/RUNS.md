@@ -1,6 +1,6 @@
 # 実行証跡
 
-第3次 22実行、23ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
+第3次 24実行、25ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
 
 |実行とジョブ|API・試験|対象SHA先頭|結論|備考|
 |---|---|---|---|---|
@@ -23,9 +23,11 @@
 |[51974398027 / 160696353822](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974398027/job/160696353822)|37 mixed|47339d0c50|失敗|別UIDの測位要求を分けた複合試験|
 |[51974439226 / 160696476995](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974439226/job/160696476995)|37 overlap|8c272efb44|成功|別UIDとの同時要求を単独検査|
 |[51974846995 / 160697762491](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974846995/job/160697762491)|37 regular|bd9ae3629d|失敗|普段使いモード・37.2|
+|[51975040768 / 160698372003](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51975040768/job/160698372003)|37 mixed|4e32c4abcf|成功|37.2で同時測位・通信・消灯の複合試験|
 |[51975869011 / 160700965728](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51975869011/job/160700965728)|37 regular|6fbffc7d7d|失敗|設定から直接復帰後に計測停止。OS再起動イベントを観測|
 |[51975938710 / 160701185408](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51975938710/job/160701185408)|37.2 対照|fdf88e1db7|失敗|アプリなしで設定→消灯→復帰→ホーム、system_server交代|
 |[51976410569 / 160702675717](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51976410569/job/160702675717)|37.2 対照|0d28dcca2d|失敗|Vulkan無効でも同様に交代|
 |[51976771929 / 160703834660](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51976771929/job/160703834660)|37.2 対照|827cba5674|失敗|ホームのみ2回成功、設定ありで中核プロセス交代|
+|[51976819850 / 160703980517](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51976819850/job/160703980517)|37 regular|c7df37e4e5|成功|設定を使わない別UIDとの普段使い|
 
 control-*.txt は探索ナビ未導入で行った対照試験。各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。

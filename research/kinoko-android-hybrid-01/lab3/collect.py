@@ -27,7 +27,7 @@ result={'run':int(run),'job':int(job),'sha':sha,'api':int(api),'conclusion':stat
         'events':events,'status':'incomplete'}
 if events:
     result.update(start=events[0]['utc'],lastEvent=events[-1]['utc'],plan=events[0]['plan'])
-    expected={'overlap':[],'regular':[5],'qpr':[],'upgrade':[],'stages':[5,10,30,60],'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
+    expected={'reconnect':[5],'overlap':[],'regular':[5],'qpr':[],'upgrade':[],'stages':[5,10,30,60],'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
     seen=[e['minutes'] for e in events if e['kind']=='verify' and e['ok']]
     clean=all(e.get('ok',True) for e in events)
     if result['plan']=='fiveHours':

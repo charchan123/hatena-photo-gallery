@@ -54,7 +54,7 @@ m=int(longest["minutes"])
 duration=f"{m//60}時間" if m%60==0 else f"{m}分"
 plans={r['job']:r.get('plan','boot') for r in runs}
 def name(r):
-    return r['minutes']+'分'+({'api':'・通信','regular':'・普段'}.get(plans[int(r['job'])],'・消灯'))
+    return r['minutes']+'分'+({'api':'・通信','regular':'・普段','reconnect':'・再接続'}.get(plans[int(r['job'])],'・消灯'))
 def metric(label,n,caption):
     return f'<div class="panel"><small>{label}</small><div class="key">{n}</div><p>{caption}</p></div>'
 html+=f"""</svg><div><small>KINOKO　/　ANDROID LAB 03　　2026.12.27</small>

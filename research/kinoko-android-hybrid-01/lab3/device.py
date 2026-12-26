@@ -369,6 +369,8 @@ def timed(minutes):
             interaction=0
             schedule=[(16,True,True),(48,False,True),(82,False,False),(118,True,False),(154,False,False),(187,False,True),(224,True,True)] if plan=='api' else []
             period=300 if minutes>=180 else 60
+            if plan=="reconnect":schedule=[(10,True,True),(48,False,True),(94,True,True),(151,False,False),(204,False,True),(243,True,False)]
+            routes=[]
             while not job.done() and time.monotonic()-started<minutes*60+100:
                 time.sleep(10)
                 span=int(time.monotonic()-started)
@@ -392,7 +394,7 @@ def timed(minutes):
                         interaction=4
                 if schedule and span>=schedule[0][0] and not job.done():
                     _,wifi,data=schedule.pop(0)
-                    radio.change(sh,emit,7-len(schedule)-1,wifi,data)
+                    routes.append(radio.change(sh,emit,len(routes),wifi,data,plan=="reconnect"))
                 if span<15 or span//period>observed:
                     observed=span//period
                     emit("sample",minutes=minutes,span=span,lock=active_lock(),fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
@@ -421,6 +423,8 @@ def timed(minutes):
         and v.get("web")==v.get("restoredPoints")==m.get("points") and v.get("restoredMarks")==2
         and v.get("restoredMetres")==m.get("metres") and v.get("restoredSegments")==1
         and "isForeground=true" not in sh("dumpsys","activity","services",pkg))
+    if plan=="reconnect":
+        emit("routes",ok=routes==["wifi","cell","wifi","offline","cell","wifi"],values=routes)
     emit("verify",minutes=minutes,metrics=v,ok=ok,errors=stages(confirm))
     return ok
 def historical():
@@ -498,7 +502,7 @@ if plan=="upgrade":
     proof=smoke("proof")
     emit("migration",ok="fixture=pass" in proof,errors=stages(proof))
     expect("fixture=pass" in proof,"synthetic fields 120 fallback 117 wrong domain low capacity")
-plans={"overlap":[],"regular":[5],"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"reconnect":[5],"overlap":[],"regular":[5],"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()

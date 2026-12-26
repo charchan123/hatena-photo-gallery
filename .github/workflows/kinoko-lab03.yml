@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab03-peerregular
+  group: kinoko-avd-lab03-reconnect
   cancel-in-progress: false
 jobs:
   test:
