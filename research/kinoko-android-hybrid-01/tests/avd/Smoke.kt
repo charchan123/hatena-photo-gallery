@@ -42,6 +42,101 @@ class Smoke:Instrumentation() {
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
             check(c.packageName=="jp.kinoko.hybrid.lab02")
             check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
+            if(phase in setOf("kill","force","service","renderer","restart","trim")) {
+                step="fresh disposable journal"
+                if(Vault.exists(c)) {
+                    val x=Vault.restore(c).first
+                    check(!x.real && x.marks.isNotEmpty())
+                    Vault.clear(c)
+                }
+                Vault.prepare(c)
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                await("visible"){Session.visible}
+                val t=Track(false,tick()).apply {trial=Trial(5,false)}
+                main {
+                    Session.resetSave();Session.pending=t
+                    a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                }
+                await("live"){Session.service!=null && t.marks.size==2 && Session.writes==0}
+                if(phase=="renderer"){
+                    val web=view(a.window.decorView)!!
+                    step="renderer stop"
+                    main { check(web.webViewRenderProcess?.terminate()==true) }
+                    await("renderer gone"){view(a.window.decorView)==null}
+                    await("record continued"){t.path.size>=4 && Session.writes==0 && Session.service!=null}
+                    main {Main::class.java.getDeclaredMethod("browser").apply{isAccessible=true}.invoke(a)}
+                    await("web replacement"){
+                        view(a.window.decorView)?.evaluateJavascript("typeof track==='undefined'?-1:track.length"){count=it.toIntOrNull()?:-1}
+                        count==t.path.size
+                    }
+                    main {Session.service!!.command("end")}
+                    await("end"){Session.writes==0 && Session.service==null}
+                    finish(Activity.RESULT_OK,Bundle().apply{putString("renderer","pass")})
+                    return
+                }
+                // One or two actual samples after the 15-second commit. Capture before stopping.
+                await("between saves"){t.path.size>=6 && Session.savedPoints>=4 && Session.writes==0}
+                main {
+                    sendStatus(1,Bundle().apply{
+                        putString("snapshot",listOf(t.elapsed(tick()),t.path.size,t.marks.size,t.segments,t.metres.toInt(),Session.savedPoints).joinToString(","))
+                    })
+                }
+                when(phase) {
+                    "kill" -> android.os.Process.killProcess(android.os.Process.myPid())
+                    "service" -> {
+                        main {check(a.stopService(Intent(c,Recorder::class.java)))}
+                        await("service stopped"){Session.service==null && Session.current==null && Session.writes==0}
+                        finish(Activity.RESULT_OK,Bundle().apply{putString("service","pass")})
+                    }
+                    else -> {Thread.sleep(30000);error("host stop not received")}
+                }
+                return
+            }
+            if(phase in setOf("inspect","continue","close","damage","keyloss")) {
+                step="stopped archive"
+                check(Session.service==null && Session.current==null)
+                if(phase=="keyloss"){
+                    val ks=java.security.KeyStore.getInstance("AndroidKeyStore").apply{load(null)}
+                    check(ks.containsAlias("kinoko.demo.022"))
+                    ks.deleteEntry("kinoko.demo.022")
+                    check(runCatching{Vault.restore(c)}.isFailure && Vault.exists(c))
+                    finish(Activity.RESULT_OK,Bundle().apply{putString("keyloss","pass")})
+                    return
+                }
+                if(phase=="damage"){
+                    val slots=(0..1).map{java.io.File(c.noBackupFilesDir,"demo$it.bin")}
+                    check(slots.all {it.exists()} && slots[0].lastModified()!=slots[1].lastModified())
+                    slots.maxBy{it.lastModified()}.writeBytes(byteArrayOf(1))
+                }
+                val (t,warn)=Vault.restore(c)
+                if(phase=="damage")check(warn)
+                else check(!warn && t.paused && !t.ended && t.trial==null && t.marks.size==2)
+                check(t.recoveredReport?.contains("FGS")==true)
+                val snapshot=listOf(t.elapsed(tick()),t.path.size,t.marks.size,t.segments,t.metres.toInt()).joinToString(",")
+                val reason=Regex("OS終了情報 [^\\n]+\\(([0-9]+)\\)").find(t.recoveredReport!!)?.groupValues?.get(1)?:"unknown"
+                if(phase=="close"){
+                    t.finish(tick(),utc())
+                    Vault.save(c,t.checkpoint(tick()),Checkpoint("",0,utc(),"終了","FGSなし・明示終了"))
+                    check(Vault.restore(c).first.ended && Session.service==null)
+                }
+                if(phase=="continue"){
+                    val n=t.path.size
+                    val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    await("visible"){ Session.visible && Session.current==null }
+                    main {
+                        Session.pending=t
+                        a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                    }
+                    await("explicit resume"){Session.service!=null && t.path.size>n && t.segments>=2}
+                    main { Session.service!!.command("end") }
+                    await("ended"){Session.service==null && Session.writes==0}
+                    check(Vault.restore(c).first.ended)
+                }
+                finish(Activity.RESULT_OK,Bundle().apply{
+                    putString("after",snapshot);putString("exitReason",reason);putString("inspect","pass")
+                })
+                return
+            }
             if(phase=="power") {
                 // Isolated app-UID comparison, not the FGS trial. Never run on a phone.
                 val power=c.getSystemService(PowerManager::class.java)!!

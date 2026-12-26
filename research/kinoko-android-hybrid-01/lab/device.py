@@ -62,6 +62,73 @@ def lps():
     if api=="30":return {"supported":"api-unavailable"}
     tail=sh("dumpsys","power").partition("Low Power Standby Controller:")[2]
     return dict(re.findall(r"\b(mIsActive|mIsEnabled|mSupportedConfig|mEnabledByDefaultConfig|mStandbyTimeoutConfig)=(true|false|[0-9]+)",tail))
+import select
+def sudden(action,restore):
+    credential("locksettings","verify","--old")
+    cmd=["adb","-s",serial,"shell","-n","am","instrument","-w","-e","phase",action,"jp.kinoko.testlab02/jp.kinoko.avd.Smoke"]
+    p=sp.Popen(cmd,stdout=sp.PIPE,stderr=sp.DEVNULL)
+    data=b""
+    end=time.monotonic()+90
+    before=None
+    while time.monotonic()<end:
+        if not select.select([p.stdout],[],[],1)[0]:continue
+        piece=os.read(p.stdout.fileno(),4096)
+        if not piece:break
+        data+=piece
+        m=re.search(rb"snapshot=([0-9]+(?:,[0-9]+){5})[\r\n]",data)
+        if m:
+            before=list(map(int,m[1].split(b',')))
+            break
+    if not before:
+        emit("snapshotMissing",action=action,errors=stages(data.decode(errors="ignore")))
+        if p.poll() is None:p.terminate()
+        sh("am","force-stop",pkg)
+        return False
+    emit("snapshot",action=action,values=before)
+    if action in ("force","trim"):
+        if action=="trim":
+            try:sh("am","send-trim-memory",pkg,"RUNNING_CRITICAL")
+            except sp.SubprocessError:emit("trimUnavailable")
+        sh("am","force-stop",pkg)
+    elif action=="restart":
+        adb("reboot")
+        time.sleep(9)
+        adb("wait-for-device",timeout=90)
+        for _ in range(80):
+            if sh('getprop','sys.boot_completed')=='1':break
+            time.sleep(2)
+        expect(sh('getprop','sys.boot_completed')=='1',"reboot completed")
+        wake()
+    try:p.communicate(timeout=20)
+    except sp.TimeoutExpired:p.kill(); p.communicate()
+    time.sleep(2)
+    fgs="isForeground=true" in sh("dumpsys","activity","services",pkg)
+    lock=active_lock()
+    credential("locksettings","verify","--old")
+    out=smoke(restore)
+    m=re.search(r'after=([0-9]+(?:,[0-9]+){4})',out)
+    after=list(map(int,m[1].split(','))) if m else []
+    delta=[before[i]-after[i] for i in range(3)] if after else []
+    reason=re.findall(r'exitReason=(unknown|[0-9]+)',out)
+    ok=bool(not fgs and lock=="absent" and "inspect=pass" in out and after and after[1]>=before[5] and after[2]==2)
+    emit("recovery",action=action,operation=restore,before=before,after=after,delta=delta,ok=ok,exit=reason,errors=stages(out),fgs=fgs,lock=lock)
+    return ok
+def stress():
+    ok=True
+    credential("locksettings","verify","--old")
+    out=smoke("renderer")
+    emit("renderer",ok="renderer=pass" in out,errors=stages(out))
+    if "renderer=pass" not in out:ok=False
+    for action,op in [("force","continue"),("kill","close"),("service","inspect"),("trim","inspect"),("restart","inspect")]:
+        ok=sudden(action,op) and ok
+    for mode in ["damage","keyloss"]:
+        credential("locksettings","verify","--old")
+        out=smoke(mode)
+        passed=("inspect=pass" if mode=="damage" else "keyloss=pass") in out
+        emit(mode,ok=passed,errors=stages(out),values=re.findall(r"after=([0-9,]+)",out))
+        ok=passed and ok
+    return ok
+
 def compare():
     try:
         sh("dumpsys","battery","unplug")
@@ -202,7 +269,9 @@ def timed(minutes):
     return ok
 plans={"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
-if plan=="stress":ok=compare()
+if plan=="stress":
+    ok=compare()
+    ok=stress() and ok
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
 expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
