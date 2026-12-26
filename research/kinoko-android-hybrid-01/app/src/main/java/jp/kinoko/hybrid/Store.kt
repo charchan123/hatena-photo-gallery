@@ -24,7 +24,7 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
         val rev=revision+1
         val bytes=ByteArrayOutputStream()
         DataOutputStream(bytes).use { out ->
-            out.writeLong(rev); out.writeUTF(d.id); out.writeLong(d.elapsed); out.writeBoolean(d.faults); out.writeInt(d.rows.size)
+            out.writeLong(-3L); out.writeLong(rev); out.writeUTF(d.id); out.writeLong(d.elapsed); out.writeBoolean(d.faults); out.writeInt(d.rows.size)
             d.rows.forEach { out.writeLong(it.elapsed); out.writeLong(it.utc); out.writeByte(it.kind) }
         }
         seal(bytes.toByteArray(),slot(next),aad)
@@ -79,7 +79,12 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
     }
     private fun open(file:File,key:PrivateKey):Pair<Long,Demo> {
         val stream=DataInputStream(decrypt(file,key,aad,1048576).inputStream())
-        val rev=stream.readLong()
+        val schema=stream.readLong()
+        val rev=when {
+            schema>0 -> schema // Legacy synthetic format, no schema prefix
+            schema == -3L -> stream.readLong()
+            else -> throw UnsupportedOperationException("未対応形式。上書き禁止")
+        }
         val id=stream.readUTF()
         val elapsed=stream.readLong()
         val faults=stream.readBoolean()
@@ -97,7 +102,7 @@ class Store(private val dir:File, private val publicKey:PublicKey, private val f
     }
     fun read(key:PrivateKey):Pair<Demo,Boolean> {
         val files=(0..1).filter { slot(it).isFile }
-        val valid=files.mapNotNull { n -> runCatching { n to open(slot(n),key) }.getOrNull() }
+        val valid=files.mapNotNull { n -> runCatching { n to open(slot(n),key) }.onFailure { if(it is UnsupportedOperationException)throw it }.getOrNull() }
         val best=valid.maxByOrNull { it.second.first } ?: error("復元不可")
         previous=best.first; revision=best.second.first; last=best.second.second
         return best.second.second to (valid.size!=files.size)

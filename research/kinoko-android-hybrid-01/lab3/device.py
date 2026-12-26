@@ -22,7 +22,7 @@ def active_lock():
 def expect(ok,msg):
     print(('PASS ' if ok else 'FAIL ')+msg,flush=True)
     if not ok:raise SystemExit(1)
-adb('wait-for-device',timeout=100)
+adb('wait-for-device',timeout=220)
 expect(adb('emu','avd','name').splitlines()[0]=='KinokoThree'+api,'dedicated AVD')
 for _ in range(90):
     if sh('getprop','sys.boot_completed')=='1':break

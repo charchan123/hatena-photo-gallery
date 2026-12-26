@@ -27,7 +27,7 @@ d=$(mktemp -d)
 export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/pass"
 trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; rm -rf "$d"' EXIT
 adb start-server
-emulator -avd "$avd" -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
+emulator -avd "$avd" -memory 3072 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
 curl -fsSL --retry 2 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$d/k.zip"
 echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $d/k.zip" | sha256sum -c -
 unzip -q "$d/k.zip" -d "$d"
@@ -36,4 +36,7 @@ keytool -genkeypair -alias trial -keyalg RSA -keysize 3072 -validity 30 -keystor
 python3 build_apk.py > "$d/build"
 python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
 bash tests/avd/build.sh
-timeout 19900 python3 lab3/device.py emulator-5554 "$API"
+if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
+  grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :
+  exit 1
+fi

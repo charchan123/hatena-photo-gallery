@@ -28,7 +28,7 @@ fun Context.environmentReport()=buildString {
     appendLine("通知権限 "+if(Build.VERSION.SDK_INT>=33)flag{allowed(POST_NOTIFICATIONS)} else "個別要求なし")
     appendLine("実GPS用　概算 "+flag{allowed(ACCESS_COARSE_LOCATION)}+" ・ 正確 "+flag{allowed(ACCESS_FINE_LOCATION)})
     appendLine("FGS稼働 "+flag{Session.service!=null}+" ・ ロック取得中 "+flag{Session.service?.lease?.held==true})
-    append("ColorOS独自設定は標準APIで判別不可。除外や取得中でも連続動作の保証はありません。")
+    append("通信を切らずに試験できます。除外や取得中でも連続動作の保証はありません。")
 }
 
 fun Context.trialInfo():String {
@@ -36,5 +36,5 @@ fun Context.trialInfo():String {
         .getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY) }.getOrNull()
     val charge=if(battery!=null && battery in 0..100)"$battery%" else "不明"
     return "電池$charge 位置ON "+flag{getSystemService(android.location.LocationManager::class.java)!!.isLocationEnabled}+
-        " "+powerFlags()
+        " 熱状態 "+runCatching { getSystemService(PowerManager::class.java)!!.currentThermalStatus.toString() }.getOrDefault("不明")+"（0〜6） "+powerFlags()
 }
