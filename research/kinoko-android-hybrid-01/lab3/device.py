@@ -32,12 +32,20 @@ for _ in range(90):
     time.sleep(3)
 expect(sh('getprop','sys.boot_completed')=='1' and sh('getprop','ro.build.version.sdk')==api and sh('getprop','ro.kernel.qemu')=='1','boot API '+api)
 pkg='jp.kinoko.hybrid.lab03'
+def install(apk):
+    r=sp.run(['adb','-s',serial,'install','build/'+apk+'.apk'],timeout=120,capture_output=True,text=True)
+    result=r.stdout+r.stderr
+    if r.returncode:
+        tags=re.findall('INSTALL_[A-Z_]+|SecurityException|ENOSPC|not enough space|insufficient storage|already exists|Failure|offline|Broken pipe|not found|not allowed|not running',result,re.I)
+        print("install failure",tags,flush=True)
+    return r.returncode==0 and "Success" in result
+time.sleep(5)
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
 for apk in [('before' if plan=='upgrade' else 'kinoko-lab03'),'avd-onlylab03']:
     if apk.startswith("avd"):
         expect("jp.kinoko.avd" not in sh("pm","list","instrumentation",pkg),"standalone has no test entry")
         expect("android.permission.INTERNET" not in sh("dumpsys","package",pkg).split("requested permissions:")[-1].split("install permissions:")[0],"no network permission")
-    expect('Success' in adb('install','build/'+apk+'.apk',timeout=90),'install '+apk)
+    expect(install(apk),'install '+apk)
 if int(api)>=33:sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
 sh('wm','dismiss-keyguard')
 expect('Status: ok' in sh('am','start','-W','-n',pkg+'/jp.kinoko.hybrid.Main'),'launch')
@@ -174,7 +182,7 @@ sh("am","force-stop",pkg)
 def mixed():
     assert api=="37" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
     peer="jp.kinoko.peer"
-    expect("Success" in adb("install","build/peer-only.apk"),"install independent artificial listener")
+    expect(install("peer-only"),"install independent artificial listener")
     for level in ("COARSE","FINE"):sh("pm","grant",peer,"android.permission.ACCESS_"+level+"_LOCATION")
     # Before setting a disposable credential. All device state belongs to this fresh AVD.
     sh("appops","set",pkg,"android:mock_location","allow")

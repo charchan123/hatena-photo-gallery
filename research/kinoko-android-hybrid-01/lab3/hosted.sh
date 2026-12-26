@@ -19,7 +19,7 @@ if [[ "$API" = 37 ]]; then
   if [[ -z "$image" ]]; then image=$(echo "$available" | head -n1); fi
   test -n "$image"
 fi
-if grep -qE "^(mixed|api|qpr) " lab3/request; then image="system-images;android-37.2;google_apis;x86_64"; test "$API" = 37; fi
+if grep -qE "^(api|qpr) " lab3/request; then image="system-images;android-37.2;google_apis;x86_64"; test "$API" = 37; fi
 echo "Chosen image $image"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
@@ -45,6 +45,7 @@ unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest ima
 bash tests/avd/build.sh
 if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
 if grep -q "^mixed " lab3/request; then bash tests/peer/build.sh; fi
+df -h .
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
   grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :
   exit 1
