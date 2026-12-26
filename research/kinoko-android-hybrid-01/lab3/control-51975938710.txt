@@ -1,0 +1,8 @@
+Run 51975938710 Job 160701185408 SHA fdf88e1db7eee079e11de24b272f62cff26fd7e9
+Chosen image system-images;android-37.2;default;x86_64 x1
+Do you wish to create a custom hardware profile? [no] PASS clean Android guest without application x1
+guest image event boot_progress_system_run framework x2
+guest image event am_wtf system_server x129
+guest image exits unknown x1
+guest image crash types unknown x1
+AssertionError x1

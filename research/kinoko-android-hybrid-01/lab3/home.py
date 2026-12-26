@@ -23,6 +23,7 @@ try:
         sh("input","keyevent","224");time.sleep(2)
         sh("wm","dismiss-keyguard");time.sleep(3)
         sh("input","keyevent","3");time.sleep(8)
+        print("guest image system_server stable",pid==sh("pidof","system_server"),flush=True)
         assert pid==sh("pidof","system_server")
         print("PASS Settings sleep wake Home",i+1,flush=True)
 finally:
