@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab03-stages
+  group: kinoko-avd-lab03-stress
   cancel-in-progress: false
 jobs:
   test:
@@ -15,54 +15,13 @@ jobs:
       github.repository == 'charchan123/hatena-photo-gallery' &&
       (github.event.number == 238 && github.event.pull_request.head.repo.full_name == github.repository &&
         github.head_ref == 'draft/kinoko-android-lab-03' && contains(github.event.pull_request.title, '第3次'))
-    outputs:
-      long: ${{ steps.stage.outputs.long }}
     strategy:
       fail-fast: false
       matrix:
         api: [37]
     runs-on: ubuntu-24.04
-    timeout-minutes: 345
+    timeout-minutes: 28
     env:
-      API: ${{ matrix.api }}
-      SUBJECT: ${{ github.event.pull_request.head.sha }}
-    steps:
-      - name: Fetch only the public trial, without credentials
-        run: |
-          set -euo pipefail
-          export GITHUB_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
-          git init -q
-          git sparse-checkout init --no-cone
-          git sparse-checkout set --no-cone '/research/kinoko-android-hybrid-01/'
-          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
-          git config remote.origin.promisor true
-          git fetch -q --depth=2 --filter=blob:none origin "$GITHUB_SHA"
-          git checkout --detach "$GITHUB_SHA"
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          git diff --name-only HEAD^ HEAD | grep -Fxq research/kinoko-android-hybrid-01/lab3/request || echo "LAB_SKIP=1" >> "$GITHUB_ENV"
-      - name: Check acceleration and run synthetic-only suite
-        if: env.LAB_SKIP != '1'
-        working-directory: research/kinoko-android-hybrid-01
-        run: bash lab3/hosted.sh
-
-      - name: Allow endurance only after all four real-time restore checks
-        if: env.LAB_SKIP != '1' && matrix.api == 37
-        id: stage
-        run: |
-          if grep -qx 'stages 004' research/kinoko-android-hybrid-01/lab3/request; then
-            echo 'long=yes' >> "$GITHUB_OUTPUT"
-          fi
-  endurance:
-    needs: test
-    if: needs.test.outputs.long == 'yes'
-    strategy:
-      fail-fast: false
-      matrix:
-        api: [37]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 345
-    env:
-      LAB_LONG: '1'
       API: ${{ matrix.api }}
       SUBJECT: ${{ github.event.pull_request.head.sha }}
     steps:
