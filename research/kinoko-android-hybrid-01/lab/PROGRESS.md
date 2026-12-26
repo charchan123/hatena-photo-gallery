@@ -11,3 +11,4 @@ draft/kinoko-android-lab-01 の research/kinoko-android-hybrid-01/lab。各段�
 4. LOGGERSで4サービスの実装、関連不具合、再入修正を照合。実機5時間保証なし。次は同じ時計入力で比較。
 4b. 専用AVDでランダムな一時認証を設定し、記録中の強制idle比較、強制停止後の鍵復号を追加。ユーザー端末用ではない。
 5. lab/replay.sh 成功。24分28秒の高度・距離は周回式と一致。更新短縮による物理的な改善は不明。次は自動計測と鍵復元。
+5b. 51870372935でAPI30/36起動、APK、FGS、WebView再同期、非表示、停止成功。ただし初回ゲストにロックなしで保存不成立、force-idleが255。専用AVDのみdeepをenableして比較、実行後破棄。

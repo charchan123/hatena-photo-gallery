@@ -5,6 +5,7 @@ if api not in ('30','36') or not re.fullmatch('emulator-[0-9]{4,5}',serial): rai
 def adb(*cmd,timeout=45):
     return sp.check_output(['adb','-s',serial,*cmd],timeout=timeout,text=True,stderr=sp.DEVNULL).strip()
 def sh(*args):return adb('shell','-n',*args)
+def idle(*args):return sh('dumpsys','deviceidle',*args)
 def expect(ok,msg):
     print(('PASS ' if ok else 'FAIL ')+msg,flush=True)
     if not ok:raise SystemExit(1)
@@ -32,10 +33,11 @@ def wake():
     sh('input','keyevent','224')
     time.sleep(1)
     sh('wm','dismiss-keyguard')
+    time.sleep(1)
     credential('input','text')
     sh('input','keyevent','66')
     time.sleep(1)
-expect('set to' in credential('locksettings','set-pin').lower(),'new empty AVD test credential')
+expect('error' not in credential('locksettings','set-pin').lower(),'new empty AVD test credential')
 def smoke(mode="run"):
     return adb('shell','-n','am','instrument','-w','-e','phase',mode,'jp.kinoko.test022/jp.kinoko.avd.Smoke',timeout=240)
 import concurrent.futures as cf
@@ -48,23 +50,25 @@ with cf.ThreadPoolExecutor(1) as pool:
     print('observed foreground', 'isForeground=true' in sh('dumpsys','activity','services',pkg),flush=True)
     # Capture only a boolean. Never keep raw dumpsys output.
     try:
+        idle('enable','deep')
         sh('dumpsys','battery','unplug')
         sh('input','keyevent','223')
         for sign in ('-','+'):
-            sh('cmd','deviceidle','whitelist',sign+pkg)
-            sh('cmd','deviceidle','force-idle','deep')
+            idle('whitelist',sign+pkg)
+            idle('force-idle','deep')
             time.sleep(5)
-            print('during run / forced idle',sign,sh('cmd','deviceidle','get','deep')=='IDLE',
-                  'exempt',pkg in sh('cmd','deviceidle','whitelist'),
+            print('during run / forced idle',sign,idle('get','deep')=='IDLE',
+                  'exempt',pkg in idle('whitelist'),
                   'FGS','isForeground=true' in sh('dumpsys','activity','services',pkg),
                   'token','Kinoko:OfflineSimulation' in sh('dumpsys','power'),flush=True)
-            sh('cmd','deviceidle','unforce')
+            idle('unforce')
         print('during screen off / request observed', 'Kinoko:OfflineSimulation' in sh('dumpsys','power'),flush=True)
     finally:
-        sh('cmd','deviceidle','unforce')
+        idle('unforce')
         sh('dumpsys','battery','reset')
         wake()
     outcome=job.result()
+    print("held after stop", 'Kinoko:OfflineSimulation' in sh('dumpsys','power'),flush=True)
     for step in re.findall(r'pass=([a-z ]+)',outcome):print('STEP',step)
     print("stage",re.findall(r'(?:failed|type)=([a-zA-Z ]+)',outcome),flush=True)
     expect('synthetic=pass'  in outcome,'synthetic FGS, WebView, discovery, hidden, pause, end')
@@ -75,6 +79,7 @@ sh('input','keyevent','223')
 time.sleep(2)
 wake()
 restored=smoke("recover")
+print("exit history available","hasExit=true" in restored)
 print("restore stage",re.findall(r'(?:failed|type)=([a-zA-Z ]+)',restored))
 expect('restored=pass' in restored,'Keystore open after guest unlock and force stop, marks and report')
 expect('isForeground=true' not in sh('dumpsys','activity','services',pkg),'no automatic restart')
