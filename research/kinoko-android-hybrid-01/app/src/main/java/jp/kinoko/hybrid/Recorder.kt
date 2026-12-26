@@ -115,7 +115,7 @@ class Recorder:Service() {
         }
         val now=tick()
         val body=buildString {
-            appendLine("Lab 2 / API ${Build.VERSION.SDK_INT}")
+            appendLine("Lab 3 / API ${Build.VERSION.SDK_INT}")
             appendLine(powerFlags())
             if(track.trial!=null && (Session.failures>0 || Session.noteFailed))appendLine("保存判定・不合格（過去の失敗または診断不足）")
             appendLine("FGS "+Session.lifecycle)

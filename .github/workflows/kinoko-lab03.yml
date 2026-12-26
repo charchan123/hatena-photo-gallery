@@ -1,0 +1,44 @@
+name: Kinoko Android Lab 03
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [draft/kinoko-android-lab-02]
+    paths: [research/kinoko-android-hybrid-01/lab3/request]
+permissions:
+  contents: read
+concurrency:
+  group: kinoko-avd-lab03-short
+  cancel-in-progress: false
+jobs:
+  test:
+    if: >-
+      github.repository == 'charchan123/hatena-photo-gallery' &&
+      (github.event.number == 238 && github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'draft/kinoko-android-lab-03' && contains(github.event.pull_request.title, '第3次'))
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [37]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      API: ${{ matrix.api }}
+      SUBJECT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Fetch only the public trial, without credentials
+        run: |
+          set -euo pipefail
+          export GITHUB_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          git init -q
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/research/kinoko-android-hybrid-01/'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git fetch -q --depth=2 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only HEAD^ HEAD | grep -Fxq research/kinoko-android-hybrid-01/lab3/request || echo "LAB_SKIP=1" >> "$GITHUB_ENV"
+      - name: Check acceleration and run synthetic-only suite
+        if: env.LAB_SKIP != '1'
+        working-directory: research/kinoko-android-hybrid-01
+        run: bash lab3/hosted.sh

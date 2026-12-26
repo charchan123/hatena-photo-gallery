@@ -40,7 +40,7 @@ class Smoke:Instrumentation() {
         try {
             val c=targetContext
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
-            check(c.packageName=="jp.kinoko.hybrid.lab02")
+            check(c.packageName=="jp.kinoko.hybrid.lab03")
             check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
             if(phase in setOf("kill","force","service","renderer","restart","trim")) {
                 step="fresh disposable journal"
@@ -425,7 +425,7 @@ class Smoke:Instrumentation() {
             }
             if(phase=="timed"){
                 // Only discard this run's own synthetic smoke record, never an end-user install.
-                check(c.packageName=="jp.kinoko.hybrid.lab02")
+                check(c.packageName=="jp.kinoko.hybrid.lab03")
                 val previous=Vault.restore(c).first
                 check(previous.ended && previous.marks.size==2 && previous.recoveredReport?.contains("FGS")==true)
                 Vault.clear(c)
