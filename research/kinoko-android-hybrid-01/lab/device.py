@@ -267,13 +267,37 @@ def timed(minutes):
         and "isForeground=true" not in sh("dumpsys","activity","services",pkg))
     emit("verify",minutes=minutes,metrics=v,ok=ok,errors=stages(confirm))
     return ok
-plans={"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+def historical():
+    sh("appops","set",pkg,"android:mock_location","allow")
+    credential("locksettings","verify","--old")
+    with cf.ThreadPoolExecutor(1) as pool:
+        job=pool.submit(smoke,"queued")
+        dark=False
+        try:
+            for _ in range(30):
+                if job.done():break
+                if "isForeground=true" in sh("dumpsys","activity","services",pkg):
+                    time.sleep(1)
+                    sh("input","keyevent","223")
+                    time.sleep(2)
+                    dark="mWakefulness=Asleep" in sh("dumpsys","power")
+                    break
+                time.sleep(1)
+            out=job.result()
+            ok="queued=pass" in out
+            emit("providerHistory",ok=ok,dark=dark,values=re.findall(r"receipt=([0-9,]+)",out),errors=stages(out))
+            return ok
+        finally:
+            wake()
+
+plans={"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()
     ok=stress() and ok
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
+if plan=="api":ok=historical() and ok
 expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
 expect("provider=pass" in provider,"emulator GPS delivery and RAM-only guard")
 expect(ok,"all requested windows verified")

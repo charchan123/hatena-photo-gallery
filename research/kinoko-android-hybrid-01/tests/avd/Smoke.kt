@@ -170,6 +170,63 @@ class Smoke:Instrumentation() {
                 finish(Activity.RESULT_OK,Bundle().apply{putString("power","pass")})
                 return
             }
+            if(phase=="queued"){
+                step="guest isolation"
+                val previous=Vault.restore(c).first
+                check(previous.ended && previous.marks.size==2)
+                Vault.clear(c)
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                val manager=c.getSystemService(LocationManager::class.java)!!
+                step="historical mock setup"
+                manager.addTestProvider("gps",false,true,false,false,true,true,true,3,1)
+                manager.setTestProviderEnabled("gps",true)
+                await("provider ready"){Session.visible && c.ready(true)}
+                val origin=tick()-300000
+                check(origin>0)
+                // The measurement times and subscription start are fixtures. Android supplies
+                // the delivery clock through the same callback as on a device.
+                val t=Track(true,origin)
+                main {
+                    Session.pending=t
+                    a.startForegroundService(Intent(c,Recorder::class.java).setAction("begin"))
+                }
+                await("listening"){Session.current===t && Session.service!=null}
+                main { a.moveTaskToBack(true) }
+                await("hidden"){!Session.visible}
+                Thread.sleep(2300)
+                fun submit(n:Int) {
+                    manager.setTestProviderLocation("gps",Location("gps").apply {
+                        latitude=0.002;longitude=0.001+n*6.0/111195;accuracy=5f;altitude=700.0+n
+                        time=utc()-300000+5000*n
+                        elapsedRealtimeNanos=(origin+5000L*n)*1000000
+                    })
+                    Thread.sleep(100)
+                }
+                step="submit history"
+                for(n in 1..55) submit(n)
+                Thread.sleep(1000)
+                var stale=false
+                main {stale=t.path.isNotEmpty() && t.current(tick())==null}
+                for(n in 56..60)submit(n)
+                Thread.sleep(1500)
+                step="receipt proof"
+                main {
+                    val old=t.path.count{it.receivedTick-it.fix.tick>20000}
+                    val window=t.path.count{it.fix.tick>origin+120000}
+                    val minute=t.path.count{it.fix.tick>origin+240000}
+                    val ok=t.path.size==60 && old>0 && stale && t.current(tick())!=null &&
+                        t.segments==1 && !Session.visible && !Vault.exists(c) && Session.writes==0
+                    sendStatus(1,Bundle().apply {
+                        putString("receipt",listOf(t.received,t.path.size,old,window,minute,t.segments,if(stale)1 else 0,
+                            if(t.valid())1 else 0,t.metres.toInt(),t.path.maxOfOrNull{it.receivedTick-it.fix.tick}?:0).joinToString(","))
+                    })
+                    Session.service!!.command("end")
+                    check(ok && Session.current==null && !Vault.exists(c))
+                }
+                manager.removeTestProvider("gps")
+                finish(Activity.RESULT_OK,Bundle().apply{putString("queued","pass")})
+                return
+            }
             if(phase=="delivery") {
                 step="delayed adapter"
                 check(!Vault.exists(c))
