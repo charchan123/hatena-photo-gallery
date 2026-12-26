@@ -391,7 +391,7 @@ def controlled():
         emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
         return ok and valid
 
-plans={"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"stages":[10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()
@@ -401,6 +401,7 @@ if plan in ("idle","extended"):
     expect(ok,"independent control finished before timed stage")
 for minutes in plans[plan]:
     ok=timed(minutes) and ok
+    expect(ok, "window and recovery before next stage")
 if plan=="api":ok=historical() and ok
 expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
 expect("provider=pass" in provider,"emulator GPS delivery and RAM-only guard")

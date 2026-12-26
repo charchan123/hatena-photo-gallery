@@ -8,7 +8,7 @@ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 sha=os.getenv('SUBJECT') or subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 assert re.fullmatch('[0-9a-f]{40}',sha)
 env=dict(os.environ,SYNTHETIC_FIXTURE=str(out/'trace'),SCREEN_DIR=str(out/'screens'))
-cases={'unit':['bash','tests/unit.sh'],'cut':['bash','tests/cut.sh'],'replay':['bash','lab/replay.sh'],
+cases={'schema':['bash','tests/schema.sh'],'unit':['bash','tests/unit.sh'],'cut':['bash','tests/cut.sh'],'replay':['bash','lab/replay.sh'],
        'framework':[sys.executable,'tests/framework.py'],'panel':[sys.executable,'tests/panel.py'],
        'audit':[sys.executable,'tests/audit.py','build/kinoko-lab03.apk',os.getenv('BUILD_TOOLS','')]}
 chosen=sys.argv[1:] or ['unit','cut','replay','framework','panel']
