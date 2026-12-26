@@ -21,8 +21,8 @@
 |1|python lab2/check.py unit cut replay|JVM上の人工時計・保存・異常系。cutはコンパイル用コピーだけに終了点を挿入する|
 |2|最初に python tests/framework.py --download でハッシュ確認付き依存導入。次に python lab2/check.py framework|Robolectric API30/36。OSの電源制御は対象外|
 |補助|PlaywrightとChromiumを用意して python lab2/check.py unit panel audit|ブラウザ、数値転送、署名、権限。CHROMIUM で実行ファイルを指定。出力は build/lab2 配下|
-|3|専用PRに short または stress |Android OS上の短時間の標準位置API・サービス・WebView・認証後復元。stress は強制停止などを追加|
-|4|専用PRに five / api / ten / half / both / hour / three / fiveHours|順に5分・5分後の遅着API・10分・30分・10→30分・1時間・3時間・5時間。実時間で待機|
+|3|専用PRに short、idle または stress |Android OS上の短時間の標準位置API・サービス・WebView・認証後復元。idle は独立Doze比較、stress は強制停止などを追加|
+|4|専用PRに five / api / ten / half / both / hour / three / fiveHours|順に5分・5分後の遅着API・10分・30分・10→30分・1時間・3時間・5時間。extended は独立Doze比較後の1時間。実時間で待機|
 |5|今回は実行しない|物理CPUの休止、ColorOS、AQUOS、実GNSS、発熱・電池、LUMIX併用|
 
 専用ワークフロー .github/workflows/kinoko-lab02.yml は #237 の同一repo・専用head/base・第2次の題名・synchronizeに限定。明示的に lab2/request の1行を例えば「hour 002」に変更し、差分を確認した1コミットだけを対象ブランチへ反映。第1語がプラン、第2語は試行ID。latest commitの差分にこのファイルが無ければAVD手順を飛ばす。資料のみのコミットには [skip ci]。スケジュールなし。並行中のジョブには手を加えない。5時間は残り枠と起動所要時間を確認し、単独で行う。

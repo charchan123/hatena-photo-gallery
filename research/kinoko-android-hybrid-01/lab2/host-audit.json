@@ -1,0 +1,16 @@
+{
+  "start": "2026-12-26T02:19:36.766124+00:00",
+  "sha": "d706705d15027457fb1c9137f575d6839a86b462",
+  "layer": "audit",
+  "platform": "linux",
+  "rerun": "python lab2/check.py audit",
+  "end": "2026-12-26T02:19:37.360919+00:00",
+  "exit": 0,
+  "observations": [
+    "PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match",
+    "PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes",
+    "PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers",
+    "PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm"
+  ],
+  "status": "pass"
+}
