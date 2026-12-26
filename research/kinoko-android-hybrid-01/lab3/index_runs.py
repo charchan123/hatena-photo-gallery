@@ -10,6 +10,7 @@ for f in root.glob("control-*.txt"):
     a=f.read_text().splitlines()[0].split()
     items.append(dict(run=int(a[1]),job=int(a[3]),api='37.2',sha=a[5],conclusion='failure',status='review',plan='対照'))
 notes={
+51979158650:"消灯と両方向の再接続を実測",
 51975869011:'設定から直接復帰後に計測停止。OS再起動イベントを観測',
 51975938710:'アプリなしで設定→消灯→復帰→ホーム、system_server交代',
 51976410569:'Vulkan無効でも同様に交代',
@@ -39,7 +40,7 @@ notes={
 }
 items.sort(key=lambda v:v['job'])
 assert len(items)==len({r['job'] for r in items})
-lines=['# 実行証跡','',f'第3次 {len(set(r["run"] for r in items))}実行、{len(items)}ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。','',
+lines=['# 実行証跡','',f'第3次 {len(set(r["run"] for r in items))}実行、{len(items)}ジョブを収録。表の成功は記載した範囲だけ。API 37の小版は各ログ先頭のChosen imageで区別する。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。','',
 '|実行とジョブ|API・試験|対象SHA先頭|結論|備考|','|---|---|---|---|---|']
 for r in items:
     i,j=r['run'],r['job']
