@@ -17,7 +17,7 @@ public final class Peer extends Activity implements LocationListener {
         manager.requestLocationUpdates("gps",1000,0,this);
     }
     @Override public void onLocationChanged(Location f){
-        if(!f.isMock())return;
+        if(!Build.HARDWARE.startsWith("ranchu") || !"gps".equals(f.getProvider()))return;
         try(FileOutputStream s=openFileOutput("count",MODE_PRIVATE)){
             s.write(Integer.toString(++count).getBytes(StandardCharsets.US_ASCII));
         }catch(Exception e){finish();}

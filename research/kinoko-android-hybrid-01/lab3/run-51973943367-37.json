@@ -1,0 +1,48 @@
+{
+  "run": 51973943367,
+  "job": 160694919884,
+  "sha": "d3654e1caa8c7de8bca0466e22b7d090620cc9ec",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "d3654e1caa8c7de8bca0466e22b7d090620cc9ec",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:18:10.762999+00:00",
+      "plan": "mixed"
+    },
+    {
+      "sha": "d3654e1caa8c7de8bca0466e22b7d090620cc9ec",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:18:26.296352+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "d3654e1caa8c7de8bca0466e22b7d090620cc9ec",
+      "api": "37",
+      "kind": "switch",
+      "utc": "2026-12-26T16:18:57.579537+00:00",
+      "state": "settings",
+      "ok": true
+    },
+    {
+      "sha": "d3654e1caa8c7de8bca0466e22b7d090620cc9ec",
+      "api": "37",
+      "kind": "early",
+      "utc": "2026-12-26T16:19:10.182138+00:00",
+      "errors": [],
+      "ok": false,
+      "span": 27,
+      "exit": [],
+      "fgs": false,
+      "state": "crash"
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:18:10.762999+00:00",
+  "lastEvent": "2026-12-26T16:19:10.182138+00:00",
+  "plan": "mixed"
+}

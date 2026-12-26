@@ -168,12 +168,19 @@ for level in ("COARSE","FINE"):
 sh("cmd","location","set-location-enabled","true")
 if api=="30": sh('appops','set',pkg,'android:mock_location','allow')
 with cf.ThreadPoolExecutor(1) as pool:
+    if plan=="overlap":
+        peer="jp.kinoko.peer"
+        expect(install("peer-only"),"install independent artificial listener")
+        for level in ("COARSE","FINE"):sh("pm","grant",peer,"android.permission.ACCESS_"+level+"_LOCATION")
+        # Before setting a disposable credential. All device state belongs to this fresh AVD.
     job=pool.submit(smoke,"provider")
     try:
         for _ in range(20):
             if job.done() or "isForeground=true" in sh("dumpsys","activity","services",pkg):break
             time.sleep(1)
-        sh("input","keyevent","223")
+        if plan=="overlap":
+            expect("Status: ok" in sh("am","start","-W","-n",peer+"/.Peer"),"second location client")
+        else:sh("input","keyevent","223")
         for i in range(6):
             if job.done(): break
             if api in ("36","37"):adb("emu","geo","fix","0.001","0.002","750","9","0")
@@ -182,15 +189,17 @@ with cf.ThreadPoolExecutor(1) as pool:
         sh("input","keyevent","224")
         sh("wm","dismiss-keyguard")
     provider=job.result()
+    if plan=="overlap":
+        try:count=int(sh("run-as",peer,"cat","files/count"))
+        except (ValueError,sp.SubprocessError):count=0
+        emit("overlap",peer=count,ok=count>=2 and "provider=pass" in provider)
+        expect(count>=2,"two callbacks at separate uid")
+        sh("am","force-stop",peer)
     print("AVD provider accepted two, no archive", "provider=pass" in provider,
           re.findall(r'(?:failed|type)=([a-zA-Z ]+)',provider),flush=True)
 sh("am","force-stop",pkg)
 def mixed():
     assert api=="37" and os.environ.get("RUNNER_ENVIRONMENT")=="github-hosted"
-    peer="jp.kinoko.peer"
-    expect(install("peer-only"),"install independent artificial listener")
-    for level in ("COARSE","FINE"):sh("pm","grant",peer,"android.permission.ACCESS_"+level+"_LOCATION")
-    # Before setting a disposable credential. All device state belongs to this fresh AVD.
     sh("appops","set",pkg,"android:mock_location","allow")
     sh('settings','put','system','screen_off_timeout','360000')
     with cf.ThreadPoolExecutor(1) as pool:
@@ -219,26 +228,14 @@ def mixed():
             at(15)
             other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
             emit("switch",state="settings",ok=other)
-            at(24)
-            started_peer="Status: ok" in sh("am","start","-W","-n",peer+"/.Peer")
             at(40)
             unfinished()
-            try:partial=int(sh("run-as",peer,"cat","files/count"))
-            except (ValueError,sp.SubprocessError):partial=0
-            emit("overlap",peer=partial,fgs="isForeground=true" in sh("dumpsys","activity","services",pkg))
             radio.change(sh,emit,0,True,True)
-            # Local guest loopback only. Neither APK has any network permission.
             echo=bool(re.search(r"\b3 (?:packets )?received,",sh("ping","-c","3","127.0.0.1")))
-            at(54)
+            emit("loopback",match=echo)
+            at(85)
             unfinished()
             radio.change(sh,emit,1,False,True)
-            at(87)
-            unfinished()
-            try:count=int(sh("run-as",peer,"cat","files/count"))
-            except (ValueError,sp.SubprocessError):count=0
-            overlap=started_peer and 2<=count<=25
-            emit("peer",peer=count,match=echo,state="visible" if overlap else "unconfirmed")
-            sh("am","start","-W","-a","android.settings.SETTINGS")
             at(110)
             sh("dumpsys","battery","unplug")
             sh("input","keyevent","223")
@@ -490,7 +487,7 @@ if plan=="upgrade":
     proof=smoke("proof")
     emit("migration",ok="fixture=pass" in proof,errors=stages(proof))
     expect("fixture=pass" in proof,"synthetic fields 120 fallback 117 wrong domain low capacity")
-plans={"regular":[5],"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"overlap":[],"regular":[5],"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()

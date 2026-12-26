@@ -44,10 +44,11 @@ python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
 unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest image DEX",$1}'
 bash tests/avd/build.sh
 if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
-if grep -q "^mixed " lab3/request; then bash tests/peer/build.sh; fi
+if grep -q "^overlap " lab3/request; then bash tests/peer/build.sh; fi
 df -h .
 echo "AVD screen-off tests use only artificial data"
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
+  adb -s emulator-5554 logcat -b crash -d -t 160 2>/dev/null | grep -oE "FATAL EXCEPTION IN SYSTEM PROCESS|[a-zA-Z.]+(Exception|Error)\b|com.android.server.[a-zA-Z.]+\(" | head -22 || true
   grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :
   exit 1
 fi
