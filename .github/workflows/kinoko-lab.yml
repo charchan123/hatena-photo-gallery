@@ -1,10 +1,8 @@
 name: Kinoko disposable AVD lab
 on:
-  push:
-    branches: [draft/kinoko-android-lab-01]
-    paths:
-      - '.github/workflows/kinoko-lab.yml'
-      - 'research/kinoko-android-hybrid-01/lab/run-id'
+  pull_request:
+    types: [synchronize]
+    branches: [draft/kinoko-android-hybrid-022]
 permissions:
   contents: read
 concurrency:
@@ -12,7 +10,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   test:
-    if: github.repository == 'charchan123/hatena-photo-gallery'
+    if: >-
+      github.repository == 'charchan123/hatena-photo-gallery' &&
+      (github.event.number == 236 && github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'draft/kinoko-android-lab-01' && contains(github.event.pull_request.title, '第1次'))
     strategy:
       fail-fast: false
       matrix:
@@ -25,6 +26,7 @@ jobs:
       - name: Fetch only the public trial, without credentials
         run: |
           set -euo pipefail
+          export GITHUB_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
           git init -q
           git sparse-checkout init --no-cone
           git sparse-checkout set --no-cone '/research/kinoko-android-hybrid-01/'

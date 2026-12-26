@@ -17,7 +17,8 @@ expect(sh('getprop','sys.boot_completed')=='1' and sh('getprop','ro.build.versio
 pkg='jp.kinoko.hybrid.preview022'
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
 for apk in ['kinoko-hybrid-022','avd-only022']:
-    expect('Success' in adb('install','-g','build/'+apk+'.apk',timeout=90),'install '+apk)
+    expect('Success' in adb('install','build/'+apk+'.apk',timeout=90),'install '+apk)
+if int(api)>=33:sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
 sh('wm','dismiss-keyguard')
 expect('Status: ok' in sh('am','start','-W','-n',pkg+'/jp.kinoko.hybrid.Main'),'launch')
 if int(api)>=33:expect('android.permission.POST_NOTIFICATIONS: granted=true' in sh('dumpsys','package',pkg),'notification permission')
@@ -31,6 +32,14 @@ with cf.ThreadPoolExecutor(1) as pool:
         if 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
         time.sleep(1)
     print('observed foreground', 'isForeground=true' in sh('dumpsys','activity','services',pkg),flush=True)
+    # Capture only a boolean. Never keep raw dumpsys output.
+    try:
+        sh('input','keyevent','223')
+        time.sleep(6)
+        print('during screen off / request observed', 'Kinoko:OfflineSimulation' in sh('dumpsys','power'),flush=True)
+    finally:
+        sh('input','keyevent','224')
+        sh('wm','dismiss-keyguard')
     outcome=job.result()
     for step in re.findall(r'pass=([a-z ]+)',outcome):print('STEP',step)
     expect('synthetic=pass' in outcome,'synthetic FGS, WebView, discovery, hidden, pause, end')
