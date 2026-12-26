@@ -20,17 +20,17 @@ def sign(*args):
 with tempfile.TemporaryDirectory() as temp:
     t=Path(temp)
     xml=(m/'AndroidManifest.xml').read_text(encoding='utf-8')
-    (t/'AndroidManifest.xml').write_text(xml.replace('<manifest ','<manifest package="jp.kinoko.hybrid.lab01" '),encoding='utf-8')
+    (t/'AndroidManifest.xml').write_text(xml.replace('<manifest ','<manifest package="jp.kinoko.hybrid.lab02" '),encoding='utf-8')
     call(exe(bt/'aapt2'),'compile','--dir',m/'res','-o',t/'res.zip')
     call(exe(bt/'aapt2'),'link','-I',jar,'--min-sdk-version',30,'--target-sdk-version',36,
-         '--version-code',5,'--version-name','0.2.2-lab1','-A',m/'assets','-o',t/'base.apk','--manifest',t/'AndroidManifest.xml',t/'res.zip')
+         '--version-code',6,'--version-name','0.2.2-lab2','-A',m/'assets','-o',t/'base.apk','--manifest',t/'AndroidManifest.xml',t/'res.zip')
     call('java','-Xmx512m','-cp',k/'lib/*','org.jetbrains.kotlin.cli.jvm.K2JVMCompiler','-kotlin-home',k,
          '-jvm-target','1.8','-classpath',jar,'-d',t/'main.jar',m/'java')
     call('java','-Xmx512m','-cp',bt/'lib/d8.jar','com.android.tools.r8.D8','--min-api',30,'--release',
          '--lib',jar,'--output',t,t/'main.jar',k/'lib/kotlin-stdlib.jar')
     with zipfile.ZipFile(t/'base.apk','a',zipfile.ZIP_DEFLATED) as z:z.write(t/'classes.dex','classes.dex')
     call(exe(bt/'zipalign'),'-f',4,t/'base.apk',t/'aligned.apk')
-    apk=out/'kinoko-lab01.apk'
+    apk=out/'kinoko-lab02.apk'
     password=['--ks-pass','file:'+os.environ['TRIAL_PASS_FILE']] if 'TRIAL_PASS_FILE' in os.environ else []
     sign('sign','--ks',key,*password,'--v4-signing-enabled','false','--out',apk,t/'aligned.apk')
     sign('verify','--verbose','--print-certs',apk)

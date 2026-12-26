@@ -1,0 +1,388 @@
+[
+  {
+    "id": 51880365633,
+    "sha": "c513d1b83fd1bd00b84cab0df37f8b04d3aaacc3",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160398052069,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 0,
+        "passes": 19,
+        "startUTC": "2026-12-26T01:54:33.4103108Z",
+        "endUTC": "2026-12-26T02:02:24.9738608Z",
+        "checks": [
+          "timed metrics [('marks', '2'), ('match', 'true'), ('missing', '0'), ('points', '61'), ('releases', '2'), ('requests', '2'), ('saved', '22'), ('seconds', '302'), ('segments', '1')]"
+        ]
+      },
+      {
+        "job": 160398052469,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 0,
+        "passes": 20,
+        "startUTC": "2026-12-26T01:54:33.2910864Z",
+        "endUTC": "2026-12-26T02:02:34.6535540Z",
+        "checks": [
+          "timed metrics [('marks', '2'), ('match', 'true'), ('missing', '0'), ('points', '61'), ('releases', '2'), ('requests', '2'), ('saved', '22'), ('seconds', '303'), ('segments', '1')]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51881238000,
+    "sha": "5a693cca2fefdc674b5b7bddd48cdec7ac47ba71",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160400815078,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 50,
+        "passes": 24,
+        "startUTC": "2026-12-26T02:02:46.1375659Z",
+        "endUTC": "2026-12-26T02:46:32.6841785Z",
+        "checks": []
+      },
+      {
+        "job": 160400815375,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 50,
+        "passes": 23,
+        "startUTC": "2026-12-26T02:02:45.5814836Z",
+        "endUTC": "2026-12-26T02:46:08.2936818Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51882343798,
+    "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160404408962,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 12,
+        "passes": 23,
+        "startUTC": "2026-12-26T02:12:59.3527747Z",
+        "endUTC": "2026-12-26T02:21:51.1384764Z",
+        "checks": []
+      },
+      {
+        "job": 160404409246,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 12,
+        "passes": 22,
+        "startUTC": "2026-12-26T02:12:58.8944910Z",
+        "endUTC": "2026-12-26T02:21:20.3967011Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51881643299,
+    "sha": "d68990c6888d5d9e18a9249b5a5ff6c9ea69e3bf",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160402108009,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 22,
+        "passes": 22,
+        "startUTC": "2026-12-26T02:06:28.0398358Z",
+        "endUTC": "2026-12-26T02:13:59.9864778Z",
+        "checks": []
+      },
+      {
+        "job": 160402108274,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 22,
+        "passes": 23,
+        "startUTC": "2026-12-26T02:06:28.0234511Z",
+        "endUTC": "2026-12-26T02:15:15.1332665Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51882686023,
+    "sha": "d706705d15027457fb1c9137f575d6839a86b462",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160405521649,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 22,
+        "passes": 22,
+        "startUTC": "2026-12-26T02:16:07.5842603Z",
+        "endUTC": "2026-12-26T02:24:09.1476110Z",
+        "checks": []
+      },
+      {
+        "job": 160405522003,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 22,
+        "passes": 23,
+        "startUTC": "2026-12-26T02:16:07.7306269Z",
+        "endUTC": "2026-12-26T02:23:43.8443891Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51882845703,
+    "sha": "680052c0b22f45f6c11e13e44cde28ab50407736",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "failure",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160406038162,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 73,
+        "passes": 22,
+        "startUTC": "2026-12-26T02:17:34.1340738Z",
+        "endUTC": "2026-12-26T03:22:09.8085511Z",
+        "checks": []
+      },
+      {
+        "job": 160406038391,
+        "name": "test (36)",
+        "conclusion": "failure",
+        "events": 11,
+        "passes": 19,
+        "startUTC": "2026-12-26T02:17:34.9002187Z",
+        "endUTC": "2026-12-26T02:21:27.7700862Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51884411589,
+    "sha": "a824fb297283894b9b038f5c8ef84386bb19cf89",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160411104126,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 73,
+        "passes": 24,
+        "startUTC": "2026-12-26T02:31:51.7411094Z",
+        "endUTC": "2026-12-26T03:36:22.9481009Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51884336200,
+    "sha": "8d6ca9302470764ee3836888f31515cfc8e32265",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "failure",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160410859603,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 29,
+        "passes": 21,
+        "startUTC": "2026-12-26T02:31:10.3877791Z",
+        "endUTC": "2026-12-26T03:04:31.4008304Z",
+        "checks": []
+      },
+      {
+        "job": 160410859889,
+        "name": "test (36)",
+        "conclusion": "failure",
+        "events": 29,
+        "passes": 21,
+        "startUTC": "2026-12-26T02:31:10.3098738Z",
+        "endUTC": "2026-12-26T03:04:07.6762449Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51888020002,
+    "sha": "dd2762d5ab13be92633620a082ebcf4ac7045a65",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160422614875,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 29,
+        "passes": 22,
+        "startUTC": "2026-12-26T03:05:55.1689793Z",
+        "endUTC": "2026-12-26T03:38:50.2559914Z",
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": 51888327975,
+    "sha": "f2e97fb8f5f8c0861d9b922a72c086dc544780ee",
+    "name": "Kinoko Lab 02 offline kit",
+    "status": "completed",
+    "conclusion": "failure",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160423604542,
+        "name": "package",
+        "conclusion": "failure",
+        "events": 0,
+        "passes": 8,
+        "startUTC": "2026-12-26T03:08:47.2057598Z",
+        "endUTC": "2026-12-26T03:10:20.9055202Z",
+        "checks": [
+          "unit pass 35",
+          "panel pass 13",
+          "audit pass 4",
+          "classes.dex fd6804ee50a6711ea4e4c558e28b311bbfab2d340d1a8d9f89c05b0908cd3d04",
+          "AssertionError: lab2/kit.py",
+          "PASS report layout 320 offline",
+          "PASS report layout 390 offline",
+          "PASS report layout 768 offline",
+          "PASS report layout 1280 offline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51888606519,
+    "sha": "cb01f3e846605204e70820759808913d3297116f",
+    "name": "Kinoko Lab 02 offline kit",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160424501287,
+        "name": "package",
+        "conclusion": "success",
+        "events": 0,
+        "passes": 8,
+        "startUTC": "2026-12-26T03:11:21.1642114Z",
+        "endUTC": "2026-12-26T03:12:49.8838520Z",
+        "checks": [
+          "unit pass 35",
+          "panel pass 13",
+          "audit pass 4",
+          "kinoko-lab02-source.zip: OK",
+          "classes.dex fd6804ee50a6711ea4e4c558e28b311bbfab2d340d1a8d9f89c05b0908cd3d04",
+          "PASS report layout 320 offline",
+          "PASS report layout 390 offline",
+          "PASS report layout 768 offline",
+          "PASS report layout 1280 offline"
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51888706497,
+    "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+    "name": "Kinoko Lab 02 offline kit",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160425038808,
+        "name": "package",
+        "conclusion": "success",
+        "events": 0,
+        "passes": 0,
+        "startUTC": "2026-12-26T03:12:54.3922894Z",
+        "endUTC": "2026-12-26T03:12:55.9152063Z",
+        "checks": [],
+        "steps": [
+          [
+            "Set up job",
+            "success"
+          ],
+          [
+            "Fetch only the public trial, without credentials",
+            "success"
+          ],
+          [
+            "Build and audit the offline kit",
+            "skipped"
+          ],
+          [
+            "Retain only the sanitized kit",
+            "skipped"
+          ],
+          [
+            "Complete job",
+            "success"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 51888706492,
+    "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+    "name": "Kinoko Android Lab 02",
+    "status": "completed",
+    "conclusion": "success",
+    "artifacts": 0,
+    "jobs": [
+      {
+        "job": 160424820672,
+        "name": "test (30)",
+        "conclusion": "success",
+        "events": 67,
+        "passes": 22,
+        "startUTC": "2026-12-26T03:12:16.5511135Z",
+        "endUTC": "2026-12-26T08:15:40.1182601Z",
+        "checks": []
+      },
+      {
+        "job": 160424820933,
+        "name": "test (36)",
+        "conclusion": "success",
+        "events": 67,
+        "passes": 23,
+        "startUTC": "2026-12-26T03:12:17.5989800Z",
+        "endUTC": "2026-12-26T08:15:21.0668077Z",
+        "checks": []
+      }
+    ]
+  }
+]

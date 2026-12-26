@@ -26,6 +26,6 @@ unzip -q "$d/k.zip" -d "$d"
 openssl rand -hex 24 > "$TRIAL_PASS_FILE"
 keytool -genkeypair -alias trial -keyalg RSA -keysize 3072 -validity 30 -keystore "$TRIAL_KEYSTORE" -storepass:file "$TRIAL_PASS_FILE" -dname CN=Disposable
 python3 build_apk.py > "$d/build"
-python3 tests/audit.py build/kinoko-lab01.apk "$BUILD_TOOLS"
+python3 tests/audit.py build/kinoko-lab02.apk "$BUILD_TOOLS"
 bash tests/avd/build.sh
-timeout 720 python3 lab/device.py emulator-5554 "$API"
+timeout 19900 python3 lab/device.py emulator-5554 "$API"

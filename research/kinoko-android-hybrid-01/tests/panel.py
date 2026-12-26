@@ -110,6 +110,21 @@ with sync_playwright() as pw:
         assert w.evaluate("""()=>{let moves=0,lines=0; const g={beginPath(){},stroke(){},moveTo(){moves++},lineTo(){lines++}};
             line(g,track,p=>[p[6],p[3]],'green',3);return moves===5&&lines===21}""")
         print('PASS numeric WebView acknowledgement, mismatch refusal, gap graph path 5 starts / 21 line segments')
+        demo=cases[2]
+        w.set_viewport_size(dict(width=390,height=720))
+        w.reload()
+        assert w.locator('header').inner_text().find("LAB 2")>=0
+        push(dict(demo,marks=[3,3,3,66]))
+        w.click('#all')
+        assert w.evaluate("""()=>{const r=[];clusters(track,p=>[p[6],0],(x,y,n)=>r.push(n));return r[0]==='×3'&&r[1]===4&&marks.length===4}""")
+        snap('08-phone')
+        w.set_viewport_size(dict(width=1280,height=768))
+        w.click('#all')
+        snap('09-desktop')
+        push(dict(demo,real=True,valid=False,status="信号消失"))
+        assert w.locator('#alt').inner_text()=='— m' and '最終' in w.locator('#accuracy').inner_text()
+        assert w.evaluate("""()=>{const old=dot;let calls=0;dot=(...args)=>{if(args[4]==='#1075bf'||args[4]==='#778682')calls++};lastRender='';render();dot=old;return calls===0}""")
+        print('PASS repeated discoveries retain 4 ids, cluster x3, stale real-mode fixture has no live dot or altitude')
     for i,filename in enumerate(sys.argv[1:]):
         raw=pathlib.Path(filename).read_bytes()
         n=struct.unpack('<I',raw[8:12])[0];h=json.loads(raw[12:12+n])

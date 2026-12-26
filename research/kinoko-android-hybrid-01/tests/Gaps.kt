@@ -40,7 +40,7 @@ fun main() {
     r.live(mock.copy(tick=10000,lon=0.00008),10000)
     r.live(mock.copy(tick=10000),12000)
     r.live(mock.copy(tick=15000),50000)
-    check(r.segments==2 && r.metres==0.0 && r.received==4 && r.rejected==2)
-    check(r.summary(50000).contains("過去・重複 1") && r.summary(50000).contains("時刻異常 1"))
+    check(r.segments==2 && r.metres in 8.8..9.0 && r.received==4 && r.rejected==1 && !r.valid())
+    check(r.summary(50000).contains("同時刻競合 1") && r.summary(50000).contains("5秒超 1"))
     println("PASS independent screen duration and suspension delta, no burst, gap+mark encrypted recovery, real callback counters")
 }

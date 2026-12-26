@@ -1,0 +1,77 @@
+API 30 job 160398052069
+2026-12-26T01:55:38.2598361Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T01:55:38.2599100Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T01:55:38.2599685Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T01:55:38.2600224Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T01:56:00.7127599Z PASS dedicated AVD
+2026-12-26T01:56:00.7419837Z PASS boot API 30
+2026-12-26T01:56:00.7576919Z PASS no previous installation
+2026-12-26T01:56:00.9547980Z PASS install kinoko-lab01
+2026-12-26T01:56:01.0526854Z PASS install avd-onlylab01
+2026-12-26T01:56:01.7206179Z PASS launch
+2026-12-26T01:56:29.2229787Z AVD provider accepted two, no archive True []
+2026-12-26T01:56:30.0665772Z PASS new empty AVD test credential
+2026-12-26T01:56:32.1149347Z observed foreground True
+2026-12-26T01:56:43.7711220Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T01:56:48.8400957Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T01:56:58.4130027Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T01:56:58.4130337Z PASS encrypted save
+2026-12-26T01:56:58.4400234Z PASS force stop
+2026-12-26T01:57:06.7801178Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T01:57:06.7899522Z PASS no automatic restart
+2026-12-26T01:57:19.3283771Z window seconds 10 lock listed FGS True
+2026-12-26T01:58:09.3531812Z window seconds 60 lock listed FGS True
+2026-12-26T01:58:19.3782383Z window seconds 70 lock listed FGS True
+2026-12-26T01:59:09.4036827Z window seconds 120 lock listed FGS True
+2026-12-26T01:59:19.4300056Z window seconds 130 lock listed FGS True
+2026-12-26T02:00:09.4561085Z window seconds 180 lock listed FGS True
+2026-12-26T02:00:19.4804071Z window seconds 190 lock listed FGS True
+2026-12-26T02:01:09.5103873Z window seconds 240 lock listed FGS True
+2026-12-26T02:01:19.5357350Z window seconds 250 lock listed FGS True
+2026-12-26T02:02:09.5607837Z window seconds 300 lock listed FGS True
+2026-12-26T02:02:19.5862048Z window seconds 310 lock absent FGS False
+2026-12-26T02:02:19.6000719Z timed metrics [('marks', '2'), ('match', 'true'), ('missing', '0'), ('points', '61'), ('releases', '2'), ('requests', '2'), ('saved', '22'), ('seconds', '302'), ('segments', '1')]
+2026-12-26T02:02:19.6001823Z active after auto stop absent
+2026-12-26T02:02:19.6002440Z PASS timed stop, two marks, save and release
+2026-12-26T02:02:24.9072790Z PASS encrypted five minute result recovered
+2026-12-26T02:02:24.9073603Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T02:02:24.9074200Z END. No physical suspend claim.
+API 36 job 160398052469
+2026-12-26T01:55:46.0423093Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T01:55:46.0450923Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T01:55:46.0489983Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T01:55:46.0491473Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T01:56:18.8373662Z PASS dedicated AVD
+2026-12-26T01:56:19.0071038Z PASS boot API 36
+2026-12-26T01:56:19.0863051Z PASS no previous installation
+2026-12-26T01:56:19.7725939Z PASS install kinoko-lab01
+2026-12-26T01:56:20.1043857Z PASS install avd-onlylab01
+2026-12-26T01:56:21.5251151Z PASS launch
+2026-12-26T01:56:21.5772298Z PASS notification permission
+2026-12-26T01:56:39.2488281Z AVD provider accepted two, no archive True []
+2026-12-26T01:56:39.4907566Z PASS new empty AVD test credential
+2026-12-26T01:56:44.8807730Z observed foreground True
+2026-12-26T01:56:56.1085605Z during run / forced idle - True exempt False FGS True token listed
+2026-12-26T01:57:01.1976502Z during run / forced idle + True exempt True FGS True token listed
+2026-12-26T01:57:10.8917986Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T01:57:10.8918421Z PASS encrypted save
+2026-12-26T01:57:10.9267689Z PASS force stop
+2026-12-26T01:57:16.4293603Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T01:57:16.4561970Z PASS no automatic restart
+2026-12-26T01:57:30.6920423Z window seconds 10 lock listed FGS True
+2026-12-26T01:58:20.7269346Z window seconds 60 lock listed FGS True
+2026-12-26T01:58:30.7618408Z window seconds 70 lock listed FGS True
+2026-12-26T01:59:20.8027599Z window seconds 120 lock listed FGS True
+2026-12-26T01:59:30.8359603Z window seconds 130 lock listed FGS True
+2026-12-26T02:00:20.8691249Z window seconds 180 lock listed FGS True
+2026-12-26T02:00:30.9025964Z window seconds 190 lock listed FGS True
+2026-12-26T02:01:20.9370104Z window seconds 240 lock listed FGS True
+2026-12-26T02:01:30.9727738Z window seconds 250 lock listed FGS True
+2026-12-26T02:02:21.0045833Z window seconds 300 lock listed FGS True
+2026-12-26T02:02:31.0381455Z window seconds 310 lock absent FGS False
+2026-12-26T02:02:31.0585634Z timed metrics [('marks', '2'), ('match', 'true'), ('missing', '0'), ('points', '61'), ('releases', '2'), ('requests', '2'), ('saved', '22'), ('seconds', '303'), ('segments', '1')]
+2026-12-26T02:02:31.0586636Z active after auto stop absent
+2026-12-26T02:02:31.0586945Z PASS timed stop, two marks, save and release
+2026-12-26T02:02:34.5383309Z PASS encrypted five minute result recovered
+2026-12-26T02:02:34.5384156Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T02:02:34.5384796Z END. No physical suspend claim.

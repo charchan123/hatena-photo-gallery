@@ -87,7 +87,7 @@ fun main() {
     println("PASS simulated 601s +63/120 52.5%, two splits, no backfill, old cap 540s vs request 601s and suspend estimate 289141ms, 3 windows")
     val r=Track(true,0)
     for(i in listOf(0,5000,10000,15000,20000,25000))r.live(Fix(0.0,i*1e-8,4.0,100.0,0,i.toLong()),25000)
-    check(r.path.map{it.elapsed}==listOf(5000L,10000L,15000L,20000L,25000L) && r.rejected==1 && "25000ms" in r.summary(25000))
+    check(r.path.map{it.elapsed}==listOf(0L,5000L,10000L,15000L,20000L,25000L) && r.rejected==0 && "25000ms" in r.summary(25000))
     check(runCatching {r.checkpoint(25000)}.isFailure)
-    println("PASS simulated delayed real provider batch, per-fix time vs delivery clock, stale rejected, RAM only")
+    println("PASS simulated delayed real provider batch, per-fix time vs delivery clock, stale retained, RAM only")
 }

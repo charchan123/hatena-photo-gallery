@@ -1,0 +1,50 @@
+name: Kinoko Lab 02 offline kit
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [draft/kinoko-android-lab-01]
+    paths: [research/kinoko-android-hybrid-01/lab2/kit-request]
+permissions:
+  contents: read
+concurrency:
+  group: kinoko-lab02-kit
+  cancel-in-progress: false
+jobs:
+  package:
+    if: >-
+      github.repository == 'charchan123/hatena-photo-gallery' &&
+      (github.event.number == 237 && github.event.pull_request.head.repo.full_name == github.repository &&
+        github.head_ref == 'draft/kinoko-android-lab-02' && contains(github.event.pull_request.title, '第2次'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      SUBJECT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Fetch only the public trial, without credentials
+        run: |
+          set -euo pipefail
+          export GITHUB_SHA="${{ github.event.pull_request.head.sha || github.sha }}"
+          git init -q
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/research/kinoko-android-hybrid-01/' '/.github/workflows/kinoko-lab02*.yml'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config remote.origin.promisor true
+          git fetch -q --depth=2 --filter=blob:none origin "$GITHUB_SHA"
+          git checkout --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only HEAD^ HEAD | grep -Fxq research/kinoko-android-hybrid-01/lab2/kit-request || echo "LAB_SKIP=1" >> "$GITHUB_ENV"
+      - name: Build and audit the offline kit
+        if: env.LAB_SKIP != '1'
+        working-directory: research/kinoko-android-hybrid-01
+        run: |
+          bash lab2/kit.sh
+          if grep -Eq "^kit final[0-9]+$" lab2/kit-request; then echo "LAB_UPLOAD=1" >> "$GITHUB_ENV"; fi
+      - name: Retain only the sanitized kit
+        if: env.LAB_UPLOAD == '1'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kinoko-lab02
+          path: research/kinoko-android-hybrid-01/build/kit/*
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6

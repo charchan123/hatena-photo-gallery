@@ -1,6 +1,12 @@
 """Only a new disposable KinokoLab AVD. Never pass user serials or dump unfiltered OS logs."""
 import sys,subprocess as sp,re,time,pathlib
 serial,api=sys.argv[1:]
+import os,json,datetime
+plan="short" if os.environ.get("LAB_WINDOWS_SHORT")=="1" else pathlib.Path("lab2/request").read_text().strip().split()[0]
+def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+def emit(kind,**data):
+    print('LAB02 '+json.dumps(dict(sha=os.environ.get("SUBJECT"),api=api,kind=kind,utc=now(),**data),separators=(',',':')),flush=True)
+emit("start",plan=plan)
 if api not in ('30','36') or not re.fullmatch('emulator-[0-9]{4,5}',serial): raise SystemExit('AVD only')
 def adb(*cmd,timeout=45):
     return sp.check_output(['adb','-s',serial,*cmd],timeout=timeout,text=True,stderr=sp.DEVNULL).strip()
@@ -22,9 +28,12 @@ for _ in range(90):
     if sh('getprop','sys.boot_completed')=='1':break
     time.sleep(3)
 expect(sh('getprop','sys.boot_completed')=='1' and sh('getprop','ro.build.version.sdk')==api and sh('getprop','ro.kernel.qemu')=='1','boot API '+api)
-pkg='jp.kinoko.hybrid.lab01'
+pkg='jp.kinoko.hybrid.lab02'
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
-for apk in ['kinoko-lab01','avd-onlylab01']:
+for apk in ['kinoko-lab02','avd-onlylab02']:
+    if apk.startswith("avd"):
+        expect("jp.kinoko.avd" not in sh("pm","list","instrumentation",pkg),"standalone has no test entry")
+        expect("android.permission.INTERNET" not in sh("dumpsys","package",pkg).split("requested permissions:")[-1].split("install permissions:")[0],"no network permission")
     expect('Success' in adb('install','build/'+apk+'.apk',timeout=90),'install '+apk)
 if int(api)>=33:sh('pm','grant',pkg,'android.permission.POST_NOTIFICATIONS')
 sh('wm','dismiss-keyguard')
@@ -44,9 +53,98 @@ def wake():
     credential('input','text')
     sh('input','keyevent','66')
     time.sleep(1)
-def smoke(mode="run"):
-    return adb('shell','-n','am','instrument','-w','-e','phase',mode,'jp.kinoko.testlab01/jp.kinoko.avd.Smoke',timeout=410)
+def smoke(mode="run",minutes=5):
+    return adb('shell','-n','am','instrument','-w','-e','phase',mode,'-e','minutes',str(minutes),'jp.kinoko.testlab02/jp.kinoko.avd.Smoke',timeout=minutes*60+185)
 import concurrent.futures as cf
+def stages(outcome):
+    return re.findall(r'(?:failed|type)=([a-zA-Z ]+)',outcome)
+def lps():
+    if api=="30":return {"supported":"api-unavailable"}
+    tail=sh("dumpsys","power").partition("Low Power Standby Controller:")[2]
+    return dict(re.findall(r"\b(mIsActive|mIsEnabled|mSupportedConfig|mEnabledByDefaultConfig|mStandbyTimeoutConfig)=(true|false|[0-9]+)",tail))
+import select
+def sudden(action,restore):
+    credential("locksettings","verify","--old")
+    cmd=["adb","-s",serial,"shell","-n","am","instrument","-w","-e","phase",action,"jp.kinoko.testlab02/jp.kinoko.avd.Smoke"]
+    p=sp.Popen(cmd,stdout=sp.PIPE,stderr=sp.DEVNULL)
+    data=b""
+    end=time.monotonic()+90
+    before=None
+    while time.monotonic()<end:
+        if not select.select([p.stdout],[],[],1)[0]:continue
+        piece=os.read(p.stdout.fileno(),4096)
+        if not piece:break
+        data+=piece
+        m=re.search(rb"snapshot=([0-9]+(?:,[0-9]+){5})[\r\n]",data)
+        if m:
+            before=list(map(int,m[1].split(b',')))
+            break
+    if not before:
+        emit("snapshotMissing",action=action,errors=stages(data.decode(errors="ignore")))
+        if p.poll() is None:p.terminate()
+        sh("am","force-stop",pkg)
+        return False
+    emit("snapshot",action=action,values=before)
+    if action in ("force","trim"):
+        if action=="trim":
+            try:sh("am","send-trim-memory",pkg,"RUNNING_CRITICAL")
+            except sp.SubprocessError:emit("trimUnavailable")
+        sh("am","force-stop",pkg)
+    elif action=="restart":
+        adb("reboot")
+        time.sleep(9)
+        adb("wait-for-device",timeout=90)
+        for _ in range(80):
+            if sh('getprop','sys.boot_completed')=='1':break
+            time.sleep(2)
+        expect(sh('getprop','sys.boot_completed')=='1',"reboot completed")
+        wake()
+    try:p.communicate(timeout=20)
+    except sp.TimeoutExpired:p.kill(); p.communicate()
+    time.sleep(2)
+    fgs="isForeground=true" in sh("dumpsys","activity","services",pkg)
+    lock=active_lock()
+    credential("locksettings","verify","--old")
+    out=smoke(restore)
+    m=re.search(r'after=([0-9]+(?:,[0-9]+){4})',out)
+    after=list(map(int,m[1].split(','))) if m else []
+    delta=[before[i]-after[i] for i in range(3)] if after else []
+    reason=re.findall(r'exitReason=(unknown|[0-9]+)',out)
+    ok=bool(not fgs and lock=="absent" and "inspect=pass" in out and after and after[1]>=before[5] and after[2]==2)
+    emit("recovery",action=action,operation=restore,before=before,after=after,delta=delta,ok=ok,exit=reason,errors=stages(out),fgs=fgs,lock=lock)
+    return ok
+def stress():
+    ok=True
+    credential("locksettings","verify","--old")
+    out=smoke("renderer")
+    emit("renderer",ok="renderer=pass" in out,errors=stages(out))
+    if "renderer=pass" not in out:ok=False
+    for action,op in [("force","continue"),("kill","close"),("service","inspect"),("trim","inspect"),("restart","inspect")]:
+        ok=sudden(action,op) and ok
+    for mode in ["damage","keyloss"]:
+        credential("locksettings","verify","--old")
+        out=smoke(mode)
+        passed=("inspect=pass" if mode=="damage" else "keyloss=pass") in out
+        emit(mode,ok=passed,errors=stages(out),values=re.findall(r"after=([0-9,]+)",out))
+        ok=passed and ok
+    return ok
+
+def compare():
+    try:
+        sh("dumpsys","battery","unplug")
+        sh("input","keyevent","223")
+        time.sleep(3)
+        phase=smoke("power")
+        rows=re.findall(r"comparison=((?:none|bounded|renew|delivery)(?:,[0-9]+){6})",phase)
+        emit("power",results=rows,lps=lps(),ok="power=pass" in phase,errors=stages(phase))
+        return len(rows)==4 and "power=pass" in phase
+    finally:
+        sh("dumpsys","battery","reset")
+        wake()
+
+delivery=smoke("delivery")
+emit("adapter",ok="delivery=pass" in delivery,errors=stages(delivery))
+sh("am","force-stop",pkg)
 # Only the disposable emulator GPS console. No phone, external service or route file.
 for level in ("COARSE","FINE"):
     sh("pm","grant",pkg,"android.permission.ACCESS_"+level+"_LOCATION")
@@ -62,7 +160,7 @@ with cf.ThreadPoolExecutor(1) as pool:
         for i in range(6):
             if job.done(): break
             if api=="36":adb("emu","geo","fix","0.001","0.002","750","9","0")
-            time.sleep(6)
+            time.sleep(5.05)
     finally:
         sh("input","keyevent","224")
         sh("wm","dismiss-keyguard")
@@ -70,6 +168,53 @@ with cf.ThreadPoolExecutor(1) as pool:
     print("AVD provider accepted two, no archive", "provider=pass" in provider,
           re.findall(r'(?:failed|type)=([a-zA-Z ]+)',provider),flush=True)
 sh("am","force-stop",pkg)
+def mixed():
+    # Before setting a disposable credential. All device state belongs to this fresh AVD.
+    sh("appops","set",pkg,"android:mock_location","allow")
+    sh('settings','put','system','screen_off_timeout','360000')
+    with cf.ThreadPoolExecutor(1) as pool:
+        guest=pool.submit(smoke,'mixed',30)
+        for _ in range(35):
+            if guest.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
+            time.sleep(1)
+        started=time.monotonic()
+        def at(sec):
+            while not guest.done() and time.monotonic()-started<sec:time.sleep(1)
+        try:
+            at(4)
+            other='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
+            at(15)
+            other=other and any("com.android.settings/" in row and "resumedactivity" in row.lower() for row in sh("dumpsys","activity","activities").splitlines())
+            emit("switch",state="settings",ok=other)
+            at(110)
+            sh("dumpsys","battery","unplug")
+            sh("input","keyevent","223")
+            for second in range(120,1561,60):
+                at(second)
+                if guest.done():break
+                active="isForeground=true" in sh("dumpsys","activity","services",pkg)
+                dark="mWakefulness=Asleep" in sh("dumpsys","power")
+                emit("mixedSample",span=second,fgs=active,dark=dark,ok=active and dark)
+            at(1570)
+            sh("input","keyevent","224")
+            sh("wm","dismiss-keyguard")
+            sh("am","start","-W","-a","android.settings.SETTINGS")
+            at(1690)
+            sh("am","start","-W","-n",pkg+"/jp.kinoko.hybrid.Main")
+            outcome=guest.result()
+            rows=re.findall(r"mixedStat=([0-9,]+)",outcome)
+            passed='mixed=pass' in outcome
+            emit("mixed",values=rows,ok=passed,errors=stages(outcome))
+            return passed and other
+        finally:
+            sh("dumpsys","battery","reset")
+            sh("input","keyevent","224")
+            sh("wm","dismiss-keyguard")
+            sh("settings","put","system","screen_off_timeout","60000")
+mixed_ok=True
+if plan=="mixed":
+    mixed_ok=mixed()
+    sh('am','force-stop',pkg)
 expect('error' not in credential('locksettings','set-pin').lower(),'new empty AVD test credential')
 with cf.ThreadPoolExecutor(1) as pool:
     job=pool.submit(smoke)
@@ -86,13 +231,24 @@ with cf.ThreadPoolExecutor(1) as pool:
         sh('input','keyevent','223')
         for sign in ('-','+'):
             idle('whitelist',sign+pkg)
+            def capture(state):
+                emit("idle",state=state,deep=idle("get","deep")=="IDLE",
+                     exempt=pkg in idle("whitelist"),lps=lps(),lock=active_lock(),
+                     fgs="isForeground=true" in sh("dumpsys","activity","services",pkg))
+            if plan=="stress":
+                time.sleep(6)
+                capture("before")
             idle('force-idle','deep')
             time.sleep(5)
             print('during run / forced idle',sign,idle('get','deep')=='IDLE',
                   'exempt',pkg in idle('whitelist'),
                   'FGS','isForeground=true' in sh('dumpsys','activity','services',pkg),
                   'token',active_lock(),flush=True)
+            if plan=="stress": capture("forced")
             idle('unforce')
+            if plan=="stress":
+                time.sleep(3)
+                capture("recovered")
         print('during screen off / request observed', active_lock(),flush=True)
     finally:
         idle('unforce')
@@ -116,31 +272,137 @@ print("exit history available","hasExit=true" in restored)
 print("restore stage",re.findall(r'(?:failed|type)=([a-zA-Z ]+)',restored))
 expect('restored=pass' in restored,'Keystore open after guest unlock and force stop, marks and report')
 expect('isForeground=true' not in sh('dumpsys','activity','services',pkg),'no automatic restart')
-# Test the unchanged five-minute mode in elapsed time, no virtual clock.
-with cf.ThreadPoolExecutor(1) as pool:
+def numbers(outcome):
+    return {k:(v=="true" if v in ("true","false") else int(v)) for k,v in re.findall(r"\b([A-Za-z]+)=([0-9]+|true|false)\b",outcome) if k in {
+        "points","segments","missing","marks","requests","releases","seconds","saved","match","failures","window","metres",
+        "maxGap","offMs","lateMs","overMs","cpuMs","pssKiB","enable","disable","idle","standby","web","restoredPoints",
+        "restoredMetres","restoredMarks","restoredSegments"}}
+def timed(minutes):
+    with cf.ThreadPoolExecutor(1) as pool:
+        credential("locksettings","verify","--old")
+        emit("timedStart",minutes=minutes)
+        job=pool.submit(smoke,"timed",minutes)
+        for _ in range(40):
+            if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
+            time.sleep(1)
+        try:
+            sh('dumpsys','battery','unplug')
+            time.sleep(1)
+            sh('input','keyevent','223')
+            started=time.monotonic()
+            observed=0
+            period=300 if minutes>=180 else 60
+            while not job.done() and time.monotonic()-started<minutes*60+100:
+                time.sleep(10)
+                span=int(time.monotonic()-started)
+                if span<15 or span//period>observed:
+                    observed=span//period
+                    emit("sample",minutes=minutes,span=span,lock=active_lock(),fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
+            outcome=job.result()
+            if minutes==300:
+                milestone=re.findall(r"threeHour=([0-9,]+)",outcome)
+                sample=list(map(int,milestone[0].split(","))) if milestone else []
+                stamp=(len(sample)==9 and 10800000<=sample[0]<10810000 and sample[1:5]==[2160,1,2,0]
+                    and sample[5]>0 and sample[6:8]==[0,1] and sample[8]<=7500)
+                emit("intermediate",minutes=180,values=sample,ok=stamp)
+            m=numbers(outcome)
+            after=active_lock()
+            emit("timedEnd",minutes=minutes,metrics=m,lock=after,errors=stages(outcome))
+            expect('timed=pass' in outcome,'stop marks save release')
+        finally:
+            sh('dumpsys','battery','reset')
+            wake()
     credential("locksettings","verify","--old")
-    job=pool.submit(smoke,"timed")
-    for _ in range(35):
-        if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
-        time.sleep(1)
-    try:
-        sh('dumpsys','battery','unplug')
-        sh('input','keyevent','223')
-        started=time.monotonic()
-        while not job.done() and time.monotonic()-started<355:
-            time.sleep(10)
-            span=int(time.monotonic()-started)
-            if span<15 or span%60<11:
-                print('window seconds',span,'lock',active_lock(),'FGS','isForeground=true' in sh('dumpsys','activity','services',pkg),flush=True)
-        outcome=job.result()
-        print('timed metrics',re.findall(r"(points|segments|missing|marks|requests|releases|seconds|saved|match)=([0-9]+|true|false)",outcome))
-        print('timed stage',re.findall(r'(?:failed|type)=([a-zA-Z ]+)',outcome))
-        print('active after auto stop',active_lock())
-        expect('timed=pass' in outcome,'timed stop, two marks, save and release')
-    finally:
-        sh('dumpsys','battery','reset')
-        wake()
-confirm=smoke("verify")
-expect('restored=pass' in confirm,'encrypted five minute result recovered')
-expect('provider=pass' in provider,'emulator GPS delivery and RAM-only guard')
+    confirm=smoke("verify")
+    v=numbers(confirm)
+    ok=('restored=pass' in confirm and m.get("match")==True and m.get("window")==minutes*12 and after=="absent"
+        and v.get("web")==v.get("restoredPoints")==m.get("points") and v.get("restoredMarks")==2
+        and v.get("restoredMetres")==m.get("metres") and v.get("restoredSegments")==1
+        and "isForeground=true" not in sh("dumpsys","activity","services",pkg))
+    emit("verify",minutes=minutes,metrics=v,ok=ok,errors=stages(confirm))
+    return ok
+def historical():
+    sh("appops","set",pkg,"android:mock_location","allow")
+    credential("locksettings","verify","--old")
+    with cf.ThreadPoolExecutor(1) as pool:
+        job=pool.submit(smoke,"queued")
+        dark=False
+        try:
+            for _ in range(30):
+                if job.done():break
+                if "isForeground=true" in sh("dumpsys","activity","services",pkg):
+                    time.sleep(1)
+                    sh("input","keyevent","223")
+                    time.sleep(2)
+                    dark="mWakefulness=Asleep" in sh("dumpsys","power")
+                    break
+                time.sleep(1)
+            out=job.result()
+            ok="queued=pass" in out
+            emit("providerHistory",ok=ok,dark=dark,values=re.findall(r"receipt=([0-9,]+)",out),errors=stages(out))
+            return ok
+        finally:
+            wake()
+
+def controlled():
+    credential("locksettings","verify","--old")
+    ok=True
+    with cf.ThreadPoolExecutor(1) as pool:
+        job=pool.submit(smoke,"controlled")
+        for _ in range(40):
+            if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
+            time.sleep(1)
+        # Registration is allowed only in the visible Activity. Wait for the initial marks.
+        time.sleep(5)
+        begin=time.monotonic()
+        def sample(state,exempt,deep):
+            actual=idle("get","deep")=="IDLE"
+            is_exempt=pkg in idle("whitelist")
+            active='isForeground=true' in sh('dumpsys','activity','services',pkg)
+            lock=active_lock()
+            passed=active and actual==deep and is_exempt==exempt and lock in ("listed","disabled")
+            emit("controlled",state=state,span=int(time.monotonic()-begin),exempt=is_exempt,deep=actual,lock=lock,fgs=active,lps=lps(),ok=passed)
+            return passed
+        try:
+            idle("enable","deep")
+            for sign in ("-","+"):
+                idle("whitelist",sign+pkg)
+                sh("dumpsys","battery","unplug")
+                sh("input","keyevent","223")
+                time.sleep(6)
+                ok=sample("ordinary",sign=="+",False) and ok
+                idle("force-idle","deep")
+                time.sleep(10)
+                ok=sample("forced",sign=="+",True) and ok
+                idle("unforce")
+                # Leave deep idle explicitly, with the same display state for the reading.
+                idle("disable","deep")
+                time.sleep(6)
+                ok=sample("released",sign=="+",False) and ok
+                sh("dumpsys","battery","reset")
+                wake()
+                idle("enable","deep")
+        finally:
+            idle("unforce")
+            idle("enable","deep")
+            sh("dumpsys","battery","reset")
+        out=job.result()
+        valid="controlled=pass" in out and active_lock()=="absent"
+        emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
+        return ok and valid
+
+plans={"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+ok=True
+if plan=="stress":
+    ok=compare()
+    ok=stress() and ok
+if plan in ("idle","extended"):
+    ok=controlled()
+    expect(ok,"independent control finished before timed stage")
+for minutes in plans[plan]:
+    ok=timed(minutes) and ok
+if plan=="api":ok=historical() and ok
+expect("delivery=pass" in delivery,"Android adapter 60 180 600, stale, reorder, pause, end, WebView")
+expect("provider=pass" in provider,"emulator GPS delivery and RAM-only guard")
+expect(ok and mixed_ok,"all requested windows verified")
 print("END. No physical suspend claim.")

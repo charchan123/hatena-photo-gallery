@@ -1,0 +1,713 @@
+{
+  "run": 51888706492,
+  "job": 160424820933,
+  "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+  "api": 36,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "start",
+      "utc": "2026-12-26T03:13:44.159365+00:00",
+      "plan": "fiveHours"
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "adapter",
+      "utc": "2026-12-26T03:14:14.270044+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "timedStart",
+      "utc": "2026-12-26T03:15:05.168974+00:00",
+      "minutes": 300
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:15:20.419488+00:00",
+      "minutes": 300,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:20:10.472814+00:00",
+      "minutes": 300,
+      "span": 300,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:25:10.515979+00:00",
+      "minutes": 300,
+      "span": 600,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:30:10.558120+00:00",
+      "minutes": 300,
+      "span": 900,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:35:10.601259+00:00",
+      "minutes": 300,
+      "span": 1200,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:40:10.641266+00:00",
+      "minutes": 300,
+      "span": 1500,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:45:10.678815+00:00",
+      "minutes": 300,
+      "span": 1800,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:50:10.722948+00:00",
+      "minutes": 300,
+      "span": 2100,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T03:55:10.762695+00:00",
+      "minutes": 300,
+      "span": 2400,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:00:10.801845+00:00",
+      "minutes": 300,
+      "span": 2700,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:05:10.840558+00:00",
+      "minutes": 300,
+      "span": 3000,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:10:10.877507+00:00",
+      "minutes": 300,
+      "span": 3300,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:15:10.918855+00:00",
+      "minutes": 300,
+      "span": 3600,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:20:10.957406+00:00",
+      "minutes": 300,
+      "span": 3900,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:25:10.994167+00:00",
+      "minutes": 300,
+      "span": 4200,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:30:11.031792+00:00",
+      "minutes": 300,
+      "span": 4500,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:35:11.070694+00:00",
+      "minutes": 300,
+      "span": 4800,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:40:11.108651+00:00",
+      "minutes": 300,
+      "span": 5100,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:45:11.142453+00:00",
+      "minutes": 300,
+      "span": 5400,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:50:11.178460+00:00",
+      "minutes": 300,
+      "span": 5700,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T04:55:11.215550+00:00",
+      "minutes": 300,
+      "span": 6000,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:00:11.256408+00:00",
+      "minutes": 300,
+      "span": 6300,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:05:11.292171+00:00",
+      "minutes": 300,
+      "span": 6600,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:10:11.327309+00:00",
+      "minutes": 300,
+      "span": 6900,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:15:11.371782+00:00",
+      "minutes": 300,
+      "span": 7200,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:20:11.406867+00:00",
+      "minutes": 300,
+      "span": 7500,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:25:11.441411+00:00",
+      "minutes": 300,
+      "span": 7801,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:30:11.474574+00:00",
+      "minutes": 300,
+      "span": 8101,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:35:11.510777+00:00",
+      "minutes": 300,
+      "span": 8401,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:40:11.546008+00:00",
+      "minutes": 300,
+      "span": 8701,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:45:11.581513+00:00",
+      "minutes": 300,
+      "span": 9001,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:50:11.615976+00:00",
+      "minutes": 300,
+      "span": 9301,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T05:55:11.649418+00:00",
+      "minutes": 300,
+      "span": 9601,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:00:11.690621+00:00",
+      "minutes": 300,
+      "span": 9901,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:05:11.725499+00:00",
+      "minutes": 300,
+      "span": 10201,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:10:11.759573+00:00",
+      "minutes": 300,
+      "span": 10501,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:15:11.800690+00:00",
+      "minutes": 300,
+      "span": 10801,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:20:11.834141+00:00",
+      "minutes": 300,
+      "span": 11101,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:25:11.869693+00:00",
+      "minutes": 300,
+      "span": 11401,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:30:11.905071+00:00",
+      "minutes": 300,
+      "span": 11701,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:35:11.938259+00:00",
+      "minutes": 300,
+      "span": 12001,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:40:11.972814+00:00",
+      "minutes": 300,
+      "span": 12301,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:45:12.007338+00:00",
+      "minutes": 300,
+      "span": 12601,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:50:12.042820+00:00",
+      "minutes": 300,
+      "span": 12901,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T06:55:12.077596+00:00",
+      "minutes": 300,
+      "span": 13201,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:00:12.120445+00:00",
+      "minutes": 300,
+      "span": 13501,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:05:12.155106+00:00",
+      "minutes": 300,
+      "span": 13801,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:10:12.188073+00:00",
+      "minutes": 300,
+      "span": 14101,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:15:12.229100+00:00",
+      "minutes": 300,
+      "span": 14401,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:20:12.263269+00:00",
+      "minutes": 300,
+      "span": 14701,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:25:12.298539+00:00",
+      "minutes": 300,
+      "span": 15001,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:30:12.333813+00:00",
+      "minutes": 300,
+      "span": 15301,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:35:12.368514+00:00",
+      "minutes": 300,
+      "span": 15601,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:40:12.404196+00:00",
+      "minutes": 300,
+      "span": 15901,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:45:12.439194+00:00",
+      "minutes": 300,
+      "span": 16202,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:50:12.475837+00:00",
+      "minutes": 300,
+      "span": 16502,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T07:55:12.510340+00:00",
+      "minutes": 300,
+      "span": 16802,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T08:00:12.544595+00:00",
+      "minutes": 300,
+      "span": 17102,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T08:05:12.580646+00:00",
+      "minutes": 300,
+      "span": 17402,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T08:10:12.617034+00:00",
+      "minutes": 300,
+      "span": 17702,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "sample",
+      "utc": "2026-12-26T08:15:12.653364+00:00",
+      "minutes": 300,
+      "span": 18002,
+      "lock": "absent",
+      "fgs": false
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "intermediate",
+      "utc": "2026-12-26T08:15:12.653586+00:00",
+      "minutes": 180,
+      "values": [
+        10800672,
+        2160,
+        1,
+        2,
+        0,
+        722,
+        0,
+        1,
+        5002
+      ],
+      "ok": true
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T08:15:12.672520+00:00",
+      "minutes": 300,
+      "metrics": {
+        "cpuMs": 12940,
+        "disable": 0,
+        "enable": 75,
+        "failures": 0,
+        "idle": false,
+        "lateMs": 5000,
+        "marks": 2,
+        "match": true,
+        "maxGap": 5002,
+        "metres": 19108,
+        "missing": 0,
+        "offMs": 18000000,
+        "overMs": 1,
+        "points": 3601,
+        "pssKiB": 86604,
+        "releases": 75,
+        "requests": 75,
+        "saved": 1203,
+        "seconds": 18003,
+        "segments": 1,
+        "standby": false,
+        "window": 3600
+      },
+      "lock": "absent",
+      "errors": []
+    },
+    {
+      "sha": "4ba73be8359638cdf44a42dc9a0900a71cab3765",
+      "api": "36",
+      "kind": "verify",
+      "utc": "2026-12-26T08:15:20.975350+00:00",
+      "minutes": 300,
+      "metrics": {
+        "restoredMarks": 2,
+        "restoredMetres": 19108,
+        "restoredPoints": 3601,
+        "restoredSegments": 1,
+        "web": 3601
+      },
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T03:13:44.159365+00:00",
+  "lastEvent": "2026-12-26T08:15:20.975350+00:00",
+  "plan": "fiveHours"
+}
