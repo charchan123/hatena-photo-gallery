@@ -54,7 +54,7 @@ html+=f"""</svg><div><small>KINOKO　 /　 ANDROID LAB 02　　2026.12.26</small
 <nav><div><a href="#fix">遅延測位</a><a href="#time">実時間試験</a><a href="#restore">途中復元</a><a href="#power">電源制御</a><a href="#use">使い方</a><a href="#proof">実行記録</a></div></nav><main>
 <div class="metrics"><div class="panel"><small>標準位置API</small><div class="key">60 / 60 点</div><p>両OSで20秒超の57点も経路に保持。</p></div><div class="panel"><small>連続消灯</small><div class="key">{duration}</div><p>両OSで合格した最長の合成試験。</p></div><div class="panel"><small>強制停止時の損失</small><div class="key">2 点</div><p>修正版で約10秒分。発見は2件とも復元。</p></div></div>
 <h2 id="fix"><i>01　／　ANDROID LAB</i>遅い測位を履歴に残し、現在地は新しい点だけにする</h2><p>これまでのアプリでは、届くまでに20秒を超えた点が経路からも消えていました。今回のアプリは測位時刻の順に並べ、遅着で空白が埋まれば距離と区間を計算し直します。発見ピンは元の測位点に残ります。</p>
-<div class="panel"><b>180秒分をまとめて渡した比較　／　JVM</b><div class="bars">Lab 1<div><span style="width:13.89%"></span></div>5/36点  前回案<div><span style="width:69.44%"></span></div>25/36点 Lab 2<div><span style="width:100%;background:#207c60"></span></div>36/36点</div><p class="note">前回案は120秒まで受け入れる試算。今回は一時停止・終了までの同じ購読区間で履歴を受け付けます。</p></div>"""
+<div class="panel"><b>180秒分をまとめて渡した比較　／　JVM</b><div class="bars">Lab 1<div><span style="width:13.89%"></span></div><b>5/36点</b>前回案<div><span style="width:69.44%"></span></div><b>25/36点</b>Lab 2<div><span style="width:100%;background:#207c60"></span></div><b>36/36点</b></div><p class="note">前回案は120秒まで受け入れる試算。今回は一時停止・終了までの同じ購読区間で履歴を受け付けます。</p></div>"""
 html+=table("人工入力 Lab1 Lab2 確認内容",[
     ["通常12点",12,12,"距離66mで一致"],["60秒分",5,12,"欠測なし"],["180秒分",5,36,"距離210m"],["600秒分","—",120,"距離714m"],["古い3点のみ",0,3,"現在地非表示、発見不可"]])
 html+='<h3>標準位置情報APIを通した試験</h3><p>消灯中に、5秒刻みの測位時刻を付けた60点をAndroidのテストプロバイダーへ個別送信しました。両OSで受信60点、採用60点、1区間、354m。最大遅延はAndroid 11で297.334秒、16で297.335秒でした。古い間は現在地を出さず、最後に新しい測位へ復帰しました。</p>'
@@ -106,7 +106,7 @@ def allowed(name,data):
     assert not name.startswith("/") and ".." not in P(name).parts
     assert not name.endswith((".pem",".p12",".jks",".keystore",".kmap",".idsig"))
     if not name.endswith((".png",".apk",".zip")):
-        assert not re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{30,}|/workspace/scratch/",data),name
+        assert not re.search(rb"-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{30,}|/workspace\x2fscratch/",data),name
 files=run("git","ls-files").splitlines()
 parts={n:P(n).read_bytes() for n in files if n.startswith(("app/","lab/","lab2/","tests/")) or n in ["build_apk.py","settings.gradle.kts","SECURITY.md","RECOVERY.md","SIGNING.md",".gitignore"]}
 parts["README.md"]=("# Android Lab 2\n\n"+sha+"\n\n最初に lab2/RESULTS.md と lab2/RUNBOOK.md を参照。lab/ と上位資料は過去版を含みます。workflow は参照用のコピーです。試験用秘密鍵とSDKは含みません。\n").encode()
