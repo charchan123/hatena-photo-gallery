@@ -37,6 +37,7 @@ python3 build_apk.py > "$d/build"
 python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
 unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest image DEX",$1}'
 bash tests/avd/build.sh
+if grep -q "^upgrade " lab3/request; then bash lab3/update.sh; fi
 if grep -q "^mixed " lab3/request; then bash tests/peer/build.sh; fi
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
   grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :

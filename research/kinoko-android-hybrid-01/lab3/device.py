@@ -33,7 +33,7 @@ for _ in range(90):
 expect(sh('getprop','sys.boot_completed')=='1' and sh('getprop','ro.build.version.sdk')==api and sh('getprop','ro.kernel.qemu')=='1','boot API '+api)
 pkg='jp.kinoko.hybrid.lab03'
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
-for apk in ['kinoko-lab03','avd-onlylab03']:
+for apk in [('before' if plan=='upgrade' else 'kinoko-lab03'),'avd-onlylab03']:
     if apk.startswith("avd"):
         expect("jp.kinoko.avd" not in sh("pm","list","instrumentation",pkg),"standalone has no test entry")
         expect("android.permission.INTERNET" not in sh("dumpsys","package",pkg).split("requested permissions:")[-1].split("install permissions:")[0],"no network permission")
@@ -295,6 +295,15 @@ sh('input','keyevent','223')
 time.sleep(2)
 wake()
 credential('locksettings','verify','--old')
+if plan=="upgrade":
+    def replace(apk):
+        return sp.run(["adb","-s",serial,"install","-r","build/"+apk+".apk"],capture_output=True,timeout=100,text=True)
+    bad=replace("other")
+    expect(bad.returncode!=0 and "INSTALL_FAILED_UPDATE_INCOMPATIBLE" in bad.stdout+bad.stderr,"reject mismatched signer")
+    expect(replace("kinoko-lab03").returncode==0,"allow same signer v6 to v7")
+    bad=replace("before")
+    expect(bad.returncode!=0 and "INSTALL_FAILED_VERSION_DOWNGRADE" in bad.stdout+bad.stderr,"reject downgrade")
+    credential('locksettings','verify','--old')
 restored=smoke("recover")
 print("exit history available","hasExit=true" in restored)
 print("restore stage",re.findall(r'(?:failed|type)=([a-zA-Z ]+)',restored))
@@ -424,7 +433,12 @@ def controlled():
         emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
         return ok and valid
 
-plans={"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+if plan=="upgrade":
+    credential('locksettings','verify','--old')
+    proof=smoke("proof")
+    emit("migration",ok="fixture=pass" in proof,errors=stages(proof))
+    expect("fixture=pass" in proof,"synthetic fields 120 fallback 117 wrong domain low capacity")
+plans={"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()

@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: kinoko-avd-lab03-mixed
+  group: kinoko-avd-lab03-update
   cancel-in-progress: false
 jobs:
   test:
@@ -20,7 +20,7 @@ jobs:
       matrix:
         api: [37]
     runs-on: ubuntu-24.04
-    timeout-minutes: 52
+    timeout-minutes: 23
     env:
       API: ${{ matrix.api }}
       SUBJECT: ${{ github.event.pull_request.head.sha }}

@@ -42,6 +42,12 @@ class Smoke:Instrumentation() {
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
             check(c.packageName=="jp.kinoko.hybrid.lab03")
             check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
+            if(phase=="proof"){
+                step="generated envelope"
+                syntheticEnvelope(c)
+                finish(Activity.RESULT_OK,Bundle().apply{putString("fixture","pass")})
+                return
+            }
             if(phase in setOf("kill","force","service","renderer","restart","trim")) {
                 step="fresh disposable journal"
                 if(Vault.exists(c)) {

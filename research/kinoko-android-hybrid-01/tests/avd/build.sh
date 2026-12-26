@@ -8,7 +8,7 @@ b="${BUILD_TOOLS:-$ANDROID_HOME/build-tools/36.0.0}"
 j="${PLATFORM_JAR:-$ANDROID_HOME/platforms/android-36/android.jar}"
 k=$KOTLIN_HOME/bin/kotlinc
 "$k" -cp "$j" app/src/main/java -d "$d/main.jar"
-"$k" -cp "$j:$d/main.jar" tests/avd/Smoke.kt -d "$d/smoke.jar"
+"$k" -cp "$j:$d/main.jar" tests/avd/Smoke.kt tests/avd/Proof.kt -d "$d/smoke.jar"
 "$b"/d8 --lib "$j" --classpath "$d/main.jar" --classpath "$KOTLIN_HOME/lib/kotlin-stdlib.jar" --min-api 30 --output "$d" "$d/smoke.jar"
 "$b"/aapt2 link -I "$j" --min-sdk-version 30 --target-sdk-version 36 -o "$d/test.apk" --manifest tests/avd/AndroidManifest.xml
 (cd "$d" && zip -q test.apk classes.dex)
