@@ -3,6 +3,9 @@ import sys,subprocess as sp,re,time,pathlib
 serial,api=sys.argv[1:]
 import os,json,datetime
 plan="short" if os.environ.get("LAB_WINDOWS_SHORT")=="1" else pathlib.Path("lab3/request").read_text().strip().split()[0]
+if os.getenv("LAB_LONG")=="1":
+    assert plan=="stages" and api=="37"
+    plan="fiveHours"
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def emit(kind,**data):
     print('LAB03 '+json.dumps(dict(sha=os.environ.get("SUBJECT"),api=api,kind=kind,utc=now(),**data),separators=(',',':')),flush=True)
@@ -22,7 +25,7 @@ def active_lock():
 def expect(ok,msg):
     print(('PASS ' if ok else 'FAIL ')+msg,flush=True)
     if not ok:raise SystemExit(1)
-adb('wait-for-device',timeout=220)
+adb('wait-for-device',timeout=300)
 expect(adb('emu','avd','name').splitlines()[0]=='KinokoThree'+api,'dedicated AVD')
 for _ in range(90):
     if sh('getprop','sys.boot_completed')=='1':break
@@ -391,7 +394,7 @@ def controlled():
         emit("controlEnd",ok=valid,values=re.findall(r"counter=([0-9,]+)",out),errors=stages(out))
         return ok and valid
 
-plans={"stages":[10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()

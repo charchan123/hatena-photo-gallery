@@ -35,6 +35,7 @@ openssl rand -hex 24 > "$TRIAL_PASS_FILE"
 keytool -genkeypair -alias trial -keyalg RSA -keysize 3072 -validity 30 -keystore "$TRIAL_KEYSTORE" -storepass:file "$TRIAL_PASS_FILE" -dname CN=Disposable
 python3 build_apk.py > "$d/build"
 python3 tests/audit.py build/kinoko-lab03.apk "$BUILD_TOOLS"
+unzip -p build/kinoko-lab03.apk classes.dex | sha256sum | awk '{print "guest image DEX",$1}'
 bash tests/avd/build.sh
 if ! timeout 19900 python3 lab3/device.py emulator-5554 "$API"; then
   grep -iE 'panic|failed to mount|init:.*(reboot|critical)|^ERROR|^WARNING|watchdog|kernel version|boot completed|^FATAL' "$d/boot" | tail -n25 | cut -c1-160 || :

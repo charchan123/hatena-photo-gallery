@@ -1,0 +1,28 @@
+{
+  "run": 51971592880,
+  "job": 160687525370,
+  "sha": "068900cc1907caddce55512ddad634402bdb3b03",
+  "api": 37,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "068900cc1907caddce55512ddad634402bdb3b03",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T15:59:25.378357+00:00",
+      "plan": "short"
+    },
+    {
+      "sha": "068900cc1907caddce55512ddad634402bdb3b03",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T15:59:39.787802+00:00",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T15:59:25.378357+00:00",
+  "lastEvent": "2026-12-26T15:59:39.787802+00:00",
+  "plan": "short"
+}
