@@ -1,7 +1,7 @@
 """Only a new disposable KinokoThree AVD. Never pass user serials or dump unfiltered OS logs."""
 import sys,subprocess as sp,re,time,pathlib
 serial,api=sys.argv[1:]
-import os,json,datetime,radio
+import os,json,datetime,radio,observe
 plan="short" if os.environ.get("LAB_WINDOWS_SHORT")=="1" else pathlib.Path("lab3/request").read_text().strip().split()[0]
 if os.getenv("LAB_LONG")=="1":
     assert plan=="stages" and api=="37"
@@ -214,6 +214,7 @@ def mixed():
             def unfinished():
                 if guest.done():
                     result=guest.result()
+                    observe.observe(sh,pkg)
                     diag=radio.attempt(sh,"dumpsys","activity","exit-info",pkg)
                     events=radio.attempt(sh,"logcat","-b","crash","-d","-t","100","-s","AndroidRuntime:E")
                     classes=re.findall(r"\b(?:java[.]lang[.]|android[.]app[.])([A-Za-z]+(?:Error|Exception))",events)[:4]
@@ -382,7 +383,8 @@ def timed(minutes):
                         interaction=2
                     elif interaction==2 and span>=200:
                         wake()
-                        sh('input','keyevent','3')
+                        result=sh("am","start","-W","-n",pkg+"/jp.kinoko.hybrid.Main")
+                        emit("return",span=span,fgs='isForeground=true' in sh('dumpsys','activity','services',pkg),ok='Status: ok' in result)
                         interaction=3
                     elif interaction==3 and span>=250:
                         sh('input','keyevent','223')
@@ -394,6 +396,9 @@ def timed(minutes):
                     observed=span//period
                     emit("sample",minutes=minutes,span=span,lock=active_lock(),fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
             outcome=job.result()
+            if "timed=pass" not in outcome:
+                observe.observe(sh,pkg)
+                emit('interruption',state="crash" if "crash" in outcome.lower() else "unknown",ok=False)
             if minutes==300:
                 milestone=re.findall(r"threeHour=([0-9,]+)",outcome)
                 sample=list(map(int,milestone[0].split(","))) if milestone else []

@@ -1,11 +1,11 @@
 # 実行証跡
 
-第3次 15実行、16ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
+第3次 17実行、18ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
 
 |実行とジョブ|API・試験|対象SHA先頭|結論|備考|
 |---|---|---|---|---|
 |[51971099535 / 160685977582](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971099535/job/160685977582)|37 short|4d327d7432|採用せず|初回ADB待ち100秒で停止。再試験を採用|
-|[51971592880 / 160687525370](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971592880/job/160687525370)|37 short|068900cc19|成功|17の短時間試験。端末認証、強制停止、同期|
+|[51971592880 / 160687525370](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971592880/job/160687525370)|37 short|068900cc19|成功|17.0の短時間試験。端末認証、強制停止、同期|
 |[51971766436 / 160688091742](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091742)|30 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
 |[51971766436 / 160688091943](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091943)|36 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
 |[51972175520 / 160689345100](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972175520/job/160689345100)|37 stress|1c1a3122af|成功|異常終了、復元、比較電源、鍵消失|
@@ -20,5 +20,7 @@
 |[51973894930 / 160694765232](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973894930/job/160694765232)|37 qpr|ee40ecdcf7|採用せず|37.2 Google APIs。空き約5GiBでもパッケージ照会失敗|
 |[51973943367 / 160694919884](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973943367/job/160694919884)|37 mixed|d3654e1caa|採用せず|別UID起動後に計測プロセス停止。直後のシェル入力も失敗|
 |[51974299657 / 160696048151](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974299657/job/160696048151)|37 qpr|4064441b66|成功|37.2 default。パッケージサービスの起動を確認してから実行|
+|[51974398027 / 160696353822](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974398027/job/160696353822)|37 mixed|47339d0c50|採用せず|別UIDの測位要求を分けた複合試験|
+|[51974439226 / 160696476995](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974439226/job/160696476995)|37 overlap|8c272efb44|成功|別UIDとの同時要求を単独検査|
 
 各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。
