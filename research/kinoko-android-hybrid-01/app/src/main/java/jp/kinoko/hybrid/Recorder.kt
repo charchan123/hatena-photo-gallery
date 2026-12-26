@@ -115,7 +115,9 @@ class Recorder:Service() {
         }
         val now=tick()
         val body=buildString {
+            appendLine("Lab 2 / API ${Build.VERSION.SDK_INT}")
             appendLine(powerFlags())
+            if(track.trial!=null && (Session.failures>0 || Session.noteFailed))appendLine("保存判定・不合格（過去の失敗または診断不足）")
             appendLine("FGS "+Session.lifecycle)
             appendLine(report(now))
             appendLine(track.summary(now))
@@ -255,7 +257,7 @@ class Recorder:Service() {
         shutdown()
         if(reason.isEmpty()) signal("探索を終了しました") else signal("探索サービスが停止しました",true)
         Session.lifecycle=reason.ifEmpty { "明示終了" }
-        track.trial?.close(tick(),false,trialInfo())
+        track.trial?.close(tick(),false,trialInfo(),reason.isNotEmpty())
         track.finish(tick(),utc())
         if (track.real) {
             Session.current=null
@@ -279,7 +281,7 @@ class Recorder:Service() {
             Session.lifecycle="サービス破棄・自動再開なし"
             Session.service=null
             if(!track.real) {
-                track.trial?.close(tick(),false,trialInfo())
+                track.trial?.close(tick(),false,trialInfo(),true)
                 if(!track.paused)track.pause(tick(),utc())
                 event("サービス破棄")
                 save()
@@ -295,10 +297,7 @@ class Recorder:Service() {
         val l=object:LocationListener {
             override fun onLocationChanged(p:Location) {
                 if(listener!==this || stopped || track.paused) return
-                if(p.elapsedRealtimeNanos<=0L)return
-                track.live(Fix(p.latitude,p.longitude,if(p.hasAccuracy())p.accuracy.toDouble() else Double.NaN,
-                    if(p.hasAltitude() && p.altitude.isFinite()) p.altitude else null,
-                    p.time,p.elapsedRealtimeNanos/1000000),tick(),utc())
+                track.deliver(p,tick(),utc())
                 stats.observe(tick())
             }
             override fun onLocationChanged(locations:MutableList<Location>) {
@@ -335,7 +334,7 @@ class Recorder:Service() {
                         track.sample(now,utc())
                         trialPoint(now)
                         stats.observe(now)
-                        if(now-saved>=15000 && Session.writes==0) save()
+                        if(now-saved>=14900 && Session.writes==0) save()
                     }
                 }
                 if(!track.paused && now-notice>=5000) update()
@@ -364,4 +363,12 @@ class Recorder:Service() {
         else if(track.paused) b.addAction(0,"再開画面",open)
         return b.addAction(0,"終了",action("end")).build()
     }
+}
+
+// Android adapter shared by single and list callbacks. Never consult the wall clock for age.
+fun Track.deliver(p:Location,received:Long,wall:Long) {
+    if(p.elapsedRealtimeNanos<=0L)return
+    live(Fix(p.latitude,p.longitude,if(p.hasAccuracy())p.accuracy.toDouble() else Double.NaN,
+        if(p.hasAltitude() && p.altitude.isFinite())p.altitude else null,
+        p.time,p.elapsedRealtimeNanos/1000000),received,wall)
 }

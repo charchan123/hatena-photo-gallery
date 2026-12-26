@@ -11,7 +11,8 @@ import java.util.concurrent.atomic.AtomicReference
 
 // Install only into an empty disposable Android emulator. Provider phase uses only the emulator console.
 class Smoke:Instrumentation() {
-    override fun onCreate(args:Bundle?) { super.onCreate(args);phase=args?.getString("phase")?:"run";start() }
+    override fun onCreate(args:Bundle?) { super.onCreate(args);minutes=args?.getString("minutes")?.toIntOrNull()?:5;phase=args?.getString("phase")?:"run";start() }
+    private var minutes=5
     private var phase="run"
     private var step="launch"
     private fun main(op:()->Unit) {
@@ -21,7 +22,7 @@ class Smoke:Instrumentation() {
     }
     private fun await(name:String,condition:()->Boolean) {
         step=name
-        for(i in 1..(if(name=="auto ended")370 else 75)) {
+        for(i in 1..(if(name=="auto ended")minutes*60+110 else 75)) {
             var good=false
             main { good=condition() }
             if(good){sendStatus(1,Bundle().apply{putString("pass",name)});return}
@@ -39,13 +40,82 @@ class Smoke:Instrumentation() {
         try {
             val c=targetContext
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
+            check(c.packageName=="jp.kinoko.hybrid.lab02")
+            check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
+            if(phase=="delivery") {
+                step="delayed adapter"
+                check(!Vault.exists(c))
+                val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                await("active"){Session.visible}
+                val web=view(a.window.decorView)!!
+                fun point(i:Int)=Location("gps").apply {
+                    latitude=0.002; longitude=0.001+i*6.0/111195
+                    accuracy=5f; altitude=700.0+i; time=86400000L-i
+                    elapsedRealtimeNanos=(10000L+i*5000L)*1000000L
+                }
+                for(n in listOf(12,36,120)) {
+                    val q=Track(true,10000)
+                    for(i in 1..n)q.deliver(point(i),10000L+n*5000L,1)
+                    check(q.path.size==n && q.segments==1 && q.gapMs(10000L+n*5000L)==0L)
+                    check(q.current(31000L+n*5000L)==null)
+                }
+                val t=Track(true,10000)
+                t.deliver(point(1),70000,1);check(!t.valid())
+                t.deliver(point(12),70000,1);t.mark(70000,1)
+                val id=t.marks.single().id
+                check(t.segments==2 && t.metres==0.0)
+                main { Session.current=t }
+                fun sync(n:Int) {
+                    count=-1
+                    await("web positions"){
+                        web.evaluateJavascript("typeof track!=='undefined' && track.length==="+n+" && marks[0]==="+(n-1)+" && track[marks[0]][3]===712 && document.getElementById('graph').width>0"){if(it=="true")count=n}
+                        count==n
+                    }
+                }
+                sync(2)
+                main {
+                    for(i in 11 downTo 2)t.deliver(point(i),71000,1)
+                    t.deliver(point(1),71000,1)
+                    t.deliver(point(13).apply{accuracy=60f},76000,2)
+                    check(t.segments==1 && t.metres in 65.9..66.1 && t.rejected==2 && t.marks.single().id==id)
+                }
+                sync(12)
+                main {web.reload()}
+                Thread.sleep(1500);sync(12)
+                main {
+                    t.pause(77000,2); t.resume(81000,3)
+                    t.deliver(point(14),86000,3);t.deliver(point(15),86000,3)
+                    t.finish(87000,3);t.deliver(point(16),91000,4)
+                    check(t.segments==2 && t.path.size==13 && t.current(91000)==null)
+                    Session.save(c,t);Session.current=null
+                }
+                check(!Vault.exists(c) && Session.writes==0)
+                finish(Activity.RESULT_OK,Bundle().apply{putString("delivery","pass")})
+                return
+            }
             if(phase=="recover" || phase=="verify") {
                 step="read after guest unlock"
                 check(Session.current==null && Session.service==null)
                 val restored=Vault.restore(c).first
                 check(restored.ended && restored.marks.size==2 && restored.path.size>=4)
                 check(restored.recoveredReport?.contains("FGS")==true)
-                if(phase=="verify")check(restored.recoveredReport!!.contains("自動検証") && restored.trial==null)
+                if(phase=="verify"){
+                    step="restored window"
+                    check(restored.recoveredReport!!.contains("自動検証") && restored.trial==null)
+                    val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    await("visible after unlock"){Session.visible}
+                    val web=view(a.window.decorView)!!
+                    main { Main::class.java.getDeclaredField("review").apply{isAccessible=true}.set(a,restored) }
+                    await("full history"){
+                        web.evaluateJavascript("typeof track==='undefined' || marks.length!==2 ? -1 : track.length"){count=it.toIntOrNull()?:-1}
+                        count==restored.path.size
+                    }
+                    sendStatus(1,Bundle().apply{
+                        putInt("web",count); putInt("restoredPoints",restored.path.size)
+                        putLong("restoredMetres",restored.metres.toLong());putInt("restoredMarks",restored.marks.size)
+                        putInt("restoredSegments",restored.segments)
+                    })
+                }
                 val exits=c.getSystemService(ActivityManager::class.java)!!.getHistoricalProcessExitReasons(null,0,10)
                 finish(Activity.RESULT_OK,Bundle().apply {
                     putString("restored","pass")
@@ -62,7 +132,7 @@ class Smoke:Instrumentation() {
                 Vault.prepare(c)
                 val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 await("timed visible"){Session.visible && c.ready(false)}
-                val t=Track(false,tick()).apply {trial=Trial(5,true)}
+                val t=Track(false,tick()).apply {trial=Trial(minutes,true)}
                 main {
                     Session.resetSave()
                     Session.pending=t
@@ -78,9 +148,20 @@ class Smoke:Instrumentation() {
                     putInt("requests",count[1].toInt());putInt("releases",count[2].toInt())
                     putLong("seconds",t.elapsed(tick())/1000);putLong("missing",t.gapMs(tick()))
                     putBoolean("match","観測点・区間・解放条件一致" in report)
-                    putInt("saved",Session.successes)
+                    putInt("saved",Session.successes);putInt("failures",Session.failures)
+                    putLong("window",t.trial!!.inWindow(t).toLong());putLong("metres",t.metres.toLong())
+                    putLong("maxGap",t.path.zipWithNext().maxOf{(a,b)->b.elapsed-a.elapsed})
+                    putLong("offMs",Regex("画面OFF計 ([0-9]+)").find(report)!!.groupValues[1].toLong()*1000)
+                    putLong("lateMs",Regex("更新期超過最大 ([0-9]+)").find(report)!!.groupValues[1].toLong())
+                    putLong("overMs",Regex("超過([0-9]+)ms").find(report)!!.groupValues[1].toLong())
+                    putLong("cpuMs",android.os.Process.getElapsedCpuTime())
+                    putInt("pssKiB",Debug.getPss().toInt())
+                    putInt("enable",Regex("有効通知([0-9]+)").find(report)!!.groupValues[1].toInt())
+                    putInt("disable",Regex("無効通知([0-9]+)").find(report)!!.groupValues[1].toInt())
+                    putBoolean("idle","端末アイドル観測 あり" in report)
+                    putBoolean("standby","待機節電設定 はい" in report)
                 })
-                check("CPU保持 なし" in report && count[1]==count[2] && t.marks.size==2 && t.elapsed(tick())>=300000)
+                check("CPU保持 なし" in report && count[1]==count[2] && t.marks.size==2 && t.elapsed(tick())>=minutes*60000L)
                 check(!Session.noteFailed && !Session.saveFailed && Session.failures==0)
                 finish(Activity.RESULT_OK,Bundle().apply{putString("timed","pass")})
                 return
@@ -105,7 +186,7 @@ class Smoke:Instrumentation() {
                 if(Build.VERSION.SDK_INT==30) {
                     step="mock delivery"
                     repeat(3) {
-                        Thread.sleep(6100)
+                        Thread.sleep(5050)
                         loc.setTestProviderLocation("gps",Location("gps").apply {
                             latitude=0.002; longitude=0.001; accuracy=6f; altitude=750.0
                             time=System.currentTimeMillis();elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()

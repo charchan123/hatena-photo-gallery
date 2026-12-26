@@ -57,6 +57,15 @@ function line(g,points,xy,color,width){
     last=p[5]
   });g.stroke()
 }
+function clusters(points,xy,paint){
+  const bins=[];
+  marks.forEach((i,j)=>{
+    const p=points[i]&&xy(points[i]);if(!p)return;
+    let b=bins.find(b=>Math.hypot(p[0]-b.x,p[1]-b.y)<23);
+    if(b)b.n++;else bins.push({x:p[0],y:p[1],id:j+1,n:1});
+  });
+  bins.forEach(b=>paint(b.x,b.y,b.n===1?b.id:'×'+b.n))
+}
 async function draw(points,f,valid){
   const epoch=++version,[g,w,h]=fit('map'),real=s&&s.real;
   const pack=area&&(!s||real)?area:null;
@@ -98,11 +107,9 @@ async function draw(points,f,valid){
   dot(g,...xy(points[0]),7,'#164d39','#fff','S');
   for(let i=1;i<points.length;i++)if(points[i][5]!==points[i-1][5])
     dot(g,...xy(points[i]),5,'#a35913');
-  marks.forEach((i,j)=>{
-    if(!points[i])return;
-    const [x,y]=xy(points[i]);
+  clusters(points,xy,(x,y,label)=>{
     g.beginPath();g.moveTo(x,y);g.lineTo(x,y-15);g.lineWidth=2;g.strokeStyle='#ac421e';g.stroke();
-    dot(g,x,y-24,10,'#b54a24','white',j+1)
+    dot(g,x,y-24,11,'#b54a24','white',label)
   });
   if(real&&!valid)return;
   const [x,y]=xy(f),r=f[2]*px;
@@ -116,7 +123,7 @@ function graph(points){
   const lo=Math.min(...vals),hi=Math.max(...vals),t=Math.max(1,points[points.length-1][6]);
   const xy=p=>p[3]===null?null:[12+(w-24)*p[6]/t,h-13-(h-26)*(p[3]-lo)/Math.max(1,hi-lo)];
   line(g,points,xy,'#156d52',2.5);
-  marks.forEach((i,j)=>{if(points[i]&&xy(points[i]))dot(g,...xy(points[i]),10,'#b54a24','white',j+1)})
+  clusters(points,xy,(x,y,label)=>dot(g,x,y,11,'#b54a24','white',label))
 }
 function render(){
   const history=!seek.hidden,points=history?track.slice(0,+seek.value+1):track,f=points[points.length-1];

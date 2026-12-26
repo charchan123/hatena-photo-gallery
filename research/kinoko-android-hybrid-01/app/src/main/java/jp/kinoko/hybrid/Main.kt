@@ -204,7 +204,7 @@ class Main: Activity() {
                 t.faults -> "異常試験"
                 else -> "通常合成"
             })
-            appendLine(environmentReport())
+            appendLine(environmentReport().lines().filterIndexed { i,_-> i!=1 }.joinToString("\n"))
             appendLine("FGS "+(if(svc!=null)"稼働中" else "停止")+" ・ プロセス内開始 ${Session.runs}回")
             appendLine(Session.lifecycle+" ・ 自動再開なし")
             appendLine("現プロセス起動推定 "+stamp(ExitHistory.boot))
@@ -223,6 +223,7 @@ class Main: Activity() {
                 appendLine("保存 成功${Session.successes} 失敗${Session.failures} 処理中${Session.writes}")
                 appendLine("最終成功 ${time(Session.savedAt)} ・ ${Session.savedPoints}点 ・ 最大待ち込み ${Session.maxSave}ms")
             }
+            if(t!=null && !t.real && review===t && t.recoveredReport==null)appendLine("診断不足・復元記録に診断なし")
             if(t!=null && !t.real)t.recoveredReport?.let { appendLine("\n【認証復元分・現在とは別集計】");append(it) }
         }
         val box=AlertDialog.Builder(this).setTitle("記録の診断 ・ 開いた時点")
@@ -269,11 +270,28 @@ class Main: Activity() {
                     wifi.selectedItemPosition,data.selectedItemPosition))
             }.setNegativeButton("戻る",null).create().apply { window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE);show() }
     }
+    private var lastTap=-1000L
+    private fun discoveries() {
+        val t=Session.current?:review?:return
+        if(t.marks.isEmpty()){help="発見はまだありません";return}
+        val items=t.marks.mapIndexed { n,m ->
+            val p=t.path[m.index]
+            "#${n+1}　${m.elapsed/60000}分${m.elapsed/1000%60}秒　区間${p.segment}　${p.fix.alt?.toInt()?:"—"} m"
+        }.toTypedArray()
+        AlertDialog.Builder(this).setTitle("発見一覧").setItems(items){_,i->
+            val m=t.marks[i]
+            if(active && (Session.current===t || review===t)){
+                val p=t.path[m.index]
+                AlertDialog.Builder(this).setTitle("発見 #${i+1}").setMessage(items[i]+"\n測位点 ${m.index+1} ・ ±${p.fix.accuracy.toInt()} m").setPositiveButton("閉じる",null).show()
+            }
+        }.show()
+    }
     private fun options() {
-        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","バックグラウンド動作診断","閉じる")
+        val titles=arrayOf("地図を開く（試験用 .kmap）","地図を外す","画面を再読込","合成記録を消去","記録の診断","バックグラウンド動作診断","発見一覧","閉じる")
         AlertDialog.Builder(this).setItems(titles){_,n-> when(n) {
             4 -> diagnostics()
             5 -> backgroundInfo()
+            6 -> discoveries()
             0 -> runCatching { startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                 .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true),PICK) }
                 .onFailure { help="ファイル選択不可" }
@@ -457,9 +475,20 @@ class Main: Activity() {
                     action("実GPS") { realStart() }
                 }
                 "run","paused" -> {
-                    if(mode=="run" && t?.trial==null) action("＋発見") { val before=Session.current?.marks?.size
-                        Session.service?.command("mark")
-                        help=if(before==Session.current?.marks?.size) "登録不可 ・ ${t?.status}。次の有効点を待ってください" else "" }
+                    if(mode=="run" && t?.trial==null) action("＋発見") {
+                        val run=Session.current?:return@action
+                        val now=tick()
+                        if(now-lastTap<750)return@action
+                        lastTap=now
+                        val point=run.current(now)
+                        if(point==null)help="登録不可 ・ ${run.status}。次の有効点を待ってください"
+                        else if(run.marks.lastOrNull()?.index==run.path.lastIndex)
+                            confirm("同じ場所に追加","別の発見として登録しますか？") {
+                                if(Session.current===run && run.current(tick())===point)Session.service?.command("mark")
+                                else help="測位点が変わりました。位置を確認して再度登録してください"
+                            }
+                        else Session.service?.command("mark")
+                    }
                     if(t?.trial==null) action(if(mode=="run") "一時停止" else "再開") { Session.service?.command(if(mode=="run") "pause" else "resume") }
                     action("終了") { confirm("終了","探索を終了します。実GPSの経路は消えます。") { Session.service?.command("end") } }
                 }

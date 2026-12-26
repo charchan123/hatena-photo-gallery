@@ -63,6 +63,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
         val active=elapsed(now)
         appendLine("探索累計 ${active/1000}秒　有効 ${path.size}点 ・ ${segments}区間")
         if(!real) appendLine("予定 ${1+active/5000} ・ 生成 $generated ・ 無信号 ${trials-generated} ・ 生成最大 ${maxGen}ms")
+        if(!real && !faults)appendLine("合成 #$generated ・ 完了 ${(lastGenerated.coerceAtLeast(0)/(320000*Math.PI)).toInt()}周 ・ 次の周の ${(lastGenerated.coerceAtLeast(0)%(320000*Math.PI)/1000).toInt()}秒")
         if(real)appendLine("測位→受信 最大${delayMax}ms ・ 5秒超 $delayed ・ 挿入 $inserted ・ 遅着解消 ${recoveredMs}ms")
         appendLine("受信 $received ・ 除外 $rejected ・ 受信最大 ${maxRx}ms")
         if(reasons.isNotEmpty())appendLine(reasons.entries.joinToString(" "){ "${it.key} ${it.value}" })
@@ -219,12 +220,14 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
     }
     fun valid() = !gap && !paused && !ended
     private var lastGenerated=-5000L
-    fun nextDelay(now:Long)=(5000-(elapsed(now)-lastGenerated)).coerceIn(1,5000)
+    // Keep the actual timestamp. Correct only small scheduling drift; no catch-up loop.
+    private var nextSlot=0L
+    fun nextDelay(now:Long)=(nextSlot-elapsed(now)).coerceIn(1,5000)
     fun sample(now: Long, utc: Long) {
         require(!real)
         if (paused || ended) return
         val t=elapsed(now)
-        if (t-lastGenerated<5000) return
+        if (t<nextSlot) return
         applyRow(Row(t,utc,0))
     }
     private fun applyRow(r: Row) {
@@ -234,6 +237,7 @@ class Track(val real: Boolean, now: Long, val id: String = UUID.randomUUID().toS
             0 -> {
                 require(!real)
                 lastGenerated=t
+                nextSlot=if(trials==0 || t-nextSlot>1000) t+5000 else nextSlot+5000
                 trials++
                 val phase=(t/1000%180).toInt()
                 if(faults && phase in 30..54) return missing("信号消失")
@@ -307,6 +311,12 @@ class Trial(val minutes:Int,val strict:Boolean,val wifi:Int=0,val mobile:Int=0) 
     private var start=-1L
     private var origin=0L
     private var changes=0
+    private var wakes=0
+    val windowStart get()=start
+    fun inWindow(t:Track):Int {
+        val lower=activeAtArm+(start-armed)
+        return if(start<0)0 else t.path.count { it.elapsed>=lower && it.elapsed<lower+duration }
+    }
     private var last:Boolean?=null
     private var reason=""
     private var finish=-1L
@@ -325,6 +335,7 @@ class Trial(val minutes:Int,val strict:Boolean,val wifi:Int=0,val mobile:Int=0) 
         if(start<0 && now>=deadline){reason="消灯待ち時間切れ";return true}
         if(start<0 && dark)start=now
         if(last!=null && last!=dark)changes++
+        if(last==true && !dark)wakes++
         last=dark
         if(strict && start>=0 && !dark) {
             reason=if(now<deadline)"途中点灯" else "点灯時に期限到達を検出・連続条件不明"
@@ -333,28 +344,35 @@ class Trial(val minutes:Int,val strict:Boolean,val wifi:Int=0,val mobile:Int=0) 
         return now>=deadline
     }
     fun label(now:Long)=if(start<0)"自動検証・2分以内に消灯" else "自動検証 残り${maxOf(0L,deadline-now)/1000}秒"
-    fun close(now:Long,completed:Boolean,info:String) {
+    fun close(now:Long,completed:Boolean,info:String,abnormal:Boolean=false) {
         if(done)return
         finish=now;finalInfo=info
-        if(!completed && reason.isEmpty())reason="中断"
+        if(abnormal)reason="異常終了" else if(!completed && reason.isEmpty())reason="ユーザーによる中断"
     }
     fun report(t:Track,now:Long,held:Boolean):String {
         check(!t.real && !t.faults)
         val until=if(done)finish else now
         val wanted=duration/5000
-        val lower=activeAtArm+(start-armed)
-        val count=if(start<0)0 else t.path.count { it.elapsed>=lower && it.elapsed<lower+duration }
+        val count=inWindow(t)
         val late=until-deadline
+        val failures=listOfNotNull(
+            if(held)"保持要求が残存" else null,
+            if(t.marks.size!=2)"発見件数" else null,
+            if(t.gapMs(until)>0)"欠測あり" else null,
+            if(t.segments!=1)"区間数" else null,
+            if(count.toLong()!=wanted)"点数不一致" else null)
         val verdict=when {
-            !done -> "途中の観測・以後は不明"
-            reason!="" -> reason
-            start<0 || late !in 0L..1500L -> "終了遅延または時刻不明・要確認"
-            held || t.marks.size!=2 || t.gapMs(until)>0 || t.segments!=1 || count.toLong()!=wanted -> "要確認"
-            else -> "観測点・区間・解放条件一致（保存結果は別確認）"
+            !done -> "未確認（記録途中）"
+            reason=="異常終了" || reason=="ユーザーによる中断" -> reason
+            reason!="" -> "条件不成立・$reason"
+            start<0 || late<0 -> "診断不足・開始または終了時刻不明"
+            late>1500 -> "不合格・終了遅延"
+            failures.isNotEmpty() -> "不合格・"+failures.joinToString("、")
+            else -> "合格・観測点・区間・解放条件一致（保存結果は別確認）"
         }
         val state=listOf("未申告","ON","OFF")
         return "【自動検証 ${if(strict)"連続消灯" else "普段使い"} ${minutes}分】$verdict\n"+
-            "開始時申告 Wi-Fi ${state[wifi]} / モバイル ${state[mobile]} ・ 消灯条件変化${changes}回\n"+
+            "開始時申告 Wi-Fi ${state[wifi]} / モバイル ${state[mobile]} ・ 消灯条件変化${changes}回 ・ 再点灯${wakes}回 ・ 実測${if(start<0)0 else until-start}ms\n"+
             "開始設定 $initial\n終了設定 ${finalInfo.ifEmpty{"未確定"}}\n"+
             (if(start<0)"測定開始前" else "窓内 $count/$wanted 点（"+String.format(java.util.Locale.ROOT,"%.1f",100.0*count/wanted)+"%）"+
                 "・ 予定終了UTC(ms) ${origin+deadline-armed} ・ 終了観測UTC換算 ${if(done)origin+until-armed else "未確定"} ・ 超過${maxOf(late,0)}ms")

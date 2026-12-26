@@ -37,7 +37,7 @@ assert 'lease.reconcile(!track.real && !track.paused && !track.ended && !interac
 assert 'setReferenceCounted(false)' in kt and 'PARTIAL_WAKE_LOCK' in kt
 with zipfile.ZipFile(apk) as z:
     dex=z.read('classes.dex')
-    assert all(x not in dex for x in [b'jp/kinoko/avd',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
+    assert all(x not in dex for x in [b'jp/kinoko/avd',b'setTestProviderLocation',b'addTestProvider',b'testlab02',b'LAB02 ',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
 print('PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers')
 for x in ['getTraceInputStream','getDescription(','getSerial(','ANDROID_ID','getAccounts(', 'ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS','setExactAndAllowWhileIdle','AlarmManager','Build.SERIAL']:
     assert x not in kt,x
