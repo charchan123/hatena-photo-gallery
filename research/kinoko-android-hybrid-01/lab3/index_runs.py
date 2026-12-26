@@ -6,7 +6,16 @@ items=[json.loads(f.read_text()) for f in root.glob('run-*.json')]
 info=(root/'aosp.txt').read_text().splitlines()[0].split()
 assert 'Retrieved 10 of 10' in (root/'aosp.txt').read_text()
 items.append(dict(run=int(info[1]),job=int(info[3]),api='資料',sha=info[5],conclusion='success',status='pass',plan='references'))
+for f in root.glob("control-*.txt"):
+    a=f.read_text().splitlines()[0].split()
+    items.append(dict(run=int(a[1]),job=int(a[3]),api='37.2',sha=a[5],conclusion='failure',status='review',plan='対照'))
 notes={
+51975869011:'設定から直接復帰後に計測停止。OS再起動イベントを観測',
+51975938710:'アプリなしで設定→消灯→復帰→ホーム、system_server交代',
+51976410569:'Vulkan無効でも同様に交代',
+51976771929:'ホームのみ2回成功、設定ありで中核プロセス交代',
+51976819850:'設定を使わない別UIDとの普段使い',
+
 51971099535:'初回ADB待ち100秒で停止。再試験を採用',
 51971592880:'17.0の短時間試験。端末認証、強制停止、同期',
 51971766436:'11・16互換性。長時間は第2次の記録と区別',
@@ -35,7 +44,7 @@ lines=['# 実行証跡','',f'第3次 {len(set(r["run"] for r in items))}実行�
 for r in items:
     i,j=r['run'],r['job']
     url=f'https://github.com/charchan123/hatena-photo-gallery/actions/runs/{i}/job/{j}'
-    label='成功' if r['status']=='pass' else '採用せず'
+    label='成功' if r['status']=='pass' else '失敗' if r['conclusion']=='failure' else '採用せず'
     lines.append(f'|[{i} / {j}]({url})|{r["api"]} {r.get("plan","boot")}|{r["sha"][:10]}|{label}|{notes[i]}|')
-lines+=['','各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。']
+lines+=['','control-*.txt は探索ナビ未導入で行った対照試験。各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。']
 (root/'RUNS.md').write_text('\n'.join(lines)+'\n')
