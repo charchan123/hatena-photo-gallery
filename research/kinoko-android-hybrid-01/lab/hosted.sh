@@ -10,8 +10,9 @@ image="system-images;android-$API;default;x86_64"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
 emulator -accel-check
 avd=KinokoLab$API
-echo no | avdmanager create avd -n "$avd" -k "$image"
-export ANDROID_AVD_HOME="$HOME/.android/avd"
+export ANDROID_AVD_HOME="$RUNNER_TEMP/labavds"
+mkdir -p "$ANDROID_AVD_HOME"
+echo no | avdmanager create avd -n "$avd" -p "$ANDROID_AVD_HOME/$avd.avd" -k "$image"
 printf '\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n' >> "$ANDROID_AVD_HOME/$avd.avd/config.ini"
 umask 077
 d=$(mktemp -d)

@@ -7,3 +7,4 @@ draft/kinoko-android-lab-01 の research/kinoko-android-hybrid-01/lab。各段�
 2b. ワークフローの登録後、初回SHAのrunは照会時0。専用パスの変更で再試行。課金ランナー・既存WF変更なし。
 2c. 専用push初回・再試行のrunを検出できず、対象#236の同期イベントでも確認。ローカルgit pushのdry-runは認証不可。既存の連携経由で書込み可能。
 2d. PR同期run 51869649898 で両OSの公開ソース取得成功。emulatorコマンドが未配置。SDK導入後にaccel-checkを行うよう修正して再実行。
+3. 電源・FGS・実測配送・反証表はPOWER-LAB。両APIでKVM利用可能、51869965537でavd保存パス不一致。パスを明示。OPPO固有の原因は未確定。次は他ロガーと比較。
