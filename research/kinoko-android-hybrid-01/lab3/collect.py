@@ -7,7 +7,7 @@ import sys,re,json
 sha,run,job,api,state=sys.argv[1:]
 assert re.fullmatch('[0-9a-f]{40}',sha) and run.isdecimal() and job.isdecimal()
 assert api in ('30','36','37') and state in ('success','failure','cancelled','timed_out')
-validkeys=set("""api wifi data route bt peer dark sha kind utc plan minutes span lock fgs state deep exempt lps mIsActive mIsEnabled
+validkeys=set("""batteryStart batteryEnd thermalStart thermalEnd api wifi data route bt peer dark sha kind utc plan minutes span lock fgs state deep exempt lps mIsActive mIsEnabled
 mSupportedConfig mEnabledByDefaultConfig mStandbyTimeoutConfig supported ok errors metrics points
 segments missing marks requests releases seconds saved match failures window metres maxGap offMs
 lateMs overMs cpuMs pssKiB enable disable idle standby web restoredPoints restoredMetres restoredMarks
@@ -27,7 +27,7 @@ result={'run':int(run),'job':int(job),'sha':sha,'api':int(api),'conclusion':stat
         'events':events,'status':'incomplete'}
 if events:
     result.update(start=events[0]['utc'],lastEvent=events[-1]['utc'],plan=events[0]['plan'])
-    expected={'qpr':[],'upgrade':[],'stages':[5,10,30,60],'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
+    expected={'regular':[5],'qpr':[],'upgrade':[],'stages':[5,10,30,60],'mixed':[],'idle':[],'extended':[60],'api':[5],'short':[],'stress':[],'both':[10,30],'five':[5],'ten':[10],'half':[30],'hour':[60],'three':[180],'fiveHours':[300]}
     seen=[e['minutes'] for e in events if e['kind']=='verify' and e['ok']]
     clean=all(e.get('ok',True) for e in events)
     if result['plan']=='fiveHours':

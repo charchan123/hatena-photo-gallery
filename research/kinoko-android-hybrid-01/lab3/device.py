@@ -334,13 +334,13 @@ expect('isForeground=true' not in sh('dumpsys','activity','services',pkg),'no au
 def numbers(outcome):
     return {k:(v=="true" if v in ("true","false") else int(v)) for k,v in re.findall(r"\b([A-Za-z]+)=([0-9]+|true|false)\b",outcome) if k in {
         "points","segments","missing","marks","requests","releases","seconds","saved","match","failures","window","metres",
-        "maxGap","offMs","lateMs","overMs","cpuMs","pssKiB","enable","disable","idle","standby","web","restoredPoints",
+        "batteryStart","batteryEnd","thermalStart","thermalEnd","maxGap","offMs","lateMs","overMs","cpuMs","pssKiB","enable","disable","idle","standby","web","restoredPoints",
         "restoredMetres","restoredMarks","restoredSegments"}}
 def timed(minutes):
     with cf.ThreadPoolExecutor(1) as pool:
         credential("locksettings","verify","--old")
         emit("timedStart",minutes=minutes)
-        job=pool.submit(smoke,"timed",minutes)
+        job=pool.submit(smoke,"regular" if plan=="regular" else "timed",minutes)
         for _ in range(40):
             if job.done() or 'isForeground=true' in sh('dumpsys','activity','services',pkg):break
             time.sleep(1)
@@ -350,11 +350,29 @@ def timed(minutes):
             sh('input','keyevent','223')
             started=time.monotonic()
             observed=0
+            interaction=0
             schedule=[(16,True,True),(48,False,True),(82,False,False),(118,True,False),(154,False,False),(187,False,True),(224,True,True)] if plan=='api' else []
             period=300 if minutes>=180 else 60
             while not job.done() and time.monotonic()-started<minutes*60+100:
                 time.sleep(10)
                 span=int(time.monotonic()-started)
+                if plan=="regular" and not job.done():
+                    if interaction==0 and span>=45:
+                        wake()
+                        sh('settings','put','system','screen_off_timeout','180000')
+                        ok='Status: ok' in sh('am','start','-W','-a','android.settings.SETTINGS')
+                        emit('other',span=span,ok=ok,fgs='isForeground=true' in sh('dumpsys','activity','services',pkg))
+                        interaction=1
+                    elif interaction==1 and span>=120:
+                        sh('input','keyevent','223')
+                        interaction=2
+                    elif interaction==2 and span>=200:
+                        wake()
+                        sh('input','keyevent','3')
+                        interaction=3
+                    elif interaction==3 and span>=250:
+                        sh('input','keyevent','223')
+                        interaction=4
                 if schedule and span>=schedule[0][0] and not job.done():
                     _,wifi,data=schedule.pop(0)
                     radio.change(sh,emit,7-len(schedule)-1,wifi,data)
@@ -460,7 +478,7 @@ if plan=="upgrade":
     proof=smoke("proof")
     emit("migration",ok="fixture=pass" in proof,errors=stages(proof))
     expect("fixture=pass" in proof,"synthetic fields 120 fallback 117 wrong domain low capacity")
-plans={"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
+plans={"regular":[5],"qpr":[],"upgrade":[],"stages":[5,10,30,60],"mixed":[],"idle":[],"extended":[60],"api":[5],"stress":[], "short":[], "both":[10,30], "five":[5],"ten":[10],"half":[30],"hour":[60],"three":[180],"fiveHours":[300]}
 ok=True
 if plan=="stress":
     ok=compare()
