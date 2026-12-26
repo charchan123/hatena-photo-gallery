@@ -12,8 +12,10 @@
 
 RSA 3072、APK v3。API 30〜36の署名確認、zipalign、ZIP検査。今回の秘密鍵は使い捨てで作業用ファイルを削除。継続上書きや再配布用の鍵は未確立。将来は所有者が隔離保管し更新を管理する別IDへ移行。納品ZIPにもGitにも署名秘密鍵やパスワードは含めない。
 
-- 証明書 SHA-256　d45d0089e6a92218c92d99046dd80620b8f833b74afb5390ffd0f6f164a1670c
-- APK SHA-256　7f56d47f8f92729dc8f317746f4eef8cdb9abbd66d18de3db98e477d895623e6
+以下の2値は初回ローカル検査だけの参照値。作業環境切断前の署名であり、配布には使わない。納品用は隔離した標準ランナーで同じアプリツリーから再ビルドし別の独立鍵で署名する。配布APKの値は同じZIPの SHA256SUMS-lab02.txt、証明書は README.txt とHTMLを参照。
+
+- 初回検査の証明書 SHA-256　d45d0089e6a92218c92d99046dd80620b8f833b74afb5390ffd0f6f164a1670c
+- 初回検査のAPK SHA-256　7f56d47f8f92729dc8f317746f4eef8cdb9abbd66d18de3db98e477d895623e6
 
 Windows の確認コマンドは Get-FileHash .\kinoko-lab02.apk -Algorithm SHA256 。別署名の再ビルド物とAPK全体のハッシュは一致しない。
 
