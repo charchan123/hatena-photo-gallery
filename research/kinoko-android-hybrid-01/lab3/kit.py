@@ -131,3 +131,29 @@ manifest=dst/"SHA256SUMS-lab03.txt"
 manifest.write_text("".join(digest(v)+"  "+k+"\n" for k,v in sorted(entries.items())))
 subprocess.run(["sha256sum","-c",manifest.name],cwd=dst,check=True)
 for f in [report,apk,src,manifest]:print("SHA256",digest(f.read_bytes()),f.name)
+# Inner manifest covers everything except itself. Outer manifest covers four downloads.
+bundle=dst/'kinoko-lab03.zip'
+with zipfile.ZipFile(bundle,'w',compression=zipfile.ZIP_DEFLATED) as z:
+    for name in sorted([*entries,manifest.name]):z.write(dst/name,name)
+manifest.write_text(''.join(digest(f.read_bytes())+"  "+f.name+"\n" for f in [report,bundle,apk,src]))
+subprocess.run(['sha256sum','-c',manifest.name],cwd=dst,check=True)
+import tempfile
+def unpack(f,to,checksum):
+    with zipfile.ZipFile(f) as z:
+        assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+        for n in z.namelist():allowed(n,z.read(n))
+        z.extractall(to)
+        expected={l[66:]:l[:64] for l in (to/checksum).read_text().splitlines()}
+        assert set(expected)==set(z.namelist())-{checksum}
+        assert all(digest((to/n).read_bytes())==v for n,v in expected.items())
+        print('PASS extract CRC and hashes',f.name,len(expected))
+with tempfile.TemporaryDirectory() as temp:
+    dest=P(temp)
+    unpack(bundle,dest,manifest.name)
+    unpack(dest/src.name,dest/'source','CONTENTS.sha256')
+    for f in (apk,src,report):assert (dest/f.name).read_bytes()==f.read_bytes()
+    subprocess.run(['python3','tests/audit.py',dest/apk.name,os.environ["BUILD_TOOLS"]],check=True)
+    subprocess.run([os.environ['BUILD_TOOLS']+'/apksigner','verify','--min-sdk-version','30','--max-sdk-version','37',dest/apk.name],check=True)
+    assert all(f.read_bytes()==(dest/'source'/f).read_bytes() for f in P('app/src/main').rglob('*') if f.is_file())
+    assert not any(n.endswith('.apk') for n in parts)
+    print('PASS extracted delivery APK signature through API 37, application assets and source')

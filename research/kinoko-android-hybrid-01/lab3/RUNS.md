@@ -1,0 +1,24 @@
+# 実行証跡
+
+第3次 15実行、16ジョブを収録。表の成功は記載した範囲だけ。端末認証は使い捨てゲストの認証操作。実際の個人端末では実施していない。各リンクはオンライン参照用。
+
+|実行とジョブ|API・試験|対象SHA先頭|結論|備考|
+|---|---|---|---|---|
+|[51971099535 / 160685977582](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971099535/job/160685977582)|37 short|4d327d7432|採用せず|初回ADB待ち100秒で停止。再試験を採用|
+|[51971592880 / 160687525370](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971592880/job/160687525370)|37 short|068900cc19|成功|17の短時間試験。端末認証、強制停止、同期|
+|[51971766436 / 160688091742](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091742)|30 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
+|[51971766436 / 160688091943](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51971766436/job/160688091943)|36 short|32072199a2|成功|11・16互換性。長時間は第2次の記録と区別|
+|[51972175520 / 160689345100](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972175520/job/160689345100)|37 stress|1c1a3122af|成功|異常終了、復元、比較電源、鍵消失|
+|[51972240722 / 160689551618](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972240722/job/160689551618)|37 api|3fad3b5d02|成功|通信切替と時刻調整による遅延人工入力|
+|[51972366965 / 160689954249](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972366965/job/160689954249)|37 mixed|27e3ea2fff|採用せず|途中終了。Wi-Fi制御も失敗、原因未確定|
+|[51972491300 / 160690351482](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972491300/job/160690351482)|37 upgrade|aac7f7c3c0|成功|仮想旧版からの移行、合成測位形の暗号化|
+|[51972699668 / 160691008418](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972699668/job/160691008418)|資料 references|be0eab566d|成功|SDKとAOSP両版の照合のみ|
+|[51972935238 / 160691747092](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51972935238/job/160691747092)|37 mixed|b639aa1929|採用せず|37.2 Google APIs。APKインストール失敗|
+|[51973426040 / 160693289053](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973426040/job/160693289053)|37 qpr|ef446b276d|採用せず|37.2 Google APIs。インストール時に容量不足応答|
+|[51973461450 / 160693402913](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973461450/job/160693402913)|37 mixed|ce9bc1c2e1|採用せず|別UID起動後に途中終了。測定開始約27秒後|
+|[51973521173 / 160693591888](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973521173/job/160693591888)|37 regular|2a0f3a80d9|採用せず|普段使い初回。画面切替後に集計なし|
+|[51973894930 / 160694765232](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973894930/job/160694765232)|37 qpr|ee40ecdcf7|採用せず|37.2 Google APIs。空き約5GiBでもパッケージ照会失敗|
+|[51973943367 / 160694919884](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51973943367/job/160694919884)|37 mixed|d3654e1caa|採用せず|別UID起動後に計測プロセス停止。直後のシェル入力も失敗|
+|[51974299657 / 160696048151](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51974299657/job/160696048151)|37 qpr|4064441b66|成功|37.2 default。パッケージサービスの起動を確認してから実行|
+
+各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。
