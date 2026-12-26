@@ -6,3 +6,4 @@ draft/kinoko-android-lab-01 の research/kinoko-android-hybrid-01/lab。各段�
 2a. public・標準ubuntu-24.04のみ。空AVDと合成限定、秘密不要の専用push試験を用意。actionsの実行結果とローカルTCGは追記予定。
 2b. ワークフローの登録後、初回SHAのrunは照会時0。専用パスの変更で再試行。課金ランナー・既存WF変更なし。
 2c. 専用push初回・再試行のrunを検出できず、対象#236の同期イベントでも確認。ローカルgit pushのdry-runは認証不可。既存の連携経由で書込み可能。
+2d. PR同期run 51869649898 で両OSの公開ソース取得成功。emulatorコマンドが未配置。SDK導入後にaccel-checkを行うよう修正して再実行。

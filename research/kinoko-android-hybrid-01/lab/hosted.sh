@@ -6,9 +6,9 @@ if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -u):rw" /dev/kvm; fi
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 export BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
 export PLATFORM_JAR="$ANDROID_HOME/platforms/android-36/android.jar"
-emulator -accel-check
 image="system-images;android-$API;default;x86_64"
 sdkmanager --install "$image" "emulator" "platforms;android-36" "build-tools;36.0.0" > /dev/null
+emulator -accel-check
 avd=KinokoLab$API
 echo no | avdmanager create avd -n "$avd" -k "$image"
 export ANDROID_AVD_HOME="$HOME/.android/avd"
@@ -18,7 +18,7 @@ d=$(mktemp -d)
 export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/pass"
 trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; rm -rf "$d"' EXIT
 adb start-server
-emulator -avd "$avd" -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
+emulator -avd "$avd" -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
 curl -fsSL --retry 2 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$d/k.zip"
 echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $d/k.zip" | sha256sum -c -
 unzip -q "$d/k.zip" -d "$d"
