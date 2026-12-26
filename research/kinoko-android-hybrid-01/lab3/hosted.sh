@@ -6,6 +6,11 @@ if ! test -w /dev/kvm; then sudo setfacl -m "u:$(id -u):rw" /dev/kvm; fi
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
 export BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
 export PLATFORM_JAR="$ANDROID_HOME/platforms/android-36/android.jar"
+if grep -q "^references " lab3/request; then
+  sdkmanager --list | awk '{print $1}' | grep -E "^(platforms|system-images);android-37" | sort -u
+  python3 lab3/source_check.py
+  exit
+fi
 image="system-images;android-$API;default;x86_64"
 if [[ "$API" = 37 ]]; then
   available=$(sdkmanager --list | awk '{print $1}' | grep -E '^system-images;android-37([.]0)?;(default|google_apis);x86_64$' | sort -u)
