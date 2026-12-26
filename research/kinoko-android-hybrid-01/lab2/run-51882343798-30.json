@@ -1,0 +1,156 @@
+{
+  "run": 51882343798,
+  "job": 160404409246,
+  "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+  "api": 30,
+  "conclusion": "success",
+  "events": [
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "start",
+      "utc": "2026-12-26T02:14:34.675490+00:00",
+      "plan": "api"
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "adapter",
+      "utc": "2026-12-26T02:14:43.595886+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "timedStart",
+      "utc": "2026-12-26T02:15:40.901600+00:00",
+      "minutes": 5
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:15:53.707869+00:00",
+      "minutes": 5,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:16:43.733907+00:00",
+      "minutes": 5,
+      "span": 60,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:17:43.760980+00:00",
+      "minutes": 5,
+      "span": 120,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:18:43.788661+00:00",
+      "minutes": 5,
+      "span": 180,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:19:43.815023+00:00",
+      "minutes": 5,
+      "span": 240,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "sample",
+      "utc": "2026-12-26T02:20:43.843096+00:00",
+      "minutes": 5,
+      "span": 300,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T02:20:53.860543+00:00",
+      "minutes": 5,
+      "metrics": {
+        "cpuMs": 2979,
+        "disable": 0,
+        "enable": 0,
+        "failures": 0,
+        "idle": false,
+        "lateMs": 2472,
+        "marks": 2,
+        "match": true,
+        "maxGap": 5002,
+        "metres": 278,
+        "missing": 0,
+        "offMs": 300000,
+        "overMs": 1,
+        "points": 61,
+        "pssKiB": 88336,
+        "releases": 2,
+        "requests": 2,
+        "saved": 22,
+        "seconds": 302,
+        "segments": 1,
+        "standby": false,
+        "window": 60
+      },
+      "lock": "absent",
+      "errors": []
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "verify",
+      "utc": "2026-12-26T02:21:03.047831+00:00",
+      "minutes": 5,
+      "metrics": {
+        "restoredMarks": 2,
+        "restoredMetres": 278,
+        "restoredPoints": 61,
+        "restoredSegments": 1,
+        "web": 61
+      },
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "67a7fb454cdd0626820d269daba7e5ab2e45ba00",
+      "api": "30",
+      "kind": "providerHistory",
+      "utc": "2026-12-26T02:21:15.654321+00:00",
+      "ok": true,
+      "dark": true,
+      "values": [
+        "60,60,57,36,12,1,1,1,354,297334"
+      ],
+      "errors": []
+    }
+  ],
+  "status": "pass",
+  "start": "2026-12-26T02:14:34.675490+00:00",
+  "lastEvent": "2026-12-26T02:21:15.654321+00:00",
+  "plan": "api"
+}
