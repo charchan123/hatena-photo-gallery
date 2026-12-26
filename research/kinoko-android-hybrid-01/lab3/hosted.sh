@@ -27,13 +27,13 @@ avd=KinokoThree$API
 export ANDROID_AVD_HOME="$RUNNER_TEMP/labavds"
 mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -n "$avd" -p "$ANDROID_AVD_HOME/$avd.avd" -k "$image"
-printf '\nhw.wifi=yes\nhw.bluetooth=yes\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n' >> "$ANDROID_AVD_HOME/$avd.avd/config.ini"
+printf '\ndisk.dataPartition.size=6144M\nhw.wifi=yes\nhw.bluetooth=yes\nhw.keyboard=yes\nhw.lcd.width=480\nhw.lcd.height=900\nhw.lcd.density=240\n' >> "$ANDROID_AVD_HOME/$avd.avd/config.ini"
 umask 077
 d=$(mktemp -d)
 export KOTLIN_HOME="$d/kotlinc" TRIAL_KEYSTORE="$d/avd.p12" TRIAL_PASS_FILE="$d/pass"
 trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; rm -rf "$d"' EXIT
 adb start-server
-emulator -avd "$avd" -memory 3072 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
+emulator -avd "$avd" -memory 4096 -partition-size 6144 -cores 2 -port 5554 -no-audio -no-window -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader -show-kernel -accel on -camera-front none -camera-back none >"$d/boot" 2>&1 &
 curl -fsSL --retry 2 https://github.com/JetBrains/kotlin/releases/download/v2.2.21/kotlin-compiler-2.2.21.zip -o "$d/k.zip"
 echo "a623871f1cd9c938946948b70ef9170879f0758043885bbd30c32f024e511714  $d/k.zip" | sha256sum -c -
 unzip -q "$d/k.zip" -d "$d"

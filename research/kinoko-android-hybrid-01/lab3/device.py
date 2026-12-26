@@ -40,6 +40,7 @@ def install(apk):
         print("install failure",tags,flush=True)
     return r.returncode==0 and "Success" in result
 time.sleep(5)
+print("guest image free KiB",sh("df","-k","/data").splitlines()[-1].split()[3],flush=True)
 expect(pkg not in sh('pm','list','packages',pkg),'no previous installation')
 for apk in [('before' if plan=='upgrade' else 'kinoko-lab03'),'avd-onlylab03']:
     if apk.startswith("avd"):

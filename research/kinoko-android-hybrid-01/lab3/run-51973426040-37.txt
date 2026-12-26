@@ -1,0 +1,10 @@
+2026-12-26T16:12:24.2357395Z Chosen image system-images;android-37.2;google_apis;x86_64
+2026-12-26T16:14:16.5327053Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T16:14:16.5356415Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T16:14:16.5396858Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T16:14:16.5424540Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T16:14:16.5583198Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T16:14:50.3576838Z PASS dedicated AVD
+2026-12-26T16:14:53.6186443Z PASS boot API 37
+2026-12-26T16:14:58.6737507Z PASS no previous installation
+2026-12-26T16:14:58.7878084Z FAIL install kinoko-lab03
