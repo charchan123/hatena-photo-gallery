@@ -29,3 +29,7 @@
 - https://github.com/osmandapp/OsmAnd/blob/master/OsmAnd/src/net/osmand/plus/NavigationService.java　c3cd7bd902eb97f83fd98268132ddd7fdbbb1d1c
 - https://github.com/osmandapp/OsmAnd/blob/master/OsmAnd/src/net/osmand/plus/plugins/monitoring/SavingTrackHelper.java　a4ab3991c2a8616ee3ee0c8ade25ab3e94ba0a16
 - https://github.com/y20k/trackbook/blob/master/app/src/main/java/org/y20k/trackbook/TrackerService.kt　de41efd2ac480b2305f1ccb73aa5159a018543f0
+
+## 追加の実例
+
+[OPPO A5 2020の国内利用者報告](https://bbs.kakaku.com/bbs/J0000031620/SortID%3D23323424/)にGeo Trackerなら動作した例がある（2020年頃の別機種、同じ試験時間という保証なし）。一方[GPSLogger #1224](https://github.com/mendhak/gpslogger/issues/1224)は数時間後に同一座標が繰り返されるとの報告で、経過時間から周期的に周回する今回の合成経路とは仕組みを区別する。OPPOの[背景許可の案内](https://support.oppo.com/en/answer/?aid=2167255)はColorOS 14・15以降に言及するが、WakeLockの実効条件やGPS連続時間は示さない。Android16リリース枝のPowerManagerService直接参照も試したが取得エラーのため、POWER-LABの根拠は公開masterに限定した。
