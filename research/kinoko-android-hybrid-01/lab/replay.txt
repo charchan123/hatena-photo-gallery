@@ -1,0 +1,31 @@
+constructed window 731313ms expected=146 actual=61 segments=2 gap=421313
+sample210 ms=1466593 alt=757.2415044339896 home=277.5986281526365 priorMs=460000 deltaM=1.6028903819772555 marks=[54, 54, 54]
+1468s same XY distance=4.3842484281454106E-4m alt=756.8882934787789 home=277.99958737821237
+CPU保持 なし（API）取得3 解放3 失効観測0 エラー0
+要求区間 731313ms ・ 稼働時計 309105ms（CPU保持実効は不明）
+有効通知0 無効通知0（0は未観測） 更新240秒 期限300秒
+更新期超過最大 246556ms
+初回取得から +0ms 取得
++244632ms 更新 経過244632 稼働時計244600 更新期超過4632 取得表示true
++731188ms 更新 経過486556 稼働時計64357 更新期超過246556 取得表示true
++731313ms 解放 経過125 稼働時計148 更新期超過0 取得表示true
+fixed sleep input 309s..731.188s strategy=240000 requests=3 maxLate=251188 missedSlots=84
+fixed sleep input 309s..731.188s strategy=120000 requests=4 maxLate=371188 missedSlots=84
+fixed sleep input 309s..731.188s strategy=session requests=1 maxLate=0 missedSlots=84
+virtual min=1 +20ms/dispatch relative points=12/13 last=55220 distance=68
+virtual min=1 +20ms/dispatch grid points=12/13 last=55020 distance=68
+virtual min=2 +20ms/dispatch relative points=24/25 last=115460 distance=139
+virtual min=2 +20ms/dispatch grid points=24/25 last=115020 distance=139
+virtual min=5 +20ms/dispatch relative points=60/61 last=296180 distance=278
+virtual min=5 +20ms/dispatch grid points=60/61 last=295020 distance=278
+virtual min=10 +20ms/dispatch relative points=120/121 last=597380 distance=608
+virtual min=10 +20ms/dispatch grid points=120/121 last=595020 distance=605
+virtual min=30 +20ms/dispatch relative points=359/361 last=1797160 distance=1897
+virtual min=30 +20ms/dispatch grid points=360/361 last=1795020 distance=1894
+virtual min=60 +20ms/dispatch relative points=718/721 last=3599340 distance=3796
+virtual min=60 +20ms/dispatch grid points=720/721 last=3595020 distance=3791
+virtual min=180 +20ms/dispatch relative points=2152/2161 last=10798020 distance=11449
+virtual min=180 +20ms/dispatch grid points=2160/2161 last=10795020 distance=11446
+virtual min=300 +20ms/dispatch relative points=3586/3601 last=17996700 distance=19105
+virtual min=300 +20ms/dispatch grid points=3600/3601 last=17995020 distance=19103
+artificial location callbacks batch=7 accepted=5 stale=2 checkpoint denied
