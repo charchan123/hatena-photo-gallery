@@ -113,7 +113,7 @@ document.addEventListener('click',e=>{
  case 'scan':runJob(scan);break;
  case 'demo':if(confirm('一時データと変更を破棄しますか？')){closeDialog();startDemo()}break;
  case 'reset':if(confirm('合成データの編集をすべて初期化しますか？')){closeDialog();startDemo(true)}break;
- case 'tab':if(+v===4&&tab!==4)guideReturn={tab,opage,left:$('left').scrollTop,mid:$('mid').scrollTop,right:$('right')?.scrollTop||0};tab=+v;if(tab!==4)opage=0;render(true);break;
+ case 'tab':if(+v===4&&tab!==4)guideReturn={tab,opage,left:$('left').scrollTop,mid:$('mid').scrollTop,right:$('right')?.scrollTop||0};tab=+v;if(tab!==4)opage=0;render(true);if(tab===4)$('left').scrollTop=0;break;
  case 'guideBack':if(guideReturn){tab=guideReturn.tab;opage=guideReturn.opage;render(true);$('left').scrollTop=guideReturn.left;$('mid').scrollTop=guideReturn.mid;if($('right'))$('right').scrollTop=guideReturn.right}else{tab=0;render()}break;
  case 'filter':filter=v;dayLimit=50;render();break;
  case 'more':dayLimit+=50;dayList();break;
@@ -195,5 +195,5 @@ async function boot(){
  }
  startDemo()
 }
-boot().catch(()=>{$('status').textContent='起動できませんでした。ZIPを全展開し、ChromeまたはEdgeで開いてください。'})
+boot().catch(e=>{console.error('Startup failed:',e.name,e.message);$('status').textContent='起動できませんでした。ZIPを全展開し、ChromeまたはEdgeで開いてください。'})
 
