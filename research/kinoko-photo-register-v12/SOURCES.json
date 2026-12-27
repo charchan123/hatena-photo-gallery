@@ -1,0 +1,60 @@
+{
+  "published_head": "645f96faa2c31dec8227a91f0ec649a57a12ceab",
+  "main_head": "b75b87c6aa5cf4335cd1b486927ac3682cbc982b",
+  "field_head": "0ac516eec98cb0d05d1d8196b80c0279eadd27be",
+  "climate_head": "2fa319eeb22c56649067fb8fd8e257963a7f5e1e",
+  "hashes": {
+    "research.html": {
+      "sha256": "6ea093ef42385efc20930b12bffb965aba822653d8fc831221b16ee88080b525",
+      "git_blob": "06e6758ac49917cc73a846ffec4a2c6c51f784b4"
+    },
+    "best-shots-2025.html": {
+      "sha256": "83ede308254ec5c1614aa84402f683b88954538796d6b38b619d428a17219d16",
+      "git_blob": "bb457e542e963e5a5f837292eaa96c9ebf576f91"
+    },
+    "field_results.json": {
+      "sha256": "f3fe99640d43c587078fc24573db0bf894bc6f24e592f3ed4ca9fa778154a669",
+      "git_blob": "dadace3dd412f0711eb3280150e40b27cbbe86d0"
+    },
+    "boundaries.js": {
+      "sha256": "39e5ee26976ee76ebf1f0e255b7131761cbfb07bbe66a57e4dfc45905aa3a684",
+      "git_blob": "e4a1dc000daff368acca707ed312c2d21d909dc4"
+    },
+    "climate_catalog.py": {
+      "sha256": "12340b885f82a9c8e9a99e5fc3977b1b1461882fba0e6309a9c3f9b368811c1b",
+      "git_blob": "b5a876bf7c7b0a1d6b459f85417c70b2cd6a457e"
+    },
+    "climate_inventory.py": {
+      "sha256": "a196ee1bba1706c7097002a646077d9a0f261fc20b712a579f6451e0eac00ff3",
+      "git_blob": "bd355ac22f805cb9d3400ea6def6c10bb8bde1de"
+    },
+    "best-shots.html": {
+      "sha256": "fa97c0585261954357add51ba97da9dad76ff9e760a1792b425ca7086633f424",
+      "git_blob": "f9341be318fccef9a792455e2d2e0a466aba883a"
+    },
+    "article-sync-snapshot.json": {
+      "sha256": "869096c5f8c053a87c1afe6ba802de2644de7fbe82f383c844dd12e990e6086d",
+      "git_blob": "7fcf07b0a537e312d5b1d2807c006b4110b01cc8"
+    },
+    "portal-data.json": {
+      "sha256": "d4f86575c5d01dabc61173d41b123fd2917c4dc93b1fe499bab63fe40d8e9158",
+      "git_blob": "1970c8295915ae8e0f410d7cb95e06c1349dfd59"
+    },
+    "master.json": {
+      "sha256": "2ce8cfc61726ef04bb6f4bba26c42511e2c0bf1d4017b9e87e0a359d61decca4",
+      "git_blob": "2dd35b344c59a7b718c5b86a9b9899b85e8c062d"
+    },
+    "status.json": {
+      "sha256": "1deb381653a8ff86ee2047b224c4d952508a4449deeb79eac1f27d01d08d3cfa",
+      "git_blob": "cdde5e8f1d8c128da64f93ea5a5e8db19df56ae8"
+    },
+    "climate_inventory.json": {
+      "sha256": "7d39ef9c758026b243d2c7495e0d3d49cfdbeebb142df26851b64eaf82dddba1",
+      "git_blob": "e7e08dfd231bcb929fe1ce8f095a17d917c0d79d"
+    },
+    "display.json": {
+      "sha256": "e83249e1cb0bfb96a26a9bafaa44da0b22fbafddf3e9b946dcc1a9f3e6860b88",
+      "git_blob": "3adc376c8591232fba1a7de6edfc7cfd231140b0"
+    }
+  }
+}
