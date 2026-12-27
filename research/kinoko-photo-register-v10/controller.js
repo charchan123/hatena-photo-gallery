@@ -22,20 +22,20 @@ async function zoom(){
 }
 function importMenu(){
  modal('写真を読み込む','<div class="notice warn"><strong>ローカル一時閲覧</strong><p>実データはこの画面を閉じると破棄します。位置情報は取り込まず、保存・送信・元写真の変更を行いません。今回は同梱の合成データだけでお試しください。</p></div>'+
- '<div class="stack">'+button('調査結果を追加　Preview 3 SQLite / JSON / CSV','choose','datafile')+button('写真フォルダーを追加　JPEG / RAW','choose','directory')+
+ '<div class="stack">'+button('同梱 sample.csv を試す','sample')+button('調査結果を追加　Preview 3 SQLite / JSON / CSV','choose','datafile')+button('写真フォルダーを追加　JPEG / RAW','choose','directory')+
  (isDemo?'':button('公開済みJPEGを比較用に追加','choose','published')+button('全ファイルの重複・画像類似を調べる','scan')+button('一時データを破棄して合成データに戻る','demo'))+'</div>'+
- '<p>集計結果だけの場合は写真別に復元できません。調査結果を先に読み込み、元フォルダーを追加すると、ファイル名と親フォルダーの一致などから画像を表示します。</p>'+small('公開画像の自動取得なし。全件照合は容量に応じて時間がかかります。')+(isDemo?'<div class="block">'+button('合成データの作業を初期化','reset','','danger')+'</div>':''))
+ '<p>集計結果だけの場合は写真別に復元できません。調査結果を先に読み込み、元フォルダーを追加すると、ファイル名と親フォルダーの一致などから画像を表示します。</p>'+small('公開画像の自動取得なし。全件照合は容量に応じて時間がかかります。')+(isDemo?'<div class="block">'+button('Ver.1.0の合成編集を引き継ぐ（同じ保存領域）','migrate')+button('合成編集バックアップを保存','backup')+button('合成編集バックアップを読み込む','restoreBackup')+button('合成データの作業を初期化','reset','','danger')+'</div>':''))
 }
-function purge(){token++;thumbs.clear();refs.length=0;publicFiles.clear();observer.disconnect();thumbQueue=[];checks.clear();editing=null;candidates=[];draft=null;scopeIds=[];current=selected=undefined;term=oreg=oplace=oday='';filter=view='すべて';tab=page=opage=0}
+function purge(){token++;thumbs.clear();refs.length=0;publicFiles.clear();observer.disconnect();thumbQueue=[];checks.clear();editing=null;candidates=[];draft=null;scopeIds=[];current=selected=undefined;term=oreg=oplace=oday=placeQuery=placeScope='';resetTime();filter=view='すべて';tab=page=opage=0}
 function startDemo(reset=false){
  purge();isDemo=true;rows=demo();state=init();refs.push(...fixtures);
- if(reset)try{localStorage.removeItem(KEY)}catch{}
- let loaded=false;
- try{let s=JSON.parse(localStorage.getItem(KEY));if(s?.places&&s?.moves&&s?.obs){state=s;loaded=true}}catch{stored=false}
+ if(reset)try{localStorage.removeItem(KEY);storageBlocked=false}catch{}
+ let loaded=false;storageBlocked=false;
+ try{let raw=localStorage.getItem(KEY),s=raw?validateDemo(JSON.parse(raw)):null;if(s){state=s;loaded=true}else if(raw){stored=false;storageBlocked=true}}catch{stored=false;storageBlocked=true}
  if(!loaded){
   const a=organize(rows,state);let i=0;
   for(let [d,gs] of [...a.byDay].reverse()){if(++i%3===1||anomaly(d))continue;
-    state.days[d]={place:i%3};for(let g of gs.slice(0,3)){state.obs.push({id:++state.counter,ids:[g.id],name:names[g.p.pic],count:null,note:'合成の観察例',species:GUIDE.get(names[g.p.pic])||null})}
+    state.days[d]={place:i%3};for(let g of gs.slice(0,3)){state.obs.push({id:++state.counter,ids:[g.id],name:names[g.p.pic],count:null,note:'合成の発見例',species:GUIDE.get(names[g.p.pic])||null})}
   }
  }
  current=state.selected;rebuild();goDay(current)
@@ -99,7 +99,7 @@ async function scan(){
  flash('照合終了　未照合 '+skipped+'枚')
 }
 for(let kind of ['directory','datafile','published'])$(kind).onchange=e=>{let fs=[...e.target.files];e.target.value='';if(fs.length)runJob(()=>readFiles(kind,fs))};
-$('read').onclick=importMenu;
+$('read').onclick=importMenu;$('backupfile').onchange=e=>{let f=e.target.files[0];e.target.value='';importBackup(f)};
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.card'))e.target.click()});
 document.addEventListener('click',e=>{
  if(e.target.dataset.id){changeSelection(e.target.dataset.id);return}
@@ -107,36 +107,51 @@ document.addEventListener('click',e=>{
  if(job&&a!=='cancel')return;
  switch(a){
  case 'close':closeDialog();break;
+ case 'guideSection':$('guide-'+v).scrollIntoView({block:'start'});break;
  case 'cancel':stop=true;break;
  case 'choose':if(confirm('選択するファイルをこの端末内で一時的に読み込むことを承認しますか？ 外部への送信・保存は行いません。'))$(v).click();break;
  case 'scan':runJob(scan);break;
  case 'demo':if(confirm('一時データと変更を破棄しますか？')){closeDialog();startDemo()}break;
  case 'reset':if(confirm('合成データの編集をすべて初期化しますか？')){closeDialog();startDemo(true)}break;
- case 'tab':tab=+v;opage=0;render(true);break;
+ case 'tab':if(+v===4&&tab!==4)guideReturn={tab,opage,left:$('left').scrollTop,mid:$('mid').scrollTop,right:$('right')?.scrollTop||0};tab=+v;if(tab!==4)opage=0;render(true);break;
+ case 'guideBack':if(guideReturn){tab=guideReturn.tab;opage=guideReturn.opage;render(true);$('left').scrollTop=guideReturn.left;$('mid').scrollTop=guideReturn.mid;if($('right'))$('right').scrollTop=guideReturn.right}else{tab=0;render()}break;
  case 'filter':filter=v;dayLimit=50;render();break;
  case 'more':dayLimit+=50;dayList();break;
  case 'day':goDay(v);break;
- case 'page':if(tab===1)opage+=+v;else page+=+v;render(true);break;
- case 'view':view=v;checks.clear();page=0;render();break;
+ case 'page':if(tab===1)opage+=+v;else page+=+v;render();if(tab===0)$('mid').scrollTop+=$('topPager').getBoundingClientRect().top-$('mid').getBoundingClientRect().top;else $('mid').scrollTop=0;break;
+ case 'view':view=v;checks.clear();page=0;render(true);break;
+ case 'time':setTime(v);break;
+ case 'resetView':view='すべて';setTime('all','00:00','23:59');break;
+ case 'applyTime':if(!$('timeFrom').value||!$('timeTo').value||$('timeFrom').value>$('timeTo').value)return flash('開始時刻と終了時刻を確認してください');{let x=$('timeFrom').value,y=$('timeTo').value;closeDialog();setTime('custom',x,y)}break;
+ case 'resetPlace':placeQuery=placeScope='';places();break;
+ case 'placePhotos':showPlacePhotos(v);break;
+ case 'openPlaceDay':{let [d,i]=JSON.parse(v);goDay(d,db.byDay.get(d).find(g=>placeId(g)===(i==='none'?null:+i))?.id);break}
+ case 'addObs':addObs(v);break;
+ case 'chooseObs':chooseObs(+v);break;
+ case 'nameHint':$('species').value=v;$('species').dispatchEvent(new Event('input'));break;
+ case 'sample':runJob(()=>readFiles('datafile',[new File([SAMPLE_CSV],'sample.csv',{type:'text/csv'})]));break;
+ case 'migrate':migrateOld();break;
+ case 'backup':exportDemo();break;
+ case 'restoreBackup':$('backupfile').click();break;
  case 'select':selected=v;document.querySelector('.card.focus')?.classList.remove('focus');b.classList.add('focus');inspect();$('right').scrollTop=0;break;
  case 'zoom':zoom();break;
  case 'files':modal('撮影グループの明細',g.items.map(p=>'<div class="box wrap">'+esc(p.file)+small([p.kind,p.date,p.offset,p.camera].join('　'))+small(p.dup?'同一ハッシュ候補 '+db.rows.get(p.dup)?.file:p.sha?'ハッシュあり':'未照合')+'</div>').join('')+(g.items.length>1?small('RAW・JPEGは表示上の候補です。元ファイルは変更しません。'):'')+button('この組の場所を変更','area','one')+(g.items.length>1?button('ペアを分ける','unpair'):''));break;
  case 'unpair':{
-   if(!confirm('RAWとJPEGを別の組にします。分けた後も場所と観察は維持します。'))break;
+   if(!confirm('RAWとJPEGを別の組にします。分けた後も場所と発見記録は維持します。'))break;
    (state.unpair??={})[g.key]=true;
    for(let p of g.items)if(p.id!==g.id){
-    for(let field of ['placesByGroup','moves','corrected','exclude'])if(g.id in state[field])state[field][p.id]=state[field][g.id];
+    for(let field of ['placesByGroup','placeSources','moves','corrected','exclude'])if(g.id in state[field])state[field][p.id]=state[field][g.id];
     db.obs.get(g.id)?.ids.push(p.id)
    }
    change('ペアを分けました');break}
  case 'clear':checks.clear();render();break;
  case 'slot':pickSlot();break;
- case 'setSlot':checks.clear();for(let g of visible())if(g.slot===+v)checks.add(g.id);closeDialog();render();break;
+ 
  case 'burst':{
   let gs=dayGroups(),i=gs.indexOf(g),id=g.burst||(g.stack?gs[i-1]?.burst:null);checks.clear();
-  for(let [j,x] of gs.entries())if(!state.exclude[x.id]&&(x===g||id&&(x.burst===id||x.stack&&gs[j-1]?.burst===id)))checks.add(x.id);
+  let allowed=new Set(visible().map(x=>x.id));for(let [j,x] of gs.entries())if(allowed.has(x.id)&&!state.exclude[x.id]&&(x===g||id&&(x.burst===id||x.stack&&gs[j-1]?.burst===id)))checks.add(x.id);
   render();flash('連写・完成写真の候補を選択しました。対象を確認してください');break}
- case 'area':if(v==='selection'&&!need([...checks]))break;area(v);break;
+ case 'area':if(v==='selection'&&!need(selectionIds()))break;area(v);break;
  case 'placeEdit':area('edit',+v);break;
  case 'assign':assign(+v);break;
  case 'newPlace':if(!draft.name||draft.x===null)return alert('地図上で範囲を選び、架空の名称を入力してください');
@@ -144,23 +159,23 @@ document.addEventListener('click',e=>{
  case 'seePlace':oplace=v;tab=1;oday=oreg='';opage=0;render(true);break;
  case 'observe':observe(v);break;
  case 'saveObs':saveObs();break;
- case 'unobserve':if(confirm('観察記録を解除しますか？ 元写真はそのまま残ります。')){state.obs=state.obs.filter(o=>o!==editing);change()}break;
+ case 'unobserve':if(confirm('発見記録自体を解除しますか？ 全組が発見未登録になります。 元写真はそのまま残ります。')){state.obs=state.obs.filter(o=>o!==editing);change()}break;
  case 'resetObs':oday=oplace=oreg='';opage=0;render();break;
  case 'openObs':goDay(group(v).day,v);break;
  case 'editDay':editDay(false);break;
  case 'move':editDay(true);break;
  case 'applyDay':applyDay(v);break;
- case 'exclude':if(!need([...checks]))break;if([...checks].some(id=>db.obs.has(id)))return flash('観察登録済みの写真は観察から外してから除外してください');
- for(let id of checks)if(view==='除外')delete state.exclude[id];else state.exclude[id]=true;change('除外設定を変更しました');break;
+ case 'exclude':if(!need(selectionIds()))break;if(selectionIds().some(id=>db.obs.has(id)))return flash('発見登録済みの写真は発見記録から外してから除外してください');
+ if(!confirm(selectionIds().length+'組を'+(view==='除外'?'整理対象へ戻します':'整理対象から除外します')+'。元写真は変更・削除しません。'))break;for(let id of selectionIds())if(view==='除外')delete state.exclude[id];else state.exclude[id]=true;change('除外設定を変更しました');break;
  case 'match':comparePhotos(g.id);break;
  case 'query':comparePhotos(compareId,0,$('blogQuery').value);break;
  case 'candidate':comparePhotos(compareId,+v,$('blogQuery')?.value);break;
  case 'approve':{
- let x=candidates[compareIndex];if(confirm('選択した写真との対応を確認しましたか？ '+x.name+' の掲載情報を登録します。')){
- state.links[compareId]={id:x.id,name:x.name,url:x.url,article:x.article,species:x.species,caseId:x.caseId,grade:x.grade};change('掲載情報を登録しました')}break}
+ let x=candidates[compareIndex];if(!x?.preview||!['完全一致','有力候補','類似・要確認'].includes(x.grade))return flash('画像照合の根拠が必要です');if(confirm('選択した写真との対応を確認しましたか？ '+x.name+' の掲載情報を登録します。')){
+ state.links[compareId]={id:x.id,name:x.name,url:x.url,article:x.article,title:x.title,species:x.species,caseId:x.caseId,grade:x.grade};change('掲載情報を登録しました')}break}
  case 'reject':epoch++;(state.deny[compareId]??=[]).push(candidates[compareIndex].id);save();comparePhotos(compareId,0,$('blogQuery')?.value);break;
  case 'resetDeny':epoch++;delete state.deny[compareId];save();comparePhotos(compareId);break;
- case 'unlink':delete state.links[compareId];change();break;
+ case 'unlink':if(confirm('掲載写真との紐づけを解除します。発見記録と元写真は維持します。')){delete state.links[compareId];change()}break;
  }
 });
 const fixtures=[];

@@ -37,7 +37,7 @@ with sync_playwright() as w, tempfile.TemporaryDirectory() as temp:
  p.set_viewport_size({'width':1440,'height':950})
  click('area','day');p.locator('#areaMap').click(position={'x':190,'y':110});p.fill('#placeName','合成の森');shot('02-map');click('newPlace')
  assert E("dayGroups().every(g=>place(g).name==='合成の森')")
- click('slot');click('setSlot',1);click('area','selection');click('assign',1)
+ click('time','pm');assert E('visible().length>0&&visible().every(g=>g.time>="12:00")&&checks.size===0');p.locator('#all').click();click('area','selection');click('assign',1);click('resetView')
  assert E("new Set(dayGroups().map(placeId)).size") ==2
  click('area','one');click('assign',0)
  assert E("placeId(group(selected))===0&&placeId(dayGroups()[1])===3")

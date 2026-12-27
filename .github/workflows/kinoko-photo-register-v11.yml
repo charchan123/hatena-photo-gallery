@@ -1,0 +1,59 @@
+name: Kinoko photo register 1.1 isolated checks
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [draft/kinoko-photo-register-v10]
+    paths:
+      - research/kinoko-photo-register-v10/**
+      - .github/workflows/kinoko-photo-register-v11.yml
+permissions:
+  contents: read
+concurrency:
+  group: kinoko-photo-register-v11
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'charchan123/hatena-photo-gallery' &&
+      github.event.number == 239 && github.head_ref == 'draft/kinoko-photo-register-v11'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SUBJECT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Public source and immutable baseline
+        run: |
+          set -euo pipefail
+          git init -q
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/research/kinoko-photo-register-v10/'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 origin "$SUBJECT" ff6932ec2fbac83a038f8e9a483813cb764c4822
+          git checkout --detach "$SUBJECT"
+          mkdir baseline
+          git archive ff6932ec2fbac83a038f8e9a483813cb764c4822:research/kinoko-photo-register-v10 | tar -x -C baseline
+          test "$(git rev-parse HEAD)" = "$SUBJECT"
+      - name: Prepare disposable browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" -q install playwright==1.56.0
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          if ! fc-list :lang=ja | grep . >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk; fi
+      - name: Baseline and regression tests
+        run: |
+          set -eo pipefail
+          SHOTS="$RUNNER_TEMP/oldshots" python baseline/test.py | tee "$RUNNER_TEMP/baseline.txt"
+          SHOTS="$RUNNER_TEMP/regression" python research/kinoko-photo-register-v10/test.py | tee "$RUNNER_TEMP/regression.txt"
+      - name: Feature checks and screenshots
+        run: |
+          set -eo pipefail
+          SHOTS="$RUNNER_TEMP/shots11" python research/kinoko-photo-register-v10/test_v11.py | tee "$RUNNER_TEMP/v11.txt"
+      - name: Build validated downloads
+        run: python research/kinoko-photo-register-v10/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: photo-register-v11
+          path: delivery/*
+          retention-days: 30
+          if-no-files-found: error
