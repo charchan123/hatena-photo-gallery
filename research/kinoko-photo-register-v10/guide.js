@@ -11,7 +11,7 @@ sample/P1010005.JPG,2011:01:01 15:10:05,,EOS Kiss X5
 function validateDemo(value){
  // Only the existing generated fixture IDs and a closed edit schema are accepted.
  const ok=(v)=>{if(!v)throw Error('invalid synthetic edit data')},obj=x=>x&&typeof x==='object'&&!Array.isArray(x),str=(x,n)=>typeof x==='string'&&x.length<=n,keys=(x,allowed)=>obj(x)&&Object.keys(x).every(k=>allowed.includes(k)),day=x=>str(x,30)&&/^(?:日時不明|\d{4}-\d\d-\d\d(?: · \d+)?)$/.test(x),int=(x,l,h)=>Number.isInteger(x)&&x>=l&&x<=h;
- ok(keys(value,Object.keys(init())));const s={...init(),...value};ok(Array.isArray(s.places)&&s.places.length<=10000&&s.places.every(p=>keys(p,['name','x','y','r','fav'])&&str(p.name,36)&&int(p.x,0,768)&&int(p.y,0,512)&&int(p.r,22,160)&&typeof p.fav==='boolean'));
+ ok(keys(value,Object.keys(init()))&&Object.keys(init()).filter(k=>k!=='placeSources').every(k=>own(value,k)));const s={...init(),...value};ok(Array.isArray(s.places)&&s.places.length<=10000&&s.places.every(p=>keys(p,['name','x','y','r','fav'])&&str(p.name,36)&&int(p.x,0,768)&&int(p.y,0,512)&&int(p.r,22,160)&&typeof p.fav==='boolean'));
  const loc=x=>x===null||int(x,-1,s.places.length-1),dateMap=(x,fn)=>obj(x)&&Object.entries(x).every(([k,v])=>day(k)&&fn(v));
  ok(dateMap(s.days,v=>keys(v,['place'])&&loc(v.place)));
  const fixture=demo(),validUnpair=new Set(organize(fixture,init()).groups.filter(g=>g.items.length===2).map(g=>g.key));ok(obj(s.unpair)&&Object.entries(s.unpair).every(([k,v])=>validUnpair.has(k)&&v===true));
