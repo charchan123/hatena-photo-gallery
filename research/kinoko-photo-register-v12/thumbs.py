@@ -13,7 +13,12 @@ urls=sorted({x['src'].split('?')[0] for x in rows})
 if '--sample' in sys.argv:
     # Only the newest date for isolated UI verification; final delivery retains all fetched thumbnails.
     latest=max(x['capture'].get('date') or '' for x in rows)
-    urls=sorted({x['src'].split('?')[0] for x in rows if x['capture'].get('date')==latest})[:35]
+    ids=set()
+    snap=root/'public-snapshot.json'
+    if snap.exists():
+        ss=json.loads(snap.read_bytes())
+        ids={pid for q in ss['proposals'][:4] for pid in q['photos']}
+    urls=sorted({x['src'].split('?')[0] for x in rows if x['capture'].get('date') in (latest,'2026-09-19') or x['observation_id'] in ids})[:45]
 def convert(u):
  key=hashlib.sha256(u.encode()).hexdigest();dest=out/(key+'.jpg')
  if dest.exists():

@@ -24,9 +24,9 @@ with sync_playwright() as w:
  for width in (1100,1280,1440,1920):
   p.set_viewport_size({'width':width,'height':950})
   check("[...document.querySelectorAll('header,aside,main,section,body')].every(x=>x.scrollWidth<=x.clientWidth+2)",'layout '+str(width))
- p.set_viewport_size({'width':1440,'height':950});shot('01-blog')
+ p.set_viewport_size({'width':1440,'height':950});click('day','2026-09-19');shot('01-blog')
  check('document.querySelectorAll(".day").length>40&&document.querySelector("#right").textContent.includes("撮影時刻")','day list and date provenance')
- shot('02-date-list');shot('03-name-detail')
+ shot('02-date-list');p.locator('.card').nth(2).click();shot('03-name-detail')
  check('pcands(get(sel)).length>0&&document.querySelector("#right").textContent.includes("未確認")','public article place evidence')
  shot('04-place-candidate')
  click('filter','unregistered');check('effectiveVisible().every(p=>!pplace(p))','unregistered filter');shot('05-unregistered')
@@ -39,7 +39,7 @@ with sync_playwright() as w:
  with tempfile.TemporaryDirectory() as temp:
   f=Path(temp)/'bad.json';bad=dict(data);bad['complete']=False;f.write_text(json.dumps(bad));p.set_input_files('#snapshotInput',f);p.wait_for_timeout(150);check('pending===null&&rows().length===938','malformed public snapshot rollback')
   f=Path(temp)/'same.json';f.write_text(json.dumps(data,ensure_ascii=False));p.set_input_files('#snapshotInput',f);p.wait_for_selector('[data-act=applyDiff]');check('pending.diff.add.length===0&&pending.diff.change.length===0','idempotent public snapshot preview');click('cancelDiff')
- click('tab',4);check('document.querySelector("a[href=\"legacy/index.html\"]")!==null','legacy tool entry');shot('08-original')
+ click('tab',4);check("[...document.querySelectorAll('a')].some(a=>a.getAttribute('href')==='legacy/index.html')",'legacy tool entry');shot('08-original')
  click('tab',0);snapshot=E('[cur,sel,page,[...checks],time,view,query]');click('tab',5);shot('09-guide');click('guideBack');assert E('[cur,sel,page,[...checks],time,view,query]')==snapshot
  p.locator('#switchMode').click();p.wait_for_selector('.card')
  check('isSynthetic&&rows().length===34','separate synthetic mode')
