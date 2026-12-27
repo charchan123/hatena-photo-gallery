@@ -1,0 +1,27 @@
+2026-12-26T17:50:51.7781812Z Chosen image system-images;android-37.0;default;x86_64
+2026-12-26T17:52:07.3829355Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T17:52:07.3830647Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T17:52:07.3832432Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T17:52:07.3833538Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T17:52:07.4347097Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T17:52:35.5402904Z PASS dedicated AVD
+2026-12-26T17:52:35.5789973Z PASS boot API 37
+2026-12-26T17:52:35.5934429Z PASS no previous installation
+2026-12-26T17:52:35.7854071Z PASS install kinoko-lab03
+2026-12-26T17:52:35.8151489Z PASS standalone has no test entry
+2026-12-26T17:52:35.8714107Z PASS no network permission
+2026-12-26T17:52:35.9816509Z PASS install avd-onlylab03
+2026-12-26T17:52:37.0088794Z PASS launch
+2026-12-26T17:52:37.0895851Z PASS notification permission
+2026-12-26T17:53:01.6197413Z PASS new empty AVD test credential
+2026-12-26T17:53:33.3150108Z PASS synthetic FGS, WebView, discovery, hidden, pause, end
+2026-12-26T17:53:33.3150515Z PASS encrypted save
+2026-12-26T17:53:33.3854387Z PASS force stop
+2026-12-26T17:53:38.8937276Z PASS Keystore open after guest unlock and force stop, marks and report
+2026-12-26T17:53:38.9067224Z PASS no automatic restart
+2026-12-26T22:53:55.2916057Z PASS stop marks save release
+2026-12-26T22:54:04.0221098Z PASS window and recovery before next stage
+2026-12-26T22:54:04.0222099Z PASS Android adapter 60 180 600, stale, reorder, pause, end, WebView
+2026-12-26T22:54:04.0222941Z PASS emulator GPS delivery and RAM-only guard
+2026-12-26T22:54:04.0223667Z PASS all requested windows verified
+2026-12-26T22:54:04.0224252Z END. No physical suspend claim.

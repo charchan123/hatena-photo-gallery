@@ -20,7 +20,7 @@ notes={
 51971099535:'初回ADB待ち100秒で停止。再試験を採用',
 51971592880:'17.0の短時間試験。端末認証、強制停止、同期',
 51971766436:'11・16互換性。長時間は第2次の記録と区別',
-51972109698:'段階試験と後続の長時間枠。各時点は実測表とCSVを参照',
+51972109698:'5・10・30・60分を個別に終了、認証復元',
 51972175520:'異常終了、復元、比較電源、鍵消失',
 51972240722:'通信切替と時刻調整による遅延人工入力',
 51972366965:'途中終了。Wi-Fi制御も失敗、原因未確定',
@@ -46,6 +46,7 @@ for r in items:
     i,j=r['run'],r['job']
     url=f'https://github.com/charchan123/hatena-photo-gallery/actions/runs/{i}/job/{j}'
     label='成功' if r['status']=='pass' else '失敗' if r['conclusion']=='failure' else '採用せず'
-    lines.append(f'|[{i} / {j}]({url})|{r["api"]} {r.get("plan","boot")}|{r["sha"][:10]}|{label}|{notes[i]}|')
+    note="5時間連続消灯・終了・認証復元。3時間は途中集計のみ" if j==160730918861 else notes[i]
+    lines.append(f'|[{i} / {j}]({url})|{r["api"]} {r.get("plan","boot")}|{r["sha"][:10]}|{label}|{note}|')
 lines+=['','control-*.txt は探索ナビ未導入で行った対照試験。各 run-*.json の対象SHAとジョブIDを照合。ドキュメント・試験・梱包のコミットは分離し、第2次の成績を第3次に移していない。aosp.txt は公開ソース検査。数値JSONにない短時間検査は同名のtxtに選別保存した。元ログ・端末識別子・認証情報は収録しない。']
 (root/'RUNS.md').write_text('\n'.join(lines)+'\n')
