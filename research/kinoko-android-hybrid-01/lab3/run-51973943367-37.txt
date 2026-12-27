@@ -1,0 +1,18 @@
+2026-12-26T16:16:39.5080352Z Chosen image system-images;android-37.0;default;x86_64
+2026-12-26T16:17:37.5047760Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T16:17:37.5107229Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T16:17:37.5108373Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T16:17:37.5109895Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm
+2026-12-26T16:17:37.5428045Z guest image DEX 49a2e8cf6729c4a57ff1e68c21c26d8508014d62792b3b8d145a5b789963813e
+2026-12-26T16:18:10.7664750Z PASS dedicated AVD
+2026-12-26T16:18:10.8061876Z PASS boot API 37
+2026-12-26T16:18:15.8211791Z guest image free KiB 5900972
+2026-12-26T16:18:15.8455777Z PASS no previous installation
+2026-12-26T16:18:16.0605093Z PASS install kinoko-lab03
+2026-12-26T16:18:16.0858084Z PASS standalone has no test entry
+2026-12-26T16:18:16.1363567Z PASS no network permission
+2026-12-26T16:18:16.2529812Z PASS install avd-onlylab03
+2026-12-26T16:18:17.2537584Z PASS launch
+2026-12-26T16:18:17.3044550Z PASS notification permission
+2026-12-26T16:18:38.9244707Z AVD provider accepted two, no archive True []
+2026-12-26T16:18:39.0976381Z PASS install independent artificial listener

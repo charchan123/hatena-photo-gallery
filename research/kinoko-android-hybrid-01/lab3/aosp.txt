@@ -1,0 +1,74 @@
+Run 51972699668 Job 160691008418 SHA be0eab566dcb46bab85182de82027337aa482dff
+2026-12-26T16:06:27.3359675Z platforms;android-37.0
+2026-12-26T16:06:27.3361065Z platforms;android-37.1
+2026-12-26T16:06:27.3362277Z platforms;android-37.2
+2026-12-26T16:06:27.3363162Z platforms;android-37.2-beta1
+2026-12-26T16:06:27.3363961Z platforms;android-37.2-beta2
+2026-12-26T16:06:27.3365221Z platforms;android-37.2-beta3
+2026-12-26T16:06:27.3365822Z platforms;android-37.2-ext25
+2026-12-26T16:06:27.3366438Z system-images;android-37.0;android-wear-signed;arm64-v8a
+2026-12-26T16:06:27.3366983Z system-images;android-37.0;android-wear-signed;x86_64
+2026-12-26T16:06:27.3367894Z system-images;android-37.0;aosp_atd;arm64-v8a
+2026-12-26T16:06:27.3368511Z system-images;android-37.0;aosp_atd;x86_64
+2026-12-26T16:06:27.3369061Z system-images;android-37.0;default;arm64-v8a
+2026-12-26T16:06:27.3369562Z system-images;android-37.0;default;x86_64
+2026-12-26T16:06:27.3370060Z system-images;android-37.0;google_apis;arm64-v8a
+2026-12-26T16:06:27.3370718Z system-images;android-37.0;google_apis;x86_64
+2026-12-26T16:06:27.3371255Z system-images;android-37.0;google_apis_playstore;arm64-v8a
+2026-12-26T16:06:27.3371793Z system-images;android-37.0;google_apis_playstore;x86_64
+2026-12-26T16:06:27.3372404Z system-images;android-37.0;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3372962Z system-images;android-37.0;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3373539Z system-images;android-37.0;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3374053Z system-images;android-37.0;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3374550Z system-images;android-37.0;google_atd;arm64-v8a
+2026-12-26T16:06:27.3375086Z system-images;android-37.0;google_atd;x86_64
+2026-12-26T16:06:27.3375611Z system-images;android-37.1;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3376143Z system-images;android-37.1;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3376695Z system-images;android-37.1;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3377177Z system-images;android-37.1;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3377711Z system-images;android-37.2-beta1;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3378370Z system-images;android-37.2-beta1;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3378919Z system-images;android-37.2-beta1;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3379475Z system-images;android-37.2-beta1;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3380010Z system-images;android-37.2-beta2;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3380844Z system-images;android-37.2-beta2;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3381439Z system-images;android-37.2-beta2;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3381961Z system-images;android-37.2-beta2;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3382509Z system-images;android-37.2-beta3;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3383108Z system-images;android-37.2-beta3;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3383649Z system-images;android-37.2-beta3;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3384194Z system-images;android-37.2-beta3;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3384693Z system-images;android-37.2;android-wear-signed;arm64-v8a
+2026-12-26T16:06:27.3385200Z system-images;android-37.2;android-wear-signed;x86_64
+2026-12-26T16:06:27.3385663Z system-images;android-37.2;aosp_atd;arm64-v8a
+2026-12-26T16:06:27.3386080Z system-images;android-37.2;aosp_atd;x86_64
+2026-12-26T16:06:27.3386572Z system-images;android-37.2;default;arm64-v8a
+2026-12-26T16:06:27.3387041Z system-images;android-37.2;default;x86_64
+2026-12-26T16:06:27.3387481Z system-images;android-37.2;google_apis;arm64-v8a
+2026-12-26T16:06:27.3388085Z system-images;android-37.2;google_apis;x86_64
+2026-12-26T16:06:27.3388541Z system-images;android-37.2;google_apis_playstore;arm64-v8a
+2026-12-26T16:06:27.3389094Z system-images;android-37.2;google_apis_playstore;x86_64
+2026-12-26T16:06:27.3389612Z system-images;android-37.2;google_apis_playstore_ps16k;arm64-v8a
+2026-12-26T16:06:27.3390153Z system-images;android-37.2;google_apis_playstore_ps16k;x86_64
+2026-12-26T16:06:27.3390840Z system-images;android-37.2;google_apis_ps16k;arm64-v8a
+2026-12-26T16:06:27.3391340Z system-images;android-37.2;google_apis_ps16k;x86_64
+2026-12-26T16:06:27.3391867Z system-images;android-37.2;google_atd;arm64-v8a
+2026-12-26T16:06:27.3392312Z system-images;android-37.2;google_atd;x86_64
+2026-12-26T16:06:28.3077144Z AOSP android-16.0.0_r1 ActiveServices 64df5e8de4b4d99572f139ab27fe49ef6b542d0daf6b75304b4a3ae41204eedc FOREGROUND_SERVICE_TYPE_LOCATION=1 REASON_OTHER=1
+2026-12-26T16:06:28.3078660Z AOSP android-16.0.0_r1 LocationProviderManager 8bf32716e157f33667341a6a16f50e4bdace8931057dd2d75456ed62718a9350 mWakeLock.acquire=1 WAKELOCK_TIMEOUT_MS=2 isEnabled=7
+2026-12-26T16:06:28.3080172Z SYMBOL android-16.0.0_r1 LocationProviderManager private static final long WAKELOCK_TIMEOUT_MS = 30 * 1000;
+2026-12-26T16:06:28.3081187Z SYMBOL android-16.0.0_r1 LocationProviderManager mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+2026-12-26T16:06:28.3082195Z AOSP android-16.0.0_r1 PowerManagerService cedfdd754629daa62e5a0a175c20703ed8420e1bcf0e2e4434490d9460de62b2 mLowPowerStandbyActive=10 isEnabled=3 setWakeLockDisabledStateLocked=3
+2026-12-26T16:06:28.3083399Z AOSP android-16.0.0_r1 ApplicationExitInfo 5f769eec42b843ce41ae1adb332d69861f03cf684702d592a80ffbbfa4d4202a REASON_EXCESSIVE_RESOURCE_USAGE=4 REASON_OTHER=24
+2026-12-26T16:06:28.3084384Z SYMBOL android-16.0.0_r1 ApplicationExitInfo public static final int SUBREASON_ISOLATED_NOT_NEEDED = 17;
+2026-12-26T16:06:28.3085300Z AOSP android-16.0.0_r1 LowPowerStandbyController 6b1dc098c442e8fd178a2ef1ffe4a48adb6225b795e2dfb59557589e6ddafee4 isEnabled=7
+2026-12-26T16:06:28.3086340Z AOSP android-17.0.0_r2 LocationProviderManager 1a3b730f3d6d0387abf656b7cb606cc0d50f82782a658b71144a7d290e93f05f mWakeLock.acquire=1 WAKELOCK_TIMEOUT_MS=2 isEnabled=7
+2026-12-26T16:06:28.3087272Z SYMBOL android-17.0.0_r2 LocationProviderManager private static final long WAKELOCK_TIMEOUT_MS = 30 * 1000;
+2026-12-26T16:06:28.3087964Z SYMBOL android-17.0.0_r2 LocationProviderManager mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+2026-12-26T16:06:28.3088937Z AOSP android-17.0.0_r2 PowerManagerService 60a6fba2d4469cc6e4fef78f0aec5c475a2544dfcd0673ad87da1928a610bbf1 mLowPowerStandbyActive=10 isEnabled=2 setWakeLockDisabledStateLocked=4
+2026-12-26T16:06:28.3090096Z AOSP android-17.0.0_r2 ActiveServices 89b351c79fbbbba12f66054365d66738b34eef28a5974814d7e6cd2e61e1cc52 FOREGROUND_SERVICE_TYPE_LOCATION=1 REASON_OTHER=3
+2026-12-26T16:06:28.3091833Z AOSP android-17.0.0_r2 ApplicationExitInfo 08d1b1fa38b9e98f1d07aabfabbf58f579ce00624faef4ad81661baccb04a706 REASON_EXCESSIVE_RESOURCE_USAGE=4 REASON_OTHER=34
+2026-12-26T16:06:28.3092811Z SYMBOL android-17.0.0_r2 ApplicationExitInfo public static final int REASON_MEMORY_LIMITER = 17;
+2026-12-26T16:06:28.3093548Z SYMBOL android-17.0.0_r2 ApplicationExitInfo public static final int SUBREASON_ISOLATED_NOT_NEEDED = 17;
+2026-12-26T16:06:28.3094566Z AOSP android-17.0.0_r2 LowPowerStandbyController 9bd4a9172929aaec2ee4a1b28c639761038d2d57ff142e9d09593743f3257116 isEnabled=10
+2026-12-26T16:06:28.3095181Z Retrieved 10 of 10

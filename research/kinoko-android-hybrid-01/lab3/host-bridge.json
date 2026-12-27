@@ -1,0 +1,29 @@
+{
+  "start": "2026-12-26T16:08:17.481426+00:00",
+  "sha": "b639aa19292aca1c641e21ac30a92484f8448202",
+  "layer": "bridge",
+  "platform": "linux",
+  "rerun": "python lab3/check.py bridge",
+  "end": "2026-12-26T16:08:27.052208+00:00",
+  "exit": 0,
+  "observations": [
+    "PASS synthetic, reload/resync, bad cursor, 5 sizes, gap, history seek",
+    "PASS native -> browser 60 s 13 points 1 segments 2 marks 0.74 ms/redraw (12 calls), idle redraws 0",
+    "PASS route/accuracy pixels, pan, two-touch pinch both ways, follow, 4 widths with 20px body",
+    "PASS native -> browser 600 s 121 points 1 segments 3 marks 0.54 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 1800 s 361 points 1 segments 5 marks 0.64 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 3600 s 721 points 1 segments 8 marks 0.95 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 10800 s 2161 points 1 segments 20 marks 2.33 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 18000 s 3601 points 1 segments 32 marks 2.05 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 45 s 6 points 1 segments 1 marks 0.93 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 180 s 26 points 5 segments 1 marks 0.56 ms/redraw (12 calls), idle redraws 0",
+    "PASS numeric WebView acknowledgement, mismatch refusal, gap graph path 5 starts / 21 line segments",
+    "PASS repeated discoveries retain 4 ids, cluster x3, stale real-mode fixture has no live dot or altitude",
+    "PASS 人工格子 8 tiles, digest+decode, corruption rejected, zoom, center fixture, isolation",
+    "external requests 0 errors []",
+    "PASS replay distance 18000000 19109.608 19109.003 19109.003",
+    "PASS replay distance 180000 95.037 90.454 90.454",
+    "PASS #230 replay and map selection, 8 synthetic traces, segment distances, clock correction, no ambiguous photo link"
+  ],
+  "status": "pass"
+}

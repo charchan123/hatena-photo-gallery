@@ -1,0 +1,81 @@
+{
+  "run": 51974398027,
+  "job": 160696353822,
+  "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:22:15.110739+00:00",
+      "plan": "mixed"
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:22:31.902821+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "switch",
+      "utc": "2026-12-26T16:23:06.395048+00:00",
+      "state": "settings",
+      "ok": true
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:23:32.558020+00:00",
+      "span": 0,
+      "wifi": true,
+      "data": true,
+      "route": "wifi",
+      "bt": true,
+      "enable": false,
+      "dark": false
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "loopback",
+      "utc": "2026-12-26T16:23:34.622616+00:00",
+      "match": true
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:24:17.755389+00:00",
+      "span": 1,
+      "wifi": false,
+      "data": true,
+      "route": "cell",
+      "bt": true,
+      "enable": false,
+      "dark": false
+    },
+    {
+      "sha": "47339d0c507a0367ee9f8af05795204cc18f6b10",
+      "api": "37",
+      "kind": "early",
+      "utc": "2026-12-26T16:24:44.883752+00:00",
+      "errors": [],
+      "ok": false,
+      "span": 113,
+      "exit": [],
+      "fgs": false,
+      "state": "crash"
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:22:15.110739+00:00",
+  "lastEvent": "2026-12-26T16:24:44.883752+00:00",
+  "plan": "mixed"
+}

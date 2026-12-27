@@ -113,7 +113,7 @@ with sync_playwright() as pw:
         demo=cases[2]
         w.set_viewport_size(dict(width=390,height=720))
         w.reload()
-        assert w.locator('header').inner_text().find("LAB 2")>=0
+        assert w.locator('header').inner_text().find("LAB 3")>=0
         push(dict(demo,marks=[3,3,3,66]))
         w.click('#all')
         assert w.evaluate("""()=>{const r=[];clusters(track,p=>[p[6],0],(x,y,n)=>r.push(n));return r[0]==='×3'&&r[1]===4&&marks.length===4}""")

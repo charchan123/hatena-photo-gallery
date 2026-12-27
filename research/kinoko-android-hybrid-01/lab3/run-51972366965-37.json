@@ -1,0 +1,61 @@
+{
+  "run": 51972366965,
+  "job": 160689954249,
+  "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:05:37.382094+00:00",
+      "plan": "mixed"
+    },
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:05:50.343024+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "switch",
+      "utc": "2026-12-26T16:06:23.101239+00:00",
+      "state": "settings",
+      "ok": true
+    },
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:06:35.830826+00:00",
+      "span": 0,
+      "route": "unavailable"
+    },
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "radio",
+      "utc": "2026-12-26T16:06:37.931416+00:00",
+      "span": 1,
+      "route": "unavailable"
+    },
+    {
+      "sha": "27e3ea2fffdb24fc6c28e5e822cbc866e2e6de26",
+      "api": "37",
+      "kind": "peer",
+      "utc": "2026-12-26T16:06:37.990030+00:00",
+      "peer": 0,
+      "match": true,
+      "state": "unconfirmed"
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:05:37.382094+00:00",
+  "lastEvent": "2026-12-26T16:06:37.990030+00:00",
+  "plan": "mixed"
+}

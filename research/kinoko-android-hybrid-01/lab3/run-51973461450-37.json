@@ -1,0 +1,45 @@
+{
+  "run": 51973461450,
+  "job": 160693402913,
+  "sha": "ce9bc1c2e1daa67d9a618ba24cb6a55be76192ee",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "ce9bc1c2e1daa67d9a618ba24cb6a55be76192ee",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:14:04.349572+00:00",
+      "plan": "mixed"
+    },
+    {
+      "sha": "ce9bc1c2e1daa67d9a618ba24cb6a55be76192ee",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:14:20.335280+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "ce9bc1c2e1daa67d9a618ba24cb6a55be76192ee",
+      "api": "37",
+      "kind": "switch",
+      "utc": "2026-12-26T16:14:50.348375+00:00",
+      "state": "settings",
+      "ok": true
+    },
+    {
+      "sha": "ce9bc1c2e1daa67d9a618ba24cb6a55be76192ee",
+      "api": "37",
+      "kind": "early",
+      "utc": "2026-12-26T16:15:02.812687+00:00",
+      "errors": [],
+      "ok": false,
+      "span": 27
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:14:04.349572+00:00",
+  "lastEvent": "2026-12-26T16:15:02.812687+00:00",
+  "plan": "mixed"
+}

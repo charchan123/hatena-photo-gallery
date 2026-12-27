@@ -1,0 +1,111 @@
+{
+  "run": 51975869011,
+  "job": 160700965728,
+  "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:34:27.979185+00:00",
+      "plan": "regular"
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:34:46.813858+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "timedStart",
+      "utc": "2026-12-26T16:35:38.279523+00:00",
+      "minutes": 5
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:35:53.610023+00:00",
+      "minutes": 5,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "other",
+      "utc": "2026-12-26T16:36:38.820579+00:00",
+      "span": 50,
+      "ok": true,
+      "fgs": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:36:48.882239+00:00",
+      "minutes": 5,
+      "span": 65,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:37:49.019930+00:00",
+      "minutes": 5,
+      "span": 125,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:38:49.085299+00:00",
+      "minutes": 5,
+      "span": 185,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "return",
+      "utc": "2026-12-26T16:39:13.106279+00:00",
+      "span": 205,
+      "fgs": true,
+      "ok": true
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "interruption",
+      "utc": "2026-12-26T16:39:23.288847+00:00",
+      "state": "crash",
+      "ok": false
+    },
+    {
+      "sha": "6fbffc7d7dfa0339e5aef2ad0b10cd5180519a68",
+      "api": "37",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T16:39:23.356419+00:00",
+      "minutes": 5,
+      "metrics": {},
+      "lock": "absent",
+      "errors": []
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:34:27.979185+00:00",
+  "lastEvent": "2026-12-26T16:39:23.356419+00:00",
+  "plan": "regular"
+}

@@ -1,0 +1,25 @@
+{
+  "start": "2026-12-26T15:57:57.008305+00:00",
+  "sha": "068900cc1907caddce55512ddad634402bdb3b03",
+  "layer": "panel",
+  "platform": "linux",
+  "rerun": "python lab3/check.py panel",
+  "end": "2026-12-26T15:58:04.454796+00:00",
+  "exit": 0,
+  "observations": [
+    "PASS synthetic, reload/resync, bad cursor, 5 sizes, gap, history seek",
+    "PASS native -> browser 60 s 13 points 1 segments 2 marks 0.74 ms/redraw (12 calls), idle redraws 0",
+    "PASS route/accuracy pixels, pan, two-touch pinch both ways, follow, 4 widths with 20px body",
+    "PASS native -> browser 600 s 121 points 1 segments 3 marks 0.54 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 1800 s 361 points 1 segments 5 marks 0.88 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 3600 s 721 points 1 segments 8 marks 1.32 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 10800 s 2161 points 1 segments 20 marks 1.89 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 18000 s 3601 points 1 segments 32 marks 2.32 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 45 s 6 points 1 segments 1 marks 0.49 ms/redraw (12 calls), idle redraws 0",
+    "PASS native -> browser 180 s 26 points 5 segments 1 marks 0.45 ms/redraw (12 calls), idle redraws 0",
+    "PASS numeric WebView acknowledgement, mismatch refusal, gap graph path 5 starts / 21 line segments",
+    "PASS repeated discoveries retain 4 ids, cluster x3, stale real-mode fixture has no live dot or altitude",
+    "external requests 0 errors []"
+  ],
+  "status": "pass"
+}

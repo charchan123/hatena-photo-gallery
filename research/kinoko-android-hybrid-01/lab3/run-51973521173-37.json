@@ -1,0 +1,94 @@
+{
+  "run": 51973521173,
+  "job": 160693591888,
+  "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+  "api": 37,
+  "conclusion": "failure",
+  "events": [
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "start",
+      "utc": "2026-12-26T16:14:59.752750+00:00",
+      "plan": "regular"
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "adapter",
+      "utc": "2026-12-26T16:15:18.073035+00:00",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "timedStart",
+      "utc": "2026-12-26T16:16:09.341735+00:00",
+      "minutes": 5
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:16:24.631570+00:00",
+      "minutes": 5,
+      "span": 10,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "other",
+      "utc": "2026-12-26T16:17:09.684590+00:00",
+      "span": 50,
+      "ok": true,
+      "fgs": true
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:17:19.738220+00:00",
+      "minutes": 5,
+      "span": 65,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:18:19.894497+00:00",
+      "minutes": 5,
+      "span": 125,
+      "lock": "absent",
+      "fgs": true
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "sample",
+      "utc": "2026-12-26T16:19:19.942620+00:00",
+      "minutes": 5,
+      "span": 185,
+      "lock": "listed",
+      "fgs": true
+    },
+    {
+      "sha": "2a0f3a80d9f57e4e5baa1f02ff7ef924134d12e9",
+      "api": "37",
+      "kind": "timedEnd",
+      "utc": "2026-12-26T16:19:53.232321+00:00",
+      "minutes": 5,
+      "metrics": {},
+      "lock": "absent",
+      "errors": []
+    }
+  ],
+  "status": "review",
+  "start": "2026-12-26T16:14:59.752750+00:00",
+  "lastEvent": "2026-12-26T16:19:53.232321+00:00",
+  "plan": "regular"
+}

@@ -1,0 +1,5 @@
+2026-12-26T15:53:04.9048980Z Chosen image system-images;android-37.0;default;x86_64
+2026-12-26T15:53:58.9455856Z PASS APK signature v3 API 30..36, alignment, ZIP, 7 permissions, ABI-neutral DEX, assets match
+2026-12-26T15:53:58.9456693Z PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes
+2026-12-26T15:53:58.9457704Z PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers
+2026-12-26T15:53:58.9458736Z PASS exit scope, no raw exit trace or device identifiers, diagnostic guards, no direct exemption or alarm

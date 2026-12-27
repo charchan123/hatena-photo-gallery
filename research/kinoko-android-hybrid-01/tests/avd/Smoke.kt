@@ -40,8 +40,14 @@ class Smoke:Instrumentation() {
         try {
             val c=targetContext
             check(Build.FINGERPRINT.contains("generic") || Build.MODEL.contains("sdk") || Build.HARDWARE.startsWith("ranchu"))
-            check(c.packageName=="jp.kinoko.hybrid.lab02")
+            check(c.packageName=="jp.kinoko.hybrid.lab03")
             check(runCatching { c.classLoader.loadClass("jp.kinoko.avd.Smoke") }.isFailure || c.packageManager.queryInstrumentation(c.packageName,0).none { it.packageName==c.packageName })
+            if(phase=="proof"){
+                step="generated envelope"
+                syntheticEnvelope(c)
+                finish(Activity.RESULT_OK,Bundle().apply{putString("fixture","pass")})
+                return
+            }
             if(phase in setOf("kill","force","service","renderer","restart","trim")) {
                 step="fresh disposable journal"
                 if(Vault.exists(c)) {
@@ -223,6 +229,7 @@ class Smoke:Instrumentation() {
                 var maxOpen=0L
                 step="mixed time"
                 for(i in 1..360){
+                    step="mixed schedule"
                     Thread.sleep(maxOf(1L,begin+i*5000L-tick()))
                     // Each fixture exists in RAM at actual capture time. No catch-up generation.
                     check(tick()-begin-i*5000L<1000)
@@ -231,6 +238,7 @@ class Smoke:Instrumentation() {
                         time=utc();elapsedRealtimeNanos=SystemClock.elapsedRealtimeNanos()
                     }
                     queued.add(sample)
+                    step="mixed service"
                     main {
                         check(Session.service===svc && Session.current===t && !Vault.exists(c))
                         if(!Session.visible) { if(pm.isInteractive)lit++ else dark++ }
@@ -240,6 +248,7 @@ class Smoke:Instrumentation() {
                         }
                     }
                     if(i in 40..74 || i in 120..238)continue
+                    step="mixed delivery"
                     for(q in queued) {
                         manager.setTestProviderLocation("gps",q)
                         if(queued.size>1)Thread.sleep(25)
@@ -423,16 +432,16 @@ class Smoke:Instrumentation() {
                 })
                 return
             }
-            if(phase=="timed"){
+            if(phase=="timed" || phase=="regular"){
                 // Only discard this run's own synthetic smoke record, never an end-user install.
-                check(c.packageName=="jp.kinoko.hybrid.lab02")
+                check(c.packageName=="jp.kinoko.hybrid.lab03")
                 val previous=Vault.restore(c).first
                 check(previous.ended && previous.marks.size==2 && previous.recoveredReport?.contains("FGS")==true)
                 Vault.clear(c)
                 Vault.prepare(c)
                 val a=startActivitySync(Intent(c,Main::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 await("timed visible"){Session.visible && c.ready(false)}
-                val t=Track(false,tick()).apply {trial=Trial(minutes,true)}
+                val t=Track(false,tick()).apply {trial=Trial(minutes,phase!="regular")}
                 main {
                     Session.resetSave()
                     Session.pending=t
@@ -459,6 +468,17 @@ class Smoke:Instrumentation() {
                     t.ended && Session.service==null && Session.writes==0
                 }
                 val report=service.report(tick())
+                if(phase=="regular"){
+                    check(report.contains("普段使い") && report.contains("開始設定") && report.contains("終了設定"))
+                    val env=Regex("電池([0-9]{1,3})%.*?熱状態 ([0-6])").findAll(report).toList()
+                    check(env.size==2)
+                    sendStatus(1,Bundle().apply {
+                        putInt("batteryStart",env.first().groupValues[1].toInt())
+                        putInt("batteryEnd",env.last().groupValues[1].toInt())
+                        putInt("thermalStart",env.first().groupValues[2].toInt())
+                        putInt("thermalEnd",env.last().groupValues[2].toInt())
+                    })
+                }
                 val count=Regex("取得([0-9]+) 解放([0-9]+)").find(report)!!.groupValues
                 sendStatus(1,Bundle().apply{
                     putInt("points",t.path.size); putInt("marks",t.marks.size); putInt("segments",t.segments)

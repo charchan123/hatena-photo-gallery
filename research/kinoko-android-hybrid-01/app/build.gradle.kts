@@ -6,11 +6,11 @@ android {
     namespace = "jp.kinoko.hybrid"
     compileSdk = 36
     defaultConfig {
-        applicationId = "jp.kinoko.hybrid.lab02"
+        applicationId = "jp.kinoko.hybrid.lab03"
         minSdk = 30
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.2.2-lab2"
+        versionCode = 7
+        versionName = "0.2.2-lab3"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

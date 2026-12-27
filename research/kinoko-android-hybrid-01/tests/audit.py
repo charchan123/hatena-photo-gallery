@@ -5,7 +5,7 @@ report=run('aapt','dump','badging')
 assert set(re.findall(r"uses-permission: name='android.permission.([^']+)'",report))=={
     'ACCESS_COARSE_LOCATION','ACCESS_FINE_LOCATION','FOREGROUND_SERVICE','FOREGROUND_SERVICE_LOCATION','FOREGROUND_SERVICE_SPECIAL_USE','POST_NOTIFICATIONS','WAKE_LOCK'}
 assert "sdkVersion:'30'" in report and "targetSdkVersion:'36'" in report
-assert "jp.kinoko.hybrid.lab02" in report
+assert "jp.kinoko.hybrid.lab03" in report
 assert 'v3 scheme (APK Signature Scheme v3): true' in run('apksigner','verify','--verbose','--min-sdk-version','30','--max-sdk-version','36')
 run('zipalign','-c','4')
 root=pathlib.Path(__file__).resolve().parents[1]/'app/src/main'
@@ -29,15 +29,15 @@ web='\n'.join(p.read_text() for p in (root/'assets').glob('*.js'))
 for item in ['console.','localStorage','indexedDB','geolocation','WebSocket','innerHTML','XMLHttpRequest','eval(']:assert item not in web,item
 assert web.count('fetch(')==1 and "fetch('area.kmap'" in web
 print('PASS static checks: backup, no boot receiver, service private, no JS interface/logging/Web storage, synthetic-only writes')
-assert "versionCode='6' versionName='0.2.2-lab2'" in report
-assert "application-label:'探索ナビ 自動検証 2 試験版'" in report
+assert "versionCode='7' versionName='0.2.2-lab3'" in report
+assert "application-label:'探索ナビ 自動検証 3 試験版'" in report
 assert 'clearFlags(' not in kt and 'FLAG_KEEP_SCREEN_ON' not in kt
 assert 'if(t!=null && !t.real)box.setNeutralButton' in kt and kt.count('setPrimaryClip(')==1
 assert 'lease.reconcile(!track.real && !track.paused && !track.ended && !interactive' in kt
 assert 'setReferenceCounted(false)' in kt and 'PARTIAL_WAKE_LOCK' in kt
 with zipfile.ZipFile(apk) as z:
     dex=z.read('classes.dex')
-    assert all(x not in dex for x in [b'jp/kinoko/avd',b'setTestProviderLocation',b'addTestProvider',b'testlab02',b'LAB02 ',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
+    assert all(x not in dex for x in [b'jp/kinoko/avd',b'setTestProviderLocation',b'addTestProvider',b'testlab03',b'LAB03 ',b'FrameworkTest',b'GapsKt',b'SYNTHETIC_FIXTURE',b'ClockRegression',b'BEGIN ' + b'PRIVATE KEY'])
 print('PASS version, label, partial CPU policy, synthetic-only clipboard guard, secure mode and no test code markers')
 for x in ['getTraceInputStream','getDescription(','getSerial(','ANDROID_ID','getAccounts(', 'ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS','setExactAndAllowWhileIdle','AlarmManager','Build.SERIAL']:
     assert x not in kt,x

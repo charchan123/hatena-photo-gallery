@@ -1,0 +1,28 @@
+Run 51976771929 Job 160703834660 SHA 827cba5674d34820af443fd1dd038e1cbd49ef09
+Chosen image system-images;android-37.2;default;x86_64 x1
+Do you wish to create a custom hardware profile? [no] PASS clean Android guest without application x1
+PASS launcher sleep wake Home 1 x1
+PASS launcher sleep wake Home 2 x1
+guest image system_server stable False x1
+guest image event boot_progress_system_run framework x1
+guest image event am_wtf system_server x1
+guest image exits unknown x1
+guest image crash types unknown x1
+guest image indicator SystemServerInitThreadPool x1
+guest image method com.android.server.location.contexthub.ContextHubEndpointManager.init x1
+guest image method com.android.server.security.authenticationpolicy.SecureLockDeviceService.create x1
+guest image method com.android.server.appwidget.AppWidgetServiceImpl.ensureGroupStateLoadedLocked x1
+guest image method com.android.server.appwidget.AppWidgetServiceImpl.getInstalledProvidersForProfile x1
+guest image method com.android.server.privatecompute.EgressReminderHandler.getPersonalContextManager x1
+guest image method com.android.server.privatecompute.EgressReminderHandler.registerProactiveAssistanceListenerAndSyncState x1
+guest image method com.android.server.trust.TrustManagerService.onBootPhase x1
+guest image method com.android.server.audio.BtHelper.onBtProfileConnected x1
+guest image method com.android.server.stats.StatsManagerService.enforceRegisterStatsPullAtomPermission x1
+guest image method com.android.server.stats.StatsManagerService.registerPullAtomCallback x1
+guest image method com.android.server.StorageManagerService.onVolumeCreatedLocked x1
+guest image method com.android.server.storage.StorageSessionController.getConnectionUserIdForVolume x1
+guest image method com.android.server.storage.StorageSessionController.onVolumeMount x1
+guest image method com.android.server.StorageManagerService.mount x1
+guest image method com.android.server.biometrics.AuthenticationStatsBroadcastReceiver.onReceive x1
+guest image method android.view.LayoutInflater.inflate x1
+AssertionError x1

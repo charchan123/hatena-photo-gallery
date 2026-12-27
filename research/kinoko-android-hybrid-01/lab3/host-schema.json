@@ -1,0 +1,14 @@
+{
+  "start": "2026-12-26T16:00:43.135618+00:00",
+  "sha": "75b22d012fa7310ca696f3f6dc628fda4eb1561e",
+  "layer": "schema",
+  "platform": "linux",
+  "rerun": "python lab3/check.py schema",
+  "end": "2026-12-26T16:00:53.747711+00:00",
+  "exit": 0,
+  "observations": [
+    "PASS legacy synthetic journal → tagged v3 on next save, previous slot intact, paused, two marks",
+    "PASS corrupt v3 → previous slot with warning; authenticated unknown schema → block restore"
+  ],
+  "status": "pass"
+}
