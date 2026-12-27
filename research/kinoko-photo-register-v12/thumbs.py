@@ -10,6 +10,10 @@ out=root/'thumbs';out.mkdir(exist_ok=True)
 rows=json.loads(Path(sys.argv[1]).read_bytes())['observations']
 pattern=re.compile(r'https://cdn-ak\.f\.st-hatena\.com/images/fotolife/e/exsudoporus_ruber/\d{8}/\d{14}\.(?:jpg|jpeg|png)',re.I)
 urls=sorted({x['src'].split('?')[0] for x in rows})
+if '--sample' in sys.argv:
+    # Only the newest date for isolated UI verification; final delivery retains all fetched thumbnails.
+    latest=max(x['capture'].get('date') or '' for x in rows)
+    urls=sorted({x['src'].split('?')[0] for x in rows if x['capture'].get('date')==latest})[:35]
 def convert(u):
  key=hashlib.sha256(u.encode()).hexdigest();dest=out/(key+'.jpg')
  if dest.exists():
@@ -47,4 +51,5 @@ with cf.ThreadPoolExecutor(max_workers=6) as pool:
   results[key]=status
   if i%50==0:print(i,len(urls),sum(v in ('ok','cached') for v in results.values()),flush=True)
 (root/'thumb-results.json').write_text(json.dumps(results,sort_keys=True,indent=2))
+(root/'thumb-index.js').write_text('globalThis.THUMBS=new Set('+json.dumps(sorted(k for k,v in results.items() if v in ('ok','cached')))+');\n')
 print('finished',len(results),sum(v in ('ok','cached') for v in results.values()),flush=True)
