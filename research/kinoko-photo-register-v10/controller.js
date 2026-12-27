@@ -162,6 +162,7 @@ document.addEventListener('click',e=>{
  case 'unobserve':if(confirm('発見記録自体を解除しますか？ 全組が発見未登録になります。 元写真はそのまま残ります。')){state.obs=state.obs.filter(o=>o!==editing);change()}break;
  case 'resetObs':oday=oplace=oreg='';opage=0;render();break;
  case 'openObs':goDay(group(v).day,v);break;
+ case 'confirmDate':if(g&&g.day!=='日時不明'&&confirm('この組の登録上の日付 '+fmt(g.day)+' を確認済みにします。日付の移動・元写真の変更はありません。')){state.corrected[g.id]=g.day;change('撮影日を確認済みにしました')}break;
  case 'editDay':editDay(false);break;
  case 'move':editDay(true);break;
  case 'applyDay':applyDay(v);break;

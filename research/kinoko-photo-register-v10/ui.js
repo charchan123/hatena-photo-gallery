@@ -64,7 +64,7 @@ function explore(){
  const allowed=new Set(list.map(g=>g.id));for(const id of checks)if(!allowed.has(id))checks.delete(id);
  page=Math.max(0,Math.min(page,Math.max(0,Math.ceil(list.length/15)-1)));let slice=list.slice(page*15,page*15+15);
  if(!slice.some(g=>g.id===selected))selected=slice[0]?.id;
- let mixed=new Set(a.map(locationLabel)).size>1,selectedCount=checks.size,excluded=view==='除外';
+ let mixed=new Set(a.map(locationLabel)).size>1,selectedCount=checks.size,excluded=view==='除外',hasDiscovery=selectionIds().some(id=>db.obs.has(id));
  let tb=(label,act,arg='',cls='',disabled=!selectedCount)=>button(label,act,arg,cls).replace('<button ',disabled?'<button disabled ':'<button ');
  let timeLabel=timeMode==='all'?'全時間':timeMode==='am'?'午前（00:00〜11:59）':timeMode==='pm'?'午後（12:00〜23:59）':timeStart+'〜'+timeEnd;
  let navigation=list.length?pager(page,list.length,15):'';
@@ -77,7 +77,7 @@ function explore(){
  '<small id="filterState">'+esc(view+' / '+timeLabel)+'　該当 '+list.length+'組（'+slice.length+'組を表示）</small></div>'+
  '<div class="controlbox selectionbox"><div class="line"><h3>選択した写真への操作</h3><b id="selectionCount">'+selectedCount+'組 選択中</b></div>'+
  '<div class="toolbar"><label><input id="all" type="checkbox" '+(list.length&&list.every(g=>checks.has(g.id))?'checked':'')+(!list.length?' disabled':'')+'> 全選択（全ページ）</label>'+tb('表示ページを選択','pageSelect','','',!slice.length)+tb('選択解除','clear')+'</div>'+
- '<div class="toolbar">'+tb('選択写真の場所を変更','area','selection','',!selectedCount||excluded)+tb('発見記録を作成','observe','selection','',!selectedCount||excluded)+tb('既存の発見記録に追加','addObs','selection','',!selectedCount||excluded)+tb('日付移動','move')+tb(excluded?'除外した写真を戻す':'整理対象から除外','exclude')+'</div></div>'+
+ '<div class="toolbar">'+tb('選択写真の場所を変更','area','selection','',!selectedCount||excluded)+tb('発見記録を作成','observe','selection','',!selectedCount||excluded||hasDiscovery)+tb('既存の発見記録に追加','addObs','selection','',!selectedCount||excluded||hasDiscovery||!state.obs.length)+tb('日付移動','move')+tb(excluded?'除外した写真を戻す':'整理対象から除外','exclude','','',!selectedCount||hasDiscovery)+'</div></div>'+
  '<div id="topPager">'+navigation+'</div><div class="cards" id="photoCards">'+slice.map(card).join('')+'</div><div id="bottomPager">'+(list.length?navigation:'<div class="empty">対象の写真はありません</div>')+'</div>';
  $('all').onchange=e=>{for(let g of list)e.target.checked?checks.add(g.id):checks.delete(g.id);render()};
  for(let b of $('mid').querySelectorAll('[data-a=pageSelect]'))b.onclick=()=>{for(let g of slice)checks.add(g.id);render()};
@@ -85,15 +85,15 @@ function explore(){
 }
 function pager(page,n,k){let pages=Math.max(1,Math.ceil(n/k));return '<div class="page">'+button('‹ 前へ','page',-1,'small').replace('<button ',page?' <button ':'<button disabled ')+ '<span>'+ (page+1)+' / '+pages+' ページ　'+(n?page*k+1:0)+'–'+Math.min(n,(page+1)*k)+' / '+n+'件</span>'+button('次へ ›','page',1,'small').replace('<button ',page+1<pages?'<button ':'<button disabled ')+'</div>'}
 function card(g){
- let o=db.obs.get(g.id),p=g.p,tag=g.items.length===2?'RAW + JPG':p.kind;
- return '<div class="card '+(selected===g.id?'focus ':'')+(checks.has(g.id)?'chosen':'')+'" tabindex="0" role="button" data-a="select" data-v="'+g.id+'">'+img(g)+'<input type="checkbox" aria-label="選択 '+g.id+'" data-id="'+g.id+'" '+(checks.has(g.id)?'checked':'')+'><span class="tag">'+tag+'</span><div class="info">'+line('<b>'+g.time+'</b>',g.items.some(p=>p.dup)?badge('重複','warn'):o?badge('発見 #'+o.id):g.stack?badge('合成候補','warn'):g.burst?badge('連写','gray'):state.links[g.id]?badge('掲載紐づけ済'):suggestions(g).length?badge('掲載候補','warn'):'')+small(o?.name||p.file)+'<div class="loc clip '+(placeId(g)===null?'unregistered':'')+'" title="'+esc(locationLabel(g)+' / '+placeBasis(g))+'">'+esc(locationLabel(g))+'</div></div></div>'
+ let o=db.obs.get(g.id),p=g.p,tag=g.items.length===2?'RAW + JPG':p.kind,basis=placeBasis(g),shortBasis=basis==='日単位'?'日':basis==='時間帯'?'時間':basis==='未登録'?'':basis.startsWith('個別')?'個別':basis==='日付移動で維持'?'移動':'選択';
+ return '<div class="card '+(selected===g.id?'focus ':'')+(checks.has(g.id)?'chosen':'')+'" tabindex="0" role="button" data-a="select" data-v="'+g.id+'">'+img(g)+'<input type="checkbox" aria-label="選択 '+g.id+'" data-id="'+g.id+'" '+(checks.has(g.id)?'checked':'')+'><span class="tag">'+tag+'</span><div class="info">'+line('<b>'+g.time+'</b>',g.items.some(p=>p.dup)?badge('重複','warn'):o?badge('発見 #'+o.id):g.stack?badge('合成候補','warn'):g.burst?badge('連写','gray'):state.links[g.id]?badge('掲載紐づけ済'):suggestions(g).length?badge('掲載候補','warn'):'')+small(o?.name||p.file)+'<div class="loc clip '+(placeId(g)===null?'unregistered':'')+'" title="'+esc(locationLabel(g)+' / '+placeBasis(g))+'">'+esc(locationLabel(g))+(shortBasis?' <span class="locBasis">'+esc(shortBasis)+'</span>':'')+'</div></div></div>'
 }
 function inspect(){
  let g=group(selected),r=$('right');if(!g){r.innerHTML='<p class="empty">写真を選択してください</p>';return}
  let p=g.p,o=db.obs.get(g.id),loc=place(g),link=state.links[g.id],a=suggestions(g);
  r.innerHTML=line('<h2>写真の詳細</h2>',button('拡大 ↗','zoom','','quiet'))+'<div class="heroWrap" data-a="zoom">'+img(g,'hero')+'<span class="pill">'+g.items.length+'ファイル</span></div>'+
  '<h3 class="clip">'+esc(p.file)+'</h3>'+small((p.camera||'カメラ不明')+'　'+(p.date||'日時不明').replace('T',' '))+
- small('登録上の日付 '+fmt(g.day)+'・'+(state.corrected[g.id]?'確認済み':dateAlert(g)?'要確認':'未補正'))+
+ small('登録上の日付 '+fmt(g.day)+'・'+(state.corrected[g.id]?'確認済み':dateAlert(g)?'要確認':'未補正'))+(dateAlert(g)&&g.day!=='日時不明'?button('この日付が正しいことを確認しました','confirmDate','','small v'):'')+
  '<div class="btns">'+button('ファイル明細','files','','small')+(g.burst||g.stack?button('連写を選択','burst','','small'):'')+'</div>'+
  '<div class="block">'+line('<h3>発見記録</h3>',o?badge('発見登録済 #'+o.id):badge('発見未登録','gray'))+'<p class="wrap">'+esc(o?.name||'')+'</p>'+small(o?o.ids.length+'組・個体数 '+(o.count??'不明'):'')+button(o?'発見記録を編集':'発見記録を作成','observe',o?'edit':'one','primary full')+(o?'':button('既存の発見記録に追加','addObs','one','full v'))+'</div>'+
  '<div class="block">'+line('<h3>ブログ掲載</h3>',link?badge('紐づけ済み'):badge(a.length+'候補',a.length?'warn':'gray'))+'<p class="muted clip">'+esc(link?.name||a[0]?.name||'掲載未確認')+'</p>'+(link?small('掲載記事 '+(link.title||link.article||'合成見本')):'')+button('掲載写真を比較','match','','full')+'</div>'+

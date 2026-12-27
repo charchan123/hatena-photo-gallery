@@ -27,8 +27,8 @@ with sync_playwright() as w:
  allsel();check('checks.size===32&&selectionIds().length===32','all pages')
  click('page',1,'#topPager');check('page===1&&checks.size===32','top pager cross-page selection')
  click('page',1,'#bottomPager');check('page===2&&checks.size===32','bottom pager')
- click('time','pm');check('page===0&&checks.size===0&&visible().length>0&&visible().every(g=>g.time>="12:00")','filter clears selection and filters cards')
- allsel();shot('02-time-filter');click('area','selection');shot('04-select-location');click('assign',-1)
+ click('slot');p.fill('#timeFrom','07:00');p.fill('#timeTo','09:00');click('applyTime');check('visible().length>0&&visible().every(g=>g.time.slice(0,5)>="07:00"&&g.time.slice(0,5)<="09:00")','custom time interval');click('time','pm');check('page===0&&checks.size===0&&visible().length>0&&visible().every(g=>g.time>="12:00")','filter clears selection and filters cards')
+ allsel();E('checks.add(dayGroups()[0].id)');check('selectionIds().length===visible().length','hidden selection fenced at action boundary');shot('02-time-filter');click('area','selection');shot('04-select-location');click('assign',-1)
  check('dayGroups().filter(g=>g.time>="12:00").every(g=>placeId(g)===-1&&placeBasis(g)==="時間帯")&&dayGroups().filter(g=>g.time<"12:00").every(g=>placeId(g)===null)','time assignment excludes hidden and unknown distinct')
  click('resetView');click('view','場所未登録');check('visible().every(g=>placeId(g)===null)&&visible().length>0','unregistered filter');shot('03-unregistered')
  click('pageSelect');check('checks.size===Math.min(15,visible().length)','page selection')
@@ -48,15 +48,29 @@ with sync_playwright() as w:
  click('match');shot('07-blog-match');click('approve');check('state.links[selected]&&db.obs.get(selected).name==="ベニテングタケ"','match retains existing name');click('match');click('unlink');check('!state.links[selected]','unlink')
  click('tab',1);p.fill('#oreg','べに');check('document.querySelectorAll(".result").length>0','hiragana partial match');shot('09-kana-search');p.fill('#oreg','ベニ');n=E('document.querySelectorAll(".result").length');p.fill('#oreg','ﾍﾞﾆ');check(f'document.querySelectorAll(".result").length==={n}','halfwidth match')
  p.locator('#oreg').focus();E("""()=>{const el=$('oreg');el.dispatchEvent(new CompositionEvent('compositionstart'));el.value='て';el.dispatchEvent(new InputEvent('input',{isComposing:true}));}""");check('document.activeElement.id==="oreg"&&oreg==="ﾍﾞﾆ"','IME composition focus preserved');E("""()=>{const el=$('oreg');el.value='てんぐ';el.dispatchEvent(new CompositionEvent('compositionend'));}""");check('oreg==="てんぐ"&&document.activeElement.id==="oreg"','IME commit')
- click('tab',0);p.locator('.card input').nth(3).click();snapshot=E('[current,selected,page,timeMode,[...checks]]');click('tab',4);shot('10-guide');click('guideBack');assert E('[current,selected,page,timeMode,[...checks]]')==snapshot
- click('filter','日時注意');p.locator('.day').first.click();original=E('group(selected).p.date');click('editDay');p.fill('#newDay','2024-03-09');p.check('#correct');shot('08-date');click('applyDay');assert E('group(selected).p.date')==original;check('current==="2024-03-09"&&!dateAlert(group(selected))','date correction')
+ click('tab',0);p.locator('.card input').nth(3).click();snapshot=E('[current,selected,page,timeMode,[...checks]]');click('tab',4);shot('10-guide');click('guideBack');assert E('[current,selected,page,timeMode,[...checks]]')==snapshot;print('PASS guide return preserves selection and page',flush=True)
+ click('filter','日時注意');p.locator('.day').first.click();click('confirmDate');check('state.corrected[selected]===current&&!dateAlert(group(selected))','single date confirmation');original=E('group(selected).p.date');click('editDay');p.fill('#newDay','2024-03-09');p.check('#correct');shot('08-date');click('applyDay');assert E('group(selected).p.date')==original;check('current==="2024-03-09"&&!dateAlert(group(selected))','date correction')
  # sample UI and persistence
- saved=E('localStorage.getItem(KEY)');p.locator('#read').click();click('sample');p.wait_for_function('!job&&!isDemo&&rows.length===6');check('db.groups.length===5&&db.pairCount===1','embedded sample');click('match');check('!document.querySelector("[data-a=approve]")','date only blocked');click('close');assert E('localStorage.getItem(KEY)')==saved
+ saved=E('localStorage.getItem(KEY)');p.locator('#read').click();click('sample');p.wait_for_selector('.card');
+ for _ in range(100):
+  if E('!job&&!isDemo&&rows.length===6'):break
+  p.wait_for_timeout(50)
+ check('db.groups.length===5&&db.pairCount===1','embedded sample');click('match');check('!document.querySelector("[data-a=approve]")','date only blocked');click('close');assert E('localStorage.getItem(KEY)')==saved
  p.reload();p.wait_for_selector('.card');assert E('localStorage.getItem(KEY)')==saved
  # old key migration, invalid data protection and source preservation
- E('localStorage.setItem(OLDKEY,localStorage.getItem(KEY));localStorage.removeItem(KEY)');p.reload();p.wait_for_selector('.card')
+ E('let legacy=JSON.parse(localStorage.getItem(KEY));delete legacy.placeSources;localStorage.setItem(OLDKEY,JSON.stringify(legacy));localStorage.removeItem(KEY)');p.reload();p.wait_for_selector('.card')
  old=E('localStorage.getItem(OLDKEY)');p.locator('#read').click();click('migrate');check('state.moves&&Object.keys(state.moves).length>0','legacy migration');assert E('localStorage.getItem(OLDKEY)')==old
- before=E('localStorage.getItem(KEY)');E('localStorage.setItem(OLDKEY,"{}")');p.locator('#read').click();click('migrate');assert E('localStorage.getItem(KEY)')==before;click('close')
+ before=E('localStorage.getItem(KEY)');E('localStorage.setItem(OLDKEY,"{}")');p.locator('#read').click();click('migrate');assert E('localStorage.getItem(KEY)')==before;click('close');print('PASS invalid migration preserves edits',flush=True)
+ p.locator('#read').click();with_download=p.expect_download()
+ with with_download as download:
+  click('backup')
+ f=download.value;backup=SHOTS.parent/'demo-backup.json';f.save_as(backup)
+ assert json.loads(backup.read_text())['format']=='kinoko-demo-edits-1'
+ click('close');E('state.days[current]={place:2};save()');assert E('localStorage.getItem(KEY)')!=before;p.set_input_files('#backupfile',backup)
+ for _ in range(100):
+  if E('localStorage.getItem(KEY)')==before:break
+  p.wait_for_timeout(50)
+ assert E('localStorage.getItem(KEY)')==before;print('PASS backup export/import',flush=True)
  assert not errors and not outside and 'alert' not in dialogs,(errors,outside,dialogs)
  print('PASS all v1.1 checks; external requests 0; JS errors 0',flush=True)
  b.close()
