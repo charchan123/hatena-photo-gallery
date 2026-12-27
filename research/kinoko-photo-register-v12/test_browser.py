@@ -53,7 +53,7 @@ with sync_playwright() as w:
  click('tab',0);p.locator('.photoCheck').nth(0).check();p.locator('.photoCheck').nth(1).check();click('group','new','main');click('saveGroup',root='dialog');check('edit().groups.length===1&&edit().groups[0].ids.length===2','group creation')
  click('clearChecks');p.locator('.photoCheck').nth(2).check();click('chooseGroup');click('addGroup',E('edit().groups[0].id'),'dialog');click('saveGroup',root='dialog');check('edit().groups[0].ids.length===3','group addition')
  click('clearChecks');p.locator('.card').nth(0).click();click('group',E('edit().groups[0].id'),'#right');p.locator('.gcheck').last.uncheck();click('saveGroup',root='dialog');check('edit().groups[0].ids.length===2','group detach')
- click('clearChecks');p.locator('.photoCheck').nth(3).check();click('exclude');click('filter','excluded');check('effectiveVisible().length===1','exclude');click('selectAll');click('exclude');click('clearFilters');check('edit().excluded.length===0','restore excluded')
+ check("checks.size===0&&document.querySelector('[data-act=clearChecks]').disabled",'empty selection disables actions');p.locator('.photoCheck').nth(3).check();click('exclude');click('filter','excluded');check('effectiveVisible().length===1','exclude');click('selectAll');click('exclude');click('clearFilters');check('edit().excluded.length===0','restore excluded')
  click('tab',1);p.fill('#search','べに');check('document.activeElement.id==="search"&&query==="べに"','hiragana live search')
  p.fill('#search','ﾍﾞﾆ');check('document.activeElement.id==="search"&&NORM(query)==="べに"','halfwidth search')
  E("()=>{let el=$('search');el.dispatchEvent(new CompositionEvent('compositionstart'));el.value='て';el.dispatchEvent(new InputEvent('input',{isComposing:true}))}");check('query==="ﾍﾞﾆ"&&document.activeElement.id==="search"','IME composing')
@@ -69,6 +69,10 @@ with sync_playwright() as w:
  with tempfile.TemporaryDirectory() as tmp:
   f=Path(tmp)/'backup.json';d.value.save_as(f);obj=json.loads(f.read_text());assert obj['format']=='kinoko-v12-synthetic-state-1';p.set_input_files('#syntheticBackup',f);p.wait_for_timeout(200);assert E('JSON.stringify(edit())')==saved
  print('PASS synthetic backup/restore',flush=True)
+ p.goto((ROOT/'kinoko-photo-register-v1.2-report.html').as_uri());p.wait_for_selector('h1')
+ for width in (390,768,1280):
+  p.set_viewport_size({'width':width,'height':844});check("document.documentElement.scrollWidth<=innerWidth+1",'report responsive '+str(width))
+ p.set_viewport_size({'width':390,'height':844});shot('10-report-mobile')
  assert not errors and not outside,(errors,outside)
  print('PASS no external requests, no JS page errors; console errors',console[:3],flush=True)
  b.close()
