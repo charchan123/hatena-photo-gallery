@@ -38,4 +38,4 @@ Wi-Fiの操作指示とOSが選んだ経路は区別する。このRunではWi-F
 
 ## モバイルからWi-Fiへ戻す追加試験
 
-[Run 51979158650](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51979158650) で、17 QPR2の[仮想アクセスポイント](https://developer.android.com/studio/run/emulator-networking)にホストから再接続を要求した。消灯中の既定経路は Wi-Fi → モバイル → Wi-Fi → なし → モバイル → Wi-Fi の全6観測で予定と一致した。これは既定ネットワークの変化で、インターネットの疎通や無線チップの停止の検証ではない。合成経路は60/60点、278m、発見2件、保存23回・失敗0、保持2回・解放2回。自動終了後に全61点を認証復元し、画面も61点。実際の携帯回線も実測も不使用。
+[Run 51979158650](https://github.com/charchan123/hatena-photo-gallery/actions/runs/51979158650/job/160711406439) で、17 QPR2の[仮想アクセスポイント](https://developer.android.com/studio/run/emulator-networking)にホストから再接続を要求した。消灯中の既定経路は Wi-Fi → モバイル → Wi-Fi → なし → モバイル → Wi-Fi の全6観測で予定と一致した。これは既定ネットワークの変化で、インターネットの疎通や無線チップの停止の検証ではない。30分複合試験では未確認だったモバイルからWi-Fiへの復帰を、この独立した5分試験で2回確認した。合成経路は60/60点、欠測0ms、1区間、278m、発見2件、保存23回・失敗0、保持2回・解放2回。自動終了後に全61点を認証復元し、WebViewも61点。実際の携帯回線も実測も不使用。

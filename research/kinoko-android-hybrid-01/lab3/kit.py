@@ -52,6 +52,12 @@ longest=max(ok,key=lambda r:int(r['minutes']))
 milestones=[e for r in runs for e in r['events'] if e['kind']=='intermediate' and e['ok']]
 m=int(longest["minutes"])
 duration=f"{m//60}時間" if m%60==0 else f"{m}分"
+if (lab/"kit-request").read_text().startswith("kit final"):
+    assert len(rows)==len(ok)==8 and m==300 and len(milestones)==1
+    assert longest["job"]=="160730918861" and longest["window"]=="3600"
+    assert longest["restoredPoints"]==longest["web"]=="3601"
+    assert all(r["jobConclusion"]=="success" for r in rows)
+    assert all(r["status"]=="pass" for r in runs if r["job"] in (160730918861,160689134711,160711406439))
 plans={r['job']:r.get('plan','boot') for r in runs}
 def name(r):
     return r['minutes']+'分'+({'api':'・通信','regular':'・普段','reconnect':'・再接続'}.get(plans[int(r['job'])],'・消灯'))
@@ -75,10 +81,10 @@ if milestones:
     for e in milestones:
         ms,n,segments,pins,gap,writes,bad,fgs,mx=e['values']
         html+=f'<div class="panel"><b>5時間試験の途中、3時間時点</b><p>{ms/1000:,.3f}秒で{n:,} / 2,160点、区間{segments}、発見{pins}件、欠測{gap}ms、最大間隔{mx}ms。保存{writes}回、失敗{bad}回、FGS稼働確認。ここでは終了・復元・WakeLock解放を行っていません。独立した3時間終了試験は未実施です。</p></div>'
-html+='<h2 id="radio"><i>02　位置情報と無線</i>通信が途切れたとき、撮影中に起きること</h2>'+render('RADIO')+detail('CAMERA','LUMIXの対応機種・接続方式・写真の時刻照合')+detail('PLATFORM','Android 17の仕様、Pixelの電源管理と既存ロガー')
+html+='<h2 id="radio"><i>02　位置情報と無線</i>通信が途切れたとき、撮影と併用するための確認事項</h2>'+render('RADIO')+detail('CAMERA','LUMIXの対応機種・接続方式・写真の時刻照合')+detail('PLATFORM','Android 17の仕様、Pixelの電源管理と既存ロガー')
 html+='<h2 id="restore"><i>03　異常終了</i>強制停止で失われたのは直前の2点</h2>'+render('STORAGE')
 html+='<h2 id="screen"><i>04　オフライン表示</i>経路と発見、標高を同じ履歴から描く</h2><div class="shots">'+picture("08-phone.png","スマートフォン幅の合成画面")+picture("09-desktop.png","PC幅の表示検査。端末の保護画面を撮影していません。")+'</div>'+detail("BRIDGE","PWAとの距離差、地図の保持と履歴再生")
-html+='<h2 id="use"><i>05　今後の使い方</i>普段どおり使いながら確認する</h2>'+render('USAGE')
+html+='<h2 id="use"><i>05　今後の使い方</i>Pixel 8aで撮影と記録を確認する</h2>'+render('USAGE')
 html+='<h2 id="proof"><i>06　根拠と再現性</i>検証対象とファイルの照合</h2>'+detail("RUNS","GitHub Actions と失敗の記録")+detail("SECURITY","APKの権限・セキュリティ検査・再現手順")
 html+=f'<div class="panel">Draft PR <a href="https://github.com/charchan123/hatena-photo-gallery/pull/238">#238</a>　ソース基準<br><code>{sha}</code><p>配布APK SHA-256<br><code>{digest(apk.read_bytes())}</code></p>署名証明書 SHA-256<br><code>{cert}</code><p>classes.dex SHA-256<br><code>{dex}</code></p></div><footer>この報告書は単体で閲覧できます。出典リンクを開くときだけ外部接続が必要です。<a href="#time">結果へ戻る</a></footer></main>'
 report=dst/"kinoko-lab03-report.html"
@@ -124,7 +130,7 @@ for f in screens.glob("*.png"):
     (dst/"screens").mkdir(exist_ok=True)
     shutil.copyfile(f,dst/"screens"/f.name)
 assert len(list((dst/"screens").glob("*.png")))>=7
-(dst/"README.txt").write_text("最初に kinoko-lab03-report.html を開いてください。今回は端末操作不要です。\n試験版の実測は終了で消えます。別署名の旧アプリは削除しないでください。\n納品HEAD "+sha+"\n証明書 SHA-256 "+cert+"\nclasses.dex SHA-256 "+dex+"\n")
+(dst/"README.txt").write_text("最初に kinoko-lab03-report.html を開いてください。今回は端末操作不要です。\n試験版の実測は終了で消えます。別署名の旧アプリは削除しないでください。\n生成元コミット "+sha+"\n証明書 SHA-256 "+cert+"\nclasses.dex SHA-256 "+dex+"\n")
 entries={f.relative_to(dst).as_posix():f.read_bytes() for f in dst.rglob("*") if f.is_file()}
 for k,v in entries.items():allowed(k,v)
 manifest=dst/"SHA256SUMS-lab03.txt"

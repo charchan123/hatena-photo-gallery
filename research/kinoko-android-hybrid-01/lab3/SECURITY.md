@@ -2,7 +2,7 @@
 
 ## 配布用と試験用の分離
 
-配布候補は jp.kinoko.hybrid.lab03、versionCode 7、0.2.2-lab3。第2次とは別ID。APKに含めるコードは app/src/main だけ。署名は試験ごとに使い切る。配布用秘密鍵も保管せず破棄した。
+第3次の試験版は jp.kinoko.hybrid.lab03、versionCode 7、0.2.2-lab3。第2次とは別ID。旧候補と今回の試験版は同じIDでも別署名。最終一式の外部ハッシュ表と一致するAPKだけが納品対象。旧候補と混ぜず、上書きや削除は行わない。APKに含めるコードは app/src/main だけ。署名は試験ごとに使い切る。配布用秘密鍵も保管せず破棄した。
 
 - tests/audit.py で署名、整列、圧縮データ、アセット一致、宣言権限、サービス非公開、起動受信なし、テスト用の入力処理がないことを確認。権限は ACCESS_COARSE_LOCATION、ACCESS_FINE_LOCATION、FOREGROUND_SERVICE、FOREGROUND_SERVICE_LOCATION、FOREGROUND_SERVICE_SPECIAL_USE、POST_NOTIFICATIONS、WAKE_LOCK の7件。INTERNET、ACCESS_NETWORK_STATE、Bluetooth、カメラ、背景位置、電池最適化除外要求なし。
 - FLAG_SECUREを維持。WebViewはネットワーク、ファイル、コンテンツ、DOM保存を禁止。診断のクリップボード出力は合成だけ。allowBackupとfullBackupContentを無効化し、抽出規則でクラウド・端末間転送を除外。保存先はバックアップ対象外のアプリ内領域。サービスはSTART_NOT_STICKY。WebView画面はブラウザ上の合成例で、端末の保護を解除していない。
