@@ -42,7 +42,7 @@ with sync_playwright() as w:
  click('tab',4);check("[...document.querySelectorAll('a')].some(a=>a.getAttribute('href')==='legacy/index.html')",'legacy tool entry');shot('08-original')
  click('tab',0);snapshot=E('[cur,sel,page,[...checks],time,view,query]');click('tab',5);shot('09-guide');click('guideBack');assert E('[cur,sel,page,[...checks],time,view,query]')==snapshot
  p.locator('#switchMode').click();p.wait_for_selector('.card')
- check('isSynthetic&&rows().length===34','separate synthetic mode')
+ check('isSynthetic&&rows().length===34','separate synthetic mode');click('day','2030-06-01')
  click('selectAll');check('selectedRows().length===23','synthetic all page selection')
  click('pager',1);check('page===1&&selectedRows().length===23','cross-page selection');p.locator('main .page').last.locator('[data-act=pager][data-arg="-1"]').click()
  click('time','pm');check('selectedRows().length===0&&effectiveVisible().length>0&&effectiveVisible().every(p=>p.time>="12:00")','time hides and clears selected')
