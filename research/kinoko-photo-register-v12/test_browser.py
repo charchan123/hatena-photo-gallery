@@ -1,0 +1,74 @@
+"""Independent offline Chromium acceptance; all edit actions synthetic."""
+from pathlib import Path
+import json,os,tempfile
+from playwright.sync_api import sync_playwright
+ROOT=Path(__file__).parent.resolve()
+SHOTS=Path(os.getenv('SHOTS','shots12'));SHOTS.mkdir(parents=True,exist_ok=True)
+with sync_playwright() as w:
+ b=w.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-background-networking'])
+ c=b.new_context(viewport={'width':1440,'height':950},offline=True,locale='ja-JP')
+ p=c.new_page();p.set_default_timeout(10000);errors=[];outside=[];console=[]
+ p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:outside.append(r.url) if not r.url.startswith(('file:','data:','blob:')) else None)
+ p.on('console',lambda m:console.append(m.text) if m.type=='error' else None);p.on('dialog',lambda d:d.accept())
+ p.add_init_script("Object.defineProperty(navigator,'geolocation',{get(){throw Error('GPS prohibited')}})")
+ E=p.evaluate
+ def click(a,v=None,root=''):
+  p.locator(root+' [data-act="'+a+'"]'+('' if v is None else '[data-arg="'+str(v)+'"]')).first.click()
+ def check(expr,label):
+  assert E(expr),label;print('PASS',label,flush=True)
+ def shot(n):
+  p.wait_for_timeout(120);p.screenshot(path=str(SHOTS/(n+'.png')))
+ p.goto((ROOT/'index.html').as_uri());p.wait_for_selector('.card')
+ check('!isSynthetic&&rows().length===938&&S().snapshot.articles.length===112','default public blog, no original folder requirement')
+ check('document.querySelector("[data-act=place]").disabled&&localStorage.getItem(SKEY)===null','public readonly and no private persistence')
+ for width in (1100,1280,1440,1920):
+  p.set_viewport_size({'width':width,'height':950})
+  check("[...document.querySelectorAll('header,aside,main,section,body')].every(x=>x.scrollWidth<=x.clientWidth+2)",'layout '+str(width))
+ p.set_viewport_size({'width':1440,'height':950});shot('01-blog')
+ check('document.querySelectorAll(".day").length>40&&document.querySelector("#right").textContent.includes("撮影時刻")','day list and date provenance')
+ shot('02-date-list');shot('03-name-detail')
+ check('pcands(get(sel)).length>0&&document.querySelector("#right").textContent.includes("未確認")','public article place evidence')
+ shot('04-place-candidate')
+ click('filter','unregistered');check('effectiveVisible().every(p=>!pplace(p))','unregistered filter');shot('05-unregistered')
+ click('tab',1);check('S().snapshot.proposals.length>0&&document.querySelectorAll(".proposal").length>0','discovery proposals');shot('06-proposal')
+ click('proposal',E('S().snapshot.proposals[0].id'));check('document.querySelector("dialog").textContent.includes("未確定")','public proposal preview no merge');click('close')
+ click('tab',0);click('filter','unknownDate');check('cur==="不明"&&effectiveVisible().length===30','unknown dates distinct')
+ click('time','am');check('effectiveVisible().length===0','missing times cannot be morning guesses');click('clearFilters')
+ click('tab',3)
+ data=json.loads((ROOT/'public-snapshot.json').read_text())
+ with tempfile.TemporaryDirectory() as temp:
+  f=Path(temp)/'bad.json';bad=dict(data);bad['complete']=False;f.write_text(json.dumps(bad));p.set_input_files('#snapshotInput',f);p.wait_for_timeout(150);check('pending===null&&rows().length===938','malformed public snapshot rollback')
+  f=Path(temp)/'same.json';f.write_text(json.dumps(data,ensure_ascii=False));p.set_input_files('#snapshotInput',f);p.wait_for_selector('[data-act=applyDiff]');check('pending.diff.add.length===0&&pending.diff.change.length===0','idempotent public snapshot preview');click('cancelDiff')
+ click('tab',4);check('document.querySelector("a[href=\"legacy/index.html\"]")!==null','legacy tool entry');shot('08-original')
+ click('tab',0);snapshot=E('[cur,sel,page,[...checks],time,view,query]');click('tab',5);shot('09-guide');click('guideBack');assert E('[cur,sel,page,[...checks],time,view,query]')==snapshot
+ p.locator('#switchMode').click();p.wait_for_selector('.card')
+ check('isSynthetic&&rows().length===34','separate synthetic mode')
+ click('selectAll');check('selectedRows().length===23','synthetic all page selection')
+ click('pager',1);check('page===1&&selectedRows().length===23','cross-page selection');p.locator('main .page').last.locator('[data-act=pager][data-arg="-1"]').click()
+ click('time','pm');check('selectedRows().length===0&&effectiveVisible().length>0&&effectiveVisible().every(p=>p.time>="12:00")','time hides and clears selected')
+ click('selectAll');count=E('selectedRows().length');click('place','selected');click('applyPlace',1,'dialog')
+ check(f'Object.keys(edit().locations).length==={count}&&effectiveVisible().every(p=>pplace(p).place===1)','time assignment only visible')
+ click('clearFilters');click('place','day');click('applyPlace',0,'dialog');check('Object.values(edit().locations).some(x=>x.basis==="時間帯")&&Object.keys(edit().locations).length===23','day assignment preserves override')
+ click('tab',2);check('document.querySelector(".locmap")!==null&&edit().groups.length===0','location map independent of discoveries')
+ click('tab',0);p.locator('.photoCheck').nth(0).check();p.locator('.photoCheck').nth(1).check();click('group','new','main');click('saveGroup',root='dialog');check('edit().groups.length===1&&edit().groups[0].ids.length===2','group creation')
+ click('clearChecks');p.locator('.photoCheck').nth(2).check();click('chooseGroup');click('addGroup',E('edit().groups[0].id'),'dialog');click('saveGroup',root='dialog');check('edit().groups[0].ids.length===3','group addition')
+ click('clearChecks');p.locator('.card').nth(0).click();click('group',E('edit().groups[0].id'),'#right');p.locator('.gcheck').last.uncheck();click('saveGroup',root='dialog');check('edit().groups[0].ids.length===2','group detach')
+ click('clearChecks');p.locator('.photoCheck').nth(3).check();click('exclude');click('filter','excluded');check('effectiveVisible().length===1','exclude');click('selectAll');click('exclude');click('clearFilters');check('edit().excluded.length===0','restore excluded')
+ click('tab',1);p.fill('#search','べに');check('document.activeElement.id==="search"&&query==="べに"','hiragana live search')
+ p.fill('#search','ﾍﾞﾆ');check('document.activeElement.id==="search"&&NORM(query)==="べに"','halfwidth search')
+ E("()=>{let el=$('search');el.dispatchEvent(new CompositionEvent('compositionstart'));el.value='て';el.dispatchEvent(new InputEvent('input',{isComposing:true}))}");check('query==="ﾍﾞﾆ"&&document.activeElement.id==="search"','IME composing')
+ E("()=>{let el=$('search');el.value='てんぐ';el.dispatchEvent(new CompositionEvent('compositionend'))}");check('query==="てんぐ"&&document.activeElement.id==="search"','IME committed')
+ p.fill('#search','');click('tab',4);click('linkRaw');check('rows().length===34&&Object.keys(edit().links).length===1','raw/jpeg matched without add');click('addRaw');check('rows().length===35&&edit().supplement','unpublished original supplement')
+ click('tab',3);click('sampleDiff');check('pending.diff.add.length===1&&pending.diff.remove.length===1&&pending.diff.names.length===1','synthetic new edit delete difference');shot('07-diff')
+ saved=E('JSON.stringify(edit())');click('applyDiff');check('S().snapshot.revision==="synthetic-2"&&S().archive["syn-photo-2"]','retired archive')
+ assert E('JSON.stringify(edit())')==saved
+ click('rollback');assert E('JSON.stringify(edit())')==saved;check('S().snapshot.revision==="synthetic-1"','rollback preserves edits')
+ p.reload();p.wait_for_selector('.card');check('!isSynthetic&&rows().length===938','always public default after reload');p.locator('#switchMode').click();assert E('JSON.stringify(edit())')==saved;print('PASS synthetic state restore without public writes',flush=True)
+ click('tab',5)
+ with p.expect_download() as d:click('backup')
+ with tempfile.TemporaryDirectory() as tmp:
+  f=Path(tmp)/'backup.json';d.value.save_as(f);obj=json.loads(f.read_text());assert obj['format']=='kinoko-v12-synthetic-state-1';p.set_input_files('#syntheticBackup',f);p.wait_for_timeout(200);assert E('JSON.stringify(edit())')==saved
+ print('PASS synthetic backup/restore',flush=True)
+ assert not errors and not outside,(errors,outside)
+ print('PASS no external requests, no JS page errors; console errors',console[:3],flush=True)
+ b.close()

@@ -1,0 +1,83 @@
+name: Kinoko photo register 1.2 isolated checks
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [draft/kinoko-photo-register-v11]
+    paths:
+      - research/kinoko-photo-register-v12/**
+      - .github/workflows/kinoko-photo-register-v12.yml
+permissions:
+  contents: read
+concurrency:
+  group: kinoko-photo-register-v12
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.repository == 'charchan123/hatena-photo-gallery' &&
+      github.event.number == 240 && github.head_ref == 'draft/kinoko-photo-register-v12'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      SUBJECT: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Read pinned sources and immutable v1.1
+        run: |
+          set -euo pipefail
+          git init -q
+          git sparse-checkout init --no-cone
+          git sparse-checkout set --no-cone '/research/kinoko-photo-register-v12/' '/research/kinoko-photo-register-v10/'
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 origin "$SUBJECT" f240bcfab543a5cc58972781d09a02beafd3cd09 645f96faa2c31dec8227a91f0ec649a57a12ceab 0ac516eec98cb0d05d1d8196b80c0279eadd27be
+          git checkout --detach "$SUBJECT"
+          test "$(git rev-parse HEAD)" = "$SUBJECT"
+          mkdir raw
+          for f in portal-data.json article-sync-snapshot.json research.html best-shots.html best-shots-2025.html; do git show "645f96faa2c31dec8227a91f0ec649a57a12ceab:$f" > "raw/$f"; done
+          git show 645f96faa2c31dec8227a91f0ec649a57a12ceab:article-sync-status.json > raw/status.json
+          git show 0ac516eec98cb0d05d1d8196b80c0279eadd27be:research/field-observations-phase3/ui/boundaries.js > raw/boundaries.js
+          d=research/kinoko-photo-register-v12
+          mkdir "$d/legacy"
+          git archive f240bcfab543a5cc58972781d09a02beafd3cd09:research/kinoko-photo-register-v10 | tar -x -C "$d/legacy"
+      - name: Prepare disposable browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" -q install playwright==1.56.0 pillow lxml
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          if ! fc-list :lang=ja | grep . >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk; fi
+      - name: Public extraction, sample thumbnails, model and GPS tests
+        run: |
+          set -euo pipefail
+          d=research/kinoko-photo-register-v12
+          python "$d/build_public.py" raw --revision 645f96faa2c31dec8227a91f0ec649a57a12ceab | tee "$RUNNER_TEMP/public.txt"
+          python "$d/thumbs.py" raw/portal-data.json --sample | tee "$RUNNER_TEMP/thumbs.txt"
+          node "$d/test_model.js" | tee "$RUNNER_TEMP/model.txt"
+          python "$d/test_gps.py" | tee "$RUNNER_TEMP/gps.txt"
+          python "$d/test_privacy.py" | tee "$RUNNER_TEMP/privacy.txt"
+      - name: Immutable v1.1 regression
+        run: |
+          set -eo pipefail
+          d=research/kinoko-photo-register-v12
+          SHOTS="$RUNNER_TEMP/legacyshots" python "$d/legacy/test.py" | tee "$RUNNER_TEMP/legacy.txt"
+          SHOTS="$RUNNER_TEMP/legacy11shots" python "$d/legacy/test_v11.py" | tee "$RUNNER_TEMP/legacy11.txt"
+      - name: Blog-first offline UI and screenshots
+        if: always()
+        run: |
+          set -eo pipefail
+          SHOTS="$RUNNER_TEMP/shots12" python research/kinoko-photo-register-v12/test_browser.py | tee "$RUNNER_TEMP/browser.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: photo-register-v12-check
+          path: |
+            ${{ runner.temp }}/public.txt
+            ${{ runner.temp }}/thumbs.txt
+            ${{ runner.temp }}/model.txt
+            ${{ runner.temp }}/gps.txt
+            ${{ runner.temp }}/privacy.txt
+            ${{ runner.temp }}/legacy.txt
+            ${{ runner.temp }}/legacy11.txt
+            ${{ runner.temp }}/browser.txt
+            ${{ runner.temp }}/shots12/
+          retention-days: 30
+          if-no-files-found: warn
