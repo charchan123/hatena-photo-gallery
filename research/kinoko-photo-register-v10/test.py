@@ -11,6 +11,7 @@ with sync_playwright() as w, tempfile.TemporaryDirectory() as temp:
  p=c.new_page(); p.set_default_timeout(3500)
  errors=[];outside=[];messages=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('console',lambda m:print('Startup diagnostic',m.text,flush=True) if m.text.startswith('Startup failed:') else None)
  p.on('request',lambda r:outside.append(r.url.split(':')[0]) if not r.url.startswith(('file:','data:','blob:')) else None)
  p.on('dialog',lambda d:(messages.append(d.type),d.accept()))
  p.add_init_script("""Object.defineProperty(navigator,'geolocation',{get(){throw Error('GPS prohibited')}})""")
@@ -25,7 +26,10 @@ with sync_playwright() as w, tempfile.TemporaryDirectory() as temp:
    if E(expr):return
    p.wait_for_timeout(75)
   raise AssertionError([expr,E("[rows.length,job,refs.length,db.duplicates,thumbs.size]"),messages,errors])
- def wait():p.wait_for_selector('.card')
+ def wait():
+  try:p.wait_for_selector('.card',timeout=15000)
+  except Exception:
+   print('Startup diagnostics',E('[document.getElementById("status").textContent,typeof db,typeof state,typeof storageBlocked,typeof bootStage==="undefined"?"not loaded":bootStage,pics.length,document.querySelectorAll(".card").length]'),errors,flush=True);raise
  ts=time.monotonic();p.goto((ROOT/'index.html').as_uri());wait()
  print('Startup ms',round((time.monotonic()-ts)*1000),'Chromium',b.version,flush=True)
  assert E("[rows.length,db.groups.length,db.duplicates,db.pairCount,db.groups.filter(dateAlert).reduce((s,g)=>s+g.items.length,0),rows.filter(p=>p.offset).length,...['DC-G9M2','EOS Kiss X5','EOS Kiss X2'].map(c=>rows.filter(p=>p.camera===c).length)]")==[5144,3231,2,1913,128,4534,4534,539,71]
@@ -37,7 +41,7 @@ with sync_playwright() as w, tempfile.TemporaryDirectory() as temp:
  p.set_viewport_size({'width':1440,'height':950})
  click('area','day');p.locator('#areaMap').click(position={'x':190,'y':110});p.fill('#placeName','合成の森');shot('02-map');click('newPlace')
  assert E("dayGroups().every(g=>place(g).name==='合成の森')")
- click('slot');click('setSlot',1);click('area','selection');click('assign',1)
+ click('time','pm');assert E('visible().length>0&&visible().every(g=>g.time>="12:00")&&checks.size===0');p.locator('#all').click();click('area','selection');click('assign',1);click('resetView')
  assert E("new Set(dayGroups().map(placeId)).size") ==2
  click('area','one');click('assign',0)
  assert E("placeId(group(selected))===0&&placeId(dayGroups()[1])===3")
