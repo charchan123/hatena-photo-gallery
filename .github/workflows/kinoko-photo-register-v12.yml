@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: kinoko-photo-register-v12
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   verify:
     if: >-
@@ -39,9 +39,10 @@ jobs:
           mkdir "$d/legacy"
           git archive f240bcfab543a5cc58972781d09a02beafd3cd09:research/kinoko-photo-register-v10 | tar -x -C "$d/legacy"
       - name: Prepare disposable browser
+        timeout-minutes: 5
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" -q install playwright==1.56.0 pillow lxml
+          "$RUNNER_TEMP/venv/bin/pip" -q --timeout 25 --retries 2 install playwright==1.56.0 pillow lxml
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
           echo "CHROMIUM=$(command -v google-chrome)" >> "$GITHUB_ENV"
           if ! fc-list :lang=ja | grep . >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq fonts-noto-cjk; fi
