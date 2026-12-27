@@ -34,6 +34,7 @@ jobs:
           git archive ff6932ec2fbac83a038f8e9a483813cb764c4822:research/kinoko-photo-register-v10 | tar -x -C baseline
           test "$(git rev-parse HEAD)" = "$SUBJECT"
       - name: Prepare disposable browser
+        id: prepare
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" -q install playwright==1.56.0
@@ -46,6 +47,7 @@ jobs:
           SHOTS="$RUNNER_TEMP/oldshots" python baseline/test.py | tee "$RUNNER_TEMP/baseline.txt"
           SHOTS="$RUNNER_TEMP/regression" python research/kinoko-photo-register-v10/test.py | tee "$RUNNER_TEMP/regression.txt"
       - name: Feature checks and screenshots
+        if: always() && steps.prepare.outcome == 'success'
         run: |
           set -eo pipefail
           SHOTS="$RUNNER_TEMP/shots11" python research/kinoko-photo-register-v10/test_v11.py | tee "$RUNNER_TEMP/v11.txt"

@@ -29,7 +29,7 @@ with sync_playwright() as w, tempfile.TemporaryDirectory() as temp:
  def wait():
   try:p.wait_for_selector('.card',timeout=15000)
   except Exception:
-   print('Startup diagnostics',E('[document.getElementById("status").textContent,typeof db,typeof state,typeof storageBlocked,document.querySelectorAll(".card").length]'),errors,flush=True);raise
+   print('Startup diagnostics',E('[document.getElementById("status").textContent,typeof db,typeof state,typeof storageBlocked,typeof bootStage==="undefined"?"not loaded":bootStage,pics.length,document.querySelectorAll(".card").length]'),errors,flush=True);raise
  ts=time.monotonic();p.goto((ROOT/'index.html').as_uri());wait()
  print('Startup ms',round((time.monotonic()-ts)*1000),'Chromium',b.version,flush=True)
  assert E("[rows.length,db.groups.length,db.duplicates,db.pairCount,db.groups.filter(dateAlert).reduce((s,g)=>s+g.items.length,0),rows.filter(p=>p.offset).length,...['DC-G9M2','EOS Kiss X5','EOS Kiss X2'].map(c=>rows.filter(p=>p.camera===c).length)]")==[5144,3231,2,1913,128,4534,4534,539,71]

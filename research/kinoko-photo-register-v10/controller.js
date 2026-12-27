@@ -180,20 +180,22 @@ document.addEventListener('click',e=>{
  }
 });
 const fixtures=[];
-async function boot(){
+let bootStage='script';
+function jpegFromURL(url){let raw=atob(url.split(',')[1]),a=new Uint8Array(raw.length);for(let i=0;i<a.length;i++)a[i]=raw.charCodeAt(i);return new Blob([a],{type:'image/jpeg'})}
+async function boot(){bootStage='logo';
  let logo=$('logo').getContext('2d');logo.scale(2,2);logo.fillStyle='#18593f';logo.beginPath();logo.roundRect(0,0,44,44,13);logo.fill();logo.fillStyle='#fff8e7';logo.beginPath();logo.moveTo(7,23);logo.bezierCurveTo(7,2,36,1,37,23);logo.quadraticCurveTo(23,28,7,23);logo.fill();logo.beginPath();logo.moveTo(19,26);logo.lineTo(25,26);logo.lineTo(28,35);logo.quadraticCurveTo(21,39,16,35);logo.fill();logo.fillStyle='#317455';for(let [x,y] of [[15,18],[22,13],[29,19]]){logo.beginPath();logo.arc(x,y,2,0,7);logo.fill()}
  $('names').innerHTML=[...GUIDE.keys()].map(t=>'<option value="'+esc(t)+'"></option>').join('');
- let src=new Image();src.src=ATLAS;await src.decode();
+ let src=new Image();src.src=ATLAS;bootStage="atlas decode";await src.decode();
  for(let i=0;i<16;i++){
  let c=canvas(380,252);c.getContext('2d').drawImage(src,i%4*384+2,Math.floor(i/4)*256+2,380,252,0,0,380,252);
- pics.push(c.toDataURL('image/jpeg',.94));let source=await new Promise(r=>c.toBlob(r,'image/jpeg',.94));demoFP.push(await fingerprint(source));
+ bootStage="fixture "+i+" source";pics.push(c.toDataURL('image/jpeg',.94));let source=jpegFromURL(pics[i]);demoFP.push(await fingerprint(source));
  if(i===15||i===5||i===11)continue;
  let b=canvas(270,179),ctx=b.getContext('2d');let cut=i%3===2?.1:0;
  ctx.filter=i%3===1?'brightness(1.1) saturate(1.2)':'none';ctx.drawImage(c,380*cut,252*cut,380*(1-2*cut),252*(1-2*cut),0,0,270,179);
- let f=i%3===0?source:await new Promise(r=>b.toBlob(r,'image/jpeg',.78));
+ bootStage='fixture '+i+' reference';let f=i%3===0?source:jpegFromURL(b.toDataURL('image/jpeg',.78));
  fixtures.push({id:'fixture-'+i,name:names[i],species:GUIDE.get(names[i]),title:'架空記事　森の観察日記 '+(i+1),preview:i%3===0?pics[i]:b.toDataURL('image/jpeg',.78),...await fingerprint(f)})
  }
- startDemo()
+ bootStage='state';startDemo();bootStage='ready'
 }
 boot().catch(e=>{console.error('Startup failed:',e.name,e.message);$('status').textContent='起動できませんでした。ZIPを全展開し、ChromeまたはEdgeで開いてください。'})
 
