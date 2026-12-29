@@ -28,7 +28,7 @@ function saveSynth(){if(!isSynthetic||!Vault.active)return;let d=Private.data;d.
 function rebuildSynth(d){
  let rev=d.revision==='synthetic-1'?1:2;
  const first=Private.enrich(syntheticDataset(1,d.edits.supplement)),now=Private.enrich(syntheticDataset(rev,d.edits.supplement));
- syntheticState=applySnapshot(first,now,{},d.edits);
+ syntheticState=applySnapshot(first,now,{},d.edits);syntheticState.edits=d.edits;
  if(rev===1&&(d.edits.locations['syn-photo-34']||d.edits.groups.some(g=>g.ids.includes('syn-photo-34'))||d.edits.excluded.includes('syn-photo-34')||Object.values(d.edits.links).includes('syn-photo-34')))syntheticState.archive['syn-photo-34']=syntheticDataset(2).photos.find(p=>p.id==='syn-photo-34')
 }
 Private.install({apply(d){rebuildSynth(d);isSynthetic=false;setMode(true)}});
@@ -150,7 +150,7 @@ const GUIDE_SECTIONS=[
 ];
 function guideView(){
  const group='<ol><li>まとめたい写真にチェックを入れる。</li><li>「写真をまとめる」を押す。</li><li>対象写真を確認する。</li><li>不要な写真のチェックを外す。</li><li>内容を確認して「この内容で登録」を押す。</li></ol>';
- return pageSide('使い方ガイド','オフラインで読めます。',B('元の画面に戻る','guideBack','','primary full')+GUIDE_SECTIONS.map(([id,title])=>B(title,'guideJump',id,'guide-nav')).join(''))+'<main class="tabpage"><div class="guide"><h1>使い方ガイド</h1>'+GUIDE_SECTIONS.map(([id,title,copy,flow,note])=>'<div class="box" id="g-'+id+'"><h2>'+title+'</h2><p>'+copy+'</p>'+(id==='group'?group:'')+'<div class="steps13">'+(id==='group'?[0,1,2].map(i=>'<img alt="合成写真の例" src="'+(syPics[i]||STUB)+'">').join(''):'')+flow+'</div><p class="muted">'+note+'</p></div>').join('')+'</div></main>'
+ return pageSide('使い方ガイド','オフラインで読めます。',B('元の画面に戻る','guideBack','','primary full')+GUIDE_SECTIONS.map(([id,title])=>B(title,'guideJump',id,'guide-nav')).join(''))+'<main class="tabpage"><div class="guide"><h1>使い方ガイド</h1>'+GUIDE_SECTIONS.map(([id,title,copy,flow,note])=>'<div class="box" id="g-'+id+'"><h2>'+title+'</h2><p>'+copy+'</p>'+(id==='group'?group:'')+'<div class="steps13">'+(id==='group'?['全体','拡大','傘の部分'].map((v,i)=>'<div><div class="crop13 c'+i+'"><img alt="合成写真の例" src="'+(syPics[0]||STUB)+'"></div>✓ '+v+'</div>').join(''):'')+flow+'</div><p class="muted">'+note+'</p></div>').join('')+'</div></main>'
 }
 
 function render(reset=false){

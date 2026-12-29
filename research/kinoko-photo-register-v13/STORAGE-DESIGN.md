@@ -14,3 +14,6 @@
 - https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy
 - https://developer.mozilla.org/en-US/docs/Web/API/AesGcmParams
 - https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/filesystemwriteaskforurls
+
+Chrome系デスクトップでの保存先選択はユーザー操作と実行環境に依存します。Edgeは管理ポリシーで権限要求が制限されます。選択ハンドルは永続保存せず、都度選び直します。環境依存のため任意フォルダーへの自動バックアップは行いません。自動二世代と外付けへの手動退避を併用します。機能不足時は公開閲覧だけを続け、平文保存へ降格しません。

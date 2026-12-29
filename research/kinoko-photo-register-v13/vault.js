@@ -155,7 +155,7 @@ const Vault=(()=>{
   dialog=document.createElement('dialog');dialog.id='vpanel';bar=document.createElement('div');bar.id='vbar';bar.hidden=true;
   document.body.append(dialog);id('status').before(bar);
   for(let el of [dialog,bar])el.addEventListener('click',e=>{let b=e.target.closest('[data-vault]');if(b)action(b.dataset.vault)});
-  dialog.oncancel=e=>{e.preventDefault();if(!busy)dismiss()};
+  dialog.oncancel=e=>{if(e.target!==dialog)return;e.preventDefault();if(!busy)dismiss()};
   dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&id('vp')&&e.target.type==='password'){e.preventDefault();dialog.querySelector('.primary').click()}});
   for(let n of ['pointerdown','keydown','wheel','input'])addEventListener(n,e=>{checkTime();if(e.isTrusted&&!closing)last=Date.now()},true);
   setInterval(checkTime,5000);document.addEventListener('visibilitychange',()=>{checkTime();hidden=document.hidden?Date.now():0});
