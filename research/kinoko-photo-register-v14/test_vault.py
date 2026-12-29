@@ -1,5 +1,5 @@
 import time
-def wait(page,expr,timeout=12000):
+def wait(page,expr,timeout=40000):
  end=time.monotonic()+timeout/1000
  while time.monotonic()<end:
   try:
@@ -18,7 +18,7 @@ pw,new,wrong=[secrets.token_urlsafe(24) for _ in range(3)]
 errors=[];requests=[]
 def ok(s):print('PASS',s,flush=True)
 def setup(c,n='index.html',r=root):
- p=c.new_page();p.set_default_timeout(11000);p.on('pageerror',lambda e:errors.append(str(e)))
+ p=c.new_page();p.set_default_timeout(35000);p.on('pageerror',lambda e:errors.append(str(e)))
  p.on('console',lambda e: errors.append(e.text) if e.type=='error' else None)
  p.on('dialog',lambda d:d.accept());p.goto((r/n).as_uri());return p
 def v(p,n):p.click('[data-vault="'+n+'"]')

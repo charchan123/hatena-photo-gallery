@@ -120,10 +120,10 @@ const Field=(()=>{
   }
   $('estimate14').oninput=$('level14').onchange=estimate;estimate();
   $('import14').onchange=async e=>{
-   const out=$('result14'),file=e.target.files[0];e.target.value='';if(!file)return;
+   const out=$('result14'),file=e.target.files[0];e.target.value='';if(!file)return;out.textContent='地図を照合中…';e.target.disabled=true;
    try{let k=await Terrain.importFile(file);if(!out.isConnected)return;
     out.textContent=MAPS[k].title+' の全画像と標高を照合しました。'+(catalog().find(m=>m.id===k).enabled?'':'「一覧に戻す」で有効にします。');render()
-   }catch{out.textContent='読み込み拒否。破損・未承認版・容量・形式を確認してください。旧版は保持しています。'}
+   }catch{out.textContent='読み込み拒否。破損・未承認版・容量・形式を確認してください。旧版は保持しています。'}finally{e.target.disabled=false}
   }
  }
 
