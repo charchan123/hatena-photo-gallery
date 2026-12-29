@@ -135,4 +135,6 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as w:
  old=tmp/'old.json';old.write_text(json.dumps(p.evaluate("({format:'kinoko-v12-synthetic-state-1',revision:'synthetic-1',edits:emptyEdits()})")))
  p.set_input_files('#vfile',old);v(p,'importOld');wait(p,"document.querySelector('#vaultMsg')?.textContent.includes('復元完了')&&edit().groups.length===0");ok('Ver.1.2 synthetic migration')
  old.write_text('{"format":"kinoko-v12-synthetic-state-1","edits":{"gps":[]}}');ref=p.evaluate('Vault.read()');p.set_input_files('#vfile',old);v(p,'importOld');rejected(p);assert ref==p.evaluate('Vault.read()');ok('invalid old data rejected')
+ old.write_text(json.dumps(p.evaluate("({format:'kinoko-demo-edits-1',state:Fixture.init()})")));p.set_input_files('#vfile',old);v(p,'importOld');wait(p,"document.querySelector('#vaultMsg')?.textContent.includes('復元完了')&&Private.data.originals!==null");ok('1.1 original fixture migration')
+ v(p,'exit');p.evaluate("edit().locations['syn-photo-4']={place:2,basis:'個別'};saveSynth()");lock(p);login(p,new);assert p.evaluate("edit().locations['syn-photo-4'].place===2");ok('lock while saving')
  c.close();assert not requests and not errors,(requests,errors);ok('offline, no unintended network requests, JS exceptions or console errors')

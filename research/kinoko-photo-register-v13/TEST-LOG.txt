@@ -1,0 +1,103 @@
+PASS default public blog, no original folder requirement
+PASS public readonly and no private persistence
+PASS layout 1100
+PASS layout 1280
+PASS layout 1440
+PASS layout 1920
+PASS day list and date provenance
+PASS public article place evidence
+PASS unregistered filter
+PASS discovery proposals
+PASS public proposal preview no merge
+PASS unknown dates distinct
+PASS missing times cannot be morning guesses
+PASS malformed public snapshot rollback
+PASS idempotent public snapshot preview
+PASS legacy tool entry
+PASS separate synthetic mode
+PASS synthetic all page selection
+PASS cross-page selection
+PASS time hides and clears selected
+PASS time assignment only visible
+PASS day assignment preserves override
+PASS location map independent of discoveries
+PASS group creation
+PASS group addition
+PASS group detach
+PASS empty selection disables actions
+PASS exclude
+PASS restore excluded
+PASS hiragana live search
+PASS halfwidth search
+PASS IME composing
+PASS IME committed
+PASS raw/jpeg matched without add
+PASS unpublished original supplement
+PASS synthetic new edit delete difference
+PASS retired archive
+PASS rollback preserves edits
+PASS always public default after reload
+PASS synthetic state restore without public writes
+PASS synthetic backup/restore
+PASS report responsive 390
+PASS report responsive 768
+PASS report responsive 1280
+PASS no external requests, no JS page errors; console errors []
+PASS current public snapshot; source names, dates, case/best links, order; no public time invention
+PASS new, edit, name change, one image multiple placements, retired archive, edits preserved and pure rollback
+PASS duplicate, private location field, incomplete snapshot, external URL, changed ID/url, stale version all blocked
+PASS synthetic storage schema / retired edits / public ID and private GPS fields rejected
+PASS synthetic EXIF GPS, XMP, IPTC removed by fresh-pixel encoding; orientation corrected; source unchanged; metadata markers absent
+PASS exact route_candidate
+PASS interpolation route_candidate
+PASS known clock offset route_candidate
+PASS explicit timezone route_candidate
+PASS missing timezone time_or_timezone_unknown
+PASS clock unconfirmed unconfirmed_clock
+PASS drift only with two anchors route_candidate
+PASS drift unknown baseline unconfirmed_drift
+PASS gap gap
+PASS poor accuracy accuracy_or_invalid_point
+PASS jump jump_or_speed
+PASS pause paused_or_segment_boundary
+PASS segment boundary paused_or_segment_boundary
+PASS overlapping sessions multiple_sessions
+PASS different nonoverlap session route_candidate
+PASS outside outside_exploration
+PASS A/B conflict photo_route_conflict
+PASS A/B consistent correlation consistent_sources_not_independent
+PASS stale camera GPS photo_gps_freshness_unknown_or_stale
+PASS unknown time time_or_timezone_unknown
+PASS imprecise time time_precision
+PASS manual protection manual_confirmed_preserved
+PASS RAW/JPEG proven pair deduplicated
+PASS blog association exact / date-only reject / transformed candidate
+PASS real-data processing rejected
+PASS 91 article targets; explicit trusted click only (window.open spy, no navigation); blocked URL variants
+PASS initial setup
+PASS two tabs
+PASS encrypted storage only; synthetic trail and group; no plaintext web storage
+PASS manual lock, wrong password, correct unlock
+PASS quota exception + write abort, retry, generation preserved
+PASS file permission refusal (simulated)
+PASS truncated / altered header / future format / ciphertext / wrong password rejected
+PASS restore abort rolls back, then success
+PASS password rotation, old refused
+PASS idle lock with advanced clock
+PASS browser process restarted, reauthentication
+PASS forced page close while saving
+PASS damaged latest rejected, previous generation recovered
+PASS legacy 5144 file fixture, original-first import, duplicate prevented, shared encrypted state
+PASS blog-first link, cold reload preserves original relationship
+PERF {"rows": [[938, 293, 308, 22, 161104], [5144, 697, 555, 77, 888660], [20000, 1031, 745, 48, 3472192]], "backupMs": 844, "restoreMs": 1221, "bytes": 2721, "combined": 36653, "heap": 12594500}
+PASS fresh salt / nonce across 12 writes; benchmark roundtrip
+PASS other folder and fresh browser profile restore
+PASS fresh profile after data removal
+PASS Ver.1.2 synthetic migration
+PASS invalid old data rejected
+PASS 1.1 original fixture migration
+PASS lock while saving
+PASS offline, no unintended network requests, JS exceptions or console errors
+PASS legacy synthetic memo, individual count, date correction, favorite, RAW/JPEG persistence
+PASS temporary sample.csv 6 files/1 pair, no private store mutation or network
+PASS changed URL with key + explicit confirmation, escaped labels and titles

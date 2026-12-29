@@ -34,7 +34,10 @@ const Vault=(()=>{
  // Compare the old record inside the same write transaction. No mutation until both boxes exist.
  function commit(pair){return new Promise((ok,no)=>{
   const t=db.transaction('vault','readwrite',{durability:'strict'}),s=t.objectStore('vault'),r=s.get('pair');
-  r.onsuccess=()=>{if(JSON.stringify(r.result)!==JSON.stringify(head)){t.abort();return}s.put(pair,'pair')};
+  r.onsuccess=()=>{
+   try{must(JSON.stringify(r.result)===JSON.stringify(head));s.put(pair,'pair')}
+   catch{try{t.abort()}catch{}no(Error('write'))}
+  };
   t.onabort=()=>no(Error('write'));t.oncomplete=()=>{head=pair;ok()}
  })}
  function claim(){return new Promise((ok,no)=>{navigator.locks.request('kinoko13-'+cfg.scope,{ifAvailable:true},async l=>{
