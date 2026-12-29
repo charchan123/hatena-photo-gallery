@@ -1,6 +1,6 @@
 'use strict';
 const Field=(()=>{
- let key='valley',practice=false,subset=[],draw=null,shown=[],take=24,filtered=[],starMode=false;
+ let key='motosu',practice=false,subset=[],draw=null,shown=[],take=24,filtered=[],starMode=false;
  const geo=()=>Private.data.geo;
  const catalog=()=>isSynthetic?geo().maps:Geo.init().maps;
  const places=()=>isSynthetic?geo().places:[];
@@ -11,7 +11,7 @@ const Field=(()=>{
  const source=()=>practice?PUBLIC_ROWS.map(p=>({...p,id:'demo-'+p.id,demo:true})):rows().filter(p=>!isSynthetic||!edit().excluded.includes(p.id));
  const entry=p=>!isSynthetic?null:(p.demo?geo().practice:edit().locations)[p.id];
  const title=p=>{const id=entry(p)?.place;return id===undefined?'場所未登録':id===-1?'場所不明（確認済み）':byId(id)?.name||FIXED_PLACES[id]||'未対応'};
- function reset(){practice=false;key=isSynthetic?geo().choices.at(-1)||'valley':'valley';subset=[];shown=[];filtered=[];draw=null;starMode=false}
+ function reset(){practice=false;key=isSynthetic?geo().choices.at(-1)||'motosu':'motosu';subset=[];shown=[];filtered=[];draw=null;starMode=false}
  function record(action,total,ref=null){
   geo().changes.push({action,total,ref,at:new Date().toISOString()});geo().changes=geo().changes.slice(-200);
   pending=rollback=null;saveSynth()
@@ -69,7 +69,7 @@ const Field=(()=>{
     if(change==='clear')delete dest[p.id];
     else dest[p.id]={place:v,basis:p.demo?'模擬':v===-1?'確認済み不明':basis};
    }
-   if(fresh?.map)key=fresh.map;
+   if(typeof v==='string'&&byId(v)?.map){key=byId(v).map;geo().choices=[...geo().choices,key].slice(-20)}
    record(change,targets.length,typeof v==='string'?v:null);close();render();toast(targets.length+'枚に反映しました')
   }
   if($('remove14'))$('remove14').onclick=()=>assign(null,'clear');
@@ -85,7 +85,7 @@ const Field=(()=>{
    }else assign(p.id,'set',matched?null:p)
   };
   for(let el of $('dialog').querySelectorAll('[data-act=applyPlace],[data-act=favorite]')){
-   if(ps[0]?.demo){el.disabled=true;continue}
+   if(ps[0]?.demo){el.closest('details').hidden=true;continue}
    el.onclick=e=>{e.stopPropagation();let i=+el.dataset.arg;
     if(el.dataset.act==='applyPlace')assign(i);
     else{edit().favorites=edit().favorites.includes(i)?edit().favorites.filter(x=>x!==i):[...edit().favorites,i];saveSynth();el.previousElementSibling.textContent=(edit().favorites.includes(i)?'★ ':'')+FIXED_PLACES[i]}
@@ -100,7 +100,7 @@ const Field=(()=>{
  function list(){
   if(!isSynthetic)return '';
   let ps=source(),g=geo();
-  return '<div class="box"><div class="line"><h2>お気に入りの場所</h2><button data-field="favmap">地図から選ぶ</button></div>'+sm('★を外しても写真と過去の範囲は残ります。更新前の登録は別の版として保持します。')+
+  return '<div class="box"><div class="line"><h2>お気に入りの場所</h2><small>'+(practice?'公開写真の練習':'合成写真')+'</small><button data-field="favmap">地図から選ぶ</button></div>'+sm('★を外しても写真と過去の範囲は残ります。更新前の登録は別の版として保持します。')+
    [...places()].reverse().sort((a,b)=>Number(g.stars.includes(b.id))-Number(g.stars.includes(a.id))).map(p=>{
     let fav=g.stars.includes(p.id),photos=ps.filter(v=>byId(entry(v)?.place)?.origin===p.origin);
     return '<div class="item14"><b>'+esc(p.name)+'　'+flag(Geo.kinds[p.kind])+'</b>'+sm((MAPS[p.map]?.title||'座標なし')+' #'+p.id.slice(1)+'　'+p.note)+sm('同じお気に入りの全版　'+statistics(photos))+
@@ -108,7 +108,7 @@ const Field=(()=>{
    }).join('')+(!places().length?'<p>場所の登録時に「お気に入りに追加」を選んでください。</p>':'')+'</div>'
  }
  function management(){
-  openDialog('オフライン地図管理','<p>同梱の公開試験図のみ。取得先への通信はありません。削除は一覧から外す操作です。配布元の地図と写真の登録は残ります。</p>'+
+  openDialog('オフライン地図管理','<p>同梱の公開試験図のみ。取得先への通信はありません。削除は一覧から外す操作です。別画面で地図を準備するには同梱の prepare.html を開きます。配布元の地図と写真の登録は残ります。</p>'+
    catalog().map(m=>{
     const p=MAPS[m.id];
     return '<div class="item14"><b>'+esc(p.title)+'</b>　'+flag(!m.enabled?'一覧から削除済み':!Terrain.available(m.id)?'ファイルなし':'オフライン収録')+'　'+(p.bytes/1024).toFixed(1)+' KiB　Z'+p.z+'　'+p.w*p.h+'枚　2026-12-30 版'+sm('西・南・東・北　'+p.bounds.join(' / '))+'<input maxlength="40" id="nm-'+m.id+'" value="'+esc(m.name)+'" '+(!isSynthetic?'disabled':'')+'>'+(isSynthetic?'<button data-field="rename" value="'+m.id+'">名前を変更</button><button data-field="toggle" value="'+m.id+'">'+(m.enabled?'一覧から削除':'一覧に戻す')+'</button>':'')+'<button data-field="check" value="'+m.id+'">照合</button></div>'
@@ -129,9 +129,9 @@ const Field=(()=>{
 
  function screen(){
   const s=source(),dates=[...new Set(s.map(p=>p.date).filter(Boolean))].sort().reverse();
-  if(!catalog().some(m=>m.enabled&&m.id===key))key=catalog().find(m=>m.enabled)?.id||'valley';
+  if(!catalog().some(m=>m.enabled&&m.id===key))key=catalog().find(m=>m.enabled)?.id||'motosu';
   const sel=(id,t,items)=>'<select aria-label="'+t+'" id="'+id+'"><option value="">'+t+'</option>'+options(items)+'</select>';
-  return '<main class="mapmain"><div class="line"><h1>写真付き地図</h1><select aria-label="試験図" id="map14">'+mapOptions()+'</select><button data-field="manage">地図管理</button>'+(isSynthetic?'<button data-field="practice">'+(practice?'合成写真に戻る':'公開写真で練習')+'</button>':B('合成編集を試す','switch'))+'</div><div class="demo14">'+(practice?'公開写真を使った練習です。位置はすべて架空です。':isSynthetic?'合成写真・架空の位置だけで練習できます。':'公開写真の閲覧中。実際の撮影位置は表示しません。')+'　● 地点　▱ 範囲　数字は枚数</div><div id="board14" class="terrain14"></div><small id="bounds14"></small><small>地名・道路・水系の詳細は米国の地形図で確認できます。Map services and data available from U.S. Geological Survey, National Geospatial Program.</small></main>'+
+  return '<main class="mapmain"><div class="line"><h1>写真付き地図</h1><select aria-label="試験図" id="map14">'+mapOptions()+'</select><button data-field="manage">地図管理</button>'+(isSynthetic?'<button data-field="practice">'+(practice?'合成写真に戻る':'公開写真で練習')+'</button>':B('合成編集を試す','switch'))+'</div><div class="demo14">'+(practice?'公開写真を使った練習です。位置はすべて架空です。':isSynthetic?'合成写真・架空の位置だけで練習できます。':'公開写真の閲覧中。実際の撮影位置は表示しません。')+'　● 地点　▱ 範囲　数字は枚数</div><div id="board14" class="terrain14"></div><small id="bounds14"></small><small>国内詳細図　黄＝主要道、白＝一般道等、茶破線＝作業道等、赤破線＝歩道等、青＝水系。Map services and data available from U.S. Geological Survey, National Geospatial Program.</small></main>'+
   '<aside class="panel14"><div class="line"><h2>写真を探す</h2><button data-field="reset">絞り込み解除</button></div><div id="filters14"><input type="search" id="word14" placeholder="キノコ名・場所名で検索"><div class="line">'+
   sel('fstate','登録状況',[['set','場所登録済み'],['none','未登録'],['unknown','場所不明'],['flat','地図に出ない写真']])+sel('fdate','撮影日',dates.map(v=>[v,v]))+
   '</div><details><summary>年・月・期間・地域・お気に入りなど</summary><div class="sub14">'+sel('fy','年',[...new Set(dates.map(d=>d.slice(0,4)))].map(y=>[y,y+'年']))+sel('fm','月',Array.from({length:12},(_,i)=>[String(i+1).padStart(2,'0'),(i+1)+'月']))+'<label>開始<input type="date" id="ffrom"></label><label>終了<input type="date" id="fto"></label>'+sel('fkind','精度',Object.entries(Geo.accuracy))+sel('fregion','地域',Object.entries(MAPS).map(([k,p])=>[k,p.title]))+
@@ -186,20 +186,20 @@ const Field=(()=>{
    if(act==='guide'||articleSafe(url))window.open(url,'_blank','noopener,noreferrer');return
   }
   if(act==='manage')return management();
-  if(act==='check'){const msg=$('result14');try{await Terrain.load(id);msg.textContent='照合済み　'+MAPS[id].title}catch{msg.textContent='地図なし・破損のため利用できません。'}return}
+  if(act==='check'){const msg=$('result14');try{await Terrain.verify(id);msg.textContent='照合済み　'+MAPS[id].title}catch{msg.textContent='地図なし・破損のため利用できません。'}return}
   if(act==='detail')return detail(shown.find(q=>q.id===id));
   if(act==='reset'){subset=[];starMode=false;take=24;render();return}
   if(act==='more'){take+=24;results();return}
   if(act==='all'){subset=[];starMode=false;results();return}
   if(!isSynthetic||!Vault.active)return;
-  if(act==='practice'){practice=!practice;subset=[];starMode=false;render()}
+  if(act==='practice'){practice=!practice;take=24;subset=[];starMode=false;render()}
   if(act==='single'){const q=shown.find(a=>a.id===id);close();editor([q],'個別')}
   if(act==='batch'||act==='unchecked'){
    let ps=shown.filter(q=>act==='batch'||!entry(q));
    if(!ps.length)return toast('未登録の写真はありません');
    editor(ps,'個別')
   }
-  if(act==='group'){const g=edit().groups.find(x=>x.id===id);editor(g.ids.map(get).filter(q=>q&&!edit().excluded.includes(q.id)),'個別')}
+  if(act==='group'){practice=false;const g=edit().groups.find(x=>x.id===id);editor(g.ids.map(get).filter(q=>q&&!edit().excluded.includes(q.id)),'個別')}
   if(act==='favmap'){subset=[];starMode=true;setTab(6)}
   if(act==='view'){subset=places().filter(q=>q.origin===p.origin).map(q=>q.id);if(p.map)choose(p.map);starMode=false;setTab(6)}
   if(act==='edit')editor([],'個別',p);

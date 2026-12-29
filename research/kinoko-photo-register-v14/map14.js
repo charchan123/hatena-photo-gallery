@@ -4,7 +4,7 @@ const Terrain=(()=>{
  const decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const available=k=>supplied.has(k)||!!globalThis.RASTERS?.[k];
  async function unpack(file){
-  check(file&&file.size>12&&file.size<=1000000);
+  check(file&&file.size>12&&file.size<=1600000);
   const hash=await KN.sha(await file.arrayBuffer()),key=Object.keys(MAPS).find(i=>MAPS[i].sha===hash);
   check(key); // signed-off public samples only, before decoding any content
   const src=await KN.parsePack(file),m=MAPS[key],base=document.createElement('canvas');
@@ -46,7 +46,7 @@ const Terrain=(()=>{
   const meters=y=>40075016.686*Math.cos(ll(0,y)[0]*Math.PI/180)/2**m.z/256;
   const px=([x,y])=>[x/1024*W,y/1024*H];
   let x=W/2,y=H/2,scale=1,s=1,img,layer='base',drag,hit=[],cursor=null;
-  root.innerHTML='<div class="boardTools"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">−</button><button data-z="home">全体表示</button><select aria-label="地図の種類"><option value="base">'+(key==='fuji'?'山岳図':'地形図')+'</option><option value="relief">陰影・等高線 100m</option></select><small>北 ↑</small></div><div class="surface"><canvas aria-label="試験地図"></canvas></div><div class="readout">地形図を確認中…</div><small>USGS / Mapzen　'+(key==='fuji'?'SRTM':'3DEP')+' Z12 約'+Math.round(meters(H/2)*2**(m.z-12))+'m間隔の推定標高 ｜ 通行・登山判断には使えません</small>';
+  root.innerHTML='<div class="boardTools"><button data-z="in" aria-label="拡大">＋</button><button data-z="out" aria-label="縮小">−</button><button data-z="home">全体表示</button><select aria-label="地図の種類"><option value="base">'+(key==='fuji'?'山岳図':m.jp?'国内詳細図':'地形図')+'</option><option value="relief">陰影・等高線 100m</option></select><small>北 ↑</small></div><div class="surface"><canvas aria-label="試験地図"></canvas></div><div class="readout">地形図を確認中…</div><small>USGS / Mapzen　'+(key==='fuji'||m.jp?'SRTM':'3DEP')+' Z12 約'+Math.round(meters(H/2)*2**(m.z-12))+'m間隔の推定標高 ｜ 通行・登山判断には使えません</small>'+(m.jp?'<small>© OpenStreetMap contributors (ODbL) · www.openstreetmap.org/copyright　等高線 '+(key==='summit'?50:25)+'m（詳細図）</small>':'');
   const canvas=root.querySelector('canvas'),c=canvas.getContext('2d'),readout=root.querySelector('.readout');
   function xy(e){const box=canvas.getBoundingClientRect();return [(e.clientX-box.left-box.width/2)/s+x,(e.clientY-box.top-box.height/2)/s+y]}
   function draw(){
@@ -102,5 +102,9 @@ const Terrain=(()=>{
   load(key).then(data=>{img=data;draw();canvas.dataset.ready=key}).catch(()=>{readout.textContent='地図がないか破損しています。地図管理から同じ版を読み込んでください。写真は保持しています。'});
   return draw
  }
- return {load,importFile,board,available,unpack}
+ async function verify(k){
+  const data=supplied.get(k)||new Blob([decode(RASTERS[k])]);
+  check((await unpack(data)).key===k);return data
+ }
+ return {load,verify,importFile,board,available,unpack}
 })();

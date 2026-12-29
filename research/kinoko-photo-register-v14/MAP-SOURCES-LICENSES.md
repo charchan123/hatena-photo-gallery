@@ -9,3 +9,9 @@
 - [国土地理院](https://maps.gsi.go.jp/help/termsofuse.html) の[タイル別条件](https://maps.gsi.go.jp/development/ichiran.html)と[測量成果の手続](https://www.gsi.go.jp/LAW/2930-index.html)。無償での閲覧、リアルタイム読込時の出典表示と一覧リンク、家庭内利用とオフライン配布を個別に判定する。標準・淡色地図など基本測量成果は測量法の確認が必要。陰影起伏等の出典明示区分、DEM、空中写真の時期・第三者権利、加工表示も資料ごとに確認。過負荷は遮断対象。共通の保存期限・一括取得許容量は確認できず。国内詳細図とAndroidへの転用は利用態様を決めて再判定する。
 - [OpenStreetMapのデータ](https://www.openstreetmap.org/copyright) はODbL。道路・登山道・河川等の抽出をオフラインで自前描画する案。データ入手元の利用条件に従い、© OpenStreetMap contributors、ライセンス案内、派生DB公開利用時の継承・提供義務を確認。私的利用だけと外部配布を分ける。編集APIを閲覧収集に使わない。[公式ラスター配信](https://operations.osmfoundation.org/policies/tiles/) はオフライン先読み禁止。通常表示のHTTPキャッシュ指示を尊重し、読めない場合の最低7日も先読み許可ではない。PC、Androidとも公式タイル一括取得はしない。
 - 更新時は利用条件を再確認。試験地図を含むファイルの引き渡し時にはこの文書も残す。
+
+## 再開後に追加した国内詳細図3点
+上記の未収録は最初の3点について。今回追加した本栖湖北部・中ノ倉、竜ヶ岳・朝霧高原、富士山・登山道では **© OpenStreetMap contributors** の地物を独立に描画し、Mapzen / USGS SRTM の陰影と合成した。背景色は標高と陰影の表現を含み、森林実測や植生分類に使えない。
+- 既存の掛川試験（KAKEGAWA-GPS-TEST.md）と同様のOSM生データ＋標高方式。以前の試験図の位置・履歴は流用しない。#223と#230のbuild-terrain.pyは主にDEMを描画。今回のOverpassの限定問合せは応答エラー、描画には使わず、[Geofabrik中部](https://download.geofabrik.de/asia/japan/chubu.html)の匿名化済み配布抽出物 chubu-261228.osm.pbf を1回取得。配布元チェックサム一致。公式タイル・編集API不使用。中部全体のファイルは同梱しない。
+- [OSM著作権表示](https://www.openstreetmap.org/copyright)・[表示ガイド](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)・[ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) の4.3〜4.6を確認。OSMデータはODbL。出典表示を保ち、派生DBを同ライセンスで扱う。地図画像は描画成果物。派生DB提供に備え、地図ZIPの中に機械可読の抽出データと再現手順を提供。OSM部分の抽出・分類の変更方法も extract_jp.sh と build_japan.py に収録。地図を他者に渡す場合も権利表示と派生データ・手順を一緒に無償提供する。非公開の観察記録は入力・出力とも含めない。ローカル加工・保管・家族利用と将来のAndroidでの描画でも表示条件を維持。利用期間の一律上限を確認していない。大規模な自動収集の許可とはみなさない。
+- 道の色は分類の目安。trackは林道を含み得る作業道等、path等は登山道を含み得る歩道等。林道や登山道であることを一律に保証しない。元データに欠落や古い情報があり得る。切り出し時に一部ポリゴンで不正形状の警告・除外があったため、特に面の網羅性は未確認。収録名称と描画候補の件数は MAP-JP.json。分割線・外接矩形による集計で実在路線数ではない。

@@ -1,0 +1,2 @@
+PASS actual v1.3 backup: original edits, favorites, date correction, memo, location, link and photo group preserved + wrong password rollback
+PASS v1.3 encrypted DB unchanged after v1.4 writes in same browser profile

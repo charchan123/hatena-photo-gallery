@@ -30,5 +30,8 @@
   "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/13/3013/1316": "ad3d184d8dd5f3a4bb666aa2556ae4ed9a2c9c84eac71997ad4cb4b77e45c308",
   "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/13/3013/1317": "81e6c2bba500608798bb611fb8ab1f4921b27d4cad0987a18916daccfd2e76b5",
   "https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/13/3013/1318": "c2377408ccc0a4c4859375d57e15e20ce3953921bf49211ecb57384193f8382a",
-  "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3626/1617.png": "896098a351f8d43de2e11c18c75ac4ceda73a8669f975822a24f6ded7ff361ac"
+  "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3626/1617.png": "896098a351f8d43de2e11c18c75ac4ceda73a8669f975822a24f6ded7ff361ac",
+  "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3624/1615.png": "8dd89255a8efc8f36d51cf0ebe6c958db9b1d78187a16fc270b5e423adc933b4",
+  "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/12/3624/1616.png": "1a1d041fbd69145e267f1d9a66173991fa9a533bc0434723a699a3e7334f5daf",
+  "https://download.geofabrik.de/asia/japan/chubu/chubu-261228.osm.pbf": "2712ffedf310128ce7098f2a09a31de507e4cdd2504cea20ad89e9e9471868ed"
 }

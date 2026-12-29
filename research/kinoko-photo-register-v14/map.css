@@ -16,3 +16,6 @@ header{gap:12px;padding:0 16px}#nav button{padding:0 7px}#nav [data-arg="6"]{col
 #vpanel{width:545px}#vpanel .vbox{margin:8px 0;padding:10px 15px}#vpanel p{margin:6px 0}#vpanel h2{margin:0}
 @media(max-width:1140px){.mapmain{padding:10px}.mapmain h1{font-size:18px}.mapmain>.line{gap:6px}.panel14{padding:12px}.panel14 button{font-size:12px}}
 
+
+#dialog [hidden]{display:none!important}.terrain14>small{font-size:11px}.item14 button{font-size:12px;padding:5px 9px}.item14{padding:8px 0}#dialog:has(#import14){width:900px;max-height:95vh;padding:14px 20px}#dialog #import14{padding:5px}.readout{font-size:13px}
+.workspace14{min-height:min(77vh,735px)}.workspace14>div:first-child{min-height:485px}#tip14{margin-right:auto}.form14 .target14{overflow:hidden}.form14{min-width:0}
