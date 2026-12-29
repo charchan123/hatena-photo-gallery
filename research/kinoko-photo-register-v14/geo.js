@@ -43,7 +43,7 @@ const Geo=(()=>{
  }
  function summary(x){
   const a=Object.values(x.edits.locations),k=a.filter(m=>m.place!==-1).length;
-  return '場所登録 '+k+'枚・不明 '+(a.length-k)+'枚・写真グループ '+x.edits.groups.length+'件・元写真との関連付け '+Object.keys(x.edits.links).length+'件・お気に入り '+(x.geo.stars.length+x.edits.favorites.length)+'件・公開写真の練習 '+Object.keys(x.geo.practice).length+'枚 ／ 元写真共有 '+x.shared.length+'組・元写真側 '+(x.originals?.obs.length||0)+'グループ'
+  return '設定合計 '+a.length+'枚（場所登録 '+k+'枚・不明 '+(a.length-k)+'枚）・写真グループ '+x.edits.groups.length+'件・元写真との関連付け '+Object.keys(x.edits.links).length+'件・お気に入り '+(x.geo.stars.length+x.edits.favorites.length)+'件・公開写真の練習 '+Object.keys(x.geo.practice).length+'枚 ／ 元写真共有 '+x.shared.length+'組・元写真側 '+(x.originals?.obs.length||0)+'グループ'
  }
  return {init,validate,valid,kinds,accuracy,summary,polygon}
 })();

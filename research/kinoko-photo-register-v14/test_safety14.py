@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as w:
  v(p,'exit');v(p,'manage');v(p,'picker');wait(p,"$('vaultMsg')?.textContent.includes('照合しました')",30000)
  assert E('JSON.parse(memory).purpose==="backup"&&!memory.includes("架空")');ok('encrypted map and notes, no plaintext storage, removal, picker write/readback simulated')
  v(p,'compare');p.wait_for_selector('[data-vault=confirmPrevious]');shot(p,'16-compare')
- assert '22枚' in p.inner_text('#vpanel') and '23枚' in p.inner_text('#vpanel')
+ assert '設定合計 22枚' in p.inner_text('#vpanel') and '設定合計 23枚' in p.inner_text('#vpanel') and '不明 2枚' in p.inner_text('#vpanel')
  with p.expect_download(timeout=30000) as d:v(p,'download')
  f=tmp/'pre.kinoko';d.value.save_as(f);assert f.stat().st_size>500
  prev=E('Vault.read().then(x=>x.previous)');v(p,'confirmPrevious');wait(p,"!$('vpanel').open&&Object.keys(edit().locations).length===23",30000)

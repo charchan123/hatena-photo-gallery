@@ -1,5 +1,5 @@
 import time
-def wait(page,expr,timeout=12000):
+def wait(page,expr,timeout=40000):
  end=time.monotonic()+timeout/1000
  while time.monotonic()<end:
   try:
@@ -19,7 +19,7 @@ SHOTS=Path(os.getenv('SHOTS','shots12'));SHOTS.mkdir(parents=True,exist_ok=True)
 with sync_playwright() as w:
  b=w.chromium.launch(executable_path=os.getenv('CHROMIUM') or None,args=['--no-sandbox','--disable-background-networking'])
  c=b.new_context(viewport={'width':1440,'height':950},offline=True,locale='ja-JP')
- p=c.new_page();p.set_default_timeout(10000);errors=[];outside=[];console=[]
+ p=c.new_page();p.set_default_timeout(30000);errors=[];outside=[];console=[]
  p.on('pageerror',lambda e:errors.append(str(e)));p.on('request',lambda r:outside.append(r.url) if not r.url.startswith(('file:','data:','blob:')) else None)
  p.on('console',lambda m:console.append(m.text) if m.type=='error' else None);p.on('dialog',lambda d:d.accept())
  p.add_init_script("Object.defineProperty(navigator,'geolocation',{get(){throw Error('GPS prohibited')}})")

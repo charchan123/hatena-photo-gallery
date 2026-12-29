@@ -66,3 +66,6 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as w:
  if p.locator('[data-field=guide]').count():act('guide');assert E('out[0]==="https://charchan123.github.io/hatena-photo-gallery/"')
  btn(p,'close');ok('938 simulated associations, aggregation, search, detail and explicit article link')
 
+ assert not errors and not requests,(errors,requests)
+ print('MAP timing ms',json.dumps(perf))
+ c.close()
