@@ -1,0 +1,6 @@
+PASS public 938 offline, domestic terrain
+PASS 6 maps switch, estimated elevation, relief, zoom, drag, bounds, 4 widths
+PASS point/circle/polygon/region/unknown, across-page selection, day bulk preserves previous records
+PASS favorite reuse, independent rename, linked marker and history, kana, regional/date filtering
+PASS 938 simulated associations, aggregation, search, detail and explicit article link
+MAP timing ms {"startMs": 5120, "mapMs": 3632, "asagiriMs": 3107, "summitMs": 2399, "fujiMs": 1708, "valleyMs": 917, "lakeMs": 1222, "motosuMs": 364, "searchMs": 104, "bulkMs": 447, "bulkSavedMs": 914}
