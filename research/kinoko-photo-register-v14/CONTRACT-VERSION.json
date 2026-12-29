@@ -1,0 +1,34 @@
+{
+  "publicSnapshot": "kinoko-public-snapshot-1",
+  "privateContract": "kinoko-private-observation-0.1-proposal",
+  "syntheticEdits": "kinoko-private-demo-14",
+  "encryptedEnvelope": "kinoko-13-v1",
+  "legacyImport": [
+    "kinoko-v12-synthetic-state-1",
+    "kinoko-demo-edits-1"
+  ],
+  "positionMethods": [
+    "photo-gps",
+    "route-exact",
+    "route-interpolated",
+    "manual-point",
+    "manual-range",
+    "coarse-region",
+    "article-candidate",
+    "unknown"
+  ],
+  "privateOperationalEnabled": false,
+  "autoRegisterEnabled": false,
+  "realGpsStorageEnabled": false,
+  "publicSnapshotRuntimeNetwork": false,
+  "identity": {
+    "photo": "opaque stable id",
+    "file": "opaque stable id",
+    "publication": "existing obs-id",
+    "exploration": "opaque session id",
+    "discovery": "opaque stable id"
+  },
+  "recordReferencePolicy": "private assertions append-only; adopted references replace only by explicit confirmation; public export closed allowlist",
+  "mapFormat": "KNMAP42-allowlist",
+  "upgradeFrom": "kinoko-private-demo-13"
+}

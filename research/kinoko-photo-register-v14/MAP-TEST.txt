@@ -1,0 +1,5 @@
+PASS public 938 offline, domestic terrain
+PASS 6 maps switch, estimated elevation, relief, zoom, drag, bounds, 4 widths
+PASS point/circle/polygon/region/unknown, across-page selection, day bulk preserves previous records
+PASS favorite reuse, independent rename, linked marker and history, kana, regional/date filtering
+PASS 938 simulated associations, aggregation, search, detail and explicit article link

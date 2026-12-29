@@ -1,0 +1,58 @@
+PASS 91 article targets; explicit trusted click only (window.open spy, no navigation); blocked URL variants
+PASS initial setup
+PASS two tabs
+PASS encrypted storage only; synthetic trail and group; no plaintext web storage
+PASS manual lock, wrong password, correct unlock
+PASS quota exception + write abort, retry, generation preserved
+PASS file permission refusal (simulated)
+PASS truncated / altered header / future format / ciphertext / wrong password rejected
+PASS restore abort rolls back, then success
+PASS password rotation, old refused
+PASS idle lock with advanced clock
+PASS browser process restarted, reauthentication
+PASS forced page close while saving
+PASS damaged latest rejected, previous generation recovered
+PASS legacy 5144 file fixture, original-first import, duplicate prevented, shared encrypted state
+PASS blog-first link, cold reload preserves original relationship
+PERF {"rows": [[938, 283, 238, 29, 161104], [5144, 253, 455, 16, 888660], [20000, 395, 541, 129, 3472192]], "backupMs": 1490, "restoreMs": 1237, "bytes": 3137, "combined": 37073, "heap": 14811948}
+PASS fresh salt / nonce across 12 writes; benchmark roundtrip
+PASS other folder and fresh browser profile restore
+PASS fresh profile after data removal
+PASS Ver.1.2 synthetic migration
+PASS invalid old data rejected
+PASS 1.1 original fixture migration
+PASS lock while saving
+PASS offline, no unintended network requests, JS exceptions or console errors
+PASS legacy synthetic memo, individual count, date correction, favorite, RAW/JPEG persistence
+PASS temporary sample.csv 6 files/1 pair, no private store mutation or network
+PASS changed URL with key + explicit confirmation, escaped labels and titles
+PASS exact route_candidate
+PASS interpolation route_candidate
+PASS known clock offset route_candidate
+PASS explicit timezone route_candidate
+PASS missing timezone time_or_timezone_unknown
+PASS clock unconfirmed unconfirmed_clock
+PASS drift only with two anchors route_candidate
+PASS drift unknown baseline unconfirmed_drift
+PASS gap gap
+PASS poor accuracy accuracy_or_invalid_point
+PASS jump jump_or_speed
+PASS pause paused_or_segment_boundary
+PASS segment boundary paused_or_segment_boundary
+PASS overlapping sessions multiple_sessions
+PASS different nonoverlap session route_candidate
+PASS outside outside_exploration
+PASS A/B conflict photo_route_conflict
+PASS A/B consistent correlation consistent_sources_not_independent
+PASS stale camera GPS photo_gps_freshness_unknown_or_stale
+PASS unknown time time_or_timezone_unknown
+PASS imprecise time time_precision
+PASS manual protection manual_confirmed_preserved
+PASS RAW/JPEG proven pair deduplicated
+PASS blog association exact / date-only reject / transformed candidate
+PASS real-data processing rejected
+PASS synthetic EXIF GPS, XMP, IPTC removed by fresh-pixel encoding; orientation corrected; source unchanged; metadata markers absent
+PASS current public snapshot; source names, dates, case/best links, order; no public time invention
+PASS new, edit, name change, one image multiple placements, retired archive, edits preserved and pure rollback
+PASS duplicate, private location field, incomplete snapshot, external URL, changed ID/url, stale version all blocked
+PASS synthetic storage schema / retired edits / public ID and private GPS fields rejected
