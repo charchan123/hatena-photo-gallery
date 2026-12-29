@@ -60,7 +60,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as w:
  p.set_viewport_size({'width':1440,'height':950})
  btn(p,'day','2030-06-01');shot(p,'04-unlocked')
  t=setup(c);t.click('#switchMode');t.fill('#vp',pw);v(t,'unlock');wait(t,"document.querySelector('#vaultMsg')?.textContent.includes('別のタブ')");assert not t.evaluate('isSynthetic');t.close();ok('two tabs')
- btn(p,'place','day');btn(p,'applyPlace',0);saved(p);shot(p,'05-autosave')
+ btn(p,'place','day');p.click('.form14 summary');btn(p,'applyPlace',0);saved(p);shot(p,'05-autosave')
  p.locator('.photoCheck').nth(0).check();p.locator('.photoCheck').nth(1).check();btn(p,'group','new');shot(p,'06-group');btn(p,'saveGroup');saved(p)
  assert E("edit().groups[0].count===null&&Object.keys(edit().locations).length===23")
  E("Private.data.trail=Private.fixtureTrail();saveSynth()");saved(p)
