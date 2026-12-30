@@ -1,0 +1,20 @@
+name: Photo safety 141
+on:
+  push:
+    branches: ['draft/kinoko-photo-register-v141-safety']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/kinoko-photo-register-v141
+      - name: Check application and synthetic catalog
+        working-directory: research/kinoko-photo-register-v141
+        run: |
+          for f in *.js legacy/*.js; do node --check "$f"; done
+          node test_catalog141.js
