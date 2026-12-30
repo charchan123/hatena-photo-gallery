@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>キノコ地図工房　共通オフライン地図 1.0</title>
+<link rel="stylesheet" href="style.css">
+<header><svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true"><path d="M3 32 14 9l9 15 6-10 10 18Z" fill="none" stroke="#c3e5bd" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="7" r="4" fill="#ffd282"/></svg>
+<h1>キノコ地図工房 <small>共通オフライン地図　1.0</small></h1><span id="badge">●　オフライン</span><button id="guide">使い方</button></header>
+<main>
+<aside><div id="tabs"><button id="create" class="on">地図を作る</button><button id="view">地図を開く <span id="total">0</span></button></div>
+<fieldset id="editor">
+<h2><b>1</b>広域データ</h2>
+<div class="row"><strong id="baseName">準備中…</strong><button id="replace">変更</button></div>
+<div id="date" class="hint"></div><input hidden id="source" type="file" accept=".kbase">
+<h2><b>2</b>作りたい範囲</h2>
+<div class="hint">移動先の例（生成範囲は緑枠）</div><div class="row"><select id="pref" aria-label="県・地域"></select><select id="city" aria-label="地名の例"></select></div>
+<input id="search" type="search" placeholder="地名・山名を検索（端末内）" autocomplete="off"><div id="matches"></div>
+<div class="row coords"><label>緯度<input id="lat" type="number" step=".001"></label><label>経度<input id="lon" type="number" step=".001"></label></div>
+<div class="row"><select id="width" aria-label="範囲"><option value="2">2 km 四方</option><option value="4">4 km 四方</option><option value="8" selected>8 km 四方</option><option value="16">16 km 四方</option><option value="24">24 km 四方</option><option value="32">32 km 四方</option><option value="0">自由な矩形</option></select><button id="rect">矩形を描く</button></div>
+<div class="row" id="custom" hidden><label>横 km<input type="number" id="wide" step=".1" value="8"></label><label>縦 km<input type="number" id="high" step=".1" value="6"></label></div>
+<h2><b>3</b>仕上がり</h2>
+<div class="row"><select id="quality" aria-label="詳細度"><option>軽量</option><option selected>標準</option><option>高精細</option></select>
+<select id="style" aria-label="表示モード"><option value="normal">標準地図</option><option value="relief">地形重視</option><option value="route">経路重視</option><option value="land">森林重視</option></select></div>
+<input id="name" maxlength="60" value="地図 01" placeholder="地図名（公開の例のみ）" aria-label="地図名">
+<div id="plan"></div><button id="build" class="primary">この範囲の地図を作る</button>
+</fieldset>
+<fieldset id="manager" hidden>
+<h2>地図パッケージ</h2>
+<button id="add" class="primary">地図ファイルを開く</button><input type="file" accept=".kmap,.kmenc" hidden id="load">
+<div class="hint">.kmap ／ .kmenc　暗号化した地図は下のパスワードを先に入力します。</div>
+<div id="list"></div>
+<div id="details"></div>
+<label>試験用パスワード<input id="pw" type="password" autocomplete="off" placeholder="12文字以上・再発行不可" maxlength="256"></label>
+<div id="tools" hidden>
+<button id="seal" class="primary">暗号化して保存</button>
+<button id="plain">平文の .kmap を保存</button>
+<div class="row"><button id="rename">名前を変更</button><button id="reuse">範囲を再利用</button></div>
+<div class="row"><button id="remove">一覧から外す</button><button id="clear">全て閉じる</button></div>
+<div class="hint">一覧は一時保管です。終了前に保存してください。元ファイルは変更しません。</div>
+</div>
+</fieldset>
+<div id="status" role="status"></div><progress hidden id="progress" max="1"></progress><button id="cancel" hidden>生成を中断</button>
+</aside>
+<section>
+<div class="row top"><h2 id="caption">範囲の指定</h2><select hidden aria-label="合成表示" id="mode"><option>地図のみ</option><option>写真登録の例</option><option>探索ナビの例</option><option>発生ナビの例</option></select><button id="follow" hidden>追従</button></div>
+<div id="stage"><canvas id="map" aria-label="地図上でクリックして中心を指定できます"></canvas>
+<div id="note"></div><div id="zoom"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="reset">全体</button></div><div id="where"></div>
+</div>
+<div id="legend"></div>
+<div class="credits" id="by">© OpenStreetMap contributors · ODbL 1.0 ／ Geofabrik · Mapzen · USGS · NOAA</div>
+<footer>公開地域での試験専用。道の欠落、廃道、通行止めや立入制限の未反映があります。通行可否・安全の判断には使えません。</footer>
+</section>
+</main>
+<dialog id="help"><form method="dialog"><button>閉じる</button></form>
+<h2>初めての地図づくり</h2>
+<p>この版では公開の試験地域だけを使ってください。実際の非公開探索場所、個人名、実際のGPS記録は使用しません。</p>
+<h3>① 地域を選ぶ</h3><p>初回は富士山周辺です。「変更」で別配布の .kbase を開くと、より広い範囲を選べます。候補や検索は収録地名のみ。地図を押して中心を変更、ドラッグして移動。「矩形を描く」を押してからドラッグすると縦横の長さを指定できます。元データ外では生成できません。</p>
+<h3>② 地図を作る</h3><p>広域の概略図は主要道と標高を表示します。細い道は生成後の地図で確認してください。軽量は縮尺1段階、標準・高精細は最大2段階。広い範囲では自動的に縮尺を調節します。森林重視はOSMの森林等を強調し、植生や樹種は識別しません。</p>
+<h3>③ 見比べる・保存する</h3><p>「地図を開く」で選択。地図上を押すと推定標高を確認できます。重ね合わせ例は架空で保存されません。保存ファイル名は無作為です。共有・同期フォルダーを避け、新しいファイルとして保存。「一覧から外す」はディスク上のデータを消しません。暗号化した地図は再度パスワードが必要です。全て閉じると一覧を破棄して画面を初期化します。</p>
+<p>© OpenStreetMap contributors　www.openstreetmap.org/copyright<br>ODbL 1.0　opendatacommons.org/licenses/odbl/1-0/<br>地物の提供・再構築方法は同梱の資料を参照してください。DEMはMapzen Skadi／USGS SRTM・GMTED2010／NOAA ETOPO1。測位値ではありません。</p>
+</dialog>
+<script src="kn.js"></script><script src="core.js"></script><script src="render.js"></script><script src="sample.js"></script><script src="ui.js"></script><script src="manage.js"></script></html>

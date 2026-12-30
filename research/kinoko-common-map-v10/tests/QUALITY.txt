@@ -1,0 +1,6 @@
+PASS shikoku.kbase 42 chunks verified / names 433
+PASS chubu.kbase 1140 chunks verified / names 9143
+PASS fuji.kbase 99 chunks verified / names 1048
+PASS kansai.kbase 56 chunks verified / names 3517
+PASS 1331 DEM samples / maximum rounding difference (m) 0.49953222150111287 / complete XYZ and tile hashes 421
+PASS 3 comparison screens
