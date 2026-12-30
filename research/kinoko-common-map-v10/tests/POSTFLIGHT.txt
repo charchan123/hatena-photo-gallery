@@ -1,0 +1,21 @@
+report 360 [360, 6, True]
+report 390 [390, 6, True]
+report 768 [768, 6, True]
+report 1280 [1280, 6, True]
+PASS startup -> generate 100%　生成・検査・表示 1.3秒　未保存
+verified asagiri-8-1.kmap
+verified coast-8-1.kmap
+verified fuji-8-0.kmap
+verified fuji-8-1.kmap
+verified fuji-8-2.kmap
+verified kyoto-8-1.kmap
+verified motosu-8-1.kmap
+verified mount_s-8-1.kmap
+verified mount_y-8-1.kmap
+verified shizuoka-8-1.kmap
+verified takamatsu-8-1.kmap
+verified kansai.kbase
+verified shikoku.kbase
+verified chubu.kbase
+PASS additional public city 4km
+PASS offline network and errors 0
