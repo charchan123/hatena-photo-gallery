@@ -1,0 +1,23 @@
+#vbar:not([hidden]){display:flex;align-items:center;gap:9px;background:#e1f1e7;color:#18563d;padding:4px 20px;min-height:39px;font-size:13px}
+#vbar strong{margin-right:auto}#vbar.unsaved{background:#ffebcd;color:#823905}#vbar button{padding:3px 12px}
+#vbar:not([hidden])~#app{height:calc(100dvh - 153px)}
+#vpanel{width:485px;max-height:92dvh;padding:25px;border-radius:18px;border:1px solid var(--line);color:var(--ink);box-shadow:0 15px 75px #14362626}
+#vpanel::backdrop{background:#0c2b23a6;backdrop-filter:blur(4px)}
+#vpanel label{display:block;font-weight:600;margin:10px 0}
+#vpanel input{width:100%;display:block;margin:5px 0 12px}
+#vpanel h2{font-size:21px;margin:0}#vpanel button{margin:3px;padding:8px 12px}#vpanel .primary{background:#185e43;color:white}
+#vpanel .vbox{border:1px solid var(--line);padding:14px;margin:12px 0;border-radius:12px}
+#vpanel small{display:block;margin-top:6px}#vpanel summary{cursor:pointer;color:#185e43;font-weight:bold}
+#vaultMsg{color:#864327;font-weight:600}#vaultMsg:empty{display:none}
+#right .readStory{display:block;margin-top:5px;font-size:13px;color:#13593b;text-decoration:underline;text-align:left;background:#eef7ef;border:none}
+#right .story{padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:12px}
+.steps13{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:14px;background:#f1f6ef;border-radius:12px;color:#17563d;font-weight:bold}
+.steps13 img{width:88px;height:64px;object-fit:cover;border-radius:7px}
+#bridge select{max-width:95%;margin:8px}
+@media(max-width:1250px){header{gap:6px;padding:0 12px}#nav button{font-size:12px;padding:0 5px}#mode{font-size:11px}.brand{min-width:166px;font-size:16px}}
+body{overscroll-behavior:none}
+.bridgeImg{width:130px;border-radius:8px}#mode button[data-a=send]{padding:3px 6px;white-space:nowrap}
+.crop13{overflow:hidden;height:64px;border-radius:8px}.c1 img{transform:scale(1.45)}.c2 img{transform:scale(2.2);transform-origin:50% 30%}
+#vbar:not([hidden]){flex-wrap:wrap}#vpanel{width:min(560px,94vw);overflow:auto}#vpanel select{display:block;width:100%;padding:8px;margin-top:6px}
+#vpanel .warning,#vaultMsg:not(:empty){padding:10px 13px;background:#fff1db;color:#733810;border-left:4px solid #ba611b;border-radius:5px}
+#vpanel p{line-height:1.55;margin:9px 0}#vpanel .vbox p{font-size:14px}#vpanel .vbox b{color:#18563d}
