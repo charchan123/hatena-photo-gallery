@@ -42,7 +42,7 @@ def build(reg,stem,title,bounds=None):
  gy,gx=np.gradient(dem.astype(float))
  color=np.array([228,238,210])[None,None,:]+np.clip((gx+gy)*1.9,-62,19)[:,:,None]
  color[dem<=0]=[162,204,217]
- overview=Image.fromarray(color.astype('uint8'))
+ overview=Image.fromarray(np.clip(color,0,255).astype('uint8'))
  draw=ImageDraw.Draw(overview)
  for k,xy in paths:
   draw.line([((x/5000-a)*90,(d-y/5000)*90) for x,y in zip(xy[::2],xy[1::2])],fill='#df9951' if k=='main' else '#478cac',width=max(1,int(w/1100)))

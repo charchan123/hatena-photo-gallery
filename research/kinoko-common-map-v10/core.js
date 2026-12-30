@@ -37,6 +37,7 @@ async function baseRead(file){
  let digest=await KN.sha(await file.slice(0,-32).arrayBuffer());must(digest===hex(new Uint8Array(await file.slice(-32).arrayBuffer())),'元データが破損しています');
  let m=JSON.parse(dec.decode(await file.slice(12,12+n).arrayBuffer()));
  must(m.version===1&&valid(m.bounds)&&typeof m.title==='string'&&m.title.length<=64&&Array.isArray(m.names)&&m.names.length<=80000&&typeof m.preview==='string'&&m.preview.length<2200000&&/^[a-f0-9]{64}$/.test(m.osmHash));
+ must(typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&m.edition==='261228'&&typeof m.region==='string'&&m.region.length<50);
  let off=0;
  for(let [key,a] of Object.entries(m.entries)){
   must(/^\d{4}_\d{3}$/.test(key)&&Array.isArray(a)&&a.length===4&&a[0]===off&&Number.isInteger(a[1])&&a[1]>0&&a[1]<12e6&&Number.isInteger(a[2])&&a[2]>=16562&&a[2]<=12e6&&/^[a-f0-9]{64}$/.test(a[3]));off+=a[1];
@@ -72,7 +73,7 @@ async function localData(m,p,progress){
    must(Number.isSafeInteger(id)&&types.includes(k)&&typeof t==='string'&&t.length<=60&&Number.isInteger(f)&&Array.isArray(g)&&g.length>0);
    let a=Infinity,b=Infinity,c=-Infinity,d=-Infinity;
    for(let path of g){
-    must(Array.isArray(path)&&path.length>0&&path.length%2===0&&path.length<1e6);
+    must(Array.isArray(path)&&path.every(Number.isSafeInteger)&&path.length>0&&path.length%2===0&&path.length<1e6);
     for(let r=0;r<path.length;r+=2){
      let x=path[r]/1e5,y=path[r+1]/1e5;must(x>=115&&x<=160&&y>=15&&y<=55);
      a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);d=Math.max(d,y);
@@ -106,7 +107,10 @@ async function checkPack(file,progress=async()=>{}){
  let legacy=!h.common;
  if(legacy)must(["981f7ad2accede29cef164ccd63b61ff91d719c30d9a7ec9f6b39196c8d71c33", "b28620d805f99c0750f3202b95c84199d424bb61cff3181f02ad63427612563c", "7df7c51070205f02e07b59c03a2fda1884d45f3cfadfcec8cbb21fcda9b309a6", "d231d23c72318f32ef05a63aefa3ff23c8abee8e61ad972dc50fa16a59ef8a3d", "2dec01bed8c1ceac49fc8a9dfd39f4f6a5b70d493e89935db290b423c3f0dca3", "d0296e0fc0d050cd378c9aa2ae66a9df583e3cbcc83e764d3130140be0533aa8"].includes(await KN.sha(await file.arrayBuffer())),'旧形式は検証済みの6点だけ対応します');
  if(!legacy){
-  const c=h.common;must(c.version===1&&valid(c.bounds)&&c.crs==='EPSG:3857'&&dims(c.bounds).every(n=>n>0&&n<32.1)&&h.title.length<=64&&h.attribution===credits);
+  const c=h.common;
+  must(typeof h.title==='string'&&typeof c.generated==='string'&&Number.isFinite(Date.parse(c.generated))&&typeof c.sourceDate==='string'&&c.sourceDate.length<=20);
+  must(c.counts&&Object.entries(c.counts).every(([name,num])=>types.includes(name)&&Number.isSafeInteger(num)&&num>=0)&&typeof c.source==='string'&&/^[a-f0-9]{64}$/.test(c.source));
+  must([0,1,2].includes(c.quality)&&['normal','relief','route','land'].includes(c.style)&&[25,50,100,200].includes(c.interval));must(c.version===1&&valid(c.bounds)&&c.crs==='EPSG:3857'&&dims(c.bounds).every(n=>n>0&&n<32.1)&&h.title.length<=64&&h.attribution===credits);
   let copy={...h};delete copy.integrity;must(await KN.sha(enc.encode(JSON.stringify(copy)))===h.integrity,'地図索引が一致しません');
   must(Array.isArray(c.levels)&&c.levels.length>=1&&c.levels.length<=2&&c.levels[0]===s.min&&c.levels.at(-1)===s.max);
   let count=0;for(let z of c.levels){
@@ -117,6 +121,7 @@ async function checkPack(file,progress=async()=>{}){
  }else must(s.min===s.max&&s.index.size<=24&&!h.integrity);
  const [l,t,r,u]=s.bounds,B=legacy?[...KN.latlon(l,u).reverse(),...KN.latlon(r,t).reverse()]:h.common.bounds;
  const max=span(B,s.max);must(max.w<=20&&max.h<=20);
+ must(typeof h.dem16==='string'&&h.dem16.length===174764);
  let grid=null;
  if(h.dem16&&typeof h.dem16==='string'){let raw=un64(h.dem16);must(raw.length===131072);grid=new Int16Array(raw.buffer)}
  else must(legacy);
