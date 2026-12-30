@@ -205,6 +205,23 @@ const Vault=(()=>{
   }
   say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
  }
+ async function writeFresh(handle,text,valid){
+  const empty=async()=>{
+   const file=await handle.getFile();
+   if(file.size!==0)throw Error('occupied');
+   valid()
+  };
+  await empty();
+  const writer=await handle.createWritable({mode:'exclusive',keepExistingData:true});
+  try{
+   await empty();
+   await writer.write(text);
+   await empty();
+   await writer.close()
+  }catch(e){try{await writer.abort()}catch{}throw e}
+  const file=await handle.getFile();
+  if(file.size!==text.length||await file.text()!==text)throw Error('verify')
+ }
  async function rotate(){
   const old=await password(id('currentPass').value),next=id('nextPass').value;must(next===id('again').value&&next!==id('currentPass').value);
   const k=await password(next),rekey=[];
