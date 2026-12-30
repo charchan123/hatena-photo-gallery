@@ -75,7 +75,7 @@ const Vault=(()=>{
     if(pin)a.add(expected.current,src+'/'+uid());
     for(const [name,box] of rekey)a.put(box,name);
     if(dest===src)s.put(pair,src);else s.add(pair,dest)
-   }catch{conflict=true;t.abort()}
+   }catch(e){conflict=e.message==='invalid';try{t.abort()}catch{}no(conflict?Error('conflict'):e)}
   };
   t.onabort=()=>no(conflict?Error('conflict'):t.error||Error('write'));
   t.oncomplete=()=>{if(dest===src)head=pair;ok()}
@@ -117,7 +117,7 @@ const Vault=(()=>{
     (saved?'<p>選択した領域のパスワードを入力してください。</p>':'<p>12文字以上の長いパスワードを設定し、安全に保管してください。移行時も先に新規設定します。</p>')+
     pass('vp','パスワード')+(saved?'':pass('vp2','もう一度入力'))+btn(saved?'unlock':'init',saved?'ロックを解除':'設定して始める','primary full')+
     recoveryButtons(saved,keys)+'<p class="muted">未操作15分、非表示5分でロック。未保存分は失われます。実際の場所・写真・GPSは使わないでください。</p>');
-   if(id('space'))id('space').onchange=e=>{if(!busy){space=e.target.value;gate()}}
+   if(id('space'))id('space').onchange=async e=>{if(!busy){busy=true;space=e.target.value;try{await gate()}finally{busy=false}}}
   }catch{panel('読み込み失敗','データは変更していません。保存領域を確認してください。')}
  }
  function recoveryButtons(h,keys){
@@ -229,6 +229,69 @@ const Vault=(()=>{
   const current=await convert(head.current),previous=head.previous?await convert(head.previous):null;
   for(const name of await anchors()){must(!closing);rekey.push([name,await convert(await query('protected','get',name))])}
   must(!closing&&clean());await commit({current,previous},{rekey});key=k;say('この領域と保護世代のパスワードを変更しました。外部バックアップを作成してください。')
+ }
+ function relation(now,next){
+  if(!now)return '最新分を読めません。欠落の可能性があります';
+  if(now.line!==next.line)return '別の編集系列・新旧不明';
+  if(now.id===next.id){must(same(now,next));return '同一世代・内容一致'}
+  if(now.ancestors.includes(next.id))return '古い世代（'+(now.generation-next.generation)+'世代前）';
+  if(next.ancestors.includes(now.id))return '現在より新しい世代';
+  const chain=new Set(now.ancestors);
+  return next.ancestors.some(i=>chain.has(i))?'分岐した編集履歴':'履歴範囲外・新旧不明'
+ }
+ function difference(x,y){
+  if(!x)return '最新の編集と比較できません。復旧後は別媒体のバックアップも確認してください。';
+  const groups={'目録':d=>d.revision,'写真グループ':d=>d.edits.groups,'場所・根拠':d=>d.edits.locations,
+   'お気に入り':d=>[d.edits.favorites,d.geo.stars],'除外':d=>d.edits.excluded,'関連付け':d=>[d.shared,d.edits.links,d.edits.supplement],
+   '地図・範囲・メモ':d=>d.geo,'元写真・補正日':d=>d.originals,'履歴':d=>[d.history,d.trail,d.edits.counter]};
+  const absent=x.edits.groups.filter(g=>!y.edits.groups.some(z=>z.id===g.id)).length;
+  const changed=Object.entries(groups).filter(([,get])=>!same(get(x),get(y))).map(([title])=>title);
+  return '候補にない現行グループID '+absent+'件。内容が異なる項目　'+(changed.join('、')||'なし')
+ }
+ function propose(k,current,next,source,box){
+  must(!closing&&!document.hidden&&!dirty);
+  const result=relation(current,next);
+  preview={k,current,next,source,until:Date.now()+120000,serial};
+  expiry=setTimeout(()=>{if(preview&&!busy)dismiss()},120000);
+  const row=(name,t,b)=>'<div class="vbox"><b>'+name+'</b><p>'+(t?(b?clock(b.created)+' ｜ ':'')+'第'+t.generation+'世代 ・ 系列 '+t.line.slice(0,8)+'<br>'+cfg.summary(t.doc):'認証できません')+'</p></div>';
+  panel('復元前の比較',row('現行 ・ '+label(space),current,head.current)+row(source,next,box)+
+   '<p class="warning"><b>'+result+'</b><br>'+difference(current?.doc,next.doc)+'</p>'+
+   '<p>候補には後の編集が含まれない場合があります。元の領域はそのまま残し、現在の解除用パスワードで別コピーを作ります。自動統合はしません。</p>'+
+   btn('confirmCopy','別の領域に復元','primary')+btn('exit','取り消す'))
+ }
+ async function compare(k,a){
+  const name=a==='anchor'?(await anchors())[Number(id('savedPoint').value)]:null;
+  const box=name?await query('protected','get',name):head.previous;
+  const next=await readBox(box,k,'local');let current=null;
+  try{current=await readBox(head.current,k,'local')}catch{}
+  propose(k,current,next,name?'保護世代 '+name.slice(-8):'直前の保存',box)
+ }
+ async function fromFile(a){
+  const f=id('vfile').files[0];must(f&&f.size>0&&f.size<=14000000);
+  const raw=JSON.parse(await f.text());
+  let next,source;
+  if(a==='importOld'){
+   next=initial(cfg.validate(cfg.migrate(raw)));source='旧版の合成JSON'
+  }else{
+   must(['backup','rescue'].includes(raw.purpose));
+   next=await readBox(raw,await password(id('backPass').value),raw.purpose);
+   source=raw.format==='kinoko-13'?'旧版の移行（系列なし）':raw.purpose==='rescue'?'緊急退避版':'通常バックアップ'
+  }
+  propose(key,tip,next,source,a==='restore'?raw:null)
+ }
+ async function restoreCopy(){
+  const p=preview,dest=uid();
+  const valid=()=>must(p&&p===preview&&!closing&&!document.hidden&&p.serial===serial&&!dirty&&Date.now()<p.until);
+  valid();
+  if(p.current)must(same(p.current,await readBox(head.current,p.k,'local')));
+  const current=await checked(p.next,p.k,'local',1);
+  valid();
+  await commit({current,previous:null},{pin:!!p.current,dest,guard:p.serial});
+  const copy=await read(dest);
+  must(same(copy.current,current)&&same(p.next,await readBox(copy.current,p.k,'local')));
+  valid();
+  const old=label(space);space=dest;head=copy;activate(p.next,p.k);
+  panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>読戻し一致。現在は <b>'+label(space)+'</b> を編集中です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
  }
  async function action(a){
   if(busy||closing)return;
