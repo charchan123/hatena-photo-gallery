@@ -1,0 +1,49 @@
+[137.4, 34.5, 139.3, 36]
+fuji-4-0
+PASS fuji-4-0 566 197078
+fuji-4-1
+PASS fuji-4-1 498 284982
+fuji-4-2
+PASS fuji-4-2 1319 656680
+fuji-8-0
+PASS fuji-8-0 790 243380
+fuji-8-1
+PASS fuji-8-1 2425 540344
+fuji-8-2
+PASS fuji-8-2 3447 1794010
+fuji-16-0
+PASS fuji-16-0 2335 421026
+fuji-16-1
+PASS fuji-16-1 4694 1431991
+fuji-16-2
+PASS fuji-16-2 13499 5383389
+fuji-24-0
+PASS fuji-24-0 4458 793064
+fuji-24-1
+PASS fuji-24-1 9578 1362589
+fuji-24-2
+PASS fuji-24-2 12331 5008180
+fuji-32-0
+PASS fuji-32-0 8836 595182
+fuji-32-1
+PASS fuji-32-1 10813 2447735
+fuji-32-2
+PASS fuji-32-2 17719 9577009
+motosu-8-1
+PASS motosu-8-1 1062 553511
+asagiri-8-1
+PASS asagiri-8-1 1408 580493
+mount_s-8-1
+PASS mount_s-8-1 838 578142
+mount_y-8-1
+PASS mount_y-8-1 1113 565146
+shizuoka-8-1
+PASS shizuoka-8-1 2883 855472
+coast-8-1
+PASS coast-8-1 1069 558274
+[134, 34.15, 134.3, 34.5]
+takamatsu-8-1
+PASS takamatsu-8-1 3424 859534
+[135.55, 35, 135.95, 35.35]
+kyoto-8-1
+PASS kyoto-8-1 2617 830325
