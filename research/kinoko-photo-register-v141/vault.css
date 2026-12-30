@@ -21,3 +21,4 @@ body{overscroll-behavior:none}
 #vbar:not([hidden]){flex-wrap:wrap}#vpanel{width:min(560px,94vw);overflow:auto}#vpanel select{display:block;width:100%;padding:8px;margin-top:6px}
 #vpanel .warning,#vaultMsg:not(:empty){padding:10px 13px;background:#fff1db;color:#733810;border-left:4px solid #ba611b;border-radius:5px}
 #vpanel p{line-height:1.55;margin:9px 0}#vpanel .vbox p{font-size:14px}#vpanel .vbox b{color:#18563d}
+.safetyNotice{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);border-radius:12px;padding:10px 12px;color:#633808;background:#fff2d8;border:1px solid #c99951;z-index:1000;box-shadow:0 6px 24px #1112}.safetyNotice button{margin-left:12px}

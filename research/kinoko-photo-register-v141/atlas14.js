@@ -22,6 +22,7 @@ const Field=(()=>{
  function missing(){return isSynthetic&&geo().maps.some(m=>(!m.enabled||!Terrain.available(m.id))&&places().some(p=>p.map===m.id))}
  function editor(ps,basis,old=null){
   if(!isSynthetic||!Vault.active||(!ps.length&&!old))return;
+  const baseSerial=Vault.serial;
   let prior=old||byId(entry(ps[0])?.place);
   let area=prior?.map||key;
   const usable=k=>catalog().some(m=>m.id===k&&m.enabled)&&Terrain.available(k);
@@ -58,6 +59,7 @@ const Field=(()=>{
    area=p.map||area;$('area14').value=area;kind=$('kind14').value=p.kind;pts=clone(p.points);$('radius14').value=p.radius||300;$('name14').value=p.name;$('memo14').value=p.note;show()
   };
   function assign(v,change='set',fresh=null){
+   if(baseSerial!==Vault.serial||!Vault.active){$('error14').textContent='編集が変わりました。開き直してください。';return}
    const targets=ps.filter(p=>change==='clear'?entry(p):!$('skip14')?.checked||!entry(p));
    if(!targets.length){$('error14').textContent='対象がありません。除外のチェックを確認してください。';return}
    const n=targets.filter(entry).length;
@@ -74,6 +76,7 @@ const Field=(()=>{
   }
   if($('remove14'))$('remove14').onclick=()=>assign(null,'clear');
   $('apply14').onclick=()=>{
+   if(baseSerial!==Vault.serial||!Vault.active){$('error14').textContent='編集が変わりました。開き直してください。';return}
    if(kind==='unknown')return assign(-1);
    if(places().length>=5000||(!old&&$('star14').checked&&geo().stars.length>=500)){$('error14').textContent='試験版の件数上限です。';return}
    const p=matched||draft();
@@ -172,8 +175,8 @@ const Field=(()=>{
  function detail(p){
   const a=new Map((p.demo?PUBLIC_HEAD:S().snapshot).articles.map(v=>[v.id,v])),v=byId(entry(p)?.place);
   openDialog(label(p)+'　｜　'+pday(p),'<div class="demo14">'+(isSynthetic?'練習用の架空登録':'公開情報のみ')+'　'+esc(title(p))+'</div>'+picture(p)+sm(v?Geo.kinds[v.kind]+' ・ '+v.accuracy+' ／ 手動確認 ｜ '+v.note:'地図の座標なし')+sm(group(p)?.name||'グループなし')+
-  p.articles.map(l=>a.get(l.articleId)).filter(Boolean).map(t=>t.url&&articleSafe(t.url)?'<button data-field="article" value="'+esc(t.id)+'">'+esc(t.title)+' ↗</button>':sm(t.title)).join('')+
-  (p.guideId?'<button data-field="guide">キノコ図鑑を開く ↗</button>'+sm('図鑑ID　'+p.guideId):'')+
+  p.articles.map(l=>a.get(l.articleId)).filter(Boolean).map(t=>t.url&&articleSafe(t.url)?'<button data-field="article" value="'+esc(t.id)+'">'+esc(t.title)+' ・ URLを表示</button>':sm(t.title)).join('')+
+  (p.guideId?'<button data-field="guide">図鑑のURLを表示</button>'+sm('図鑑ID　'+p.guideId):'')+
   (isSynthetic?'<button data-field="single" value="'+esc(p.id)+'" class="primary">この写真の場所を変更</button>':''));
   $('dialog').classList.add('detail14')
  }
@@ -183,7 +186,7 @@ const Field=(()=>{
   if(act==='article'||act==='guide'){
    if(!e.isTrusted)return;
    let url=act==='guide'?'https://charchan123.github.io/hatena-photo-gallery/':(practice?PUBLIC_HEAD:S().snapshot).articles.find(a=>a.id===id)?.url;
-   if(act==='guide'||articleSafe(url))window.open(url,'_blank','noopener,noreferrer');return
+   if(act==='guide'||articleSafe(url))b.textContent=url;return
   }
   if(act==='manage')return management();
   if(act==='check'){const msg=$('result14');try{await Terrain.verify(id);msg.textContent='照合済み　'+MAPS[id].title}catch{msg.textContent='地図なし・破損のため利用できません。'}return}

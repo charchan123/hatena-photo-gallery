@@ -24,7 +24,10 @@ function validateDemo(value){
  ok(int(s.counter,0,10000000)&&[...ids].every(id=>id<=s.counter)&&(s.selected===''||day(s.selected)));return s
 }
 function migrateOld(){
- closeDialog();Vault.manage()
+ try{
+  const state=validateDemo(JSON.parse(localStorage.getItem(OLDKEY)));
+  closeDialog();Vault.legacy(state)
+ }catch{flash('保存完了と旧版の合成編集を確認してください。元データは保持しています。')}
 }
 function guide(){
  const sections=[

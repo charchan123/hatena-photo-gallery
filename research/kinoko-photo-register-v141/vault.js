@@ -10,7 +10,7 @@ const Vault=(()=>{
  const password=async p=>{must(typeof p==='string'&&p.length>=12&&p.length<=256&&p.trim().length>=12);let b=enc.encode(p);try{return await crypto.subtle.importKey('raw',b,'PBKDF2',false,['deriveKey'])}finally{b.fill(0)}};
  const derive=(key,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt},key,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
  const opts=(h,iv)=>({name:'AES-GCM',iv,tagLength:128,additionalData:enc.encode(JSON.stringify(h))});
- let cfg,db,key,head,release,active=false,dirty=false,saving=false,busy=false,closing=false,serial=0,last=0,hidden=0,dialog,bar,latest,ready,backupTime='';
+ let cfg,db,key,head,release,active=false,dirty=false,saving=false,busy=false,closing=false,serial=0,last=0,hidden=0,dialog,bar,latest,ready;
  const shape=(purpose,ts,seq,salt,iv)=>({format:'kinoko-141',v:1,scope:cfg.scope,purpose,created:ts,seq,kdf:'pbkdf2-sha256-600000',cipher:'aes-256-gcm',salt,iv});
  async function seal(data,k,purpose,seq){
   const salt=rand(32),iv=rand(12),h=shape(purpose,new Date().toISOString(),seq,pack(salt),pack(iv));
@@ -62,7 +62,11 @@ const Vault=(()=>{
   t.oncomplete=()=>ok(r.result);t.onabort=()=>no(t.error||Error('read'))
  })}
  const read=(s=space)=>query('vault','get',s);
- const anchors=()=>query('protected','getAllKeys',IDBKeyRange.bound(space+'/',space+'/~'));
+ async function anchors(){
+  const keys=await query('protected','getAllKeys',IDBKeyRange.bound(space+'/',space+'/~'));
+  must(keys.every(k=>typeof k==='string'&&k.startsWith(space+'/')&&/^\d{16}-/.test(k.split('/')[1])&&validID(k.slice(space.length+18))));
+  return keys
+ }
  // The copy, its source guard and protected checkpoint share one strict transaction.
  function commit(pair,{dest=space,pin=false,rekey=[],guard=serial}={}){return new Promise((ok,no)=>{
   const src=space,expected=head,t=db.transaction(['vault','protected'],'readwrite',{durability:'strict'});
@@ -72,7 +76,7 @@ const Vault=(()=>{
    try{
     must(same(r.result,expected)&&space===src&&head===expected);
     if(dest!==src)must(!closing&&guard===serial&&preview);
-    if(pin)a.add(expected.current,src+'/'+uid());
+    if(pin)a.add(expected.current,src+'/'+String(expected.current.seq).padStart(16,'0')+'-'+uid());
     for(const [name,box] of rekey)a.put(box,name);
     if(dest===src)s.put(pair,src);else s.add(pair,dest)
    }catch(e){conflict=e.message==='invalid';try{t.abort()}catch{}no(conflict?Error('conflict'):e)}
@@ -122,12 +126,12 @@ const Vault=(()=>{
  }
  function recoveryButtons(h,keys){
   return (h?.previous?btn('recover','1つ前の保存状態に戻す'):'')+
-   (keys.length?'<label>重要操作前の保護世代<select id="savedPoint">'+keys.map((k,i)=>[k,i]).sort((a,b)=>b[1]-a[1]).map(([k,i])=>'<option value="'+i+'">保護 '+k.slice(-8)+'</option>').join('')+'</select></label>'+btn('anchor','保護世代と比較'):'')
+   (keys.length?'<label>重要操作前の保護世代<select id="savedPoint">'+keys.map((k,i)=>[k,i]).sort((a,b)=>b[1]-a[1]).map(([k,i])=>'<option value="'+k+'">保存番号 '+Number(k.split('/')[1].slice(0,16))+' ・ 保護 '+k.slice(-8)+'</option>').join('')+'</select></label>'+btn('anchor','保護世代と比較'):'')
  }
  function activate(t,k){
   if(closing)return;
   key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
-  serial++;backupTime='';dismiss();cfg.apply(structuredClone(t.doc));status()
+  serial++;document.querySelector('.safetyNotice')?.remove();dismiss();cfg.apply(structuredClone(t.doc));status()
  }
  async function enter(a){
   const p=id('vp').value;id('vp').value='';if(a==='init'){const same=id('vp2').value===p;id('vp2').value='';must(same)}
@@ -179,7 +183,7 @@ const Vault=(()=>{
    btn('download','バックアップをダウンロード')+'<small>保存先はブラウザー設定に従います。ダウンロード後の完了は確認できません。同期対象外の新規ファイルに保存してください。</small></div>'
  }
  async function manage(){
-  if(!active||busy||closing)return;
+  if(!active||busy||closing||typeof job!=='undefined'&&job)return;
   if(saving){panel('保存中','保存が完了したら開き直してください。');return}
   const g=token(),keys=dirty?[]:await anchors().catch(()=>[]);
   if(closing||g!==token()||busy)return;
@@ -194,6 +198,7 @@ const Vault=(()=>{
   const data=rescue?advance(tip,structuredClone(latest)):tip;
   const name='kinoko-'+tag+'-g'+data.generation+'-'+uid()+'.kinoko';
   const handle=picker?await window.showSaveFilePicker({suggestedName:name}):null;
+  if(handle&&(await handle.getFile()).size!==0)throw Error('occupied');
   const box=await checked(data,key,tag,head.current.seq+(rescue?1:0));
   const text=JSON.stringify(box);
   const valid=()=>must(!closing&&active&&stamp===token()&&rescue===dirty);
@@ -260,7 +265,8 @@ const Vault=(()=>{
    btn('confirmCopy','別の領域に復元','primary')+btn('exit','取り消す'))
  }
  async function compare(k,a){
-  const name=a==='anchor'?(await anchors())[Number(id('savedPoint').value)]:null;
+  const name=a==='anchor'?id('savedPoint').value:null;
+  if(a==='anchor')must((await anchors()).includes(name));
   const box=name?await query('protected','get',name):head.previous;
   const next=await readBox(box,k,'local');let current=null;
   try{current=await readBox(head.current,k,'local')}catch{}
@@ -320,7 +326,17 @@ const Vault=(()=>{
   }
  }
  function checkTime(){if(preview&&Date.now()>=preview.until&&!busy)dismiss();let now=Date.now();if(active&&(now<last||now-last>=900000||hidden&&now-hidden>=300000))lock(true)}
+ function legacy(state){
+  must(clean()&&!busy&&!dialog.open);
+  const migrated=cfg.migrate({format:'kinoko-demo-edits-1',state});
+  propose(key,tip,initial(cfg.validate(migrated)),'旧版の合成編集',null)
+ }
  function install(options){
+  try{if(localStorage.getItem(marker)){
+   const note=document.createElement('div');note.className='safetyNotice';note.setAttribute('role','alert');
+   note.textContent='未保存分が残った可能性があります。別タブの作業状況と緊急退避版をご確認ください。';
+   const hide=document.createElement('button');hide.textContent='閉じる';hide.onclick=()=>note.remove();note.append(hide);document.body.append(note)
+  }}catch{}
   cfg=options;ready=connect().catch(()=>{db=null});
   dialog=document.createElement('dialog');dialog.id='vpanel';bar=document.createElement('div');bar.id='vbar';bar.hidden=true;
   document.body.append(dialog);id('status').before(bar);
@@ -333,5 +349,5 @@ const Vault=(()=>{
   addEventListener('pagehide',()=>{closing=true;key=null;relinquish();document.body.style.visibility='hidden'});
   addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  }
- return{get clean(){return clean()},get generation(){return tip?.generation},get token(){return token()},install,gate,manage,save,lock,read,seal,readBox,password,get active(){return active&&!closing}}
+ return{legacy,get serial(){return serial},get clean(){return clean()},get generation(){return tip?.generation},get token(){return token()},install,gate,manage,save,lock,read,seal,readBox,password,get active(){return active&&!closing}}
 })();

@@ -33,7 +33,7 @@ function rebuildSynth(d){
 }
 Private.install({apply(d){rebuildSynth(d);isSynthetic=false;setMode(true)}});
 function switchEdit(){if(!isSynthetic&&!Vault.active)Vault.gate();else setMode(!isSynthetic)}
-function articleControl(a){return a&&articleSafe(a.url)?'<div class="story"><b>'+esc(a.title)+'</b>'+B('ブログ記事を開く ↗','article',a.id,'readStory')+'</div>':''}
+function articleControl(a){return a&&articleSafe(a.url)?'<div class="story"><b>'+esc(a.title)+'</b>'+B('掲載記事のURLを表示','article',a.id,'readStory')+'</div>':''}
 function bridge(){
  const d=Private.data;
  return '<div id="bridge" class="box"><h2>元写真と掲載写真を照合</h2><p>共有した元写真は未掲載のままでも場所やグループを登録できます。重複を確認したら同じ写真を選んでください。</p>'+d.shared.map(i=>{
@@ -130,14 +130,14 @@ function placesView(){
 }
 function diffView(){
  return pageSide('差分取り込み','公開取得処理は別工程。オフラインファイルだけを読み込みます。')+'<main class="tabpage"><h1>公開スナップショットの更新</h1><div class="box"><h2>現在の版</h2><p>'+esc(S().snapshot.revision)+'</p><p>'+rows().length+'枚、公開記事 '+S().snapshot.articles.length+'件、掲載終了保留 '+Object.keys(S().archive).length+'枚</p>'+ (isSynthetic?B('合成の新規記事・編集・削除を試す','sampleDiff','','primary',S().snapshot.revision==='synthetic-2'):B('公開スナップショット JSON を選ぶ','readSnapshot','','primary'))+' '+B('前回の版へ戻す','rollback','','small',!rollback)+'<p class="meta-note">'+(isSynthetic?'合成編集の場所・写真グループは保持。':'公開版は一時閲覧。編集データや位置情報は読み込みません。')+'</p></div>'+
- (pending?expired()?'<div class="box"><h2>古い差分は反映できません</h2><p>編集世代が変わったか、未保存の変更があります。保存後に最新の内容で再計算してください。</p>'+B('差分を再計算','recalc','','primary')+B('キャンセル','cancelDiff')+'</div>':'<div class="box"><h2>反映前の差分確認</h2><p>基準 '+esc(pending.base)+(isSynthetic?' ・ 編集世代 '+Vault.generation:'')+'</p><div class="diff-grid">'+[['add','追加写真'],['remove','掲載終了・保留'],['change','更新写真'],['names','名称・同定変更'],['articleChanges','記事追加・編集'],['articleRemoved','記事終了']].map(([k,v])=>'<div class="stat"><b>'+pending.diff[k].length+'</b>'+v+'</div>').join('')+'</div><p>既存の登録情報は上書きしません。掲載終了は保留台帳に残します。同一ID・URLの競合、欠損版、不明な項目は反映しません。</p>'+B('確認して反映する','applyDiff','','primary')+' '+B('キャンセル','cancelDiff')+'</div>':'')+'<div class="box"><h2>取り込みの制約</h2><p>公開 JSON の内容だけを検査します。新しい画像は開発側でメタデータ除去済みサムネイルを生成した配布物に置き換えてください。未収録画像は「サムネイルなし」と表示します。署名検証・本番自動同期は未実装です。</p></div></main>'
+ (pending?expired()?'<div class="box"><h2>古い差分は反映できません</h2><p>編集世代が変わったか、未保存の変更があります。保存後に最新の内容で再計算してください。</p>'+B('差分を再計算','recalc','','primary')+B('キャンセル','cancelDiff')+'</div>':'<div class="box"><h2>反映前の差分確認</h2><p>基準 '+esc(pending.base)+(isSynthetic?' ・ 編集世代 '+Vault.generation:'')+'</p><div class="diff-grid">'+[['add','追加写真'],['remove','掲載終了・保留'],['change','更新写真'],['names','名称・同定変更'],['articleChanges','記事追加・編集'],['articleRemoved','記事終了']].map(([k,v])=>'<div class="stat"><b>'+pending.diff[k].length+'</b>'+v+'</div>').join('')+'</div>'+catalogDetails()+'<p>既存の登録情報は上書きしません。掲載終了は保留台帳に残します。同一ID・URLの競合、欠損版、不明な項目は反映しません。</p>'+B('確認して反映する','applyDiff','','primary')+' '+B('キャンセル','cancelDiff')+'</div>':'')+'<div class="box"><h2>取り込みの制約</h2><p>公開 JSON の内容だけを検査します。新しい画像は開発側でメタデータ除去済みサムネイルを生成した配布物に置き換えてください。未収録画像は「サムネイルなし」と表示します。署名検証・本番自動同期は未実装です。</p></div></main>'
 }
 function originalView(){
  return pageSide('元写真から追加','必要な写真だけを補完。通常は不要です。')+'<main class="tabpage"><h1>元写真から追加</h1><div class="box"><h2>従来の写真整理ツール</h2><p>元写真のフォルダー、ExifTool CSV・JSON、Preview 3 SQLite、RAW/JPEGペア、連写・重複、画像照合、日付補正、場所と写真グループの既存機能を保持しています。</p><p>別タブで従来の合成試験・一時閲覧ツールを開きます。実写真の永続保存やGPS取得は行いません。合成編集は共通の暗号化保存先を利用します。元のタブで「ロック」してから別画面を解除します。</p><div class="actions"><a href="legacy/index.html" target="_blank" rel="noopener noreferrer">元写真の整理ツールを開く</a></div></div>'+
  (isSynthetic?bridge():'')+'<div class="box"><h2>重複を作らない補完の試験</h2><p>同じ撮影のRAW/JPEGは一つの元写真組。同一写真が掲載済みなら紐づけだけ行い、グループや掲載写真を増やしません。未掲載だけを追加候補にします。</p>'+(isSynthetic?B('合成RAW/JPEGを掲載写真に紐づける','linkRaw','','primary',!!edit().links['syn-raw-pair'])+' '+B('未掲載の合成写真を追加する','addRaw','','small',edit().supplement)+sm('紐づけ済み '+Object.keys(edit().links).length+'組 / 未掲載追加 '+(edit().supplement?1:0)+'枚'):B('合成編集試験に切り替える','switch','','primary'))+'</div></main>'
 }
 const GUIDE_SECTIONS=[
- ['start','撮影日から探す','左で日付を選び、中央の写真を押します。右で名前と掲載記事を確認できます。','撮影日 → 写真 → 詳細','ブログ記事・図鑑を開く操作だけはインターネットを使います。撮影日と公開日は別です。'],
+ ['start','撮影日から探す','左で日付を選び、中央の写真を押します。右で名前と掲載記事を確認できます。','撮影日 → 写真 → 詳細','記事・図鑑はURL表示のみ。外部には接続しません。撮影日と公開日は別です。'],
  ['board','地図を見ながら登録する','「合成編集を試す」で開始。「当日の未登録を選択」→「選択写真の場所を変更」。地図を押して架空の場所名を入れ「内容を確認して登録」。','● 地点　　◯ 中心と半径　　△ 3点以上の探索範囲','地域名・場所不明は点を置きません。地図の数字は写真枚数。範囲の中心は発見地点ではありません。'],
  ['map','写真を地図から探す','「写真付き地図」で数字や範囲を押し、写真を選ぶと詳細が出ます。検索は「べに」でもOK。「公開写真で練習」は同梱の公開写真に架空の場所を付ける練習だけです。','地図を選ぶ → 数字を押す → 観察履歴と写真','「地図管理」で同梱図を切り替え・照合できます。同梱外の地域は未対応。登山や道の安全確認には使わないでください。'],
  ['repeat','同じ場所を使う','場所を登録する時に「お気に入りに追加」。別の日に「お気に入り・以前の場所」から選びます。「場所一覧」で名前や範囲を変更できます。','★ 登録 → 別の日を開く → ★ 選択','登録済みを除くチェックを外すと上書き対象になります。写真の登録はお気に入りを編集・削除しても残ります。'],
@@ -182,7 +182,7 @@ function groupDialog(ids,gid=null,proposalMode=false){
  let eligible=ids.filter(id=>get(id)&&(!membership(get(id))||membership(get(id)).id===gid)&&!edit().excluded.includes(id)&&!S().archive[id]);
  if(old)eligible=[...new Set([...old.ids,...eligible])];
  if(!eligible.length){toast('登録済みの別グループを自動統合しません');return}
- groupDraft={token:Vault.token,ids:eligible,gid,oldIds:old?.ids??[],proposalMode};
+ groupDraft={token:Vault.serial,ids:eligible,gid,oldIds:old?.ids??[],proposalMode};
  let options=SYN_NAMES.map(n=>'<option '+(n===(old?.name??get(eligible[0])?.label)?'selected':'')+'>'+esc(n)+'</option>').join('');
  openDialog(old?'グループを編集・追加':'写真をまとめる','<p id="groupCount">'+eligible.length+'枚を1件にまとめます。別グループは統合しません。チェックを外すとグループから外せます。</p><div class="members groupPreview">'+eligible.map(id=>'<label class="memberCard">'+(get(id)?img(get(id)):'')+'<input type="checkbox" class="gcheck" data-id="'+esc(id)+'" checked> '+esc(get(id)?label(get(id)):'掲載終了・要確認')+'</label>').join('')+'</div><label>キノコ名（合成候補）<select id="groupName">'+options+'</select></label><label>個体数（不明なら空欄）<input type="number" min="1" max="99999" id="individuals" value="'+(old?.count??'')+'"></label>'+B('この内容で登録','saveGroup','','primary full')+(old?B('グループ自体を解除する','deleteGroup',gid,'danger small'):'')+'<p>元写真は変更・削除しません。</p>',true)
 }
@@ -198,6 +198,7 @@ async function approvePublic(next,request=++requestNo,base=publicState){
   check(Array.from(new Uint8Array(dig),v=>v.toString(16).padStart(2,'0')).join('')===p.thumbKey)
  }
  check(request===requestNo&&base===publicState&&!isSynthetic);
+ check(changed.length<=4,'画像URLの変更が多数あるため保留します');
  if(changed.length&&!confirm(changed.length+'枚の画像URLが変更されました。別途同一性を確認済みの場合のみ進みます。'+changed.slice(0,4).map(p=>'\n'+p.label+' '+old.get(p.id).url+' → '+p.url).join('')))return;
  check(!isSynthetic&&request===requestNo&&base===publicState);loadPending(next,!!changed.length)
 }
@@ -207,6 +208,21 @@ function loadPending(next,allowURL=false){
  pending={...plan,base:S().snapshot.revision,token:isSynthetic?Vault.token:null,allowURL};
  if(!isSynthetic&&pending.diff.remove.length>Math.max(50,rows().length/3)){pending=null;throw Error('大量の掲載終了候補：不完全版の可能性があるため反映を停止')}
  tab=3;render();
+}
+function catalogDetails(){
+ const before=S().snapshot,after=pending.snapshot;
+ const index=x=>new Map([...x.photos,...x.articles].map(p=>[p.id,p]));
+ const old=index(before),next=index(after);
+ const rows=[];
+ for(const [key,name] of [['add','追加'],['remove','保留'],['change','更新'],['articleChanges','記事変更'],['articleRemoved','記事終了']]){
+  for(const id of pending.diff[key]){
+   const a=old.get(id),b=next.get(id);
+   const title=p=>p?(p.label||p.title||'名称なし'):'—';
+   const changes=Object.keys(b||{}).filter(k=>a&&JSON.stringify(a[k])!==JSON.stringify(b[k]));
+   rows.push('<li>'+name+'　'+esc(title(a))+' → '+esc(title(b))+'<br><small>'+esc(id)+' '+esc(changes.join(' / '))+'</small></li>')
+  }
+ }
+ return '<details style="overflow-wrap:anywhere"><summary>変更一覧を確認（目録全体を一括反映）</summary><ol>'+rows.join('')+'</ol></details>'
 }
 function expired(){
  return pending.base!==S().snapshot.revision||isSynthetic&&(!Vault.clean||pending.token!==Vault.token)
@@ -236,7 +252,7 @@ function applyCatalog(undo){
 function goArticle(id,e){
  if(!e.isTrusted||isSynthetic)return;
  let a=A().get(id);if(!a||!articleSafe(a.url))return;
- window.open(a.url,'_blank','noopener,noreferrer')
+ e.target.textContent=a.url
 }
 document.addEventListener('click',e=>{
  let b=e.target.closest('[data-act]');if(!b||b.disabled||e.target.classList.contains('photoCheck'))return;
@@ -267,7 +283,7 @@ document.addEventListener('click',e=>{
   if(a==='chooseGroup'&&isSynthetic){openDialog('追加先の写真グループ','<div class="stack">'+edit().groups.map(g=>B(g.name+' / '+g.ids.length+'枚','addGroup',g.id)).join('')+'</div>');return}
   if(a==='addGroup'&&isSynthetic){groupDialog(selectedRows().map(p=>p.id),v);return}
   if(a==='proposal'){let q=S().snapshot.proposals.find(x=>x.id===v);if(!q)return;if(isSynthetic)groupDialog(q.photos,null,true);else openDialog('まとめ候補（未確定）','<p>'+esc(q.basis)+'</p><div class="members">'+q.photos.map(id=>'<div class="memberCard">'+img(get(id))+sm(label(get(id)))+'</div>').join('')+'</div>',true);return}
-  if(a==='saveGroup'&&isSynthetic&&groupDraft){check(groupDraft.token===Vault.token,'編集が変わりました。開き直してください');let ids=[...document.querySelectorAll('.gcheck:checked')].map(x=>x.dataset.id);if(!ids.length){toast('1枚以上を選んでください');return}let count=$('individuals').value===''?null:Number($('individuals').value);if(!$('individuals').validity.valid)return toast('個体数を確認してください');let name=$('groupName').value;let id=groupDraft.gid??'syn-group-'+(++edit().counter);edit().groups=edit().groups.filter(g=>g.id!==id);edit().groups.push({id,ids,name,count});saveSynth();close();render();toast('グループを反映しました');return}
+  if(a==='saveGroup'&&isSynthetic&&groupDraft){check(groupDraft.token===Vault.serial,'編集が変わりました。開き直してください');let ids=[...document.querySelectorAll('.gcheck:checked')].map(x=>x.dataset.id);if(!ids.length){toast('1枚以上を選んでください');return}let count=$('individuals').value===''?null:Number($('individuals').value);if(!$('individuals').validity.valid)return toast('個体数を確認してください');let name=$('groupName').value;let id=groupDraft.gid??'syn-group-'+(++edit().counter);edit().groups=edit().groups.filter(g=>g.id!==id);edit().groups.push({id,ids,name,count});saveSynth();close();render();toast('グループを反映しました');return}
   if(a==='deleteGroup'&&isSynthetic){if(confirm('写真グループを解除します。写真と探索場所は維持されます。')){edit().groups=edit().groups.filter(g=>g.id!==v);saveSynth();close();render()}return}
   if(a==='exclude'&&isSynthetic){let ids=selectedRows().map(p=>p.id);if(!ids.length)return;if(confirm(ids.length+'枚を'+(view==='excluded'?'整理対象に戻す':'整理対象から除外')+'。元写真は変更しません。')){edit().excluded=view==='excluded'?edit().excluded.filter(id=>!ids.includes(id)):[...new Set([...edit().excluded,...ids])];saveSynth();resetSelection();render()}return}
   if(a==='readSnapshot'&&!isSynthetic){$('snapshotInput').click();return}
