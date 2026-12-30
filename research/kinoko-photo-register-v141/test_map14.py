@@ -62,7 +62,7 @@ with tempfile.TemporaryDirectory() as temp,sync_playwright() as w:
  assert E('Object.keys(Private.data.geo.practice).length===938')
  ready();mark(.5,.5,'#board14');assert '938枚' in p.inner_text('.numbers14')
  shot(p,'11-photo-map');p.fill('#word14','べにてんぐ');shot(p,'12-kana');assert '0枚'!=p.inner_text('.numbers14').split()[0]
- act('detail');shot(p,'13-detail');E('window.open=(...a)=>window.out=a');act('article');assert E('!window.out&&articleSafe(document.querySelector("[data-field=article]").textContent)')
+ act('detail');shot(p,'13-detail');E('()=>{window.out=null;window.open=(...a)=>window.out=a}');act('article');assert E('!window.out&&articleSafe(document.querySelector("[data-field=article]").textContent)')
  if p.locator('[data-field=guide]').count():act('guide');assert E('!window.out&&document.querySelector("[data-field=guide]").textContent==="https://charchan123.github.io/hatena-photo-gallery/"')
  btn(p,'close');ok('938 simulated associations, aggregation, search, detail and offline URL display')
 
