@@ -139,7 +139,8 @@ function paint(){
  set('where',creating?(valid(B)?'中心 '+num('lat').toFixed(4)+'° N　'+num('lon').toFixed(4)+'° E':'範囲未指定'):(focus?readPoint(focus):'北が上　Z'+(cache?.s.z||'—')+'　'+scale.toFixed(1)+'倍'));
 }
 function readPoint([x,y]){
- let [i,j]=geo(active.B).xy(x,y),z=active.grid?.[Math.round(255*j)*256+Math.round(255*i)];
+ let [i,j]=geo(active.B).xy(x,y),cell=(v,n)=>Math.max(0,Math.min(n-1,active.legacy?Math.floor(v*n):Math.round(v*(n-1))));
+ let z=active.grid[cell(j,active.dy)*active.dx+cell(i,active.dx)];
  return y.toFixed(5)+'°　'+x.toFixed(5)+'°　'+(z==null||z<0?'標高対象外':'推定 '+z+' m')
 }
 function drawMode(on){drawing=on;$('rect').classList.toggle('on',on);paint()}

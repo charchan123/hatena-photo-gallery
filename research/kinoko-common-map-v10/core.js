@@ -121,16 +121,16 @@ async function checkPack(file,progress=async()=>{}){
  }else must(s.min===s.max&&s.index.size<=24&&!h.integrity);
  const [l,t,r,u]=s.bounds,B=legacy?[...KN.latlon(l,u).reverse(),...KN.latlon(r,t).reverse()]:h.common.bounds;
  const max=span(B,s.max);must(max.w<=20&&max.h<=20);
- must(typeof h.dem16==='string'&&h.dem16.length===174764);
- let grid=null;
- if(h.dem16&&typeof h.dem16==='string'){let raw=un64(h.dem16);must(raw.length===131072);grid=new Int16Array(raw.buffer)}
- else must(legacy);
+ const dx=legacy?Math.round((r-l)*2**20):256,dy=legacy?Math.round((u-t)*2**20):256;
+ must(typeof h.dem16==='string'&&h.dem16.length===4*Math.ceil(dx*dy*2/3));
+ const raw=un64(h.dem16);must(raw.length===dx*dy*2);
+ const grid=new Int16Array(raw.buffer);
  let i=0;
  for(let e of s.index.values()){
   await KN.validateBlob(await KN.packBlob(s,e),e.sha256);
   if(++i%12===0)await progress(.9+.1*i/s.index.size,'地図の整合性を検査')
  }
- return {s,h,B,legacy,grid,hash:await KN.sha(await file.arrayBuffer()),file};
+ return {s,h,B,legacy,grid,dx,dy,hash:await KN.sha(await file.arrayBuffer()),file};
 }
 async function crypt(file,pass,seal){
  must(file.size>16&&file.size<128*1024*1024&&pass.trim().length>=12&&pass.length<=256,'12〜256文字の試験用パスワードを指定してください');

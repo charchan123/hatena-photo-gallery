@@ -97,8 +97,8 @@ async function generate(m,p,title,style,progress=async()=>{}){
  for(let s of p.levels){
   const screen=await drawLevel(D,p,s,style,()=>progress(.22+.67*pieces.length/p.count,'陰影・等高線と地物を描画'));
   for(let j=0;j<s.h;j++)for(let i=0;i<s.w;i++){
-   ctx.drawImage(screen,-i*256,-j*256);
-   let bytes=await new Promise(r=>tile.toBlob(r,'image/jpeg',[.78,.88,.94][p.q]));must(bytes);
+   ctx.drawImage(screen,i*256,j*256,256,256,0,0,256,256);
+   let bytes=new Blob([un64(tile.toDataURL('image/jpeg',[.78,.88,.94][p.q]).split(',')[1])],{type:'image/jpeg'});
    let sha256=await KN.sha(await bytes.arrayBuffer());
    h.tiles.push({z:s.z,x:s.x+i,y:s.y+j,offset,length:bytes.size,mime:bytes.type,sha256});
    offset+=bytes.size;pieces.push(bytes);
@@ -110,7 +110,9 @@ async function generate(m,p,title,style,progress=async()=>{}){
  return checkPack(binary(h,pieces),progress)
 }
 async function mosaic(pack,z){
- let s=span(pack.B,z),out=canvas(s.w*256,s.h*256),ctx=out.getContext('2d');
+ let s=span(pack.B,z);
+ if(pack.legacy){s.x=Math.round(pack.s.bounds[0]*s.n);s.y=Math.round(pack.s.bounds[1]*s.n);s.w=pack.dx*2**(z-12)/256;s.h=pack.dy*2**(z-12)/256}
+ let out=canvas(s.w*256,s.h*256),ctx=out.getContext('2d');
  for(let j=0;j<s.h;j++)for(let i=0;i<s.w;i++){
   let blob=await KN.packBlob(pack.s,{z,x:i+s.x,y:j+s.y}),img=await createImageBitmap(blob);
   ctx.drawImage(img,i*256,j*256);img.close()

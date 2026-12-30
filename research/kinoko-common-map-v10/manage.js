@@ -50,9 +50,11 @@ button('reuse',()=>{
 button('rename',async()=>{
  must(!active.legacy,'旧版は読み取り専用です');
  let name=prompt('新しい名前（保存時に別ファイルになります）',active.h.title)?.trim();if(!name)return;must(name.length<=60);
+ busy(true);try{
  const h={...active.h,title:name};delete h.integrity;h.integrity=await KN.sha(enc.encode(JSON.stringify(h)));
  let p=await checkPack(binary(h,[active.file.slice(active.s.base)]));p.sealed=active.sealed;
  library[library.indexOf(active)]=p;await show(p);status('一覧の名前を変更しました。新しいファイルとして保存してください。')
+ }finally{busy(false)}
 });
 async function save(encrypted){
  const file=active.file,pass=val('pw');
