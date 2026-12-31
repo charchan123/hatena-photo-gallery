@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "seq": 290,
+  "previous": "3d6203a1dd462758dc55c1ec8a8d7cd61658109b75a423b6143f92ba8f76a2fd",
+  "event": {
+    "kind": "result",
+    "at": "2026-12-31T05:42:45.473831+00:00",
+    "run_id": "actions:52910227132:attempt:1:CANDIDATE_VALIDATED",
+    "independent_id": "actions:52910227132",
+    "baseline": "ad6e7e66bdd688429ede625c752d2aca5d6dd01ea5aad05248499a0c40cc30ba",
+    "baseline_commit": "718452b53a972cb5de0e14c95abd46fe4003e615",
+    "protection": "c60c33b3def4eb6dd99c92a9979b15693505677f6a9cfc35c6235281307a50aa",
+    "source_sha256": "5fdee13d1461fd539a4dcfecea4561a891865f579d676ce414cf749cc5dba998",
+    "healthy": true,
+    "error_code": null,
+    "candidates": {},
+    "findings": [],
+    "outcome": "CANDIDATE_VALIDATED",
+    "receipt_sha256": "ff1dbf27891a451937f3166b44f100c07f1e82d59a92133714819bb4a80662f4",
+    "output_portal_sha256": "73eb9f35ca9478b23e15f7a7fd5804229ac79dabbc73d0b91df318d134889042"
+  },
+  "sha256": "39d594f499a73c7655dc9d5aee98bc475cab8c88d582ff90aee5d4f99fa1b774"
+}
