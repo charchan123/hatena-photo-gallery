@@ -130,7 +130,7 @@ function placesView(){
  return pageSide('場所一覧','手動で確認した範囲と記事の候補を混同しません。')+'<main class="tabpage"><h1>場所一覧</h1><p>場所登録だけで撮影写真を確認できます。写真をまとめても生育地点は自動確定しません。</p>'+Field.list()+(isSynthetic?'<div class="box"><h2>旧版の架空の探索範囲図</h2><div class="locmap">'+entries.map(e=>'<div class="area '+(!e.photos.length?'off':'')+'">'+esc(e.name)+'<br>'+e.photos.length+'枚</div>').join('')+'</div><p class="meta-note">模式図・実地形ではありません。範囲中心を撮影地点にしません。</p></div>'+entries.map(e=>'<div class="box"><h3>'+esc(e.name)+'　'+e.photos.length+'枚</h3><p>関連する写真グループ '+new Set(e.photos.map(p=>membership(p)?.id).filter(Boolean)).size+'件</p><div class="miniShots">'+e.photos.slice(0,5).map(p=>img(p)).join('')+'</div></div>').join(''):'<div class="notice warn"><strong>非公開場所の登録は未解禁</strong><p>「写真付き地図」で試験図を確認できます。公開候補あり '+ccount+'枚。実際の場所はユーザーの確認後に登録できる設計です。</p></div>')+'</main>'
 }
 function diffView(){
- return pageSide('差分取り込み','公開取得処理は別工程。オフラインファイルだけを読み込みます。')+'<main class="tabpage"><h1>公開スナップショットの更新</h1><div class="box"><h2>現在の版</h2><p>'+esc(S().snapshot.revision)+'</p><p>'+rows().length+'枚、公開記事 '+S().snapshot.articles.length+'件、掲載終了保留 '+Object.keys(S().archive).length+'枚</p>'+ (isSynthetic?B('合成の新規記事・編集・削除を試す','sampleDiff','','primary',S().snapshot.revision==='synthetic-2'):B('公開スナップショット JSON を選ぶ','readSnapshot','','primary'))+' '+B('前回の版へ戻す','rollback','','small',!rollback)+'<p class="meta-note">'+(isSynthetic?'合成編集の場所・写真グループは保持。':'公開版は一時閲覧。編集データや位置情報は読み込みません。')+'</p></div>'+
+ return pageSide('差分取り込み','公開取得処理は別工程。オフラインファイルだけを読み込みます。')+'<main class="tabpage"><h1>公開スナップショットの更新</h1><div class="box"><h2>現在の版</h2><p>'+esc(S().snapshot.revision)+'</p><p>'+rows().length+'枚、公開記事 '+S().snapshot.articles.length+'件、掲載終了保留 '+Object.keys(S().archive).length+'枚</p>'+ (isSynthetic?B('合成の新規記事・編集・削除を試す','sampleDiff','','primary',S().snapshot.revision==='synthetic-2'):'公開版の追加読込は発行元確認の整備まで停止中です。')+' '+B('前回の版へ戻す','rollback','','small',!rollback)+'<p class="meta-note">'+(isSynthetic?'合成編集の場所・写真グループは保持。':'公開版は一時閲覧。編集データや位置情報は読み込みません。')+'</p></div>'+
  (pending?expired()?'<div class="box"><h2>古い差分は反映できません</h2><p>編集世代が変わったか、未保存の変更があります。保存後に最新の内容で再計算してください。</p>'+B('差分を再計算','recalc','','primary')+B('キャンセル','cancelDiff')+'</div>':'<div class="box"><h2>反映前の差分確認</h2><p>基準 '+esc(pending.base)+(isSynthetic?' ・ 編集世代 '+Vault.generation:'')+'</p><div class="diff-grid">'+[['add','追加写真'],['remove','掲載終了・保留'],['change','更新写真'],['names','名称・同定変更'],['articleChanges','記事追加・編集'],['articleRemoved','記事終了']].map(([k,v])=>'<div class="stat"><b>'+pending.diff[k].length+'</b>'+v+'</div>').join('')+'</div>'+catalogDetails()+'<p>既存の登録情報は上書きしません。掲載終了は保留台帳に残します。同一ID・URLの競合、欠損版、不明な項目は反映しません。</p>'+B('確認して反映する','applyDiff','','primary')+' '+B('キャンセル','cancelDiff')+'</div>':'')+'<div class="box"><h2>取り込みの制約</h2><p>公開 JSON の内容だけを検査します。新しい画像は開発側でメタデータ除去済みサムネイルを生成した配布物に置き換えてください。未収録画像は「サムネイルなし」と表示します。署名検証・本番自動同期は未実装です。</p></div></main>'
 }
 function originalView(){
@@ -147,11 +147,11 @@ const GUIDE_SECTIONS=[
  ['time','同じ日に複数の場所へ行ったら','「午前」「午後」などで絞り込み、「全選択（全ページ）」→「選択写真の場所を変更」。1枚だけなら右の「個別の場所を変更」を使います。','絞り込み → 選択 → 場所を変更','時刻不明は午前・午後に含めません。絞り込みを変えると選択は解除されます。'],
  ['group','同じキノコの写真をまとめる','同じキノコやキノコの集まりを、上・横・裏側などから撮影した場合に、複数の写真をひとまとめにできます。','3枚 → 1つの写真グループ','写真をまとめなくても場所は登録できます。個体数が不明なら空欄のまま。同じ種類でも別のキノコは分けます。まとめ候補は未確定です。'],
  ['edit','まとめた写真を直す','「グループに追加」で追加先を選びます。「グループを編集」で不要な写真のチェックを外して「この内容で登録」。','追加先を選ぶ → 写真を確認 → 登録','グループを解除しても場所や元ファイルは消えません。「整理対象から除外」した写真は「除外」から戻せます。'],
- ['backup','保存とバックアップ','「保存済み」の時刻を確認し、「保存・復元」→「保存先を指定してバックアップ」で外付けドライブへ。表示がない場合は「バックアップをダウンロード」でダウンロードし、別媒体へコピーします。','保存済み → 別の媒体へ → 復元を試す','未保存なら閉じずに容量や権限を確認して再試行。自動保存だけではPC故障やブラウザー消去に備えられません。'],
+ ['backup','保存とバックアップ','「保存済み」の時刻を確認し、「保存・復元」→「バックアップをダウンロード」。新しい名前で保存し「直近の出力を再選択」→「読戻しを確認」。別媒体にも控えます。','保存済み → 別の媒体へ → 復元を試す','未保存なら閉じずに容量や権限を確認して再試行。自動保存だけではPC故障やブラウザー消去に備えられません。'],
  ['restore','別のPCで続ける','初回設定後「保存・復元」で .kinoko と作成時のパスワードを指定し「内容を検査して復元」。比較し「別の領域に復元」。コピー番号を控えます。','候補を検査 → 別領域で照合 → ロック後に領域を選択','「1つ前の保存状態に戻す」も別領域です。異なる系列は自動統合しません。'],
  ['key','席を離れるとき','「ロック」を押します。パスワードは12文字以上にして別の安全な場所で保管します。「保存・復元」で変更したら新しいバックアップを作ります。','設定 → 解除 → ロック','以前のバックアップには当時のパスワードが必要です。失念して対応する控えもなければ復元できません。'],
  ['original','元写真で補う','必要な時だけ「元写真から追加」。元写真画面で合成の組を選び「ブログ側に送る」。保存を待ちロックしてからブログ側を解除し、未掲載ならそのまま、掲載済みなら該当写真を選び紐づけます。','RAW ＋ JPEG → 1組 → 1枚に関連付け','両画面は同時に編集できません。別の場所や別グループを勝手に統合しません。実写真・実GPS・自動照合は未解禁です。'],
- ['diff','記事の更新を確認する','「差分取り込み」で公開JSONを選び、件数と名称変更を確認して反映します。合成版では練習用の追加・変更・終了を試せます。','差分 → 確認 → 反映','公開更新は一時閲覧です。IDとURLが食い違う写真は再確認し、手動の登録内容を維持します。']
+ ['diff','記事の更新を確認する','公開JSONの追加は停止中です。合成版では練習用の追加・変更・終了を試せます。','差分 → 確認 → 反映','公開版は同梱データのみです。IDとURLが食い違う写真は再確認し、手動の登録内容を維持します。']
 ];
 function guideView(){
  const group='<ol><li>まとめたい写真にチェックを入れる。</li><li>「写真をまとめる」を押す。</li><li>対象写真を確認する。</li><li>不要な写真のチェックを外す。</li><li>内容を確認して「この内容で登録」を押す。</li></ol>';
@@ -204,7 +204,7 @@ async function approvePublic(next,request=++requestNo,base=publicState){
  check(!isSynthetic&&request===requestNo&&base===publicState);loadPending(next,!!changed.length)
 }
 function loadPending(next,allowURL=false){
- if(!isSynthetic)validatePublic(next);
+ check(isSynthetic,'公開更新は停止中です');
  const plan=applySnapshot(S().snapshot,next,S().archive,allowURL);
  pending={...plan,base:S().snapshot.revision,token:isSynthetic?Vault.token:null,allowURL};
  if(!isSynthetic&&pending.diff.remove.length>Math.max(50,rows().length/3)){pending=null;throw Error('大量の掲載終了候補：不完全版の可能性があるため反映を停止')}

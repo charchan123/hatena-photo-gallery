@@ -131,7 +131,14 @@ const Vault=(()=>{
     must(!closing&&same(r.result,expected)&&space===src&&head===expected);
     if(dest!==src)must(!closing&&guard===serial&&preview);
     if(pin)a.add(pin,src+'/'+String(expected.current.seq).padStart(16,'0')+'-'+uid());
-    for(const [name,box] of rekey)a.put(box,name);
+    for(const [name,box,original] of rekey){
+     const old=a.get(name);old.onsuccess=()=>{if(!same(old.result,original))t.abort()};
+     a.put(box,name)
+    }
+    if(rekey.length){
+     const keys=a.getAllKeys(IDBKeyRange.bound(src+'/',src+'/~'));
+     keys.onsuccess=()=>{if(!same(keys.result,rekey.map(x=>x[0])))t.abort()}
+    }
     if(dest===src)s.put(pair,src);else{
      must(candidate===preview&&candidate&&Date.now()<candidate.until);
      if(candidate.anchor){
@@ -193,7 +200,7 @@ const Vault=(()=>{
  }
  function activate(t,k){
   if(closing)return;
-  inspect();key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
+  receipt=null;inspect();key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
   serial++;document.querySelector('.safetyNotice')?.remove();dismiss();cfg.apply(structuredClone(t.doc));status()
  }
  async function enter(a){
@@ -245,10 +252,24 @@ const Vault=(()=>{
   closing=true;clearPreview();document.body.style.visibility='hidden';document.querySelectorAll('dialog').forEach(d=>d.close());
   setTimeout(()=>finishLock(true),2000);finishLock()
  }
+ const directWrite=false; // Only the isolated mock test build enables the picker.
+ let receipt=null;
+ const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ async function verifyExport(){
+  const file=id('checkFile').files[0],r=receipt;
+  if(!r||!file||file.size!==r.size)throw Error('verify');
+  const raw=new Uint8Array(await file.arrayBuffer());
+  if(await sha(raw)!==r.hash)throw Error('verify');
+  const box=parse(dec.decode(raw)),data=await readBox(box,key,r.tag);
+  must(!closing&&r===receipt&&data.area.areaId===space&&data.id===r.id);
+  const current=r.token===token();
+  if(r.tag==='rescue'&&current&&dirty&&same(data.doc,latest))rescueState='緊急退避済み・通常保存未完了';
+  say('再選択したファイルの全バイト、認証と内容が一致。第'+data.generation+'世代 ／ '+(current?'':'出力後に編集あり。')+'別媒体での保管・別環境の復元は別途確認してください。')
+ }
  function backupButtons(){
   return '<div class="vbox"><b>'+(dirty?'緊急暗号化バックアップ':'暗号化バックアップ')+'</b><p>'+(dirty?'最新の未保存分を含みます。通常保存は未完了です。ロック前に別媒体へ退避してください。':'今のパスワードで復元できます。毎回新しい名前で保存します。')+'</p>'+
-   (window.showSaveFilePicker?btn('picker','保存先を指定してバックアップ','primary')+'<small>新しいファイルを選びます。書き込み後に読み返して照合します。</small>':'')+
-   btn('download','バックアップをダウンロード')+'<small>保存先はブラウザー設定に従います。ダウンロード後の完了は確認できません。同期対象外の新規ファイルに保存してください。</small></div>'
+   (directWrite&&window.showSaveFilePicker?btn('picker','保存先を指定してバックアップ','primary')+'<small>新しいファイルを選びます。書き込み後に読み返して照合します。</small>':'')+
+   btn('download','バックアップをダウンロード')+'<small>保存先はブラウザー設定に従います。ダウンロード後の完了は確認できません。同期・共有の対象外に新規保存し、既存名を選ばないでください。指定保存は実機確認まで停止中です。</small><p id="proof"></p><label>直近の出力を再選択<input type="file" id="checkFile" accept=".kinoko"></label>'+btn('verify','読戻しを確認')+'</div>'
  }
  async function manage(){
   if(!active||busy||closing||typeof job!=='undefined'&&job)return;
@@ -258,17 +279,19 @@ const Vault=(()=>{
   panel(dirty?'未保存の編集を救出':'保存・復元','<p>'+label(space)+' ｜ 地図本体と公開画像は含みません。</p>'+backupButtons()+(dirty?'':recoveryButtons(head,keys)+
    '<div class="vbox"><b>ファイルから別の領域に復元</b><input id="vfile" type="file" accept=".kinoko,.json">'+pass('backPass','作成時のパスワード')+btn('restore','内容を検査して復元')+btn('importOld','旧版の合成JSONを移行')+'</div>'+
    '<details><summary>この領域のパスワードを変更</summary>'+pass('currentPass','現在のパスワード')+pass('nextPass','新しいパスワード（12文字以上）')+pass('again','新しいパスワードを再入力')+btn('rotate','変更を確定')+'</details><p>別領域や外部ファイルには元のパスワードが必要です。</p>'));
+  if(receipt)id('proof').textContent=receipt.info;
   dialog.querySelector('input[type=password]')?.blur();
   const details=dialog.querySelector('details');if(details)details.ontoggle=()=>{if(!details.open)details.querySelectorAll('input').forEach(i=>i.value='')}
  }
- async function exportBox(picker){
+ async function exportBox(picker,protectedRecord){
+  must(!picker||directWrite);
   const rescue=dirty,tag=rescue?'rescue':'backup',stamp=token();
-  const data=rescue?advance(tip,structuredClone(latest)):tip;
-  const name='kinoko-'+tag+'-g'+data.generation+'-'+uid()+'.kinoko';
+  const data=protectedRecord||(rescue?advance(tip,structuredClone(latest)):tip);
+  const name='kinoko-'+(protectedRecord?'protected':tag)+'-'+Date.now()+'-'+space.slice(0,8)+'-g'+data.generation+'-'+uid()+'.kinoko';
   const handle=picker?await window.showSaveFilePicker({suggestedName:name}):null;
   if(handle&&(await handle.getFile()).size!==0)throw Error('occupied');
   const box=await checked(data,key,tag,head.current.seq+(rescue?1:0));
-  const text=JSON.stringify(box);
+  const text=JSON.stringify(box),raw=enc.encode(text),hash=await sha(raw);
   const valid=()=>must(!closing&&active&&stamp===token()&&rescue===dirty);
   valid();
   if(picker)await writeFresh(handle,text,valid);
@@ -276,7 +299,11 @@ const Vault=(()=>{
    const url=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'})),link=document.createElement('a');
    link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
-  valid();if(rescue)rescueState=picker?'緊急退避済み・通常保存未完了':'緊急退避の保存完了未確認';say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
+  valid();
+  const info=(protectedRecord?'保護世代':rescue?'緊急':'通常')+' ／ '+clock(box.created)+' ／ '+label(space)+' ／ 第'+data.generation+'世代 ／ '+raw.length+' B ／ SHA-256 '+hash;
+  receipt={info,hash,size:raw.length,id:data.id,token:stamp,tag};
+  id('proof').textContent=info;
+  if(rescue)rescueState=picker?'緊急退避済み・通常保存未完了':'緊急退避の保存完了未確認';say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
  }
  async function writeFresh(handle,text,valid){
   const empty=async()=>{
@@ -293,15 +320,15 @@ const Vault=(()=>{
    await writer.close()
   }catch(e){try{await writer.abort()}catch{}throw e}
   const file=await handle.getFile();
-  if(file.size!==text.length||await file.text()!==text)throw Error('verify')
+  valid();if(file.size!==text.length||await file.text()!==text)throw Error('verify')
  }
  async function rotate(){
   const old=await password(id('currentPass').value),next=id('nextPass').value;must(next===id('again').value&&next!==id('currentPass').value);
   const k=await password(next),rekey=[];
-  async function convert(b){return checked(await readBox(b,old,'local'),k,'local',b.seq)}
+  async function convert(b){const t=await readBox(b,old,'local');must(t.area.areaId===space);return checked(t,k,'local',b.seq)}
   const current=await convert(head.current),previous=head.previous?await convert(head.previous):null;
-  for(const name of await anchors()){must(!closing);rekey.push([name,await convert(await query('protected','get',name))])}
-  must(!closing&&clean());await commit({current,previous},{rekey});key=k;say('この領域と保護世代のパスワードを変更しました。外部バックアップを作成してください。')
+  for(const name of await anchors()){must(!closing);const original=await query('protected','get',name);rekey.push([name,await convert(original),original])}
+  must(!closing&&clean());await commit({current,previous},{rekey});key=k;receipt=null;if(id('proof'))id('proof').textContent='';say('この領域と保護世代のパスワードを変更しました。外部バックアップを作成してください。')
  }
  function relation(now,next){
   validate(next);if(now)validate(now);
@@ -370,17 +397,18 @@ const Vault=(()=>{
   panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>読戻し一致。現在は <b>'+label(space)+'</b> を編集中です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
  }
  async function action(a){
-  if(busy||closing)return;
+  if(busy||closing||a==='picker'&&!directWrite)return;
   if(a==='exit'){dismiss();return}
   if(a==='lock'){lock();return}
   if(a==='retry'){flush();return}
   if(a==='manage'){manage();return}
-  if(saving||dirty&&!['download','picker'].includes(a)){say('未保存です。緊急退避か再試行を行ってください。');return}
+  if(saving||dirty&&!['download','picker','verify'].includes(a)){say('未保存です。緊急退避か再試行を行ってください。');return}
   busy=true;dialog.querySelectorAll('button,select').forEach(b=>b.disabled=true);say('処理中… 暗号化と内容を確認しています');
   try{
    if(!active&&!preview){await enter(a);return}
    if(a==='confirmCopy')await restoreCopy();
    else if(a==='recover'||a==='anchor')await compare(key,a);
+   else if(a==='verify')await verifyExport();
    else if(a==='rotate')await rotate();
    else if(a==='download'||a==='picker')await exportBox(a==='picker');
    else if(a==='restore'||a==='importOld')await fromFile(a)
@@ -388,7 +416,7 @@ const Vault=(()=>{
    if(dirty&&['picker','download'].includes(a))rescueState=e.name==='AbortError'?'緊急退避を取消':'緊急退避失敗・保存未確認';
    say(e.message==='tab'?'別のタブで編集中です。先にそちらをロックしてください。':
     e.message==='occupied'?'既存ファイルへの上書きを拒否しました。別の新しい名前で保存してください。':
-    e.message==='verify'?'読戻し不一致。出力は使用せず、新規ファイルに再退避してください。':
+    e.message==='verify'?'読戻し不一致。直近に出力したファイルを再選択してください。':
     e.name==='AbortError'?'中止しました。保存完了は確認されていません。':
     '処理できませんでした。'+reason(e)+'。パスワード・ファイル・保存先をご確認ください。元の領域を保持しています。')
   }finally{
