@@ -61,7 +61,11 @@ const Vault=(()=>{
  const nowISO=()=>new Date().toISOString();
  const areaInfo=(origin,generation,areaId=space)=>({origin,generation,areaId,name:'',born:nowISO(),pin:null});
  const initial=doc=>({area:areaInfo('基本',1),catalog:Fixed142.revision,line:uid(),id:uid(),ancestors:[],generation:1,maps:maps(),doc});
+ const MAX=Number.MAX_SAFE_INTEGER;
+ const limit=t=>Math.max(t?.generation||0,head?.current?.seq||0);
+ const editable=()=>active&&!closing&&limit(tip)<MAX&&!(limit(tip)===MAX-1&&(dirty||busy));
  function advance(t,doc){
+  if(limit(t)>=MAX)throw Error('limit');
   return {...t,id:uid(),generation:t.generation+1,ancestors:[t.id,...t.ancestors].slice(0,512),doc}
  }
  function validate(t){
@@ -141,16 +145,16 @@ const Vault=(()=>{
   }catch{lastArea='確認不能'}
  }
  async function rename(){
-  const name=id('areaName').value.trim(),guard=token();
+  if(limit(tip)>=MAX)throw Error('limit');const name=id('areaName').value.trim(),guard=token();
   must(str(name,32)&&name!==tip.area.name&&clean());
   const t={...advance(tip,tip.doc),area:{...tip.area,name}};
   const current=await checked(t,key,'local',head.current.seq+1);
   must(guard===token()&&clean());
-  await commit({current,previous:head.current});tip=t;serial++;receipt=null;dismiss();status()
+  await commit({current,previous:head.current});tip=t;serial++;capacity(sizeOf(head)*3);receipt=null;dismiss();status()
  }
  const token=()=>[space,tip?.id,serial].join('/');
  const clean=()=>active&&!dirty&&!saving&&!closing;
- const reason=e=>/^practice:\d+$/.test(e?.message)?'練習欄の未収録写真ID '+e.message.split(':')[1]+'件。固定938枚と不一致':
+ const reason=e=>/^links:\d+$/.test(e?.message)?'練習用掲載先の不整合 '+e.message.split(':')[1]+'件（候補外・重複・孤立・矛盾等）':e.message==='limit'?'世代上限。編集できません。原本を保管してください': /^practice:\d+$/.test(e?.message)?'練習欄の未収録写真ID '+e.message.split(':')[1]+'件。固定938枚と不一致':
   e.message==='size'?'復号本文が上限を超えています':
   e.message==='date:place'?'場所の登録日時が無効です':e.message==='date:change'?'場所の変更日時が無効です':e.message==='date:history'?'編集履歴の日時が無効です':e?.message==='history'?'履歴不整合。世代と共有履歴を確認できないため停止しました':e?.name==='QuotaExceededError'?'容量不足':/Security|NotAllowed|Permission/.test(e?.name)?'権限不足':e?.message==='conflict'?'別の保存を検出':'検査・暗号化または書込失敗';
  function connect(){return new Promise((ok,no)=>{
@@ -210,8 +214,13 @@ const Vault=(()=>{
  const pass=(name,label)=>'<label>'+label+'<input id="'+name+'" type="password" maxlength="256" autocomplete="off" spellcheck="false"></label>';
  function status(){
   bar.hidden=!active;if(!active||closing)return;
+  const bound=limit(tip),stop=bound>=MAX;
+  for(const el of document.querySelectorAll('header,#app')){
+   if(stop||bound===MAX-1&&dirty){el.inert=true;el.dataset.limit='1'}
+   else if(el.dataset.limit){el.inert=false;delete el.dataset.limit}
+  }
   bar.className=dirty&&!saving?'unsaved':'';
-  bar.innerHTML='<strong role="status">'+(saving?'未保存・暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'　'+title()+'</strong>'+
+  bar.innerHTML=(stop?'<b class="alert">世代上限・読取専用。暗号化バックアップを保存してください。</b>':bound===MAX-1?'<b class="alert">残り1世代。次の保存後は編集停止</b>':'')+'<strong role="status">'+(saving?'未保存・暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'　'+title()+'</strong>'+
   (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')+((dirty||warning||space!=='pair'||memoryNotice)?'<small>'+(space!=='pair'?'復元コピーを編集中。基本領域と別管理です。':'')+memoryNotice+(dirty?rescueState+'。'+(near?'まもなくロック。退避していない編集は失われます。':''):'')+warning+'</small>':'')
  }
  function say(s){if(id('vaultMsg')){id('vaultMsg').textContent=s;if(s&&!s.startsWith('処理中'))dialog.scrollTop=0}}
@@ -248,7 +257,7 @@ const Vault=(()=>{
  function activate(t,k){
   if(closing)return;
   receipt=null;remember();inspect();key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
-  capacity(sizeOf(head)*3);serial++;document.querySelector('.safetyNotice')?.remove();dismiss();cfg.apply(structuredClone(t.doc));status()
+  serial++;memoryNotice="容量確認中";capacity(sizeOf(head)*3);document.querySelector('.safetyNotice')?.remove();dismiss();cfg.apply(structuredClone(t.doc));status()
  }
  async function enter(a){
   const p=id('vp').value;id('vp').value='';if(a==='init'){const same=id('vp2').value===p;id('vp2').value='';must(same)}
@@ -279,16 +288,16 @@ const Vault=(()=>{
    const current=await checked(t,key,'local',head.current.seq+1);
    capacity(sizeOf(current)*(pin?4:3));
    const checkpoint=pin?await protection(tip,key,'目録操作前'):false;
-   must(!closing&&active);await commit({current,previous:head.current},{pin:checkpoint});tip=t;protect=false;
+   must(!closing&&active);await commit({current,previous:head.current},{pin:checkpoint});tip=t;protect=false;capacity(sizeOf(head)*3);
    journal.end(attempt,true);incident=null;inspect();if(serial===n){dirty=false;latest=null;rescueState=''}
   }}catch(e){journal.end(incident,false);if(pending){incident=pending;pending=null;journal.end(incident,false)}inspect();failure=reason(e);dirty=true}finally{saving=false;status();if(closing)finishLock()}
  }
  function save(data,operation){
-  if(!active||closing)return;
+  if(!editable())throw Error('limit');
   latest=structuredClone(data);serial++;dirty=true;
   if(operation){protect=true;draftID=serial}
   pending=pending||journal.begin(space,uid());inspect();rescueState='緊急退避未実施';
-  flush()
+  flush();status()
  }
  function finishLock(force=false){
   if(!force&&(saving||busy))return;
@@ -303,14 +312,22 @@ const Vault=(()=>{
  }
  const sizeOf=x=>x?enc.encode(JSON.stringify(x)).length:0;
  const fmt=n=>n.toLocaleString('ja-JP')+' B';
+ let estimateId=0;
  async function capacity(need){
-  const g=token();
+  const g=token(),order=++estimateId;
+  let hint='容量推定不能。別媒体の控えを確認してください。',summary='ブラウザーの容量は確認不能です',timeout;
   try{
-   const {quota,usage}=await navigator.storage.estimate();
-   if(!Number.isFinite(quota)||!Number.isFinite(usage))throw Error();
-   if(!closing&&active&&g===token()){const hint=quota-usage<need?'空き容量が少ない可能性があります。別媒体に退避してください。':'';if(hint!==memoryNotice){memoryNotice=hint;status()}}
-   return 'ブラウザー推定　使用 '+fmt(usage)+' ／ 割当 '+fmt(quota)
-  }catch{return 'ブラウザーの容量は確認不能です'}
+   const {quota,usage}=await Promise.race([navigator.storage.estimate(),new Promise((_,reject)=>{timeout=setTimeout(reject,4000)})]);
+   if(!Number.isFinite(quota)||!Number.isFinite(usage)||quota<0||usage<0)throw Error();
+   const free=quota-usage;
+   hint=free<need?'空き容量僅少・保存失敗の危険。退避推奨。':free<Math.max(10*need,10485760)?'空き容量少・退避推奨。':'推定容量に余裕あり。';
+   summary='ブラウザー推定　使用 '+fmt(usage)+' ／ 割当 '+fmt(quota)
+  }catch{}finally{clearTimeout(timeout)}
+  if(!closing&&active&&g===token()&&order===estimateId){
+   memoryNotice=hint+'（推定・保証なし） ';status();
+   if(id('quotaNote'))id('quotaNote').textContent=memoryNotice
+  }
+  return summary
  }
  // Stream values rather than holding all encrypted generations in memory.
  function measure(){
@@ -369,6 +386,12 @@ const Vault=(()=>{
  const directWrite=false; // Only the isolated mock test build enables the picker.
  let receipt=null;
  const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+ function kind(t,tag){
+  return t.area.pin?'保護世代バックアップ':tag==='rescue'?'緊急バックアップ':'通常バックアップ'
+ }
+ function describe(t,tag,now=tip){
+  return kind(t,tag)+' ／ 対象 第'+t.generation+'世代 ／ 現在 '+(now?'第'+now.generation+'世代':'確認不能')+(t.area.pin?'（保護時点の控え）':'')
+ }
  async function verifyExport(){
   const file=id('checkFile').files[0],r=receipt;
   if(!r||!file||file.size!==r.size)throw Error('verify');
@@ -378,7 +401,7 @@ const Vault=(()=>{
   must(!closing&&r===receipt&&data.area.areaId===space&&data.id===r.id);
   const current=r.token===token();
   if(r.tag==='rescue'&&current&&dirty&&same(data.doc,latest)){journal.stage(incident,'verified',r.hash);inspect();rescueState='緊急版の読戻し一致・通常保存未完了'}
-  say('再選択したファイルの全バイト、認証と内容が一致。第'+data.generation+'世代 ／ '+(current?'':'出力後に編集あり。')+'別媒体での保管・別環境の復元は別途確認してください。')
+  say(describe(data,r.tag)+' ／ 再選択したファイルの全バイト、認証と内容が一致。第'+data.generation+'世代 ／ '+(current?'':'出力後に編集あり。')+'別媒体での保管・別環境の復元は別途確認してください。')
  }
  function backupButtons(){
   return '<div class="vbox"><b>'+(dirty?'緊急暗号化バックアップ':'暗号化バックアップ')+'</b><p>'+(dirty?'最新の未保存分を含みます。通常保存は未完了です。ロック前に別媒体へ退避してください。':'今のパスワードで復元できます。毎回新しい名前で保存します。')+'</p>'+
@@ -390,13 +413,14 @@ const Vault=(()=>{
   if(saving){panel('保存中','保存が完了したら開き直してください。');return}
   let listFailed=false;const g=token(),keys=dirty?[]:await anchors().catch(()=>{listFailed=true;return []});
   if(closing||g!==token()||busy)return;
-  const notices=noticeList();
-  panel(dirty?'未保存の編集を救出':'保存・復元','<div class="identity"><b>'+title()+' ・ 第'+tip.generation+'世代</b><br>前回の領域　'+lastArea+'（最新とは限りません）<br>'+tip.area.origin+' ・ 開始時 第'+tip.area.generation+'世代 ／ 系列 '+tip.line.slice(0,8)+'<br>作成 '+clock(tip.area.born)+' ／ 確定 '+clock(head.current.created)+'</div>'+
+  capacity(sizeOf(head)*3);const notices=noticeList();
+  panel(dirty?'未保存の編集を救出':'保存・復元','<small id="quotaNote">'+memoryNotice+'</small><div class="identity"><b>'+title()+' ・ 第'+tip.generation+'世代</b><br>前回の領域　'+lastArea+'（最新とは限りません）<br>'+tip.area.origin+' ・ 開始時 第'+tip.area.generation+'世代 ／ 系列 '+tip.line.slice(0,8)+'<br>作成 '+clock(tip.area.born)+' ／ 確定 '+clock(head.current.created)+'</div>'+
    (dirty?'<p class="warning">通常保存は未完了です。自動ロックで編集が失われます。今すぐ退避してください。</p>':btn('inventory','領域・容量を確認')+btn('points',listFailed?'保護一覧の取得失敗・再試行':'保護世代一覧（'+keys.length+'件）'))+backupButtons()+(warning||journal.list().rows.length?notices:'')+(dirty?'':recoveryButtons(head,keys)+
    '<div class="vbox"><b>ファイルから別の領域に復元</b><input id="vfile" type="file" accept=".kinoko,.json">'+pass('backPass','作成時のパスワード')+btn('restore','内容を検査して復元')+btn('importOld','旧版の合成JSONを移行')+'</div>'+
    '<label>この領域の名前（32文字以内）<input autocomplete="off" spellcheck="false" id="areaName" maxlength="32" value="'+escapeName(tip.area.name)+'"></label>'+btn('rename','領域名を保存')+
    '<p>切替時はロック後に「開く領域」で番号を選び、再認証してください。地図本体と公開画像はバックアップに含みません。</p><details><summary>この領域のパスワードを変更</summary>'+pass('currentPass','現在のパスワード')+pass('nextPass','新しいパスワード（12文字以上）')+pass('again','新しいパスワードを再入力')+btn('rotate','変更を確定')+'</details><p>別領域や外部ファイルには元のパスワードが必要です。</p>'));
   if(receipt)id('proof').textContent=receipt.info;
+  id('checkFile').onchange=()=>say(receipt?'選択したファイルは未照合です。照合対象 '+receipt.info:'この領域で出力してから再選択してください。');
   dialog.querySelector('input[type=password]')?.blur();
   const details=dialog.querySelector('details');if(details)details.ontoggle=()=>{if(!details.open)details.querySelectorAll('input').forEach(i=>i.value='')}
  }
@@ -417,11 +441,11 @@ const Vault=(()=>{
    link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
   valid();
-  const info=(protectedRecord?'保護世代':rescue?'緊急':'通常')+' ／ '+clock(box.created)+' ／ '+label(space)+' ／ 第'+data.generation+'世代 ／ '+raw.length+' B ／ SHA-256 '+hash;
+  const info=describe(data,tag)+' ／ '+clock(box.created)+' ／ '+label(space)+' ／ 第'+data.generation+'世代 ／ '+raw.length+' B ／ SHA-256 '+hash;
   if(rescue){journal.stage(incident,"sent",hash);inspect()}
   receipt={info,hash,size:raw.length,id:data.id,token:stamp,tag};
   id('proof').textContent=info;
-  if(rescue)rescueState=picker?'緊急退避済み・通常保存未完了':'緊急退避の保存完了未確認';say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
+  if(rescue)rescueState=picker?'緊急退避済み・通常保存未完了':'緊急退避の保存完了未確認';say(describe(data,tag)+(rescue?'（通常保存は未完了）':'')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
  }
  async function writeFresh(handle,text,valid){
   const empty=async()=>{
@@ -446,7 +470,7 @@ const Vault=(()=>{
   async function convert(b){const t=await readBox(b,old,'local');must(t.area.areaId===space);return checked(t,k,'local',b.seq)}
   capacity(3*(sizeOf(head)+rekey.length));const current=await convert(head.current),previous=head.previous?await convert(head.previous):null;
   for(const name of await anchors()){must(!closing);const original=await query('protected','get',name);rekey.push([name,await convert(original),original])}
-  capacity(3*(sizeOf(head)+rekey.reduce((n,r)=>n+sizeOf(r[1]),0)));must(!closing&&clean());await commit({current,previous},{rekey});key=k;receipt=null;if(id('proof'))id('proof').textContent='';say('この領域と保護世代のパスワードを変更しました。外部バックアップを作成してください。')
+  capacity(3*(sizeOf(head)+rekey.reduce((n,r)=>n+sizeOf(r[1]),0)));must(!closing&&clean());await commit({current,previous},{rekey});key=k;serial++;capacity(sizeOf(head)*3);receipt=null;if(id('proof'))id('proof').textContent='';say('この領域と保護世代のパスワードを変更しました。外部バックアップを作成してください。')
  }
  function relation(now,next){
   validate(next);if(now)validate(now);
@@ -475,7 +499,7 @@ const Vault=(()=>{
    (source.includes('合成')?'<div class="identity">'+(next.doc.originals?'元写真側の旧編集のみ。掲載写真側のグループ・場所・お気に入りは空。':'掲載写真側の旧編集のみ。元写真側は未登録。')+' 地図・星・共有は初期状態、履歴は移行の1件のみ。現在の編集を引き継ぎません。</div>':'')+
    '<p class="warning"><b>'+result+'</b><br>'+difference(current?.doc,next.doc)+'</p>'+
    '<p>候補には後の編集が含まれない場合があります。元の領域はそのまま残し、現在の解除用パスワードで別コピーを作ります。自動統合はしません。</p>'+
-   btn('confirmCopy','別の領域に復元','primary')+btn('exit','取り消す'))
+   (next.generation===MAX?'<p class="warning">世代上限・読取専用。次の保存ができないため追加を停止します。元の暗号化ファイルを保管し、別の正常な控えも確認してください。</p>':btn('confirmCopy','別の領域に復元','primary'))+btn('exit','取り消す'))
  }
  async function compare(k,a){
   const name=a==='anchor'?id('savedPoint').value:null;
@@ -483,7 +507,7 @@ const Vault=(()=>{
   const box=name?await query('protected','get',name):head.previous;
   const next=await readBox(box,k,'local');must(next.area.areaId===space&&Boolean(next.area.pin)===Boolean(name));let current=null;
   try{current=await readBox(head.current,k,'local')}catch{}
-  propose(k,current,next,name?'保護世代 '+name.slice(-8):'直前の保存',box);if(name)preview.anchor=[name,box]
+  propose(k,current,next,name?describe(next,'backup',current)+' ／ '+name.slice(-8):'直前の保存',box);if(name)preview.anchor=[name,box]
  }
  async function fromFile(a){
   const f=id('vfile').files[0];must(f&&f.size>0&&f.size<=14000000);
@@ -494,14 +518,14 @@ const Vault=(()=>{
   }else{
    must(['backup','rescue'].includes(raw.purpose));
    next=await readBox(raw,await password(id('backPass').value),raw.purpose);
-   source=(raw.format==='kinoko-13'?'旧版の移行（系列なし）':raw.format==='kinoko-141'?'旧版1.4.1 ・ ':'')+(raw.purpose==='rescue'?'緊急退避版':'通常バックアップ')
+   must(!(next.area.pin&&raw.purpose==='rescue'));source=(raw.format==='kinoko-13'?'旧版の移行（系列なし）':raw.format==='kinoko-141'?'旧版1.4.1 ・ ':'')+describe(next,raw.purpose)
   }
   propose(key,tip,next,source,a==='restore'?raw:null);if(raw.purpose==='rescue'&&a==='restore')preview.hash=digest
  }
  async function restoreCopy(){
   const p=preview,dest=uid();
   const valid=()=>must(p&&p===preview&&!closing&&!document.hidden&&p.serial===serial&&!dirty&&Date.now()>=p.from&&Date.now()<p.until);
-  valid();
+  valid();if(p.next.generation>=MAX)throw Error('limit');
   if(p.current)must(same(p.current,await readBox(head.current,p.k,'local')));
   must(JSON.stringify(p.next)===p.frozen&&relation(p.current,p.next)===p.result);
   const origin=p.next.area.pin?'保護世代':p.source.includes('合成')?'旧JSON':p.source.includes('緊急')?'緊急版':p.source.startsWith('旧版')?'旧版':p.source.startsWith('保護')?'保護世代':p.source.startsWith('直前')?'直前':'通常版';
@@ -519,7 +543,7 @@ const Vault=(()=>{
   const old=label(space);space=dest;head=copy;activate(next,p.k);
   if(event&&journal.stage(event,'matched',p.hash,dest))proof={event,dest,token:token(),hash:p.hash,id:next.id};
   inspect();
-  panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>読戻し一致。現在は <b>'+label(space)+'</b> を編集中です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(proof?'<div class="identity">事象 '+event.id+' ／ 元 '+label(event.area)+'<br>対象緊急版と復元本文の照合一致。元領域には統合されません。<label><input type="checkbox" id="acceptCopy"> 比較した内容と復元先を確認しました</label>'+btn('recovered','この1件の回収を確認')+'</div>':'')+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
+  panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>'+p.source+' ／ 復元後 第'+next.generation+'世代</p><p>読戻し一致。現在は <b>'+label(space)+'</b> を編集中です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(proof?'<div class="identity">事象 '+event.id+' ／ 元 '+label(event.area)+'<br>対象緊急版と復元本文の照合一致。元領域には統合されません。<label><input type="checkbox" id="acceptCopy"> 比較した内容と復元先を確認しました</label>'+btn('recovered','この1件の回収を確認')+'</div>':'')+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
  }
  async function action(a){
   if(busy||closing||a==='picker'&&!directWrite)return;
@@ -568,6 +592,9 @@ const Vault=(()=>{
   propose(key,tip,initial(cfg.validate(migrated)),'旧版の合成編集',null)
  }
  function install(options){
+  for(const type of ['click','change','submit','input','keydown','pointerdown','drop'])addEventListener(type,e=>{
+   if(active&&!editable()&&!bar.contains(e.target)&&!dialog.contains(e.target)){e.stopImmediatePropagation();e.preventDefault()}
+  },true);
   inspect();if(warning){
    const note=document.createElement('div');note.className='safetyNotice';note.setAttribute('role','alert');
    note.textContent=warning;
@@ -580,10 +607,10 @@ const Vault=(()=>{
   dialog.oncancel=e=>{if(e.target!==dialog)return;e.preventDefault();if(!busy)dismiss()};
   dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&id('vp')&&e.target.type==='password'){e.preventDefault();dialog.querySelector('.primary').click()}});
   for(let n of ['pointerdown','keydown','wheel','input'])addEventListener(n,e=>{checkTime();if(e.isTrusted&&!closing){last=Date.now();if(near){near=false;status()}}},true);
-  addEventListener('storage',()=>{inspect();status()});setInterval(checkTime,5000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&preview){dismiss()}checkTime();hidden=document.hidden?Date.now():0});
+  addEventListener('storage',()=>{inspect();status()});setInterval(checkTime,5000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&preview){dismiss()}checkTime();if(active&&!closing&&!document.hidden)capacity(sizeOf(head)*3);hidden=document.hidden?Date.now():0});
   addEventListener('beforeunload',e=>{if((dirty||saving||busy)&&!closing){e.preventDefault();e.returnValue=true}});
   addEventListener('pagehide',()=>{closing=true;key=null;relinquish();document.body.style.visibility='hidden'});
   addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  }
- return{legacy,get serial(){return serial},get clean(){return clean()},get generation(){return tip?.generation},get token(){return token()},install,gate,manage,save,lock,read,seal,readBox,password,get active(){return active&&!closing}}
+ return{legacy,get editable(){return editable()},get serial(){return serial},get clean(){return clean()},get generation(){return tip?.generation},get token(){return token()},install,gate,manage,save,lock,read,seal,readBox,password,get active(){return active&&!closing}}
 })();
