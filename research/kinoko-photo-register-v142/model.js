@@ -13,8 +13,17 @@ const strict=(o,keys)=>{check(o&&Object.getPrototypeOf(o)===Object.prototype);ch
 const str=(s,max=300)=>typeof s==='string'&&s.length<=max&&!/[\x00-\x1f]/.test(s);
 const nullstr=(s,max)=>s===null||str(s,max);
 const validHash=s=>typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);
-const day=s=>s===null||typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
-const stamp=s=>s===null||str(s,40)&&/^\d{4}-\d{2}-\d{2}T/.test(s)&&/(?:Z|[+-]\d{2}:\d{2})$/.test(s)&&Number.isFinite(Date.parse(s));
+function calendarDay(s){
+ if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return false;
+ const [y,m,d]=s.split('-').map(Number);
+ return y>=1&&m>=1&&m<=12&&d>0&&d<=[31,y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]
+}
+const day=s=>s===null||calendarDay(s);
+function stamp(s){
+ if(s===null)return true;
+ const m=str(s,40)&&/^(\d{4}-\d\d-\d\d)T([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,9})?)?(Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.exec(s);
+ return !!m&&calendarDay(m[1])
+}
 const urlPhoto=s=>typeof s==='string'&&/^https:\/\/cdn-ak\.f\.st-hatena\.com\/images\/fotolife\/e\/exsudoporus_ruber\/\d{8}\/\d{14}\.(?:jpg|jpeg|png)$/i.test(s);
 const articleSafe=s=>{try{if(typeof s!=='string'||s.length>500||!s.startsWith('https://exsudoporus-ruber.hatenablog.jp/entry/'))return false;
  const u=new URL(s),path=decodeURIComponent(u.pathname);return u.href===s&&!u.search&&!u.hash&&/^[/]entry[/][a-zA-Z0-9_ぁ-んァ-ヶ一-龯ー-]+(?:[/][a-zA-Z0-9_ぁ-んァ-ヶ一-龯ー-]+)*$/.test(path)&&!/%2f/i.test(s)}catch{return false}};
@@ -123,3 +132,5 @@ function compareHistory(a,b){
  return a.generation>b.generation?'古い世代（'+(a.generation-b.generation)+'世代前）':'現在より新しい世代'
 }
 if(typeof module!=='undefined')module.exports.compareHistory=compareHistory;
+
+if(typeof module!=='undefined')Object.assign(module.exports,{day,stamp});
