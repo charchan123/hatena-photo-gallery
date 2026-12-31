@@ -42,3 +42,6 @@ draft/kinoko-photo-register-v142-safety。固定版の配布ZIPに research/kino
 
 ## Windows向け合成試験版を生成
 前段 4237230490b0b97d2ba0f61c64dcf641948ad61a。配布ZIP e7fa0d3beabdbac4206ff38455e6c544ae682f652545c9d63d4bf30f0446769b、1004点を展開しCRC、全バイト一致。固定1.4.1からの差分17点（配布表含む）。次は別展開した配布版で主要試験。
+
+## 配布版の主要回帰と通信・鍵変更確認
+前段 9cbebc7aba2723b2d595da436bcfa62ca91003df。GitHub配布表と全差分17点のGit blob一致。写真938枚、6地図、H01、領域警告、緊急、別プロファイル、鍵変更・障害、候補整合を検証。指定保存模擬と実機未確認を区別。次は報告書と納品照合。
