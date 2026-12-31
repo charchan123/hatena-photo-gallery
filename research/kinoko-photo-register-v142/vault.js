@@ -75,8 +75,8 @@ const Vault=(()=>{
   if(m.pin!==null){
    strict(m.pin,['at','why']);must(stamp(m.pin.at)&&m.pin.at&&['目録操作前','追加復元前'].includes(m.pin.why))
   }
-  must(validID(t.line)&&validID(t.id)&&Number.isSafeInteger(t.generation)&&t.generation>=1&&same(t.maps,maps()));
-  must(Array.isArray(t.ancestors)&&t.ancestors.length<=Math.min(t.generation-1,512)&&t.ancestors.every(validID)&&new Set([t.id,...t.ancestors]).size===1+t.ancestors.length);
+  must(t.line!==t.id&&validID(t.line)&&validID(t.id)&&Number.isSafeInteger(t.generation)&&t.generation>=1&&same(t.maps,maps()));
+  must(Array.isArray(t.ancestors)&&t.ancestors.length<=Math.min(t.generation-1,512)&&!t.ancestors.includes(t.line)&&t.ancestors.every(validID)&&new Set([t.id,...t.ancestors]).size===1+t.ancestors.length);
   must(cfg.validate(t.doc)===t.doc);return t
  }
  async function checked(t,k,purpose,seq){
@@ -174,7 +174,7 @@ const Vault=(()=>{
   t.oncomplete=()=>{if(dest===src)head=pair;ok()}
  })}
  function claim(){return new Promise((ok,no)=>{navigator.locks.request('kinoko142-'+cfg.scope,{ifAvailable:true},async l=>{
-  if(!l){no(Error('tab'));return}await new Promise(end=>{release=end;ok()})
+  if(!l||closing){no(Error('tab'));return}await new Promise(end=>{release=end;ok()})
  }).catch(no)})}
  function relinquish(){release?.();release=null}
  const clock=t=>new Date(t).toLocaleString('ja-JP',{hour12:false});
@@ -186,10 +186,10 @@ const Vault=(()=>{
   bar.innerHTML='<strong role="status">'+(saving?'未保存・暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'　'+title()+'</strong>'+
   (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')+((dirty||warning||space!=='pair'||memoryNotice)?'<small>'+(space!=='pair'?'復元コピーを編集中。基本領域と別管理です。':'')+memoryNotice+(dirty?rescueState+'。'+(near?'まもなくロック。退避していない編集は失われます。':''):'')+warning+'</small>':'')
  }
- function say(s){if(id('vaultMsg'))id('vaultMsg').textContent=s}
+ function say(s){if(id('vaultMsg')){id('vaultMsg').textContent=s;if(s&&!s.startsWith('処理中'))dialog.scrollTop=0}}
  function panel(title,copy){
   dialog.innerHTML='<div class="line"><h2>'+title+'</h2>'+btn('exit','閉じる','quiet')+'</div><p role="alert" id="vaultMsg"></p>'+copy;
-  if(!dialog.open)dialog.showModal();dialog.scrollTop=0;dialog.querySelector('input[type=password]')?.focus()
+  if(!dialog.open)dialog.showModal();if(!active)id('vp')?.focus({preventScroll:true});dialog.scrollTop=0
  }
  let preview=null,expiry;
  function clearPreview(){clearTimeout(expiry);if(preview&&!active)relinquish();preview=null}
@@ -359,10 +359,10 @@ const Vault=(()=>{
  async function manage(){
   if(!active||busy||closing||typeof job!=='undefined'&&job)return;
   if(saving){panel('保存中','保存が完了したら開き直してください。');return}
-  const g=token(),keys=dirty?[]:await anchors().catch(()=>[]);
+  let listFailed=false;const g=token(),keys=dirty?[]:await anchors().catch(()=>{listFailed=true;return []});
   if(closing||g!==token()||busy)return;
   panel(dirty?'未保存の編集を救出':'保存・復元','<div class="identity"><b>'+title()+' ・ 第'+tip.generation+'世代</b><br>前回の領域　'+lastArea+'（最新とは限りません）<br>'+tip.area.origin+' ・ 開始時 第'+tip.area.generation+'世代 ／ 系列 '+tip.line.slice(0,8)+'<br>作成 '+clock(tip.area.born)+' ／ 確定 '+clock(head.current.created)+'</div>'+
-   (dirty?'<p class="warning">通常保存は未完了です。自動ロックで編集が失われます。今すぐ退避してください。</p>':btn('inventory','領域・容量を確認')+btn('points','保護世代一覧（'+keys.length+'件）'))+backupButtons()+(dirty?'':recoveryButtons(head,keys)+
+   (dirty?'<p class="warning">通常保存は未完了です。自動ロックで編集が失われます。今すぐ退避してください。</p>':btn('inventory','領域・容量を確認')+btn('points',listFailed?'保護一覧の取得失敗・再試行':'保護世代一覧（'+keys.length+'件）'))+backupButtons()+(dirty?'':recoveryButtons(head,keys)+
    '<div class="vbox"><b>ファイルから別の領域に復元</b><input id="vfile" type="file" accept=".kinoko,.json">'+pass('backPass','作成時のパスワード')+btn('restore','内容を検査して復元')+btn('importOld','旧版の合成JSONを移行')+'</div>'+
    '<label>この領域の名前（32文字以内）<input autocomplete="off" spellcheck="false" id="areaName" maxlength="32" value="'+escapeName(tip.area.name)+'"></label>'+btn('rename','領域名を保存')+
    '<p>切替時はロック後に「開く領域」で番号を選び、再認証してください。地図本体と公開画像はバックアップに含みません。</p><details><summary>この領域のパスワードを変更</summary>'+pass('currentPass','現在のパスワード')+pass('nextPass','新しいパスワード（12文字以上）')+pass('again','新しいパスワードを再入力')+btn('rotate','変更を確定')+'</details><p>別領域や外部ファイルには元のパスワードが必要です。</p>'));
@@ -435,8 +435,9 @@ const Vault=(()=>{
  function propose(k,current,next,source,box){
   must(!closing&&!document.hidden&&!dirty);
   clearTimeout(expiry);
+  if(current)must(current.area.areaId===space);
   const result=relation(current,next),frozen=JSON.stringify(next);
-  preview={k,current,next,frozen,result,source,until:Date.now()+120000,serial};
+  preview={k,current,next,frozen,result,source,from:Date.now(),until:Date.now()+120000,serial};
   expiry=setTimeout(()=>{if(preview&&!busy)dismiss()},120000);
   const row=(name,t,b)=>'<div class="vbox"><b>'+name+'</b><p>'+(t?(b?clock(b.created)+' ｜ ':'')+'第'+t.generation+'世代 ・ 系列 '+t.line.slice(0,8)+'<br>'+cfg.summary(t.doc):'認証できません')+'</p></div>';
   panel('復元前の比較',row('現行 ・ '+label(space),current,head.current)+row(source+(box?.format==='kinoko-142'?' ／ '+label(next.area.areaId)+' '+escapeName(next.area.name)+(next.area.pin?'（保護世代）':''):''),next,box)+
@@ -449,7 +450,7 @@ const Vault=(()=>{
   const name=a==='anchor'?id('savedPoint').value:null;
   if(a==='anchor')must((await anchors()).includes(name));
   const box=name?await query('protected','get',name):head.previous;
-  const next=await readBox(box,k,'local');must(next.area.areaId===space);let current=null;
+  const next=await readBox(box,k,'local');must(next.area.areaId===space&&Boolean(next.area.pin)===Boolean(name));let current=null;
   try{current=await readBox(head.current,k,'local')}catch{}
   propose(k,current,next,name?'保護世代 '+name.slice(-8):'直前の保存',box);if(name)preview.anchor=[name,box]
  }
@@ -468,7 +469,7 @@ const Vault=(()=>{
  }
  async function restoreCopy(){
   const p=preview,dest=uid();
-  const valid=()=>must(p&&p===preview&&!closing&&!document.hidden&&p.serial===serial&&!dirty&&Date.now()<p.until);
+  const valid=()=>must(p&&p===preview&&!closing&&!document.hidden&&p.serial===serial&&!dirty&&Date.now()>=p.from&&Date.now()<p.until);
   valid();
   if(p.current)must(same(p.current,await readBox(head.current,p.k,'local')));
   must(JSON.stringify(p.next)===p.frozen&&relation(p.current,p.next)===p.result);
