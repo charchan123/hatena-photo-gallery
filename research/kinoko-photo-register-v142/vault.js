@@ -47,7 +47,23 @@ const Vault=(()=>{
   const box=await seal(validate(t),k,purpose,seq);
   must(same(t,await readBox(box,k,purpose)));return box
  }
- let space='pair',tip,protect=false,failure='',draftID,marker='kinoko142-interrupted',warn=false;
+ let space='pair',tip,protect=false,failure='',draftID,warning='',rescueState='',lastArea='',near=false;
+ const marker=()=> 'kinoko142-interrupted/'+space;
+ const unavailable='警告状態を確認できません。前回の中断や未保存の可能性があります。';
+ function inspect(){
+  try{
+   const value=localStorage.getItem(marker());
+   warning=value===null?'':value==='1'?'この領域の前回の未保存分が失われた可能性があります。緊急版と比較してください。':unavailable;
+   if(localStorage.getItem('kinoko141-interrupted')!==null)warning+=' 旧1.4.1の中断通知あり（対象領域不明）。'
+  }catch{warning=unavailable}
+ }
+ function mark(on){
+  try{
+   if(on)localStorage.setItem(marker(),'1');else localStorage.removeItem(marker());
+   if(localStorage.getItem(marker())!==(on?'1':null))throw Error();
+   if(!on)inspect()
+  }catch{warning=unavailable+' 警告の書込失敗。'}
+ }
  const label=s=>s==='pair'?'基本領域':'コピー '+s.slice(0,8);
  const token=()=>[space,tip?.id,serial].join('/');
  const clean=()=>active&&!dirty&&!saving&&!closing;
@@ -74,7 +90,7 @@ const Vault=(()=>{
   let conflict=false;
   r.onsuccess=()=>{
    try{
-    must(same(r.result,expected)&&space===src&&head===expected);
+    must(!closing&&same(r.result,expected)&&space===src&&head===expected);
     if(dest!==src)must(!closing&&guard===serial&&preview);
     if(pin)a.add(expected.current,src+'/'+String(expected.current.seq).padStart(16,'0')+'-'+uid());
     for(const [name,box] of rekey)a.put(box,name);
@@ -92,10 +108,10 @@ const Vault=(()=>{
  const btn=(n,t,c='')=>'<button class="small '+c+'" type="button" data-vault="'+n+'">'+t+'</button>';
  const pass=(name,label)=>'<label>'+label+'<input id="'+name+'" type="password" maxlength="256" autocomplete="off" spellcheck="false"></label>';
  function status(){
-  bar.hidden=!active;if(!active)return;
+  bar.hidden=!active;if(!active||closing)return;
   bar.className=dirty&&!saving?'unsaved':'';
-  bar.innerHTML='<strong role="status">'+(saving?'暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み　'+label(space)+' ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'</strong>'+
-  (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')
+  bar.innerHTML='<strong role="status">'+(saving?'未保存・暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'　'+label(space)+'</strong>'+
+  (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')+((dirty||warning)?'<small>'+(dirty?rescueState+'。'+(near?'まもなくロック。退避していない編集は失われます。':''):'')+warning+'</small>':'')
  }
  function say(s){if(id('vaultMsg'))id('vaultMsg').textContent=s}
  function panel(title,copy){
@@ -113,9 +129,9 @@ const Vault=(()=>{
    const list=(await query('vault','getAllKeys')).filter(x=>x==='pair'||validID(x));
    if(!list.includes(space))space='pair';
    const saved=await read(),keys=await anchors();
-   try{warn=!!localStorage.getItem(marker)}catch{warn=true}
+   inspect();
    panel(saved?'ロックを解除':'初回設定',
-    (warn?'<p class="warning">前回の未保存分が失われた可能性があります。別タブで作業中でなければ緊急退避版と比較してください。</p>':'')+
+    (warning?'<p class="warning">'+warning+'</p>':'')+
     '<p>'+cfg.label+' ｜ 合成データ専用</p>'+
     (list.length>1?'<label>開く領域<select id="space">'+list.map(s=>'<option value="'+s+'" '+(space===s?'selected':'')+'>'+label(s)+'</option>').join('')+'</select></label>':'')+
     (saved?'<p>選択した領域のパスワードを入力してください。</p>':'<p>12文字以上の長いパスワードを設定し、安全に保管してください。移行時も先に新規設定します。</p>')+
@@ -130,7 +146,7 @@ const Vault=(()=>{
  }
  function activate(t,k){
   if(closing)return;
-  key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
+  inspect();key=k;tip=t;active=true;last=Date.now();hidden=document.hidden?last:0;
   serial++;document.querySelector('.safetyNotice')?.remove();dismiss();cfg.apply(structuredClone(t.doc));status()
  }
  async function enter(a){
@@ -155,15 +171,15 @@ const Vault=(()=>{
     if(n===draftID)must(same({...t.doc,revision:tip.doc.revision},tip.doc))
    }
    const current=await checked(t,key,'local',head.current.seq+1);
-   await commit({current,previous:head.current},{pin});tip=t;protect=false;
-   if(serial===n){dirty=false;latest=null;try{localStorage.removeItem(marker)}catch{}}
+   must(!closing&&active);await commit({current,previous:head.current},{pin});tip=t;protect=false;
+   if(serial===n){dirty=false;latest=null;mark(false);rescueState=''}
   }}catch(e){failure=reason(e);dirty=true}finally{saving=false;status();if(closing)finishLock()}
  }
  function save(data,operation){
   if(!active||closing)return;
   latest=structuredClone(data);serial++;dirty=true;
   if(operation){protect=true;draftID=serial}
-  try{localStorage.setItem(marker,'1')}catch{}
+  mark(true);rescueState='緊急退避未実施';
   flush()
  }
  function finishLock(force=false){
@@ -173,7 +189,7 @@ const Vault=(()=>{
  }
  function lock(force=false){
   if(!active||closing)return;
-  if(!force&&dirty&&!saving&&!confirm('未保存分は失われます。退避せずロックしますか？'))return;
+  if(!force&&dirty&&!confirm('未保存分は失われます。退避せずロックしますか？'))return;
   closing=true;clearPreview();document.body.style.visibility='hidden';document.querySelectorAll('dialog').forEach(d=>d.close());
   setTimeout(()=>finishLock(true),2000);finishLock()
  }
@@ -208,7 +224,7 @@ const Vault=(()=>{
    const url=URL.createObjectURL(new Blob([text],{type:'application/octet-stream'})),link=document.createElement('a');
    link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
   }
-  say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
+  valid();if(rescue)rescueState=picker?'緊急退避済み・通常保存未完了':'緊急退避の保存完了未確認';say((rescue?'緊急退避版（通常保存は未完了）':'通常版')+(picker?'を保存し、読戻し一致を確認しました。':'のダウンロードを開始しました。保存完了は未確認です。'))
  }
  async function writeFresh(handle,text,valid){
   const empty=async()=>{
@@ -313,6 +329,7 @@ const Vault=(()=>{
    else if(a==='download'||a==='picker')await exportBox(a==='picker');
    else if(a==='restore'||a==='importOld')await fromFile(a)
   }catch(e){
+   if(dirty&&['picker','download'].includes(a))rescueState=e.name==='AbortError'?'緊急退避を取消':'緊急退避失敗・保存未確認';
    say(e.message==='tab'?'別のタブで編集中です。先にそちらをロックしてください。':
     e.message==='occupied'?'既存ファイルへの上書きを拒否しました。別の新しい名前で保存してください。':
     e.message==='verify'?'読戻し不一致。出力は使用せず、新規ファイルに再退避してください。':
@@ -323,25 +340,25 @@ const Vault=(()=>{
    dialog.querySelectorAll('button,select').forEach(b=>b.disabled=false);status();if(closing)finishLock()
   }
  }
- function checkTime(){if(preview&&Date.now()>=preview.until&&!busy)dismiss();let now=Date.now();if(active&&(now<last||now-last>=900000||hidden&&now-hidden>=300000))lock(true)}
+ function checkTime(){if(preview&&Date.now()>=preview.until&&!busy)dismiss();let now=Date.now();if(active&&dirty&&!near&&now-last>=840000){near=true;status()}if(active&&(now<last||now-last>=900000||hidden&&now-hidden>=300000))lock(true)}
  function legacy(state){
   must(clean()&&!busy&&!dialog.open);
   const migrated=cfg.migrate({format:'kinoko-demo-edits-1',state});
   propose(key,tip,initial(cfg.validate(migrated)),'旧版の合成編集',null)
  }
  function install(options){
-  try{if(localStorage.getItem(marker)){
+  inspect();if(warning){
    const note=document.createElement('div');note.className='safetyNotice';note.setAttribute('role','alert');
-   note.textContent='未保存分が残った可能性があります。別タブの作業状況と緊急退避版をご確認ください。';
+   note.textContent=warning;
    const hide=document.createElement('button');hide.textContent='閉じる';hide.onclick=()=>note.remove();note.append(hide);document.body.append(note)
-  }}catch{}
+  }
   cfg=options;ready=connect().catch(()=>{db=null});
   dialog=document.createElement('dialog');dialog.id='vpanel';bar=document.createElement('div');bar.id='vbar';bar.hidden=true;
   document.body.append(dialog);id('status').before(bar);
   for(let el of [dialog,bar])el.addEventListener('click',e=>{let b=e.target.closest('[data-vault]');if(b)action(b.dataset.vault)});
   dialog.oncancel=e=>{if(e.target!==dialog)return;e.preventDefault();if(!busy)dismiss()};
   dialog.addEventListener('keydown',e=>{if(e.key==='Enter'&&id('vp')&&e.target.type==='password'){e.preventDefault();dialog.querySelector('.primary').click()}});
-  for(let n of ['pointerdown','keydown','wheel','input'])addEventListener(n,e=>{checkTime();if(e.isTrusted&&!closing)last=Date.now()},true);
+  for(let n of ['pointerdown','keydown','wheel','input'])addEventListener(n,e=>{checkTime();if(e.isTrusted&&!closing){last=Date.now();if(near){near=false;status()}}},true);
   setInterval(checkTime,5000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&preview){dismiss()}checkTime();hidden=document.hidden?Date.now():0});
   addEventListener('beforeunload',e=>{if((dirty||saving||busy)&&!closing){e.preventDefault();e.returnValue=true}});
   addEventListener('pagehide',()=>{closing=true;key=null;relinquish();document.body.style.visibility='hidden'});
