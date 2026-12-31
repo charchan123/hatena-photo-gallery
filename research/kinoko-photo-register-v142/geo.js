@@ -40,6 +40,8 @@ const Geo=(()=>{
  }
  function strictPractice(a){
   check(a&&Object.getPrototypeOf(a)===Object.prototype&&Object.keys(a).length<=938);
+  const bad=Object.keys(a).filter(id=>!Fixed142.has(id));
+  if(bad.length)throw Error('practice:'+bad.length);
   for(let [id,v] of Object.entries(a)){strict(v,['place','basis']);check(/^demo-obs-[0-9a-f]{64}$/.test(id)&&v.basis==='模擬'&&(v.place===-1||str(v.place,6)))}
  }
  function summary(x){
