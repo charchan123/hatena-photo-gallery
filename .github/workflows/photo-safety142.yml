@@ -1,0 +1,25 @@
+name: Photo safety 142
+'on':
+  pull_request:
+    branches: ['draft/kinoko-photo-register-v141-safety']
+    paths: ['research/kinoko-photo-register-v142/**']
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.event_name == 'push' || github.head_ref == 'draft/kinoko-photo-register-v142-safety'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/kinoko-photo-register-v142
+      - name: Check application and synthetic catalog
+        working-directory: research/kinoko-photo-register-v142
+        run: |
+          for f in *.js; do node --check "$f"; done
+          node test_catalog141.js
+          node test_history.js
+          node test_dates.js
+
