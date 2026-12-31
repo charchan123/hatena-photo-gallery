@@ -51,7 +51,7 @@ const Vault=(()=>{
     strict(d,['line','id','ancestors','generation','maps','doc']);
     return validate({...d,area:areaInfo('旧版',d.generation),catalog:Fixed142.revision})
    }
-   if(h.format==='kinoko-13')return initial(cfg.validate(d));
+   if(h.format==='kinoko-13'){must(purpose==='backup');return initial(cfg.validate(d))}
    return validate(d)
   }finally{raw.fill(0)}
  }
@@ -279,7 +279,7 @@ const Vault=(()=>{
   try{
    const {quota,usage}=await navigator.storage.estimate();
    if(!Number.isFinite(quota)||!Number.isFinite(usage))throw Error();
-   if(!closing&&active&&g===token()){memoryNotice=quota-usage<need?'空き容量が少ない可能性があります。別媒体に退避してください。':'';status()}
+   if(!closing&&active&&g===token()){const hint=quota-usage<need?'空き容量が少ない可能性があります。別媒体に退避してください。':'';if(hint!==memoryNotice){memoryNotice=hint;status()}}
    return 'ブラウザー推定　使用 '+fmt(usage)+' ／ 割当 '+fmt(quota)
   }catch{return 'ブラウザーの容量は確認不能です'}
  }
@@ -440,6 +440,7 @@ const Vault=(()=>{
   expiry=setTimeout(()=>{if(preview&&!busy)dismiss()},120000);
   const row=(name,t,b)=>'<div class="vbox"><b>'+name+'</b><p>'+(t?(b?clock(b.created)+' ｜ ':'')+'第'+t.generation+'世代 ・ 系列 '+t.line.slice(0,8)+'<br>'+cfg.summary(t.doc):'認証できません')+'</p></div>';
   panel('復元前の比較',row('現行 ・ '+label(space),current,head.current)+row(source+(box?.format==='kinoko-142'?' ／ '+label(next.area.areaId)+' '+escapeName(next.area.name)+(next.area.pin?'（保護世代）':''):''),next,box)+
+   (source.includes('合成')?'<div class="identity">'+(next.doc.originals?'元写真側の旧編集のみ。掲載写真側のグループ・場所・お気に入りは空。':'掲載写真側の旧編集のみ。元写真側は未登録。')+' 地図・星・共有は初期状態、履歴は移行の1件のみ。現在の編集を引き継ぎません。</div>':'')+
    '<p class="warning"><b>'+result+'</b><br>'+difference(current?.doc,next.doc)+'</p>'+
    '<p>候補には後の編集が含まれない場合があります。元の領域はそのまま残し、現在の解除用パスワードで別コピーを作ります。自動統合はしません。</p>'+
    btn('confirmCopy','別の領域に復元','primary')+btn('exit','取り消す'))

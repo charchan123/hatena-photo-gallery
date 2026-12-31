@@ -60,10 +60,10 @@ const Private=(()=>{
   Vault.install({scope:'photos',label:'写真の整理・元写真（共通）',validate,initial:init,
    apply(x){doc=x;rebuild(x);cfg.apply(x)},
    migrate(x){
-    const next=structuredClone(doc);
+    const next=init();next.edits.favorites=[];
     if(x.format==='kinoko-v12-synthetic-state-1'){
-     strict(x,['format','revision','edits']);check(!next.shared.length&&!next.geo.places.length);next.revision=x.revision;next.edits=x.edits
-    }else{strict(x,['format','state']);check(x.format==='kinoko-demo-edits-1'&&!next.shared.length);next.originals=Fixture.validate(x.state)}
+     strict(x,['format','revision','edits']);next.revision=x.revision;next.edits=x.edits
+    }else{strict(x,['format','state']);check(x.format==='kinoko-demo-edits-1');next.originals=Fixture.validate(x.state)}
     next.history.push({area:'migration',when:new Date().toISOString()});next.history=next.history.slice(-100);return next
    },summary:Geo.summary})
  }
