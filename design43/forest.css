@@ -1,0 +1,62 @@
+/* C-4.3. Shared tokens also used by the Hatena host. */
+:root {
+  --ink:#1b2922; --fir:#123c2b; --leaf:#12543a; --mist:#f2f6f0;
+  --rule:#ccd7cd; --dim:#55675b; --night:#11271f; --paper:#faf8ec;
+  --book:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;
+  --sans:"Hiragino Kaku Gothic ProN","Yu Gothic Medium","Noto Sans CJK JP",sans-serif;
+  --edge:clamp(14px,3.3vw,40px); --page:1180px; --line:1px solid var(--rule);
+  --title:clamp(24px,2.45vw,31px); --heading:clamp(19px,2vw,23px);
+}
+.k43, .k-head {font:15px/1.78 var(--sans); color:var(--ink);background:white;overflow-wrap:anywhere}
+.k43 {margin:0;padding:0;opacity:1}
+.k43 main,.k43 #gallery-content-root {display:flow-root;box-sizing:border-box;width:100%;max-width:var(--page);margin:auto;padding:0 var(--edge) 50px;background:none}
+.k43 main *, .k-head * {box-sizing:border-box;min-width:0}
+.k43 main :is(h1,h2,h3,h4,p,dl,dd) {margin:0}
+.k43 main :is(h1,h2,h3,h4) {font-family:var(--book);line-height:1.52;color:var(--fir);letter-spacing:.025em;text-shadow:none}
+.k43 main h1, .k43 main #detail-title {font-size:var(--title)}
+.k43 main h2 {font-size:var(--heading)}
+.k43 main h3 {font-size:clamp(17px,1.65vw,20px)}
+.k43 main a,.k-head a {color:var(--fir);text-decoration:none}
+.k43 main a:hover,.k-head a:hover {text-decoration:underline;text-underline-offset:4px}
+.k43 main :is(button,summary,select),.k-head :is(summary,button){cursor:pointer}
+.k43 main :focus-visible,.k-head :focus-visible {outline:3px solid #bf791a;outline-offset:3px}
+.k43 main img.k-failed {background:var(--mist);color:var(--fir);font:13px var(--sans)}
+.k43 main [hidden] {display:none!important}
+.k43 main>footer:not(.portal-about) {margin-top:36px;padding:18px 0;text-align:center;border-top:var(--line)}
+.k43 main>footer:not(.portal-about) a {font-size:14px;background:none;border:0;box-shadow:none}
+.k-head {position:relative;z-index:15;margin:0 calc(-1 * var(--edge)) clamp(18px,2.5vw,32px);line-height:1.45}
+.k-head .k-tools,.k-tools summary,.k-tools form,.k-head .k-nav a,.k-doors b {display:flex;align-items:center;gap:9px}
+.k-head .k-tools {justify-content:flex-end;gap:18px;height:46px;padding:0 var(--edge);font-size:13px;position:relative}
+.k-head details {padding:0;border:0;background:none;margin:0}
+.k-tools summary {min-height:40px;list-style:none}
+.k-tools summary::-webkit-details-marker {display:none}
+.k-head .k-search summary {display:none}
+.k-tools form {gap:0;margin:0;overflow:hidden;border:1px solid #879989;border-radius:4px;background:white}
+.k-tools :is(button,input) {border:0;padding:0 10px;background:white;color:var(--fir);height:31px;font:inherit}
+.k-tools input {width:185px}
+.k-tools button {display:grid;place-items:center}
+.k-tools form:focus-within {outline:2px solid var(--leaf)}
+.k-menu nav {position:absolute;right:var(--edge);top:100%;background:white;box-shadow:0 6px 20px #11271f1a;border:var(--line);width:min(272px,90%);padding:6px 20px;z-index:2}
+.k-menu nav a {display:block;padding:10px 0;border-bottom:var(--line);font-size:14px}
+.k-icon {width:18px;height:18px;vertical-align:middle;flex:none;color:var(--fir)}
+.k-head .k-banner {display:flex;position:relative;align-items:center;justify-content:flex-end;height:clamp(110px,12vw,156px);background:var(--night);overflow:hidden}
+.portal-index .k-banner {height:clamp(130px,15vw,192px)}
+.k-banner img {position:absolute;inset:0;height:100%;width:100%;object-fit:cover;object-position:50% 42%}
+.k-banner span {position:relative;font:600 clamp(28px,3.45vw,45px)/1.4 var(--book);letter-spacing:.095em;color:white;text-shadow:0 1px 6px #0009;margin:0 8% 0 0}
+.k-head .k-nav {display:grid;grid-template-columns:repeat(4,1fr);border-bottom:var(--line)}
+.k-head .k-nav a {justify-content:center;position:relative;min-height:51px;font-weight:600;font-size:clamp(14px,1.4vw,17px)}
+.k-nav a+a:before {content:"";position:absolute;left:0;border-left:var(--line);height:18px}
+.k-nav a:is([aria-current],:hover):after {content:"";position:absolute;bottom:0;width:73%;border-bottom:2px solid var(--fir)}
+.k-nav small,.k-doors small {font:normal 13px var(--sans);color:var(--dim)}
+@media(max-width:850px){.k-head .k-nav a{gap:5px;font-size:14px}.k-nav small{font-size:11px}}
+@media(max-width:680px){
+  .k-head .k-tools{height:42px;gap:14px}.k-head .k-search summary{display:flex;justify-content:center;width:40px}
+  .k-tools form{position:absolute;z-index:3;top:100%;left:3%;width:94%;padding:4px}
+  .k-tools input{flex:1;font-size:16px;height:36px}
+  .k-head .k-banner{height:clamp(84px,24vw,130px)}.portal-index .k-banner{height:clamp(97px,28vw,144px)}
+  .k-banner span{font-size:clamp(20px,5.55vw,31px);margin-right:5%;letter-spacing:.055em}
+  .k-banner img{width:114%;max-width:none;left:-14%;object-position:50% 44%}
+  .k-head .k-nav{grid-template-columns:1fr 1fr}.k-head .k-nav a{min-height:42px;font-size:clamp(13px,3.7vw,16px)}
+  .k-nav a:nth-child(n+3){border-top:var(--line)}.k-nav a:nth-child(3):before{display:none}
+}
+@media(max-width:370px){.k-nav .k-icon{width:16px}.k-head .k-nav a{gap:3px}.k-nav small{font-size:10px}}

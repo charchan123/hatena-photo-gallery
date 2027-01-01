@@ -3099,6 +3099,9 @@ def build_gallery(*, sync_run=None):
         generate_index(grouped, exif_cache, **index_options)
     generate_new_top(grouped, exif_cache, **index_options)
     generate_favorite_page(grouped)
+    if isinstance(portal_status, dict) and portal_status.get("build_ok"):
+        from design43 import decorate
+        decorate(OUTPUT_DIR)
     if sync_run:
         sync_run.finalize(OUTPUT_DIR, [season_available, observation_records, detail_views,
                           feature_search_available, research_summary, best_shot_summary],
