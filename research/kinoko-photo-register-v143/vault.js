@@ -221,7 +221,7 @@ const Vault=(()=>{
   }
   bar.className=dirty&&!saving?'unsaved':'';
   bar.innerHTML=(stop?'<b class="alert">世代上限・読取専用。暗号化バックアップを保存してください。</b>':bound===MAX-1?'<b class="alert">残り1世代。次の保存後は編集停止</b>':'')+'<strong role="status">'+(saving?'未保存・暗号化して保存中…':dirty?'未保存 ｜ 保存失敗・'+failure+'。再試行か別媒体へ退避してください':'保存済み ・ 第'+tip.generation+'世代　'+clock(head.current.created))+'　'+title()+'</strong>'+
-  (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')+((dirty||warning||space!=='pair'||memoryNotice)?'<small>'+(space!=='pair'?'復元コピーを編集中。基本領域と別管理です。':'')+memoryNotice+(dirty?rescueState+'。'+(near?'まもなくロック。退避していない編集は失われます。':''):'')+warning+'</small>':'')
+  (dirty&&!saving?btn('retry','再試行')+btn('manage','緊急暗号化バックアップ','primary'):btn('manage','保存・復元'))+btn('lock','ロック')+((dirty||warning||space!=='pair'||memoryNotice)?'<small>'+(space!=='pair'?'復元コピーを開いています。基本領域と別管理です。':'')+memoryNotice+(dirty?rescueState+'。'+(near?'まもなくロック。退避していない編集は失われます。':''):'')+warning+'</small>':'')
  }
  function say(s){if(id('vaultMsg')){id('vaultMsg').textContent=s;if(s&&!s.startsWith('処理中'))dialog.scrollTop=0}}
  function panel(title,copy){
@@ -320,7 +320,7 @@ const Vault=(()=>{
    const {quota,usage}=await Promise.race([navigator.storage.estimate(),new Promise((_,reject)=>{timeout=setTimeout(reject,4000)})]);
    if(!Number.isFinite(quota)||!Number.isFinite(usage)||quota<0||usage<0)throw Error();
    const free=quota-usage;
-   hint=free<need?'空き容量僅少・保存失敗の危険。退避推奨。':free<Math.max(10*need,10485760)?'空き容量少・退避推奨。':'推定容量に余裕あり。';
+   hint=free<need?'空き容量僅少・書込困難の恐れ。退避推奨。':free<Math.max(10*need,10485760)?'空き容量少・退避推奨。':'推定容量に余裕あり。';
    summary='ブラウザー推定　使用 '+fmt(usage)+' ／ 割当 '+fmt(quota)
   }catch{}finally{clearTimeout(timeout)}
   if(!closing&&active&&g===token()&&order===estimateId){
@@ -534,7 +534,7 @@ const Vault=(()=>{
   valid();
   capacity(sizeOf(current)*4);const checkpoint=p.current?await protection(p.current,p.k,'追加復元前'):false;
   valid();await commit({current,previous:null},{pin:checkpoint,dest,guard:p.serial});
-  const event=p.hash&&journal.find(p.hash,p.next.area.areaId);
+  const event=p.hash&&space===p.next.area.areaId&&journal.find(p.hash,p.next.area.areaId);
   if(event)journal.stage(event,'added',p.hash,dest);
   let copy;
   try{copy=await read(dest);
@@ -543,7 +543,7 @@ const Vault=(()=>{
   const old=label(space);space=dest;head=copy;activate(next,p.k);
   if(event&&journal.stage(event,'matched',p.hash,dest))proof={event,dest,token:token(),hash:p.hash,id:next.id};
   inspect();
-  panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>'+p.source+' ／ 復元後 第'+next.generation+'世代</p><p>読戻し一致。現在は <b>'+label(space)+'</b> を編集中です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(proof?'<div class="identity">事象 '+event.id+' ／ 元 '+label(event.area)+'<br>対象緊急版と復元本文の照合一致。元領域には統合されません。<label><input type="checkbox" id="acceptCopy"> 比較した内容と復元先を確認しました</label>'+btn('recovered','この1件の回収を確認')+'</div>':'')+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
+  panel(p.source.startsWith('旧版')?'移行完了':'復元完了','<p>'+p.source+' ／ 復元後 第'+next.generation+'世代</p><p>読戻し一致。復元先は <b>'+label(space)+'</b> です。</p><p>'+old+' は保持しています。ロック後に「開く領域」で戻れます。</p><p>'+cfg.summary(tip.doc)+'</p>'+(proof?'<div class="identity">事象 '+event.id+' ／ 元 '+label(event.area)+'<br>対象緊急版と復元本文の照合一致。元領域には統合されません。<label><input type="checkbox" id="acceptCopy"> 比較した内容と復元先を確認しました</label>'+btn('recovered','この1件の回収を確認')+'</div>':'')+(p.current?'':'<p class="warning">最新分が読めないため後の編集が欠けている可能性があります。</p>'))
  }
  async function action(a){
   if(busy||closing||a==='picker'&&!directWrite)return;
