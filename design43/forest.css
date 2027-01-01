@@ -64,9 +64,11 @@
 .k-head .k-banner img {width:57%;left:0;object-position:50% 38%;mask-image:linear-gradient(90deg,#000 67%,transparent)}
 .k-head .k-banner span{margin-right:9%;text-shadow:0 1px 3px #0005}
 @media(max-width:680px){
- .k-head .k-banner img {width:65%;left:-6%;object-position:50% 41%}
+ .k-head .k-banner img {width:58%;left:0;object-position:50% 41%}
  .k-head .k-banner span {margin-right:5%}
 }
+.k-head .k-tools button{min-width:40px}
+.k-head .k-search:not([open]) form{display:none}
 /* Journal cover */
 .k43 .portal-records-hero {display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px}
 .k43 .portal-records-heading {display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
@@ -114,7 +116,7 @@
  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
 }
 @media(max-width:940px){
- .k43 .portal-records-heading p:not(.portal-eyebrow){display:none}
+ .k43 .portal-records-heading p:not(.portal-eyebrow){font-size:13px;line-height:1.6}
  .k-doors a{grid-template-columns:29% auto 16px;gap:0 8px;padding:9px}
  .k-doors b{gap:5px;font-size:14px}
  .k43 .record-preview-row{gap:12px}.k43 .record-preview-list{gap:20px 30px}.k43 .record-preview-row:nth-child(3):before{left:-15px}
@@ -310,3 +312,38 @@ body.best-shots-index:before {content:"";position:absolute;inset:0 0 auto;z-inde
 }
 
 .k43 .record-preview-thumb img[src*="20261122220722"] {object-position:50% 68%}
+.k43 main #detail-title {color:var(--fir);line-height:1.5}
+.k43 main header.best-shots-hero>a {color:#d5e6cb}
+.k43 main .best-shots-hub {margin-bottom:10px}
+.k43 main .best-shot-grid .best-shot-card:only-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+.k43 main .best-shot-grid .best-shot-card:only-child .best-shot-stage {height:auto}
+.k43 main .best-shot-grid .best-shot-card:only-child .best-shot-photo img {max-height:560px}
+.k43 main .aiuo-link {display:flex;justify-content:center;align-items:center;width:100%;border-radius:4px}
+.k43 main .k-months {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+.k43 .k-months button {color:var(--fir);background:white;border:var(--k-rule);border-radius:4px;font:14px var(--sans);padding:7px 14px;min-height:40px}
+.k43 .k-months button[aria-pressed=true]{background:var(--leaf);color:white}
+.k43 main .k-months output {font-size:13px;margin-left:6px}
+.k43 .k-doors b {font-size:clamp(14px,1.3vw,17px);gap:6px}
+.k43 main .season-tab[aria-selected=true] * {color:white}
+.k43 main .record-preview-row:first-child .record-stars {margin-top:12px}
+.k43 main .record-preview-row:first-child .record-preview-body {justify-content:space-evenly}
+.k43 .record-preview-row:first-child .record-preview-heading {text-wrap:balance}
+.k43 .record-preview-list .record-preview-row:first-child .record-preview-thumb {min-height:clamp(265px,23vw,316px)}
+@media(max-width:740px){
+ .k43 main .best-shot-grid .best-shot-card:only-child{display:block}
+ .k43 .record-preview-list .record-preview-row:first-child .record-preview-thumb{min-height:0}
+ .k43 main .record-preview-row:first-child .record-stars{margin-top:2px}
+ .k43 .k-doors b{font-size:clamp(14px,4vw,17px)}
+}
+.k43 .guide-search-feedback.section {max-width:none;padding:0}
+.k43 .detail-hub .gallery.detail-mosaic {box-shadow:none}
+.k43 .detail-hub .gallery.detail-mosaic .mosaic-corner-bl.gallery-item {border-bottom-left-radius:9px}
+.k43 .detail-hub .gallery.detail-mosaic .mosaic-corner-br.gallery-item {border-bottom-right-radius:9px}
+@media(min-width:661px){
+ .k43 main .research-case.k-expanded {grid-template-rows:auto auto auto 1fr}
+ .k43 main .k-expanded .research-facts {padding-top:10px}
+ .k43 main .k-expanded .research-article {border-top:var(--k-rule);padding-top:12px}
+ .k43 main .k-expanded .research-photos:has(> :nth-child(3):last-child) {grid-template-columns:1.55fr 1fr}
+ .k43 main .k-expanded .research-photos:has(> :nth-child(3):last-child) .research-photo:first-child {grid-area:1/1/3/2}
+ .k43 main .k-expanded .research-photos:has(> :nth-child(3):last-child) .research-photo:first-child img {max-height:384px}
+}

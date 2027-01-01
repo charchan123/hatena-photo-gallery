@@ -69,3 +69,17 @@
     if(q||cat||m)add(app,'a','探索日記に戻る','','diary.html');
   });
 })();
+
+// Local files have no readable cross-file CSSOM in some browsers.
+// Leave the production LightGallery checks intact and supply a file viewer.
+if(location.protocol==='file:')document.addEventListener('click',event=>{
+ const a=event.target.closest('.best-shot-photo,.research-photo');
+ if(!a||event.ctrlKey||event.metaKey||event.shiftKey)return;
+ event.preventDefault();event.stopImmediatePropagation();
+ const dialog=document.createElement('dialog'),close=document.createElement('button'),img=new Image();
+ close.textContent='閉じる';close.onclick=()=>dialog.close();
+ dialog.setAttribute('aria-label','写真の拡大表示');
+ img.alt=a.querySelector('img')?.alt||'';img.src=a.href;
+ dialog.append(close,img);dialog.className='local-photo';document.body.append(dialog);
+ dialog.onclose=()=>{dialog.remove();a.focus()};dialog.showModal();
+},true);

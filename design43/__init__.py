@@ -89,6 +89,7 @@ def decorate(out):
         if f.stem == 'new-top':
             src, counts = cover_page(src, pics)
         if f.stem == 'index':
+            src = src.replace('class="guide-search-feedback"', 'class="guide-search-feedback section" aria-live="polite"')
             src = re.sub(r'<h2 id="guide-find-title">キノコを探す</h2>\s*'
                          r'<p>名前を入力して検索するか、五十音順の一覧から探せます。</p>', '', src)
             src = src.replace('aria-labelledby="guide-find-title"', 'aria-labelledby="guide-title"')

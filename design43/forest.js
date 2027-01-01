@@ -36,6 +36,43 @@
   document.addEventListener('load', e => {
     if (e.target instanceof HTMLImageElement) e.target.classList.remove('k-failed');
   }, true);
+  for (const panel of document.querySelectorAll('[data-season-panel]')) {
+    const cards = Array.from(panel.querySelectorAll('.mushroom-card'));
+    const months = cards.map(card => (card.querySelector('.season-card-meta span')?.textContent || '').match(/\d+月/g) || []);
+    const available = [...new Set(months.flat())].sort((a,b) => parseInt(a)-parseInt(b));
+    if (!available.length) continue;
+    const filters = document.createElement('div'), count = document.createElement('output');
+    filters.className = 'k-months';
+    for (const label of ['すべて', ...available]) {
+      const button = document.createElement('button');
+      button.textContent = label;
+      button.type = 'button';
+      button.setAttribute('aria-pressed', String(label === 'すべて'));
+      button.onclick = () => {
+        for (const btn of filters.querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn === button));
+        cards.forEach((card, i) => { card.hidden = label !== 'すべて' && !months[i].includes(label); });
+        count.textContent = label === 'すべて' ? '' : cards.filter(c => !c.hidden).length + '種類';
+      };
+      filters.append(button);
+    }
+    filters.append(count);
+    panel.querySelector('.mushroom-list').before(filters);
+  }
+  function keyboardTargets() {
+    for (const target of document.querySelectorAll('.index-page-btn,.thumb-fav')) {
+      target.setAttribute('role','button');
+      target.tabIndex = target.classList.contains('disabled') ? -1 : 0;
+      if (target.matches('.thumb-fav')) target.setAttribute('aria-label','お気に入り');
+    }
+  }
+  keyboardTargets();
+  const pages = document.querySelector('.index-pagination');
+  if (pages) new MutationObserver(keyboardTargets).observe(pages,{childList:true});
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('.index-page-btn:not(.disabled),.thumb-fav') && ['Enter',' '].includes(e.key)) {
+      e.preventDefault(); e.target.click();
+    }
+  });
   // Keep the same details, comment form, thread key and anchor throughout.
   for (const article of document.querySelectorAll('#research-open-cases .research-case')) {
     const thread = article.querySelector('[data-research-thread]');

@@ -37,7 +37,7 @@ urls={v:k for k,v in posts.items()}
 for f in root.glob('*.html'):save(f.name,f.read_text())
 print('pages',flush=True)
 esc=html.escape
-months=sorted({r['published'][:7] for r in records},reverse=True)
+months=sorted({d['datetime'][:7] for f in P().glob('archive*.html') for d in Soup(f.read_text(),'lxml').select('.archive-entry time')},reverse=True)
 aside='<aside class="local-aside"><h3>月別アーカイブ</h3>'+''.join(f'<a href="diary.html?month={m}">{m[:4]}年{int(m[5:])}月</a>'for m in months)+'</aside>'
 def page(t,content):
  return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(t)}</title><link rel="stylesheet" href="assets/forest.css"><script src="assets/forest.js" defer></script></head><body class="k43"><main id="gallery-content-root">{header(photos['cover'],'diary')}<div class="local-wrap">{content}{aside}</div></main></body></html>'''
@@ -45,6 +45,9 @@ if '--pages' in sys.argv:sys.exit()
 popular=[posts[a['href']] for f in sorted(P().glob('popular*.html')) for a in Soup(f.read_text(),'lxml').select('.archive-entry .entry-title-link')]
 assert len(set(popular))==len(records)
 journal=[]
+newest=[a['href'] for f in sorted(P().glob('archive*.html')) for a in Soup(f.read_text(),'lxml').select('.archive-entry .entry-title-link')]
+assert set(newest)=={r['url'] for r in records} and len(newest)==len(records)
+records.sort(key=lambda r:newest.index(r['url']))
 byurl={r['url']:i for i,r in enumerate(records)}
 for url,key in posts.items():
  raw=(P('articles')/(key+'.html')).read_text()
@@ -63,11 +66,13 @@ for url,key in posts.items():
  assert article.get_text()==original and [img['src'] for img in article.select('img')]==order
  i=byurl.get(url)
  t=dom.select_one('.entry-title-link').get_text(strip=True)
- day=dom.select_one('.entry-date time')['datetime'][:10]
+ day=dom.select_one('.entry-date time').get_text(strip=True)
+ assert re.fullmatch(r'\d{4}-\d{2}-\d{2}',day),day
  tags=[a.get_text(strip=True) for a in dom.select('.entry-categories a')]
  link='<a href="diary.html">← 探索日記</a>'
  if i is not None:
   r=records[i]
+  if day!=r['published'][:10]:print('article and portal dates',key,day,r['published'][:10])
   journal.append(dict(id=key,url=url,title=t,tags=tags,text=original,date=day,excerpt=r['excerpt'],img=picture(r['cover_src'])))
   for j,label in [(i-1,'新しい記事'),(i+1,'前の記事')]:
    if 0<=j<len(records):link+=f'<a href="{records[j]["url"]}">{label}</a>'

@@ -10,6 +10,7 @@ def start(b):
  p.route('https://**',lambda r:(external.append(r.request.url[:100]),r.abort())[-1])
  return p
 def go(p,file):
+ if "#" in file:p.goto("about:blank")
  p.goto((P('preview').resolve().as_uri()+'/')+file+('' if '.html' in file else '.html'),wait_until='domcontentloaded')
 def shot(p,name,w):
  p.screenshot(path=f'screens/{name}-{w}.jpg',quality=89,animations='disabled',timeout=20000)
@@ -29,8 +30,10 @@ if __name__=='__main__':
    p.wait_for_timeout(370)
    for w in (1366,390,320,360,412,768,1024,1920):
     p.set_viewport_size({'width':w,'height':1030 if w>=768 else 931})
-    p.wait_for_timeout(180 if name=='gallery' else 66)
+    p.wait_for_timeout(500 if name in ('gallery','unknown') else 66)
     if name=='case':p.locator('.k-expanded').first.evaluate("e=>e.scrollIntoView({block:'start'})")
+    if name in ('gallery','unknown'):
+     p.wait_for_function('''()=>{let g=document.querySelector(".detail-mosaic");return !g||g.scrollWidth<=g.clientWidth+2}''')
     info=p.evaluate("""()=>{const a=[...document.querySelectorAll('main a,main button,main input,main img,main h1,main h2,main h3,main p,main dd,main .mushroom-card-name')].filter(e=>e.offsetWidth&& !e.closest('.guide-thumb-row,.record-stars-native,.lg-container,[hidden]'));
     const out=a.filter(e=>e.getBoundingClientRect().right>innerWidth+2||e.getBoundingClientRect().left < -2||(!e.matches('input,img,.record-preview-excerpt')&&e.scrollWidth>e.clientWidth+3&&e.clientWidth>1)).map(e=>e.tagName+'.'+e.className+':'+e.clientWidth+'/'+e.scrollWidth);
     return {width:document.documentElement.scrollWidth,out:[...new Set(out)].slice(0,10),broken:a.filter(e=>e.tagName=='IMG'&&e.complete&&!e.naturalWidth).map(e=>e.src.split('/').pop()).slice(0,4),links:document.querySelectorAll('.k-nav a').length}}""")
