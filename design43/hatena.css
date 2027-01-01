@@ -52,3 +52,9 @@ body.k-host #main :is(.star-container,.entry-footer,.comment-box,.entry-content 
  body.k-host #container #main .archive-entry :is(.categories,.archive-entry-body){grid-column:1/-1}
  body.k-host #container #main .archive-entries-sort{justify-content:center}
 }
+body.k-host.kinoko-home-ready > nav.blog-controlls {position:relative!important;top:auto!important;right:auto!important;left:auto!important;display:flex!important;width:100%!important;justify-content:flex-end!important;max-width:var(--page)!important;height:auto!important;margin:auto!important;box-sizing:border-box!important;z-index:1!important}
+body.k-host #container #main .archive-entry .entry-thumb[style*="20261122220722"] {background-position:50% 66%!important}
+body.k-host #container #main .archive-entry {border-radius:0!important;box-shadow:none!important}
+body.k-host #container #main .entry-header .date {order:0!important}
+body.k-host #container #main .entry-header .categories {order:1!important}
+body.k-host #container #main .archive-entries-sort-separator {display:none}
