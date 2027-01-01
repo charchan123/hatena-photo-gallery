@@ -300,6 +300,14 @@ def assert_reviewed_source(base, path, current):
     original = git('show', f'{base}:{path}')
     if current == original:
         return
+    # C-4.3 final render only. Verify an exact insertion against the fixed base.
+    if path == 'main.py' and git('rev-parse', base).decode().strip() == 'b75b87c6aa5cf4335cd1b486927ac3682cbc982b':
+        anchor = b'    generate_favorite_page(grouped)\n'
+        call = (b'    if isinstance(portal_status, dict) and portal_status.get("build_ok"):\n'
+                b'        from design43 import decorate\n        decorate(OUTPUT_DIR)\n')
+        assert original.count(anchor) == 1
+        assert current == original.replace(anchor, anchor + call), path
+        return
     if path == 'data/guide-editorial-overrides.json' and git('rev-parse', base).decode().strip() == GUIDE_EDITORIAL_GROUP10_BASE:
         blob = b'blob ' + str(len(current)).encode('ascii') + b'\0' + current
         assert hashlib.sha1(blob).hexdigest() == GUIDE_EDITORIAL_GROUP10_BLOB, path
