@@ -127,3 +127,95 @@
  .k43 .record-card{grid-template-columns:32% 1fr}.k43 .record-card img{aspect-ratio:1}
 }
 @media(max-width:370px){.k-doors b{font-size:14px}.k-doors a{gap:5px}.k43 #records-heading{letter-spacing:0}.k43 .portal-content-count{font-size:11px}}
+/* Common editorial rhythm, without changing the native viewer or controls. */
+body.k43:not(.best-shots-index){padding:0;margin:0;max-width:none;background:white;color:var(--ink);font:15px/1.78 var(--sans)}
+.k43 main :is(.detail-hub,.detail-index-panel,.season-hub,.season-results,.feature-hub,.feature-results-panel,.favorite-hub,.research-hub,.research-cases-wrap,.subject-records) {background:white;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+.k43 main :is(.guide-hero,.aiuo-hero,.detail-hero,.feature-hero,.season-hero,.favorite-hero,.research-hero,.records-hero) {display:block;position:static;background:none;min-height:0;height:auto;padding:0 0 21px;overflow:visible;border-bottom:var(--k-rule);margin-bottom:22px}
+.k43 main header[class$="-hero"]:not(.best-shots-hero)::before,.k43 main header[class$="-hero"]::after {display:none}
+.k43 main header[class$="-hero"]>a {display:inline-block;position:static;background:none;padding:0;margin-bottom:10px;border:0;box-shadow:none;color:var(--leaf);font:13px var(--sans);text-shadow:none}
+.k43 main header[class$="-hero"]>div[class$="-hero-copy"] {display:block;position:static;transform:none;width:auto;max-width:none;inset:auto;padding:0;margin:0;min-height:0;background:none;text-shadow:none;color:inherit}
+.k43 main header[class$="-hero"] p {margin-top:5px;font:15px/1.7 var(--sans);max-width:none;text-shadow:none;color:inherit}
+.k43 main :is(.feature-hub-body,.season-hub-body,.favorite-hub-body,.detail-hub-body,.detail-hub>.knowledge-panel,.season-results-wrap) {background:none;padding:0;border:0}
+.k43 main :is(.aiuo-results-heading,.feature-results-heading,.season-results__header,.detail-section-heading,.favorite-section-heading,.research-cases-heading,.guide-section-heading) {padding:0;margin:20px 0 14px;background:none;border:0}
+.k43 main :is(.aiuo-results-heading,.research-cases-heading,.feature-results-heading) {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;border-top:var(--k-rule);padding-top:20px}
+.k43 main :is(.feature-controls fieldset,.feature-warning,.season-note,.feature-coverage,.favorite-empty,.feature-empty,.search-empty) {background:var(--mist);border:none;border-radius:4px;padding:13px;color:var(--fir);font-size:14px}
+.k43 main :is(.season-tab,.feature-filter,.feature-clear,.kana-btn,.index-page-btn,.aiuo-link) {font:600 15px/1.4 var(--sans);background:white;border:1px solid #9eafa3;border-radius:4px;color:var(--fir);box-shadow:none;padding:7px 4px;min-height:40px}
+.k43 main :is(.season-tab[aria-selected=true],.feature-filter[aria-pressed=true],.kana-btn.active,.aiuo-link:hover,.index-page-btn:hover){background:var(--leaf);color:white}
+.k43 main :is(.feature-filter,.feature-clear,.index-page-btn) {padding-inline:14px}
+.k43 main :is(.season-tab,.feature-filter)[aria-selected=true] * {color:white}
+.k43 main .season-tabs {gap:8px}
+.k43 main .aiuo-links {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0;max-width:none;padding:0}
+.k43 main .aiuo-link {width:auto;display:grid;place-items:center}
+.k43 main :is(.index-search-input,.search-input){width:100%;max-width:none;min-height:44px;padding:6px 12px;border:1px solid #7a9482;background:white;box-shadow:none;border-radius:4px;font:16px var(--sans);margin:0}
+.guide-hub-body,.guide-find-grid,.guide-way-grid,.aiuo-filter-panel,.aiuo-results-heading,.kana-grid {display:grid;gap:clamp(18px,2.3vw,32px)}
+.guide-hub-body{grid-template-columns:minmax(0,2.5fr) minmax(210px,1fr)}
+.guide-hub-separator,.guide-find-zone>.guide-section-heading{display:none}
+.k43 main .guide-note-zone .guide-section-heading{margin-top:0}
+.guide-find-grid{grid-template-columns:1fr 1.15fr}
+.guide-mini-panel+.guide-mini-panel,.guide-note-zone{border-left:var(--k-rule);padding-left:22px}
+.k43 main .guide-mini-panel p,.k43 main .guide-section-heading p {font-size:14px;margin:6px 0 14px}
+.k43 .guide-note-action small {display:block;font-weight:400}
+.guide-panel--ways {margin-top:30px;border-top:var(--k-rule)}
+.guide-way-grid{grid-template-columns:repeat(4,1fr);gap:18px}
+.guide-way img {display:block;width:100%;aspect-ratio:1.75;object-fit:cover;margin-bottom:10px}
+.guide-way strong{font:700 18px var(--book)}
+.guide-way small{display:block;font-size:13px}
+.k43 .guide-way strong:after{content:'→';float:right;font-size:16px}
+.k43 .index-search-box,.k43 .search-wrap {width:100%;margin:0;padding:0}
+.k43 main :is(.mushroom-list,.index-search-results:not(:empty)){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px;max-width:none;margin:18px auto}
+.k43 main .index-search-results:not(:empty){grid-template-columns:repeat(3,minmax(0,1fr))}
+.k43 main .mushroom-card {width:auto;padding:0;border:0;border-radius:0;box-shadow:none;background:white;filter:none;transform:none;overflow:visible}
+.k43 main .mushroom-card-thumb {border-radius:5px;overflow:hidden;aspect-ratio:1.5;height:auto;padding:0}
+.k43 main .mushroom-card-thumb img {display:block;object-fit:cover;width:100%;height:100%;border-radius:0}
+.k43 main .mushroom-card-name {padding:8px 0 0;background:none;text-align:left;font-size:15px;font-weight:bold;line-height:1.55;color:var(--fir);overflow-wrap:anywhere}
+.k43 main :is(.feature-chips,.season-card-meta) {padding:6px 0 0}
+.k43 .aiuo-filter-panel{grid-template-columns:1.3fr 1fr;margin-top:12px;align-items:center;background:var(--mist);padding:12px 18px}
+.k43 .kana-grid{grid-template-columns:1.4fr repeat(5,1fr);gap:7px}
+.k43 .kana-grid .kana-btn{border-radius:24px;width:auto;margin:0}
+.k43 .detail-hub .view-tabs{background:white;border:0;padding:0;gap:0;margin:14px 0 20px}
+.k43 .view-tabs .view-tab {flex:1;border-radius:2px;background:white;color:var(--fir);border:1px solid #879989;min-height:44px;font:600 16px var(--sans);padding:8px 3px}
+.k43 .view-tabs .view-tab[aria-selected=true] {color:white;background:var(--leaf);border-color:var(--leaf)}
+.k43 .view-tabs .view-tab:after{display:none}
+.k43 .guide-top-layout:not(.guide-top-layout--facts) {grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:30px}
+.k43 .guide-photo-card,.k43 main .mini-card.tint {padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.k43 .guide-photo-card {max-height:none;align-self:start;width:100%}
+.k43 .guide-photo-card .guide-photo-hero {flex:none;width:100%;aspect-ratio:1.42;max-height:none;min-height:0;border-radius:3px;background:#f3f5f1}
+.k43 .guide-photo-card .guide-photo-hero span {color:var(--fir)}
+.k43 main .taxonomy-inline {display:block;border-top:var(--k-rule);margin:10px 0}
+.k43 main :is(.taxonomy-item,.fact-item) {display:grid;grid-template-columns:27% 1fr;gap:0;border:0;border-bottom:var(--k-rule);padding:0;background:none;border-radius:0}
+.k43 main :is(.taxonomy-item,.fact-item)>*{padding:9px 10px;margin:0;font-size:15px;line-height:1.7}
+.k43 .taxonomy-item .label {background:var(--mist);color:var(--fir)}
+.k43 .guide-info-stack .fact-list{display:block}
+.k43 main .guide-safety .mini-card {margin:22px 0 14px;background:#fff6f2;border:1px solid #a95a49;border-radius:5px;padding:18px;color:#572414}
+.k43 main .guide-safety :is(h3,p,small,.desc,.fact-value){color:#721f14;font-size:16px;line-height:1.85}
+.k43 main .guide-safety h3{font-size:19px}
+.k43 main .detail-index-panel, .k43 main .subject-records{margin-top:26px;padding-top:18px;border-top:var(--k-rule)}
+.k43 .detail-hub .detail-mosaic{border-radius:9px;overflow:hidden}
+.k43 .detail-hub .gallery.detail-mosaic a.gallery-item {border-radius:0}
+.k43 .detail-hub .gallery.detail-mosaic a.gallery-item img {object-fit:contain;transform:none;filter:none}
+.k43 .detail-mosaic a:focus-visible {outline-offset:-4px}
+.k43 .subject-record-list .record-link {border:0;box-shadow:none;border-radius:0;border-bottom:var(--k-rule);background:white}
+@media(max-width:1000px){
+ .k43 main .mushroom-list{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .guide-hub-body{display:block}.guide-note-zone{padding:18px 0 0;margin-top:22px;border:0;border-top:var(--k-rule);display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+ .guide-way-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:840px){
+ .k43 .guide-top-layout:not(.guide-top-layout--facts){grid-template-columns:1fr;gap:20px}
+ .k43 .guide-photo-card {max-width:600px;margin:auto;min-height:0}
+ .k43 .aiuo-filter-panel {grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:680px){
+ .guide-find-grid,.guide-note-zone,.guide-way-grid{grid-template-columns:1fr}
+ .guide-mini-panel+.guide-mini-panel{border:0;padding:0}
+ .guide-note-zone{gap:0}.guide-way-grid{gap:10px}
+ .guide-way{display:grid;grid-template-columns:25% 1fr;gap:2px 12px;padding:0 0 10px;border-bottom:var(--k-rule)}
+ .guide-way img {grid-row:1/3;aspect-ratio:1.38;margin:0}
+ .guide-way strong{align-self:end;font-size:16px}
+ .k43 main :is(.mushroom-list,.index-search-results:not(:empty)){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ .k43 main :is(.taxonomy-item,.fact-item)>*{padding:7px 5px;font-size:15px}
+ .k43 main .guide-safety .mini-card{padding:12px}
+ .k43 .aiuo-filter-panel{background:none;padding:0}
+ .k43 .kana-grid{gap:4px}.k43 main .kana-btn{font-size:14px}
+ .k43 main .season-tabs {grid-template-columns:1fr 1fr}
+}
