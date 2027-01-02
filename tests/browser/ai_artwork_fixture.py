@@ -62,6 +62,7 @@ before.__file__ = main.__file__
 sys.modules[before.__name__] = before
 exec(compile(git('show', f'{base}:main.py'), main.__file__, 'exec'), before.__dict__)
 base_sha = git('rev-parse', base).decode().strip()
+C43_BASE = "b75b87c6aa5cf4335cd1b486927ac3682cbc982b"  # Already contains approved page copy.
 editorial_revision = base_sha in {GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE, GUIDE_EDITORIAL_GROUP4_BASE, GUIDE_EDITORIAL_GROUP5_BASE, GUIDE_EDITORIAL_GROUP6_BASE, GUIDE_EDITORIAL_GROUP7_BASE, GUIDE_EDITORIAL_GROUP8_BASE, GUIDE_EDITORIAL_GROUP9_BASE, GUIDE_EDITORIAL_GROUP10_BASE} and (repo / 'guide_editorial.py').is_file()
 baseline_views = views
 approved_guide_panels = {}
@@ -308,7 +309,7 @@ for p in html_files:
                                'a27c4e9b3f3b11538c93e4162d383e7a902d5b4e',
                                'e4209e784440e13ed6c97adbf62ded256447a108', GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
                                GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE, GUIDE_EDITORIAL_GROUP4_BASE, GUIDE_EDITORIAL_GROUP5_BASE, GUIDE_EDITORIAL_GROUP6_BASE, GUIDE_EDITORIAL_GROUP7_BASE, GUIDE_EDITORIAL_GROUP8_BASE, GUIDE_EDITORIAL_GROUP9_BASE, GUIDE_EDITORIAL_GROUP10_BASE}
-        if base_sha not in css_only_baselines and not guide_v7_revision:
+        if base_sha != C43_BASE and base_sha not in css_only_baselines and not guide_v7_revision:
             for original, approved in approved_page_copy:
                 normalized = normalized.replace(original, approved)
         # Approved 2026-11-23 shared-photo prose is the only main.py HTML
@@ -411,7 +412,7 @@ gallery_viewer_rules_added = False
 for p in protected:
     before_bytes = git('show', f'{base}:{p}')
     after_bytes = (repo / p).read_bytes()
-    if (p in approved_copy_source_blobs and not guide_v7_revision
+    if (base_sha != C43_BASE and p in approved_copy_source_blobs and not guide_v7_revision
             and git('rev-parse', base).decode().strip() not in {GUIDE_DISPLAY_BASE, GUIDE_ENRICHMENT_BASE, GUIDE_EXPANSION_BASE, CURRENT_GUIDE_BASE,
                                GUIDE_105_FOLLOWUP_BASE, CANDIDATE_BASE, COMMENT67_BASE, RESEARCH_COMMENT_COPY_BASE, GUIDE_EDITORIAL_BASE, GUIDE_EDITORIAL_GROUP2_BASE, GUIDE_EDITORIAL_GROUP3_BASE, GUIDE_EDITORIAL_GROUP4_BASE, GUIDE_EDITORIAL_GROUP5_BASE, GUIDE_EDITORIAL_GROUP6_BASE, GUIDE_EDITORIAL_GROUP7_BASE, GUIDE_EDITORIAL_GROUP8_BASE, GUIDE_EDITORIAL_GROUP9_BASE, GUIDE_EDITORIAL_GROUP10_BASE}):
         # PR #164 is now the comparison base, so these approved bytes can

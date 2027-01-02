@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "a/@href": 7111,
+    "*/@id": 1373,
+    "*/@data-research-thread": 67,
+    "img/@alt": 3183,
+    "pages": 334,
+    "articles": 91,
+    "articlePhotos": 969,
+    "localReferences": 24076,
+    "externalReferences": 2463,
+    "previewPages": 426,
+    "photos": 938,
+    "articleIds": 91,
+    "linkedSubjects": 105,
+    "bestPlacements": 18,
+    "uniqueBest": 17,
+    "lab": 67,
+    "labPhotos": 106
+  },
+  "unchangedJson": {
+    "phase3c-production-status.json": "e43af7f7d79c13ea551160e8396f8ecc06d9ffce7c0f397e42587e71dd539b2a",
+    "research-comment-cases.json": "9a791c8ed55cdcd84c9a1691f80d25ea6dd39736dd0ba38e2cfffaa0c050292b",
+    "article-sync-status.json": "0ab0e4a7f494b4fc49d352bf6da26fbf52ac8945831cb008127f950f8dc7a4ff",
+    "phase3c-hybrid-preview.json": "59f2cee57876e5afc54c8ea035de8dfc83877e1f1e76a16fa1237636a8bd46cd",
+    "phase3c-readiness.json": "483a6d7b7b0c742f6be360b22f8031e1d412829013296d6e2b9590ced236eb29",
+    "portal-data-status.json": "cac6e004120927744b9c6d89014f99b7fe05e0ee8b8d78fc4a59ffe7f9335186",
+    "research-comments-config.json": "51d99ebf9f5c121965f974bbf2cab564e4249d61180c8246d15c18c1a754f855",
+    "article-sync-snapshot.json": "edc1ebf44d160f6d85f3cd43c4fd908074446e224aa0f3989d4cefc257d806a2",
+    "portal-data.json": "d4f86575c5d01dabc61173d41b123fd2917c4dc93b1fe499bab63fe40d8e9158"
+  },
+  "chosen": {
+    "cover": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261004/20261004221847.jpg",
+    "guide": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20251012/20251012224252.jpg",
+    "best": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20250525/20250525203442.jpg",
+    "lab": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20261015/20261015063946.jpg",
+    "season": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20251026/20251026200553.jpg",
+    "features": "https://cdn-ak.f.st-hatena.com/images/fotolife/e/exsudoporus_ruber/20250920/20250920124732.jpg"
+  },
+  "issues": []
+}

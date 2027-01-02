@@ -114,6 +114,16 @@ def test_generator_logic_outside_asset_delivery_is_identical():
     approved_followup_sha1 = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
     # The shared-subject note was separately approved in PR #169.
     # Permit that exact Git blob only; keep the historical pin intact.
+    # C-4.3: check the inserted call byte for byte and also require that
+    # removing only that call yields the previously pinned source.
+    if approved_followup_sha1 == 'a47cc18a8779728ed44eafba7ac78022cfa43b2e':
+        hook = (b'    if isinstance(portal_status, dict) and portal_status.get("build_ok"):\n'
+                b'        from design43 import decorate\n        decorate(OUTPUT_DIR)\n')
+        assert raw.count(hook) == 1
+        original = raw.replace(hook, b'')
+        approved_followup_sha1 = hashlib.sha1(
+            b'blob ' + str(len(original)).encode() + b'\0' + original).hexdigest()
+        assert approved_followup_sha1 == '088ea84ae3bca50e62783fb0ffdc03ebf767c499'
     assert (sha(unchanged.encode()) in {
         M['generator_source_excluding_asset_copy_sha256'], approved_copy_hash}
         or approved_followup_sha1 in {
