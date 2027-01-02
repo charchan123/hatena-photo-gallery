@@ -174,3 +174,4 @@ async function start(secure){
  finally{busy(false)}
 }
 $('secure').onclick=()=>start(true);$('public').onclick=()=>start(false);
+$('secure').disabled=$('public').disabled=false;

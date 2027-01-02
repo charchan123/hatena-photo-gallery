@@ -1,0 +1,21 @@
+name: Map Studio 11 checks
+on:
+  pull_request:
+    branches: ['draft/kinoko-common-map-v10']
+    paths: ['research/kinoko-common-map-v11/**', '.github/workflows/map11-safety.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/kinoko-common-map-v11
+      - working-directory: research/kinoko-common-map-v11
+        run: |
+          set -eu
+          for js in *.js; do node --check "$js"; done
+          node check.cjs
