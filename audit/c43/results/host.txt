@@ -1,0 +1,32 @@
+home 1366 [1366, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 320 [320, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 360 [360, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 390 [390, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 412 [412, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 768 [768, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 1024 [1024, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+home 1920 [1920, 'page-index enable-top-editarea enable-bottom-editarea globalheader-ng-enabled k-host kinoko-home-ready kinoko-home-active', 19, '600']
+article 1366 [1366, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 320 [320, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 360 [360, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 390 [390, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 412 [412, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 768 [768, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 1024 [1024, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+article 1920 [1920, 'page-entry enable-top-editarea enable-bottom-editarea category-キノコ探索日記 category-オオワライタケ category-ヒラタケ category-ホウキタケの仲間 category-不明菌 globalheader-ng-enabled k-host', 18, None]
+archive 1366 [1366, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 320 [320, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 360 [360, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 390 [390, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 412 [412, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 768 [768, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 1024 [1024, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+archive 1920 [1920, 'page-archive enable-top-editarea enable-bottom-editarea page-archive-category category-キノコ探索日記 globalheader-ng-enabled k-host', 8, None]
+frame URL https://charchan123.github.io/hatena-photo-gallery/new-top.html
+new-top.html iframe 2050 main 1999.265625
+frame URL https://charchan123.github.io/hatena-photo-gallery/index.html?
+index.html iframe 1574 main 1573.125
+frame URL https://charchan123.github.io/hatena-photo-gallery/best-shots.html
+best-shots.html iframe 1493 main 1492.484375
+frame URL https://charchan123.github.io/hatena-photo-gallery/research.html
+research.html iframe 20301 main 20300.078125

@@ -27,7 +27,6 @@ for f in P('base').glob('*.html'):
  def collect(d,attr):return Counter(d.xpath('//main//'+attr))
  for selector in ('a/@href','*/@id','*/@data-research-thread','img/@alt'):
   missing=collect(old,selector)-collect(new,selector)
-  missing.pop('guide-find-title',None)
   if missing:issues.append((f.name,selector,list(missing)[:2]))
   stats[selector]+=sum(collect(old,selector).values())
  for el in new.xpath('//*[@class="k-head" or @class="k-years" or @class="k-doors" or @class="k-read record-external-link"]|//details[@class="k-directory"]/summary'):el.drop_tree()

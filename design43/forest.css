@@ -347,3 +347,12 @@ body.best-shots-index:before {content:"";position:absolute;inset:0 0 auto;z-inde
  .k43 main .k-expanded .research-photos:has(> :nth-child(3):last-child) .research-photo:first-child {grid-area:1/1/3/2}
  .k43 main .k-expanded .research-photos:has(> :nth-child(3):last-child) .research-photo:first-child img {max-height:384px}
 }
+/* Let the last menu link remain reachable below the exhibition header. */
+.k43.best-shots-index .k-head:has(.k-menu[open]) {clip-path:none;box-shadow:none}
+.k-head .k-menu nav {max-height:calc(100dvh - 52px);overflow-y:auto}
+@media(max-width:370px){
+ .k43 main .record-preview-row:not(:first-child){grid-template-columns:32% minmax(0,1fr);column-gap:10px}
+ .k43 .record-stars{width:100%}
+}
+/* Reserve room for the native control's side bearings before counting icons. */
+.k43 .record-preview-row:not(:first-child) .record-stars-native[data-ready] {margin-inline-end:20px}

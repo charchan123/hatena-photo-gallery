@@ -92,7 +92,7 @@ def decorate(out):
             src = src.replace('class="guide-search-feedback"', 'class="guide-search-feedback section" aria-live="polite"')
             src = re.sub(r'<h2 id="guide-find-title">キノコを探す</h2>\s*'
                          r'<p>名前を入力して検索するか、五十音順の一覧から探せます。</p>', '', src)
-            src = src.replace('aria-labelledby="guide-find-title"', 'aria-labelledby="guide-title"')
+            src = src.replace('aria-labelledby="guide-find-title"', 'id="guide-find-title" aria-labelledby="guide-title"')
             for way, key in [('season','season'),('features','features'),('research','lab'),('best','best')]:
                 if pics[key]:
                     src = re.sub(f'(<a class="guide-way guide-way--{way}"[^>]*>)',

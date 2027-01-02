@@ -40,4 +40,24 @@ with sync_playwright() as pw:
    p.set_viewport_size({'width':w,'height':970});p.wait_for_timeout(550)
    print(name,w,p.evaluate("[document.documentElement.scrollWidth,document.body.className,Array.from(document.images).filter(e=>e.naturalWidth).length,document.querySelector('#photoGallery')?.height]"),flush=True)
    if w in (1366,390):p.screenshot(path=f'screens/{"host" if after else "before"}-{name}-{w}.jpg',quality=87)
+ if after:
+  p.set_viewport_size({'width':412,'height':915})
+  p.goto(BLOG+'/',wait_until='domcontentloaded')
+  p.wait_for_selector('body.kinoko-home-active',timeout=15000)
+  for i,u in ((None,'new-top.html'),(1,'index.html'),(2,'best-shots.html'),(3,'research.html')):
+   frame=p.frame_locator('#photoGallery')
+   if i:frame.locator('.k-nav a').nth(i).click()
+   p.wait_for_function('(u)=>document.querySelector("#photoGallery").clientHeight>650',arg=u)
+   p.wait_for_timeout(1300)
+   child=p.locator('#photoGallery').element_handle().content_frame()
+   print('frame URL',child.url,flush=True)
+   assert child.url.split('?')[0].split('#')[0]==PAGES+u,child.url
+   height=child.locator('main').evaluate("m=>m.getBoundingClientRect().bottom+scrollY")
+   outer=p.locator('#photoGallery').evaluate('f=>f.clientHeight')
+   print(u,'iframe',outer,'main',height,flush=True)
+   assert outer+6>=height,(u,outer,height)
+   if not i:
+    assert child.locator('[data-hatena-star-variant="profile-icon"]').count()==3
+    assert child.locator('.record-stars-total').evaluate_all("a=>a.every((x,i)=>x.href===document.querySelectorAll('.record-star-permalink')[i].href)")
+    assert child.locator('.k-search form').get_attribute('action')==BLOG+'/search'
  b.close()
