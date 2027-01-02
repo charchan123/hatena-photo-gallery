@@ -76,7 +76,7 @@ async function openMap(f,pass){
  live();must(f.size>16&&f.size<128*1024*1024,'容量を確認してください');
  const sealed=await f.slice(0,8).text()==='KMAPENC1';
  if(sealed){must(privateOnly,'暗号化地図は非公開モードで開いてください');f=await crypt(f,pass,false)}
- const item=await checkPack(f);live();item.sealed=sealed;return item
+ const item=await checkPack(f);live();must(sealed||item.h.common?.origin?.mode!=='protected','非公開地図には暗号化が必要です');item.sealed=sealed;return item
 }
 $('load').onchange=async()=>{
  const f=$('load').files[0],pass=val('pw');$('load').value=$('pw').value='';if(lock||!f)return;
@@ -150,7 +150,7 @@ button('build',async()=>{
  busy(true);cancelled=false;$('cancel').hidden=$('progress').hidden=false;$('progress').value=0;
  let start=performance.now(),last=0;
  const progress=async(v,t)=>{
-  let now=performance.now(),s=(now-start)/1000;
+  live();let now=performance.now(),s=(now-start)/1000;must(s<180,'生成時間を超えました');
   if(now-last>65||v===0){
    $('progress').value=v;status(t+'　'+Math.round(v*100)+'%　経過 '+s.toFixed(1)+'秒'+(v>.05?'　残り約 '+Math.ceil(s*(1-v)/v)+'秒':''));last=now;await sleep()
   }must(!cancelled,'中断しました。条件を変えて再試行できます。')

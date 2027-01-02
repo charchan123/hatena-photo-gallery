@@ -15,7 +15,7 @@ const KN=(()=>{
  const int=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
  async function parsePack(file){
   if(!file||file.size<16||file.size>LIMIT.sourceBytes)fail('FILE_SIZE');
-  const first=await file.slice(0,12).arrayBuffer();if(new TextDecoder().decode(first.slice(0,8))!=='KNMAP42\n')fail('FILE_FORMAT');
+  const first=await file.slice(0,12).arrayBuffer();if(!['KNMAP42\n','KNMAP43\n'].includes(new TextDecoder().decode(first.slice(0,8))))fail('FILE_FORMAT');
   const len=new DataView(first).getUint32(8,true);if(!int(len,10,2*MiB)||12+len>=file.size)fail('FILE_INDEX');
   const raw=await file.slice(12,12+len).arrayBuffer(),h=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
   if(h.schema!==1||!['local','synthetic'].includes(h.kind)||!['topo','pale','aerial','other'].includes(h.style)||!clean(h.title)||!clean(h.attribution,200)||!clean(h.revision)||!Array.isArray(h.tiles)||h.tiles.length<1||h.tiles.length>LIMIT.sourceTiles)fail('FILE_INDEX');

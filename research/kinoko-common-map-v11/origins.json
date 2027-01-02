@@ -1,0 +1,79 @@
+{
+  "N34E134.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N34/N34E134.hgt.gz",
+    "sha256": "020104e58ce7c09b8d6f9d602ce71bed5c9cbeeadd9556b73afd08e6787c0f84",
+    "bytes": 7611500,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N34E137.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N34/N34E137.hgt.gz",
+    "sha256": "b0fef54ba87d17e5e8023095127c0e03a06aea5361b2b081c67aa975c55727b7",
+    "bytes": 6298303,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N34E138.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N34/N34E138.hgt.gz",
+    "sha256": "5584f6e6b078d5d89b388277eca52f6932b1d19ed6522206c433468f84ba1be6",
+    "bytes": 9394684,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N34E139.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N34/N34E139.hgt.gz",
+    "sha256": "31802faa2bf408ca1fd8739848cb695c046a39f5498aa3fee14b06b7bb6de0a8",
+    "bytes": 5741066,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N35E135.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N35/N35E135.hgt.gz",
+    "sha256": "d5e39326a02034afe4c6772debd46ea4b89d16df1acb8d907dfe5f5b2367f29f",
+    "bytes": 9176328,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N35E137.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N35/N35E137.hgt.gz",
+    "sha256": "666737a956aa251e97a2ee17a51da9a85971b64cdfba46d410cd1c1f1795373b",
+    "bytes": 16107973,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N35E138.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N35/N35E138.hgt.gz",
+    "sha256": "2b05933c73a67f5aa9c1cf831943bbedc8d4340ec1227048a1c49deefe95a3b9",
+    "bytes": 16475161,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "N35E139.hgt.gz": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N35/N35E139.hgt.gz",
+    "sha256": "86b6ceed267a6ae6f23cedaf8a9ce07de049df07880464c7d897eaf297002f1b",
+    "bytes": 10294039,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "chubu.osm.pbf": {
+    "url": "https://download.geofabrik.de/asia/japan/chubu/chubu-261228.osm.pbf",
+    "sha256": "2712ffedf310128ce7098f2a09a31de507e4cdd2504cea20ad89e9e9471868ed",
+    "bytes": 526620795,
+    "checked": "2026-12-30",
+    "reused": true
+  },
+  "kansai.osm.pbf": {
+    "url": "https://download.geofabrik.de/asia/japan/kansai/kansai-261228.osm.pbf",
+    "sha256": "dcef208f6982517786424e506611c7881a24a7b8ffa93d0f205c9edb31b0c417",
+    "bytes": 359023729,
+    "checked": "2026-12-30",
+    "reused": false
+  },
+  "shikoku.osm.pbf": {
+    "url": "https://download.geofabrik.de/asia/japan/shikoku/shikoku-261228.osm.pbf",
+    "sha256": "ddab49b8ab7d69d157b113dafd015ad658e766559fe9067baa332b59adf4551c",
+    "bytes": 93682657,
+    "checked": "2026-12-30",
+    "reused": false
+  }
+}

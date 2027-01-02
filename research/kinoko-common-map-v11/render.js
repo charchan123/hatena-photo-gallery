@@ -92,7 +92,7 @@ async function generate(m,p,title,style,progress=async()=>{}){
  const D=await localData(m,p,progress),counts={};
  for(let f of D.features)counts[f.k]=(counts[f.k]||0)+1;
  must(D.features.length>0,'地物がない範囲です。収録範囲を確認してください');
- const h={schema:1,kind:'local',style:'topo',title:title.trim(),attribution:credits,revision:'K1-'+m.digest.slice(0,12),tiles:[],dem16:b64(new Uint8Array(D.grid.buffer)),common:{version:1,bounds:p.B,crs:'EPSG:3857',levels:p.levels.map(s=>s.z),style,interval:p.interval*(style==='route'?2:1),quality:p.q,generated:new Date().toISOString(),sourceDate:m.date,edition:m.edition,source:m.digest,counts,license:'https://www.openstreetmap.org/copyright',dem:'Mapzen Skadi / 256 × 256 m values, NW first, linear Mercator grid'}};
+ const h={schema:1,kind:'local',style:'topo',title:title.trim(),attribution:credits,revision:'K11-'+m.digest.slice(0,12),tiles:[],dem16:b64(new Uint8Array(D.grid.buffer)),common:{version:2,bounds:p.B,crs:'EPSG:3857',levels:p.levels.map(s=>s.z),style,interval:p.interval*(style==='route'?2:1),quality:p.q,generated:new Date().toISOString(),sourceDate:m.date,edition:m.edition,source:m.digest,counts,license:'https://www.openstreetmap.org/copyright',dem:'Mapzen Skadi / 256 × 256 m values, NW first, linear Mercator grid'}};
  const pieces=[],tile=canvas(256,256),ctx=tile.getContext('2d');let offset=0;
  for(let s of p.levels){
   const screen=await drawLevel(D,p,s,style,()=>progress(.22+.67*pieces.length/p.count,'陰影・等高線と地物を描画'));
@@ -106,6 +106,7 @@ async function generate(m,p,title,style,progress=async()=>{}){
   }
   screen.width=screen.height=1;
  }
+ h.common.origin=originRecord(m.digest,crypto.randomUUID(),privateOnly?'protected':'public');
  h.integrity=await KN.sha(enc.encode(JSON.stringify(h)));
  return checkPack(binary(h,pieces),progress)
 }
