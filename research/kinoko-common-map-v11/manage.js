@@ -58,7 +58,7 @@ async function show(item,prepared){
  if(!item){set('details','');return}
  let h=item.h,c=h.common,[w,d]=dims(item.B);
  const trust=item.local?'この画面で固定素材から生成':item.legacy?'旧固定6図の一つと一致':'構造検査済み ／ 発行元未確認';
- set('details',trust+'\n'+(item.legacy?'旧固定図':c.version===1?'共通 1.0・旧形式':'共通 1.1')+(item.sealed?' ／ 復号済み':'')+'\n'+w.toFixed(2)+' × '+d.toFixed(2)+' km　Z'+item.s.min+'〜'+item.s.max+'　'+item.s.index.size+'枚'+(c?'\n素材版 '+c.edition+' ／ 等高線 '+c.interval+' m\n'+Object.entries(c.counts).map(([k,v])=>({main:'主要道',track:'作業道',trail:'歩道等',river:'河川',peak:'山頂',lake:'水面',wood:'森林'})[k]?({main:'主要道',track:'作業道',trail:'歩道等',river:'河川',peak:'山頂',lake:'水面',wood:'森林'})[k]+v:'').filter(Boolean).join('・')+'（抽出断片）':'')+(privateOnly?'':'\nSHA-256　'+item.hash.slice(0,16)+'…'));
+ set('details',trust+'\n'+(item.legacy?'旧固定図':c.version===1?'共通 1.0・旧形式':'共通 1.1')+(item.sealed?' ／ 復号済み':'')+'\n'+w.toFixed(2)+' × '+d.toFixed(2)+' km　Z'+item.s.min+'〜'+item.s.max+'　'+item.s.index.size+'枚'+(c?'\n素材版 '+c.edition+' ／ '+(item.local?'固定照合':'申告値')+' '+c.source.slice(0,10)+' ／ 等高線 '+c.interval+' m\n'+Object.entries(c.counts).map(([k,v])=>({main:'主要道',track:'作業道',trail:'歩道等',river:'河川',peak:'山頂',lake:'水面',wood:'森林'})[k]?({main:'主要道',track:'作業道',trail:'歩道等',river:'河川',peak:'山頂',lake:'水面',wood:'森林'})[k]+v:'').filter(Boolean).join('・')+'（抽出断片）':'')+(privateOnly?'':'\nSHA-256　'+item.hash.slice(0,16)+'…'));
  if(prepared){cache=prepared;paint()}else await refresh()
 }
 async function add(item,replace=false){
@@ -72,10 +72,10 @@ async function add(item,replace=false){
 button('view',()=>{resetEditor();return show(active)});
 button('create',()=>{panel(true);if(M){$('pref').selectedIndex=0;pref()}});
 button('add',()=>$('load').click());
-async function openMap(f,pass){
+async function openMap(f,pass,compare=false){
  live();must(f.size>16&&f.size<128*1024*1024,'容量を確認してください');
  const sealed=await f.slice(0,8).text()==='KMAPENC1';
- if(sealed){must(privateOnly,'暗号化地図は非公開モードで開いてください');f=await crypt(f,pass,false)}
+ if(sealed){must(privateOnly||compare,'暗号化地図は非公開モードで開いてください');f=await crypt(f,pass,false)}
  const item=await checkPack(f);live();must(sealed||item.h.common?.origin?.mode!=='protected','非公開地図には暗号化が必要です');item.sealed=sealed;return item
 }
 $('load').onchange=async()=>{
@@ -139,14 +139,14 @@ $('read').onchange=async()=>{
  busy(true);const r=active.receipt;
  try{
   must(f.size<128*1024*1024&&await KN.sha(await f.arrayBuffer())===r.hash);
-  const item=await openMap(f,pass);must(item.hash===active.hash&&item.sealed===r.encrypted);
+  const item=await openMap(f,pass,true);must(item.hash===active.hash&&item.sealed===r.encrypted);
   r.message='選択ファイル読戻し・SHA-256・'+(r.encrypted?'復号・':'')+'内容一致。別媒体は別途確認してください。';status()
  }catch{r.message='照合未完了。保存ファイルとパスワードを確認して再試行してください。'}
  finally{if(!closedSession)receipt();busy(false)}
 };
 $('cancel').onclick=()=>{cancelled=true};
 button('build',async()=>{
- must(P&&val('name').trim(),'範囲と名前を確認してください');
+ must(P&&safeName(val('name').trim()),'範囲と名前を確認してください。パス・URL・山かっこは使えません。');
  busy(true);cancelled=false;$('cancel').hidden=$('progress').hidden=false;$('progress').value=0;
  let start=performance.now(),last=0;
  const progress=async(v,t)=>{

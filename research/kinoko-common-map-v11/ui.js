@@ -166,11 +166,21 @@ map.onpointerup=e=>{
   $('width').value='0';$('wide').value=i.toFixed(3);$('high').value=j.toFixed(3);drawing=false;$('rect').classList.remove('on');center(x,y)
  }else if(!move&&inside(creating?M.bounds:active.B,...b)){if(creating)center(...b);else{focus=b;paint()}}
 };
+let pendingZoom=false;
 async function refresh(){
- const id=++epoch;
+ const id=epoch;
  if(active&&!creating){
   let z=scale>=1.45?active.s.max:active.s.min;
-  if(cache?.s.z!==z){let next=await mosaic(active,z);if(id!==epoch)return;cache=next}
+  if(cache?.s.z!==z){
+   if(pendingZoom===id)return;
+   pendingZoom=id;
+   try{
+    const next=await mosaic(active,z);
+    if(id!==epoch||closedSession){next.out.width=0;return}
+    if(cache)cache.out.width=0;cache=next
+   }catch{status('表示を更新できません。全体表示に戻してください。',true);return}
+   finally{if(pendingZoom===id)pendingZoom=false}
+  }
  }paint()
 }
 function zoom(f,x=map.width/2,y=map.height/2){
