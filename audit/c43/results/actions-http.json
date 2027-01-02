@@ -1,0 +1,18 @@
+{
+  "results": {
+    "nav": "PASS",
+    "diary": "PASS",
+    "names": "PASS",
+    "facets": "PASS",
+    "guide": "PASS",
+    "favorite": "PASS",
+    "zoom": "PASS",
+    "exhibit": "PASS",
+    "lab": "PASS",
+    "notification": "PASS",
+    "long_title": "PASS",
+    "missing": "PASS"
+  },
+  "errors": [],
+  "external": []
+}

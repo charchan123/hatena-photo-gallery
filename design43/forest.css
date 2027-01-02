@@ -312,7 +312,7 @@ body.best-shots-index:before {content:"";position:absolute;inset:0 0 auto;z-inde
 }
 
 .k43 .record-preview-thumb img[src*="20261122220722"] {object-position:50% 68%}
-.k43 main #detail-title {color:var(--fir);line-height:1.5}
+.k43 main #favorite-title,.k43 main #detail-title {color:var(--fir);line-height:1.5}
 .k43 main header.best-shots-hero>a {color:#d5e6cb}
 .k43 main .best-shots-hub {margin-bottom:10px}
 .k43 main .best-shot-grid .best-shot-card:only-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}

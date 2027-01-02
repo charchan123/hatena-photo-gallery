@@ -44,3 +44,8 @@
 2. 作業ディレクトリの repo に同ブランチをチェックアウト。Python Playwright、Chromium、BeautifulSoup、lxml、依存を準備。CHROME を実行ファイルに設定。まず同梱 preview で python repo/audit/c43/actions.py と MODE=http python repo/audit/c43/actions.py を実行。names を切り分け、python repo/audit/c43/widths.py で21画面×8幅を再開。JSON内の失敗も確認。pytest は空き6GB以上の専用一時領域を指定。
 3. 再生成には gh-pages 固定SHAを git archive して base に展開、bash rebuild で fresh と候補を作る。preview/photos を photos に複製、preview/assets/imagesloaded.js を直下へ。生のはてなHTML・セッション情報は保管せず、公開ルート live.html、探索日記カテゴリー archive.html、公開CSS hat.css と system.css、公開バナー banner.jpg を再取得。getarchive.py は公開新着・人気各1〜3ページ分のみ使い、fetch.py で公開記事91件を articles に回収。基準時からの変化は区別。PYTHONPATH=repo で python repo/audit/c43/package.py、同 integrity.py、同 host.py after。書き込みはローカル限定。
 4. 再撮影と文言差分・写真候補の整理、残検証、正式納品へ。はてな候補の設定・公開は別途承認。
+
+## 9 回収と再開（2027-01-02）
+- 回収完了。ライブラリ原版と添付ZIPは142335549 bytes、SHA-256 f01acd0b779bfc45e48b4a3db60e2b4420d46307d806ff5ef311e6c882942a80。展開済み。パッチを b75b87c に適用したtreeは 0a27745369b980baf293ffff6addcd209e953481 で fbf39f1 と一致。台帳・検証コード・結果は e625e38 と一致。作業環境は再作成されており以前の一時ファイルそのものは回収不可。公開入力だけ再取得。
+- 保存時のCIは9/11。管理室と削除監査が DELETION_REFERENCES_UNAVAILABLE で停止。保護ロジックの変更なし。再開時のmainとgh-pagesは開発開始時と同じ。
+- 再実行完了。HTTP隔離試験12/12。五十音はロード待ちで解消。既存10画面分と残11画面を合わせ8幅168条件で横幅、4導線、読込済み画像、逸脱検出が正常。観察ノートの白抜き見出しを修正し8幅再撮影。426ページ全件のPC/スマホ冒頭撮影を開始。次は全件点検、比較資料、公開手順と最終納品。
