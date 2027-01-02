@@ -20,7 +20,7 @@ function span(B,z){
 }
 function plan(m,B,q,layoutOnly=false){
  must(valid(B)&&[0,1,2].includes(q),'範囲と詳細度を確認してください');
- let [w,h]=dims(B);must(Math.min(w,h)>=.49&&Math.max(w,h)<32.01,'縦横は 0.5 〜 32 km を指定してください');
+ let [w,h]=dims(B);must(Math.min(w,h)>=.5-1e-7&&Math.max(w,h)<=32+1e-7,'縦横は 0.5 〜 32 km を指定してください');
  must(m&&inside(m.bounds,B[0],B[1])&&inside(m.bounds,B[2],B[3]),'元データの範囲外です。中心を移すか範囲を小さくしてください');
  let z=13+q,s=span(B,z);
  while(Math.max(s.w,s.h)>[7,12,20][q]&&z>12)s=span(B,--z);
@@ -69,11 +69,18 @@ async function block(m,key){
  return [new Int16Array(out.buffer,0,8281),dec.decode(out.slice(16562))];
 }
 const types='lake wood grass urban coast river stream rail main road trail track town place peak parking shelter alpine_hut wilderness_hut toilets viewpoint trailhead'.split(' ');
+// Extrema of the published 91x91 source cells. Interpolation is convex.
+// Legacy tiles use independent data and are restricted by whole-file pins.
+function heightOK(grid,source){
+ const v=sources[source];
+ const [low,high]=!v?[-3000,4000]:v.region==='kansai'?[11,1193]:v.region==='shikoku'?[-54,887]:v.length===8183238?[52,3752]:[-2759,3752];
+ return grid.every(z=>z>=low&&z<=high)
+}
 async function localData(m,p,progress){
  let vertices=0,records=0,grids=new Map(),features=[],seen=new Set(),used=0;
  for(const [i,key] of p.keys.entries()){
   used+=m.entries[key][2];must(used<100e6,'範囲を小さくしてください');
-  const [grid,lines]=await block(m,key);must(grid.every(z=>z>=-3000&&z<=4000),'標高が対象外です');grids.set(key,grid);
+  const [grid,lines]=await block(m,key);must(heightOK(grid,m.digest),'標高が対象外です');grids.set(key,grid);
   for(let line of lines.split('\n')){
    if(!line||seen.has(line))continue;seen.add(line);
    const rec=JSON.parse(line);must(Array.isArray(rec)&&rec.length===5&&++records<=800000);
@@ -190,7 +197,7 @@ async function checkPack(file,progress=async()=>{}){
  must(typeof h.dem16==='string'&&h.dem16.length===4*Math.ceil(dx*dy*2/3));
  const bytes=un64(h.dem16);must(bytes.length===dx*dy*2&&b64(bytes)===h.dem16);
  const grid=new Int16Array(bytes.buffer);
- must(grid.every(v=>v>=-3000&&v<=4000),'標高が出典の範囲外です。欠測値は使用できません');
+ must(heightOK(grid,h.common?.source),'標高が出典の範囲外です。欠測値は使用できません');
  const t2=performance.now();
  let i=0;
  for(let e of s.index.values()){

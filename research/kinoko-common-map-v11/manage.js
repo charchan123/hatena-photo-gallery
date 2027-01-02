@@ -63,7 +63,7 @@ async function show(item,prepared){
 }
 async function add(item,replace=false){
  live();const exists=library.find(p=>p.hash===item.hash);
- if(exists)return show(exists);
+ if(exists){await show(exists);status('同じ地図が一覧にあります');return}
  must((replace||library.length<12)&&library.reduce((a,b)=>a+b.file.size,item.file.size)-(replace?active.file.size:0)<128*1024*1024,'一覧の地図を減らしてください');
  let prepared=await mosaic(item,item.s.min);live();
  if(replace)library[library.indexOf(active)]=item;else library.unshift(item);
